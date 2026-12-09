@@ -106,16 +106,6 @@ export default function ServicesGrid() {
           </p>
         </div>
 
-        {/* HVAC licensing notice */}
-        <div className="mb-8 flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 max-w-3xl mx-auto">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-5 h-5 text-amber-500 mt-0.5 shrink-0">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-          </svg>
-          <p className="text-sm text-amber-800 leading-relaxed">
-            <strong>Note regarding HVAC services (Air Conditioning &amp; Heating):</strong> DADA HOUSE is currently in the process of obtaining its HVAC contractor license. These services will be fully available once licensing is complete. We appreciate your patience and trust.
-          </p>
-        </div>
-
         {/* Cards grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-4">
           {services.map((service, i) => (

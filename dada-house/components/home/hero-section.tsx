@@ -16,11 +16,11 @@ const services = [
   "AC Installation",
   "AC Repair",
   "Heating Repair",
-  "Furnace Tune-Up",
+  "Remodeling",
+  "Handyman",
   "Air Duct Cleaning",
-  "Dryer Vent Cleaning",
-  "Mini-Split Install",
-  "Maintenance Plan",
+  "HVAC Maintenance Plan",
+  "Home Maintenance Plan",
 ];
 
 export default function HeroSection({ heroImage: _heroImage = "/hero-desktop.webp" }: { heroImage?: string }) {
@@ -50,6 +50,17 @@ export default function HeroSection({ heroImage: _heroImage = "/hero-desktop.web
         <div className="relative max-w-7xl mx-auto px-5 md:px-10 pt-14 pb-16 md:pt-24 md:pb-28">
           <div className="max-w-2xl">
 
+            {/* HVAC licensing notice */}
+            <div className="flex items-start gap-2 px-4 py-3 rounded-xl mb-5"
+              style={{ background: "rgba(251,191,36,0.12)", border: "1px solid rgba(251,191,36,0.35)" }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4 text-amber-400 mt-0.5 shrink-0">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+              </svg>
+              <p className="text-amber-200 text-xs leading-relaxed">
+                <strong className="text-amber-300">Note — HVAC services (Air Conditioning &amp; Heating):</strong> DADA HOUSE is currently in the process of obtaining its HVAC contractor license.
+              </p>
+            </div>
+
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
               style={{ background: "rgba(247,146,26,0.15)", border: "1px solid rgba(247,146,26,0.35)" }}>
@@ -60,12 +71,12 @@ export default function HeroSection({ heroImage: _heroImage = "/hero-desktop.web
             {/* Headline */}
             <h1 className="text-4xl md:text-6xl font-black text-white leading-[1.05] mb-5">
               Your Trusted<br />
-              <span className="text-[#F7921A]">HVAC</span> &amp;<br />
-              Air Quality Pros
+              <span className="text-[#F7921A]">Home Services</span><br />
+              Pros
             </h1>
 
             <p className="text-slate-300 text-lg md:text-xl max-w-xl leading-relaxed mb-8">
-              AC installation, heating, and air duct cleaning — licensed, background-checked HVAC technicians across Texas &amp; North Carolina. Same-day service.
+              HVAC, remodeling, handyman, air duct cleaning, and home maintenance — serving Texas &amp; North Carolina. Same-day service.
             </p>
 
             {/* CTAs */}
@@ -112,7 +123,7 @@ export default function HeroSection({ heroImage: _heroImage = "/hero-desktop.web
         <div className="max-w-7xl mx-auto px-5 md:px-10 flex flex-wrap items-center justify-center gap-6">
           {[
             { icon: Shield, text: "Background-Checked Technicians" },
-            { icon: CheckCircle, text: "Licensed & Insured" },
+            { icon: CheckCircle, text: "Satisfaction Guaranteed" },
             { icon: Star, text: "5-Star Rated Service" },
             { icon: Clock, text: "Same-Day Availability" },
             { icon: Wrench, text: "Free Estimates" },
@@ -131,7 +142,7 @@ export default function HeroSection({ heroImage: _heroImage = "/hero-desktop.web
           <p className="text-center text-slate-500 text-xs font-bold uppercase tracking-widest mb-6">
             What brings you here today?
           </p>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
 
             {/* Emergency */}
             <a href="tel:+18449280875"
@@ -147,7 +158,7 @@ export default function HeroSection({ heroImage: _heroImage = "/hero-desktop.web
               className="group flex flex-col items-center text-center p-5 md:p-7 rounded-2xl bg-[#1B3FA8] hover:bg-[#0D1D5E] transition-all shadow-lg shadow-blue-900/25">
               <span className="text-4xl mb-3">📅</span>
               <p className="text-white font-black text-sm leading-tight mb-1">Book a Service</p>
-              <p className="text-slate-300 text-xs mb-3">AC · Heating · Duct Cleaning</p>
+              <p className="text-slate-300 text-xs mb-3">AC · Heating · Remodeling · Handyman</p>
               <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#F7921A] rounded-lg text-white font-black text-xs group-hover:bg-[#e07f10] transition-colors">
                 Book Online <ArrowRight size={11} />
               </span>
@@ -164,13 +175,24 @@ export default function HeroSection({ heroImage: _heroImage = "/hero-desktop.web
               </span>
             </Link>
 
-            {/* Maintenance Plan */}
+            {/* HVAC Maintenance Plan */}
             <Link href="/hvac-maintenance-plan"
               className="group flex flex-col items-center text-center p-5 md:p-7 rounded-2xl bg-[#0A1628] hover:bg-[#061020] border-2 border-[#F7921A]/50 hover:border-[#F7921A] transition-all shadow-lg">
               <span className="text-4xl mb-3">🛡️</span>
-              <p className="text-white font-black text-sm leading-tight mb-1">Maintenance Plan</p>
+              <p className="text-white font-black text-sm leading-tight mb-1">HVAC Maintenance</p>
               <p className="text-[#F7921A] font-black text-xl leading-none mb-3">$199<span className="text-sm font-semibold text-slate-400">/yr</span></p>
               <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#F7921A] rounded-lg text-white font-black text-xs group-hover:bg-[#e07f10] transition-colors">
+                Enroll Now <ArrowRight size={11} />
+              </span>
+            </Link>
+
+            {/* Home Maintenance Plan */}
+            <Link href="/home-maintenance-plan"
+              className="group flex flex-col items-center text-center p-5 md:p-7 rounded-2xl bg-green-900 hover:bg-green-950 border-2 border-green-500/50 hover:border-green-400 transition-all shadow-lg">
+              <span className="text-4xl mb-3">🏡</span>
+              <p className="text-white font-black text-sm leading-tight mb-1">Home Maintenance</p>
+              <p className="text-green-400 font-black text-xl leading-none mb-3">$389<span className="text-sm font-semibold text-slate-400">/yr</span></p>
+              <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-green-500 rounded-lg text-white font-black text-xs group-hover:bg-green-400 transition-colors">
                 Enroll Now <ArrowRight size={11} />
               </span>
             </Link>
