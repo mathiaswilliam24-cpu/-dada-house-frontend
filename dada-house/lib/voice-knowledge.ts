@@ -82,7 +82,7 @@ export async function builtInFacts() {
     phone: DEFAULT_BUSINESS_PHONE,
     email: "customerservice@dada-house.com",
     website: "dada-house.com",
-    services: ["Air conditioning repair and installation", "Heating repair and installation", "Remodeling (bathroom, kitchen, flooring, interior and exterior painting, drywall)", "Handyman (TV mounting, furniture assembly, door repairs, pressure washing, ceiling fans)", "Air duct cleaning and dryer vent cleaning", "HVAC Maintenance Plan ($199/year)", "Premium Home Maintenance Plan ($389/year — exterior washing, AC coil, gutters, inspection)", "Emergency service"],
+    services: ["Air conditioning repair and installation", "Heating repair and installation", "Remodeling (bathroom, kitchen, flooring, interior and exterior painting, drywall)", "Handyman (TV mounting, furniture assembly, door repairs, pressure washing, ceiling fans)", "Air duct cleaning and dryer vent cleaning", "HVAC Maintenance Plan ($199/year)", "Premium Home Maintenance Plan ($389/year — exterior washing, AC coil, gutters, driveway cleaning, inspection)", "Emergency service"],
     serviceCall: "Service call (diagnostic visit) without the maintenance plan: $99 from 8 AM to 6 PM on weekdays; $139 after 6 PM, on weekends and on holidays. Maintenance plan members: $69 at any time, including after 6 PM, weekends and holidays. If the customer approves the work, the service call fee ($99, $139 or $69) is deducted from the total.",
     pricingPolicy: "Repair and installation prices are given by the technician after the diagnostic visit — never quote a repair price by phone.",
     schedulingHours: hours,

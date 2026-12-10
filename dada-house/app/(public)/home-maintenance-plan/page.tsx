@@ -8,7 +8,7 @@ import CTASection from "@/components/home/cta-section";
 export const metadata: Metadata = {
   title: "Premium Home Maintenance Plan — DADA HOUSE | $389/Year",
   description:
-    "Keep your home clean, protected and looking beautiful. $389/year — 2 services: exterior house washing, AC condenser cleaning, gutter cleaning & preventive exterior care. Serving Texas & North Carolina.",
+    "Keep your home clean, protected and looking beautiful. $389/year — 2 services: exterior house washing, AC condenser cleaning, gutter cleaning, driveway cleaning & preventive exterior care. Serving Texas & North Carolina.",
   alternates: { canonical: "/home-maintenance-plan" },
 };
 
@@ -38,6 +38,14 @@ const planIncludes = [
     bg: "bg-green-50 border-green-200",
   },
   {
+    icon: Droplets,
+    title: "Driveway Cleaning",
+    sub: "Pressure Washing",
+    desc: "High-pressure washing of your driveway — removes oil stains, dirt, algae, and discoloration to restore your driveway's clean appearance.",
+    color: "text-purple-500",
+    bg: "bg-purple-50 border-purple-200",
+  },
+  {
     icon: Shield,
     title: "Preventive Exterior Care",
     sub: "Inspection & Report",
@@ -57,7 +65,7 @@ const benefits = [
 const faqs = [
   {
     q: "What is included in the 2 annual services?",
-    a: "Each visit includes all 4 services: exterior house washing (siding & façade), AC condenser coil cleaning, gutter cleaning, and a preventive exterior inspection with a written report. Visits are typically scheduled spring and fall.",
+    a: "Each visit includes all 5 services: exterior house washing (siding & façade), AC condenser coil cleaning, gutter cleaning, driveway pressure washing, and a preventive exterior inspection with a written report. Visits are typically scheduled spring and fall.",
   },
   {
     q: "Does this cover HVAC repairs or plumbing?",
@@ -107,7 +115,7 @@ export default function HomeMaintenancePlanPage() {
               </h1>
 
               <p className="text-slate-300 text-xl mb-8 leading-relaxed max-w-lg">
-                One annual plan — 2 complete exterior service visits per year. House washing, AC cleaning, gutter clearing, and a full exterior inspection.
+                One annual plan — 2 complete exterior service visits per year. House washing, AC cleaning, gutter clearing, driveway cleaning, and a full exterior inspection.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 mb-8">
@@ -149,7 +157,7 @@ export default function HomeMaintenancePlanPage() {
                 </div>
                 <p className="text-slate-400 text-sm mb-6">2 complete service visits per year</p>
                 <div className="space-y-2.5">
-                  {["Exterior House Washing", "AC Condenser Coil Cleaning", "Gutter Cleaning", "Preventive Exterior Inspection"].map(item => (
+                  {["Exterior House Washing", "AC Condenser Coil Cleaning", "Gutter Cleaning", "Driveway Cleaning", "Preventive Exterior Inspection"].map(item => (
                     <div key={item} className="flex items-center gap-2 text-slate-300 text-sm">
                       <CheckCircle size={15} className="text-[#F7921A] shrink-0" />
                       {item}

@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
         const product = await stripe.products.create({
           name: planType.name,
           description:
-            "2 exterior service visits per year: house washing, AC condenser coil cleaning, gutter cleaning, preventive exterior inspection.",
+            "2 exterior service visits per year: house washing, AC condenser coil cleaning, gutter cleaning, driveway cleaning, preventive exterior inspection.",
         });
         productId = product.id;
       }

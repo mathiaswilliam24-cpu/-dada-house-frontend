@@ -76,6 +76,7 @@ export default async function HomePlanConfirmationPage({
               "Exterior House Washing",
               "AC Condenser Coil Cleaning",
               "Gutter Cleaning",
+              "Driveway Cleaning",
               "Preventive Exterior Inspection",
             ].map(item => (
               <div key={item} className="flex items-center gap-2 text-sm text-slate-700">

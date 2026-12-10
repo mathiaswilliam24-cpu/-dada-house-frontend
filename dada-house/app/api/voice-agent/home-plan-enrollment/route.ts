@@ -27,7 +27,7 @@ const MSG = {
     subj: "Complete your DADA HOUSE Premium Home Maintenance Plan enrollment",
     hello: (n: string) => `Hi ${n},`,
     body: () =>
-      `Thank you for choosing the DADA HOUSE Premium Home Maintenance Plan ($389/year). Use the secure link below to complete your enrollment and pay. Your plan includes 2 complete exterior service visits per year (house washing, AC condenser coil cleaning, gutter cleaning, and preventive exterior inspection). Your plan becomes active once your payment is confirmed.`,
+      `Thank you for choosing the DADA HOUSE Premium Home Maintenance Plan ($389/year). Use the secure link below to complete your enrollment and pay. Your plan includes 2 complete exterior service visits per year (house washing, AC condenser coil cleaning, gutter cleaning, driveway cleaning, and preventive exterior inspection). Your plan becomes active once your payment is confirmed.`,
     btn: "Enroll and pay securely",
   },
   fr: {

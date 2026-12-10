@@ -31,6 +31,7 @@ const INCLUDES = [
   { icon: Droplets, label: "Exterior House Washing", sub: "Siding & façade" },
   { icon: Wind,     label: "AC Condenser Coil Cleaning", sub: "Outdoor unit" },
   { icon: Layers,   label: "Gutter Cleaning", sub: "Full clear-out" },
+  { icon: Droplets, label: "Driveway Cleaning", sub: "Pressure washing" },
   { icon: Shield,   label: "Preventive Exterior Inspection", sub: "Written report" },
 ];
 
