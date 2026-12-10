@@ -15,6 +15,7 @@ const serviceLinks = [
   { href: "/services/heating", label: "Heating" },
   { href: "/services/air-duct-cleaning", label: "Air Duct Cleaning" },
   { href: "/hvac-maintenance-plan", label: "HVAC Maintenance Plan" },
+  { href: "/home-maintenance-plan", label: "Premium Home Maintenance Plan" },
 ];
 
 const quickLinks = [

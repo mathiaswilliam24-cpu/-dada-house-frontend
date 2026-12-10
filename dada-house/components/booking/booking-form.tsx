@@ -23,6 +23,7 @@ const services = [
   { label: "Air Conditioning", emoji: "❄️", color: "border-cyan-500/40 hover:border-cyan-400" },
   { label: "Heating", emoji: "🔥", color: "border-orange-500/40 hover:border-orange-400" },
   { label: "Remodeling", emoji: "🏠", color: "border-purple-500/40 hover:border-purple-400" },
+  { label: "Home Maintenance Plan", emoji: "🏡", color: "border-green-500/40 hover:border-green-400" },
 ];
 
 function StepIndicator({ current, total }: { current: number; total: number }) {

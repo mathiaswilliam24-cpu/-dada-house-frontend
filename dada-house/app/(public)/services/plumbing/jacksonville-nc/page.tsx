@@ -11,7 +11,7 @@ const service = SERVICE_CATALOG.plumbing;
 export const metadata: Metadata = {
   title: "Plumbing Services Jacksonville NC — 24/7 Emergency Plumbers",
   description:
-    "Expert plumbing repair and installation in Jacksonville, NC. Leak repair, drain cleaning, water heaters, pipe installation. Licensed & insured, available 24/7.",
+    "Expert plumbing repair and installation in Jacksonville, NC. Leak repair, drain cleaning, water heaters, pipe installation. Available 24/7.",
   alternates: { canonical: "/services/plumbing/jacksonville-nc" },
 };
 
@@ -19,7 +19,7 @@ const faqs = [
   {
     question: "Do you offer emergency plumbing in Jacksonville, NC?",
     answer:
-      "Yes — our licensed plumbers are available 24/7 for emergency calls in Jacksonville and the surrounding area, including burst pipes and major leaks.",
+      "Yes — our plumbers are available 24/7 for emergency calls in Jacksonville and the surrounding area, including burst pipes and major leaks.",
   },
   {
     question: "Do you serve homes near Camp Lejeune?",

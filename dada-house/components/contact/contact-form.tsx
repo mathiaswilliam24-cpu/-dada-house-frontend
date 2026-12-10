@@ -12,6 +12,7 @@ const services = [
   "Air Conditioning",
   "Heating",
   "Remodeling",
+  "Home Maintenance Plan",
   "Other",
 ];
 

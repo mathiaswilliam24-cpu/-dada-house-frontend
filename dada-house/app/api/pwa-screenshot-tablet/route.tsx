@@ -46,7 +46,7 @@ export async function GET() {
           <div style={{ display: "flex", flexDirection: "column", gap: 4, marginBottom: 24 }}>
             <span style={{ color: "#F97316", fontSize: 11, fontWeight: 700, letterSpacing: 2 }}>AVAILABLE 24/7</span>
             <span style={{ color: "white", fontSize: 32, fontWeight: 900 }}>Premier Home Services</span>
-            <span style={{ color: "#93c5fd", fontSize: 14 }}>Book a service in minutes — licensed and insured technicians</span>
+            <span style={{ color: "#93c5fd", fontSize: 14 }}>Book a service in minutes — background-checked technicians</span>
           </div>
 
           <div style={{ display: "flex", gap: 16, flex: 1 }}>

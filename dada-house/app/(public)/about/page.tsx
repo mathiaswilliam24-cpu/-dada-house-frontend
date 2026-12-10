@@ -5,7 +5,7 @@ import { CheckCircle, Phone, Calendar } from "lucide-react";
 export const metadata: Metadata = {
   title: "About DADA HOUSE — Premier Home Services Houston",
   description:
-    "Learn about DADA HOUSE — Houston's premier home services company. Licensed, insured, and available 24/7 for plumbing, AC, heating, and remodeling.",
+    "Learn about DADA HOUSE — Houston's premier home services company. Background-checked, available 24/7 for plumbing, AC, heating, and remodeling.",
 };
 
 const values = [
@@ -14,8 +14,8 @@ const values = [
     description: "We operate 24 hours a day, 7 days a week. Home emergencies don't wait for business hours, and neither do we.",
   },
   {
-    title: "Licensed & Insured",
-    description: "Every technician is fully licensed and insured. You can trust us to handle your home with care and professionalism.",
+    title: "Background-Checked",
+    description: "Every technician is background-checked. You can trust us to handle your home with care and professionalism.",
   },
   {
     title: "Transparent Pricing",
@@ -107,7 +107,7 @@ export default function AboutPage() {
                 bringing professional-grade solutions directly to your door.
               </p>
               <div className="space-y-3">
-                {["24/7 Emergency Service", "Licensed & Insured Technicians", "Satisfaction Guaranteed", "Free Estimates Available"].map((item) => (
+                {["24/7 Emergency Service", "Background-Checked Technicians", "Satisfaction Guaranteed", "Free Estimates Available"].map((item) => (
                   <div key={item} className="flex items-center gap-3">
                     <CheckCircle size={18} className="text-[#F7921A]" />
                     <span className="text-[#1B3FA8] font-medium">{item}</span>

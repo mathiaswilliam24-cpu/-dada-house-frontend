@@ -51,7 +51,7 @@ export default function RemodelingPage() {
         title="Home Remodeling"
         description="Transform your Houston home with professional remodeling services. Kitchens, bathrooms, flooring, painting — free estimates on all projects."
         icon={remodelingIcon}
-        badge="Licensed General Contractors"
+        badge="Professional Remodeling Team"
       />
       <ServiceFeatures features={features} sectionTitle="Our Remodeling Services" />
       <ServiceAreaLinks serviceSlug="remodeling" current="houston-tx" />

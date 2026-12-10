@@ -275,7 +275,7 @@ function buildEmailHtml(name: string, body: string, baseUrl: string, flyer?: str
                 </td>
                 <td align="center" width="33%">
                   <p style="margin:0;font-size:20px">🔧</p>
-                  <p style="margin:2px 0 0;font-size:11px;color:#6B7280;font-weight:600">Licensed &amp; Insured</p>
+                  <p style="margin:2px 0 0;font-size:11px;color:#6B7280;font-weight:600">Background-Checked</p>
                 </td>
                 <td align="center" width="33%">
                   <p style="margin:0;font-size:20px">🚀</p>

@@ -112,7 +112,7 @@ export default function MarylandPage() {
       <section className="py-16 px-4 bg-white">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-bold text-gray-900 text-center mb-3">Our Services in MD</h2>
-          <p className="text-gray-500 text-center mb-10">Professional service, licensed technicians, satisfaction guaranteed</p>
+          <p className="text-gray-500 text-center mb-10">Professional service, background-checked technicians, satisfaction guaranteed</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SERVICES.map(s => (
               <div key={s.name} className="border border-gray-200 rounded-2xl p-6 hover:border-[#F7921A] hover:shadow-md transition-all">
@@ -153,7 +153,7 @@ export default function MarylandPage() {
           <div className="grid sm:grid-cols-3 gap-8">
             {[
               { title: "Available 24/7", desc: "Emergency service day and night, weekends and holidays included" },
-              { title: "Licensed & Insured", desc: "All technicians are background-checked, licensed and fully insured" },
+              { title: "Background-Checked", desc: "All technicians are background-checked professionals" },
               { title: "Upfront Pricing", desc: "No hidden fees. You know the price before we start the work" },
             ].map(item => (
               <div key={item.title}>

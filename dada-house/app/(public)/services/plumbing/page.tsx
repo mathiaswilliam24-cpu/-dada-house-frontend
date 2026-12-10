@@ -7,7 +7,7 @@ import ServiceCta from "@/components/services/service-cta";
 export const metadata: Metadata = {
   title: "Plumbing Services Houston — 24/7 Emergency Plumbers",
   description:
-    "Expert plumbing repair and installation in Houston TX. Leak repair, drain cleaning, water heaters, pipe installation. Licensed & insured. Available 24/7.",
+    "Expert plumbing repair and installation in Houston TX. Leak repair, drain cleaning, water heaters, pipe installation. Available 24/7.",
   alternates: { canonical: "/services/plumbing" },
 };
 
@@ -49,9 +49,9 @@ export default function PlumbingPage() {
     <>
       <ServiceHero
         title="Plumbing Services"
-        description="From emergency leak repairs to complete pipe installations, our licensed Houston plumbers deliver fast, reliable solutions around the clock."
+        description="From emergency leak repairs to complete pipe installations, our Houston plumbers deliver fast, reliable solutions around the clock."
         icon={plumbingIcon}
-        badge="Licensed & Insured Plumbers"
+        badge="Professional Plumbers"
       />
       <ServiceFeatures features={features} sectionTitle="Our Plumbing Services" />
       <ServiceAreaLinks serviceSlug="plumbing" current="houston-tx" />

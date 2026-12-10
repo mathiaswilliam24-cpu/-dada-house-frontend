@@ -15,7 +15,7 @@ const services = [
     label: "Air Conditioning",
     emoji: "❄️",
     description:
-      "Expert AC installation, repair, and seasonal tune-ups. Keep your home cool and energy-efficient all summer long with our licensed HVAC technicians.",
+      "Expert AC installation, repair, and seasonal tune-ups. Keep your home cool and energy-efficient all summer long with our professional HVAC technicians.",
     features: [
       "AC Installation",
       "AC Repair",
@@ -85,7 +85,7 @@ export default function ServicesPage() {
             HVAC &amp; Air Quality Services
           </h1>
           <p className="text-blue-200 text-xl max-w-2xl mx-auto mb-8">
-            Licensed HVAC technicians across Texas &amp; North Carolina — same-day service, 24/7 emergency, background-checked professionals.
+            Professional technicians across Texas &amp; North Carolina — same-day service, 24/7 emergency, background-checked professionals.
           </p>
           <div className="flex items-center justify-center gap-4 flex-wrap">
             <a

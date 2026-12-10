@@ -9,7 +9,7 @@ export default function ServiceCta({ serviceName }: { serviceName: string }) {
           Need {serviceName} Service?
         </h2>
         <p className="text-blue-200 text-xl mb-10">
-          Our licensed technicians are on standby 24/7. Book online or call now.
+          Our professional technicians are on standby 24/7. Book online or call now.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -23,7 +23,7 @@ const planFeatures = [
   {
     icon: Thermometer,
     title: "Two Professional Tune-Ups / Year",
-    desc: "One spring cooling tune-up + one fall heating tune-up — 16 inspection points each, performed by a licensed HVAC technician.",
+    desc: "One spring cooling tune-up + one fall heating tune-up — 16 inspection points each, performed by a professional HVAC technician.",
   },
   {
     icon: Star,
@@ -152,7 +152,7 @@ export default async function HvacMaintenancePlanPage() {
 
               {/* Trust strip */}
               <div className="flex flex-wrap gap-4 text-slate-400 text-sm">
-                {["No contract required", "Cancel anytime", "Licensed technicians", "TX & NC"].map(t => (
+                {["No contract required", "Cancel anytime", "Professional technicians", "TX & NC"].map(t => (
                   <span key={t} className="flex items-center gap-1.5">
                     <CheckCircle size={13} className="text-green-400" />
                     {t}
@@ -352,7 +352,7 @@ export default async function HvacMaintenancePlanPage() {
               Call (844) 928-0875
             </a>
           </div>
-          <p className="text-slate-600 text-sm mt-5">Texas &amp; North Carolina · Licensed HVAC Technicians · Background-Checked</p>
+          <p className="text-slate-600 text-sm mt-5">Texas &amp; North Carolina · Professional HVAC Technicians · Background-Checked</p>
         </div>
       </section>
 

@@ -14,7 +14,7 @@ export const SERVICE_CATALOG: Record<
 > = {
   plumbing: {
     name: "Plumbing",
-    badge: "Licensed & Insured Plumbers",
+    badge: "Professional Plumbers",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-8 h-8">
         <path
@@ -56,7 +56,7 @@ export const SERVICE_CATALOG: Record<
   },
   heating: {
     name: "Heating",
-    badge: "Licensed HVAC Contractors",
+    badge: "Professional HVAC Contractors",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-8 h-8">
         <path
@@ -82,7 +82,7 @@ export const SERVICE_CATALOG: Record<
   },
   remodeling: {
     name: "Remodeling",
-    badge: "Licensed General Contractors",
+    badge: "Professional Remodeling Team",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-8 h-8">
         <path

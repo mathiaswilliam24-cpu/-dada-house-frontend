@@ -21,13 +21,14 @@ function getRoleHome(role: string | undefined): { href: string; label: string } 
 }
 
 const navLinks = [
-  { href: "/services",              label: "Services",       icon: Wrench },
-  { href: "/hvac-maintenance-plan", label: "Maintenance Plan", icon: Thermometer },
-  { href: "/about",                 label: "About",          icon: Info },
-  { href: "/reviews",               label: "Reviews",        icon: Star },
-  { href: "/store",                 label: "Store",          icon: ShoppingBag },
-  { href: "/gallery",               label: "Project Gallery",icon: Images },
-  { href: "/contact",               label: "Contact",        icon: Mail },
+  { href: "/services",              label: "Services",           icon: Wrench },
+  { href: "/hvac-maintenance-plan", label: "HVAC Plan",          icon: Thermometer },
+  { href: "/home-maintenance-plan", label: "Home Plan",          icon: Wrench },
+  { href: "/about",                 label: "About",              icon: Info },
+  { href: "/reviews",               label: "Reviews",            icon: Star },
+  { href: "/store",                 label: "Store",              icon: ShoppingBag },
+  { href: "/gallery",               label: "Project Gallery",    icon: Images },
+  { href: "/contact",               label: "Contact",            icon: Mail },
 ];
 
 export default function Header() {

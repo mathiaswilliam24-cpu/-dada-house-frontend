@@ -122,7 +122,7 @@ export default function TermsPage() {
               DADA HOUSE's liability for any claim arising from our services shall not exceed the amount
               paid for the specific service giving rise to the claim. We are not liable for indirect,
               incidental, or consequential damages. We carry general liability insurance and all
-              technicians are licensed and insured.
+              technicians are background-checked professionals.
             </p>
           </section>
 

@@ -52,7 +52,7 @@ export default function HeatingPage() {
         title="Heating Services"
         description="Reliable furnace repair, heat pump installation, and full HVAC maintenance in Houston. We keep your home warm with 24/7 emergency service."
         icon={heatingIcon}
-        badge="Licensed HVAC Contractors"
+        badge="Professional HVAC Contractors"
       />
       <ServiceFeatures features={features} sectionTitle="Our Heating Services" />
       <ServiceAreaLinks serviceSlug="heating" current="houston-tx" />
