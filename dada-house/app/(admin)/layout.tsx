@@ -94,6 +94,7 @@ const navGroups: NavGroup[] = [
     label: "MARKETING",
     items: [
       { href: "/admin/marketing", label: "Campaigns", icon: Megaphone },
+      { href: "/admin/google-ads", label: "Google Ads", icon: TrendingUp },
     ],
   },
   {
