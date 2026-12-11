@@ -476,6 +476,7 @@ export const ModelName = {
   ServiceLaborRequirement: 'ServiceLaborRequirement',
   ServiceMaterialItem: 'ServiceMaterialItem',
   PricingHistory: 'PricingHistory',
+  FinancialDailySnapshot: 'FinancialDailySnapshot',
   PricingSettings: 'PricingSettings'
 } as const
 
@@ -492,7 +493,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "pricingSettings"
+    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialDailySnapshot" | "pricingSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -7304,6 +7305,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FinancialDailySnapshot: {
+      payload: Prisma.$FinancialDailySnapshotPayload<ExtArgs>
+      fields: Prisma.FinancialDailySnapshotFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FinancialDailySnapshotFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FinancialDailySnapshotFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload>
+        }
+        findFirst: {
+          args: Prisma.FinancialDailySnapshotFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FinancialDailySnapshotFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload>
+        }
+        findMany: {
+          args: Prisma.FinancialDailySnapshotFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload>[]
+        }
+        create: {
+          args: Prisma.FinancialDailySnapshotCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload>
+        }
+        createMany: {
+          args: Prisma.FinancialDailySnapshotCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FinancialDailySnapshotCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload>[]
+        }
+        delete: {
+          args: Prisma.FinancialDailySnapshotDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload>
+        }
+        update: {
+          args: Prisma.FinancialDailySnapshotUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload>
+        }
+        deleteMany: {
+          args: Prisma.FinancialDailySnapshotDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FinancialDailySnapshotUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FinancialDailySnapshotUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload>[]
+        }
+        upsert: {
+          args: Prisma.FinancialDailySnapshotUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialDailySnapshotPayload>
+        }
+        aggregate: {
+          args: Prisma.FinancialDailySnapshotAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFinancialDailySnapshot>
+        }
+        groupBy: {
+          args: Prisma.FinancialDailySnapshotGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinancialDailySnapshotGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FinancialDailySnapshotCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinancialDailySnapshotCountAggregateOutputType> | number
+        }
+      }
+    }
     PricingSettings: {
       payload: Prisma.$PricingSettingsPayload<ExtArgs>
       fields: Prisma.PricingSettingsFieldRefs
@@ -9249,6 +9324,31 @@ export const PricingHistoryScalarFieldEnum = {
 export type PricingHistoryScalarFieldEnum = (typeof PricingHistoryScalarFieldEnum)[keyof typeof PricingHistoryScalarFieldEnum]
 
 
+export const FinancialDailySnapshotScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  targetRevenue: 'targetRevenue',
+  breakEvenTarget: 'breakEvenTarget',
+  adjustedTarget: 'adjustedTarget',
+  actualRevenue: 'actualRevenue',
+  collectedAmt: 'collectedAmt',
+  materialCosts: 'materialCosts',
+  processingFees: 'processingFees',
+  profitEstimate: 'profitEstimate',
+  surplus: 'surplus',
+  carryover: 'carryover',
+  jobsCompleted: 'jobsCompleted',
+  invoicesPaid: 'invoicesPaid',
+  status: 'status',
+  notes: 'notes',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinancialDailySnapshotScalarFieldEnum = (typeof FinancialDailySnapshotScalarFieldEnum)[keyof typeof FinancialDailySnapshotScalarFieldEnum]
+
+
 export const PricingSettingsScalarFieldEnum = {
   id: 'id',
   defaultProfitMargin: 'defaultProfitMargin',
@@ -9856,6 +9956,7 @@ export type GlobalOmitConfig = {
   serviceLaborRequirement?: Prisma.ServiceLaborRequirementOmit
   serviceMaterialItem?: Prisma.ServiceMaterialItemOmit
   pricingHistory?: Prisma.PricingHistoryOmit
+  financialDailySnapshot?: Prisma.FinancialDailySnapshotOmit
   pricingSettings?: Prisma.PricingSettingsOmit
 }
 

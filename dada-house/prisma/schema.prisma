@@ -2264,6 +2264,34 @@ model PricingHistory {
   @@index([createdAt])
 }
 
+// ─── Accounting & Financial Performance Engine ────────────────────────────────
+
+/// One row per calendar day: planned target vs. what was actually collected.
+/// Computed nightly (or on demand) from Estimate.paidAt + JobPayment records.
+model FinancialDailySnapshot {
+  id              String    @id @default(cuid())
+  date            DateTime  @unique
+  targetRevenue   Float     // daily revenue goal (from Financial Target Engine)
+  breakEvenTarget Float     // minimum to cover daily operating cost
+  adjustedTarget  Float     @default(0) // target + carryover deficit from prior days
+  actualRevenue   Float     @default(0) // sum of invoice totals paid today
+  collectedAmt    Float     @default(0) // sum of JobPayment amounts today
+  materialCosts   Float     @default(0) // sum of JobPart.totalCost for today's jobs
+  processingFees  Float     @default(0) // estimated payment processing fees
+  profitEstimate  Float     @default(0) // actualRevenue - materialCosts - dailyOpCost
+  surplus         Float     @default(0) // positive = surplus, negative = deficit
+  carryover       Float     @default(0) // deficit brought forward from previous day
+  jobsCompleted   Int       @default(0)
+  invoicesPaid    Int       @default(0)
+  status          String    @default("OPEN") // OPEN | CLOSED
+  notes           String?
+  closedAt        DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([date])
+}
+
 /// Global pricing defaults and settings.
 model PricingSettings {
   id                     String   @id @default(cuid())

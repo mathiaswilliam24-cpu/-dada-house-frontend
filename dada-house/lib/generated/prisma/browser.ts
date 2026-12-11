@@ -485,6 +485,12 @@ export type ServiceMaterialItem = Prisma.ServiceMaterialItemModel
  */
 export type PricingHistory = Prisma.PricingHistoryModel
 /**
+ * Model FinancialDailySnapshot
+ * One row per calendar day: planned target vs. what was actually collected.
+ * Computed nightly (or on demand) from Estimate.paidAt + JobPayment records.
+ */
+export type FinancialDailySnapshot = Prisma.FinancialDailySnapshotModel
+/**
  * Model PricingSettings
  * Global pricing defaults and settings.
  */

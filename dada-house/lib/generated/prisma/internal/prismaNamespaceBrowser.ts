@@ -143,6 +143,7 @@ export const ModelName = {
   ServiceLaborRequirement: 'ServiceLaborRequirement',
   ServiceMaterialItem: 'ServiceMaterialItem',
   PricingHistory: 'PricingHistory',
+  FinancialDailySnapshot: 'FinancialDailySnapshot',
   PricingSettings: 'PricingSettings'
 } as const
 
@@ -1992,6 +1993,31 @@ export const PricingHistoryScalarFieldEnum = {
 } as const
 
 export type PricingHistoryScalarFieldEnum = (typeof PricingHistoryScalarFieldEnum)[keyof typeof PricingHistoryScalarFieldEnum]
+
+
+export const FinancialDailySnapshotScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  targetRevenue: 'targetRevenue',
+  breakEvenTarget: 'breakEvenTarget',
+  adjustedTarget: 'adjustedTarget',
+  actualRevenue: 'actualRevenue',
+  collectedAmt: 'collectedAmt',
+  materialCosts: 'materialCosts',
+  processingFees: 'processingFees',
+  profitEstimate: 'profitEstimate',
+  surplus: 'surplus',
+  carryover: 'carryover',
+  jobsCompleted: 'jobsCompleted',
+  invoicesPaid: 'invoicesPaid',
+  status: 'status',
+  notes: 'notes',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinancialDailySnapshotScalarFieldEnum = (typeof FinancialDailySnapshotScalarFieldEnum)[keyof typeof FinancialDailySnapshotScalarFieldEnum]
 
 
 export const PricingSettingsScalarFieldEnum = {
