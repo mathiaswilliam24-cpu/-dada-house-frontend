@@ -47,7 +47,7 @@ export default async function BulkUpdatePage() {
 
   const fullyLoadedRate = laborProfile?.fullyLoadedRate ?? 0;
   const defaultMargin = settings?.defaultProfitMargin ?? 0.25;
-  const defaultCommission = settings?.technicianCommissionRate ?? 0;
+  const defaultCommission = settings?.defaultCommissionRate ?? 0;
   const defaultPaymentFee = settings?.paymentProcessingFee ?? 0.029;
 
   return (
