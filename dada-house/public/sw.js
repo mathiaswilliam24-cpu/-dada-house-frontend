@@ -1,4 +1,4 @@
-const CACHE = "dada-house-v3";
+const CACHE = "dada-house-v4";
 const OFFLINE = "/offline.html";
 
 const PRECACHE = [

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
   Plus, Trash2, Send, ChevronDown, ChevronUp, Check,
-  Loader2, ArrowLeft, Mail, MessageSquare, Settings2, X, Users, Search, BookOpen, ArrowRightLeft, Presentation
+  Loader2, ArrowLeft, Mail, MessageSquare, Settings2, X, Users, Search, BookOpen, ArrowRightLeft, Presentation, Percent
 } from "lucide-react";
 import Link from "next/link";
 import { formatCurrency } from "@/lib/utils";
@@ -25,6 +25,8 @@ type LineItem = {
   rate: number;
   qty: number;
   amount: number;
+  discount10?: boolean; // 10% client discount applied
+  baseRate?: number;    // rate before discount (= price book price with markup)
 };
 
 export type EstimateData = {
@@ -190,6 +192,8 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
 
   // Price book picker
   const [priceBookSearch, setPriceBookSearch] = useState("");
+  const [priceBookCategory, setPriceBookCategory] = useState("ALL");
+  const [priceBookCategories, setPriceBookCategories] = useState<string[]>([]);
   const [priceBookResults, setPriceBookResults] = useState<PriceBookItem[]>([]);
   const [showPriceBookPicker, setShowPriceBookPicker] = useState(false);
   const [priceBookSearching, setPriceBookSearching] = useState(false);
@@ -198,17 +202,35 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
   useEffect(() => {
     if (!showPriceBookPicker) return;
     const timer = setTimeout(async () => {
+      if (!priceBookSearch && priceBookCategory === "ALL") {
+        setPriceBookResults([]);
+        return;
+      }
       setPriceBookSearching(true);
       try {
-        const res = await fetch(`/api/price-book${priceBookSearch ? `?q=${encodeURIComponent(priceBookSearch)}` : ""}`);
+        const params = new URLSearchParams();
+        if (priceBookSearch) params.set("q", priceBookSearch);
+        if (priceBookCategory !== "ALL") params.set("category", priceBookCategory);
+        const res = await fetch(`/api/price-book?${params.toString()}`);
         const d = await res.json();
         setPriceBookResults(d.items ?? []);
+        if (d.categories?.length && priceBookCategories.length === 0) {
+          setPriceBookCategories(d.categories);
+        }
       } finally {
         setPriceBookSearching(false);
       }
-    }, 200);
+    }, 250);
     return () => clearTimeout(timer);
-  }, [priceBookSearch, showPriceBookPicker]);
+  }, [priceBookSearch, priceBookCategory, showPriceBookPicker]);
+
+  useEffect(() => {
+    if (!showPriceBookPicker) return;
+    fetch("/api/price-book?categoriesOnly=1")
+      .then(r => r.json())
+      .then(d => { if (d.categories?.length) setPriceBookCategories(d.categories); })
+      .catch(() => {});
+  }, [showPriceBookPicker]);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -232,6 +254,8 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
         rate: p.price,
         qty: 1,
         amount: p.price,
+        baseRate: p.price,
+        discount10: false,
       },
     ];
 
@@ -250,6 +274,7 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
     setItems((prev) => [...prev, ...newItems]);
     setShowPriceBookPicker(false);
     setPriceBookSearch("");
+    setPriceBookCategory("ALL");
   }
 
   function fillFromClient(c: TechClient) {
@@ -315,10 +340,26 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
   const addItem = () => setItems((prev) => [...prev, newLine()]);
   const removeItem = (id: string) => setItems((prev) => prev.filter((i) => i.id !== id));
 
+  const toggleDiscount10 = useCallback((id: string) => {
+    setItems((prev) =>
+      prev.map((item) => {
+        if (item.id !== id) return item;
+        if (!item.discount10) {
+          const base = item.baseRate ?? item.rate;
+          const discounted = Math.round((base / 1.10) * 100) / 100;
+          return { ...item, discount10: true, baseRate: base, rate: discounted, amount: discounted * item.qty };
+        } else {
+          const base = item.baseRate ?? item.rate;
+          return { ...item, discount10: false, rate: base, amount: base * item.qty };
+        }
+      })
+    );
+  }, []);
+
   const buildPayload = () => ({
     clientName, clientEmail, clientPhone, clientMobile, clientFax,
     clientAddress, clientCity, clientState, clientZip,
-    lineItems: items.map(({ id: _id, ...rest }) => rest),
+    lineItems: items.map(({ id: _id, discount10: _d, baseRate: _b, ...rest }) => rest),
     additionalDetails,
     subtotal, taxType, taxLabel, taxRate, taxInclusive,
     discountType, discountValue, total,
@@ -820,24 +861,41 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
                 <BookOpen className="w-3.5 h-3.5" /> From Price Book
               </button>
               {showPriceBookPicker && (
-                <div className="absolute right-0 top-full mt-1.5 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-gray-200 z-50 overflow-hidden">
-                  <div className="p-2 border-b border-gray-100">
+                <div className="absolute right-0 top-full mt-1.5 w-80 sm:w-[420px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-gray-200 z-50 overflow-hidden">
+                  <div className="p-2 border-b border-gray-100 space-y-2">
                     <div className="relative">
                       <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
                       <input
                         autoFocus
                         value={priceBookSearch}
                         onChange={(e) => setPriceBookSearch(e.target.value)}
-                        placeholder="Search price book…"
+                        placeholder="Search 1300+ items…"
                         className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/20 focus:border-[#1B3FA8]"
                       />
                     </div>
+                    {priceBookCategories.length > 0 && (
+                      <div className="flex gap-1 overflow-x-auto pb-0.5 scrollbar-thin">
+                        <button
+                          onClick={() => setPriceBookCategory("ALL")}
+                          className={`shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${priceBookCategory === "ALL" ? "bg-[#1B3FA8] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+                        >All</button>
+                        {priceBookCategories.slice(0, 12).map(cat => (
+                          <button
+                            key={cat}
+                            onClick={() => setPriceBookCategory(cat)}
+                            className={`shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${priceBookCategory === cat ? "bg-[#1B3FA8] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+                          >{cat}</button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                   <div className="max-h-80 overflow-y-auto">
                     {priceBookSearching ? (
                       <div className="flex justify-center py-4"><Loader2 className="w-4 h-4 animate-spin text-gray-400" /></div>
                     ) : priceBookResults.length === 0 ? (
-                      <p className="text-xs text-gray-400 text-center py-4">No items found</p>
+                      <div className="py-6 text-center">
+                        <p className="text-xs text-gray-400">{priceBookSearch || priceBookCategory !== "ALL" ? "No items found" : "Type to search or select a category"}</p>
+                      </div>
                     ) : (
                       priceBookResults.map((p) => (
                         <button
@@ -855,6 +913,7 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
                               </div>
                               <p className="text-xs text-gray-400">
                                 {p.category}{p.subcategory1 ? ` · ${p.subcategory1}` : ""}
+                                {p.standardMinutes ? ` · ${p.standardMinutes}min` : ""}
                               </p>
                             </div>
                           </div>
@@ -862,6 +921,11 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
                       ))
                     )}
                   </div>
+                  {priceBookResults.length >= 200 && (
+                    <div className="px-3 py-2 border-t border-gray-100 text-center">
+                      <p className="text-xs text-gray-400">Showing top 200 results — refine your search</p>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -921,7 +985,19 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
               <div className="col-span-2 flex items-center justify-end">
                 <p className="text-sm font-bold text-gray-900">{formatCurrency(item.amount)}</p>
               </div>
-              <div className="col-span-1 flex items-center justify-center">
+              <div className="col-span-1 flex flex-col items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => toggleDiscount10(item.id)}
+                  title={item.discount10 ? "Remove 10% discount" : "Apply 10% discount"}
+                  className={`p-1 rounded transition-colors ${
+                    item.discount10
+                      ? "text-green-600 bg-green-50 hover:bg-green-100"
+                      : "text-gray-300 hover:text-green-500"
+                  }`}
+                >
+                  <Percent className="w-3 h-3" />
+                </button>
                 <button
                   onClick={() => removeItem(item.id)}
                   disabled={items.length === 1}
@@ -931,6 +1007,16 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
                 </button>
               </div>
             </div>
+            {item.discount10 && (
+              <div className="mt-1 flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-green-100 text-green-700 rounded text-[10px] font-bold">
+                  <Percent className="w-2.5 h-2.5" /> 10% discount applied
+                </span>
+                <span className="text-[10px] text-gray-400 line-through">
+                  {item.baseRate != null ? formatCurrency(item.baseRate * item.qty) : ""}
+                </span>
+              </div>
+            )}
             <textarea
               value={item.details}
               onChange={(e) => updateItem(item.id, "details", e.target.value)}

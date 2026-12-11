@@ -2,7 +2,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import {
   BookOpen, Plus, Search, RefreshCw, Upload, Pencil, Trash2,
-  X, Loader2, Layers, DollarSign, ImageIcon,
+  X, Loader2, Layers, DollarSign, ImageIcon, Calculator,
 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 import { useUploadThing } from "@/lib/uploadthing-components";
@@ -58,6 +58,33 @@ export default function AdminPriceBookPage() {
 
   const [importing, setImporting] = useState(false);
   const [importMsg, setImportMsg] = useState("");
+
+  type PricingParams = { laborRate: number; overheadPerHour: number; margin: number; commission: number; paymentFee: number; fixedFee: number };
+  const [pricingParams, setPricingParams] = useState<PricingParams | null>(null);
+  const [calculating, setCalculating] = useState(false);
+
+  async function calcAutoPrice() {
+    if (!form.cost && !form.standardMinutes) return;
+    setCalculating(true);
+    try {
+      let params = pricingParams;
+      if (!params) {
+        const res = await fetch("/api/admin/pricing/auto-price-params");
+        params = await res.json();
+        setPricingParams(params);
+      }
+      if (!params) return;
+      const hours = (form.standardMinutes || 0) / 60;
+      const laborCost = params.laborRate * hours;
+      const overhead = params.overheadPerHour * hours;
+      const totalJobCost = (form.cost || 0) + laborCost + overhead;
+      const denom = 1 - params.margin - params.commission - params.paymentFee;
+      const price = denom > 0 ? Math.ceil((totalJobCost + params.fixedFee) / denom) : totalJobCost * 1.4;
+      setForm((f) => ({ ...f, price }));
+    } finally {
+      setCalculating(false);
+    }
+  }
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const { startUpload, isUploading } = useUploadThing("productImages", {
@@ -252,7 +279,7 @@ export default function AdminPriceBookPage() {
                   <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide">Price</th>
                   <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide hidden lg:table-cell">Cost</th>
                   <th className="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide hidden lg:table-cell">Taxable</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide hidden md:table-cell">Install Time</th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide">Install Time</th>
                   <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
                 </tr>
               </thead>
@@ -284,7 +311,7 @@ export default function AdminPriceBookPage() {
                         {item.taxable ? "Yes" : "No"}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right hidden md:table-cell">
+                    <td className="px-4 py-3 text-right">
                       {item.standardMinutes ? (
                         <span className="text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded-full">{item.standardMinutes} min</span>
                       ) : (
@@ -442,15 +469,27 @@ export default function AdminPriceBookPage() {
                   className="px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/20 focus:border-[#1B3FA8]"
                 />
               </div>
-              <div className="relative">
-                <input
-                  type="number" min="0" step="1"
-                  value={form.standardMinutes || ""}
-                  onChange={(e) => setForm((f) => ({ ...f, standardMinutes: parseInt(e.target.value) || 0 }))}
-                  placeholder="Standard install time (minutes)"
-                  className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/20 focus:border-[#1B3FA8]"
-                />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">min</span>
+              <div className="flex gap-2 items-start">
+                <div className="relative flex-1">
+                  <input
+                    type="number" min="0" step="1"
+                    value={form.standardMinutes || ""}
+                    onChange={(e) => setForm((f) => ({ ...f, standardMinutes: parseInt(e.target.value) || 0 }))}
+                    placeholder="Standard install time (minutes)"
+                    className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/20 focus:border-[#1B3FA8]"
+                  />
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">min</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={calcAutoPrice}
+                  disabled={calculating || (!form.cost && !form.standardMinutes)}
+                  title="Auto-calculate price from cost + labor + overhead"
+                  className="px-3 py-2.5 bg-[#1B3FA8] text-white text-xs font-semibold rounded-xl hover:bg-[#1B3FA8]/90 disabled:opacity-40 whitespace-nowrap flex items-center gap-1"
+                >
+                  {calculating ? <Loader2 className="w-3 h-3 animate-spin" /> : <Calculator className="w-3 h-3" />}
+                  Auto Price
+                </button>
               </div>
               <div className="flex items-center gap-6 pt-1">
                 <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">

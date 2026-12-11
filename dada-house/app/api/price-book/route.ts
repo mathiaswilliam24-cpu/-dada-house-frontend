@@ -11,6 +11,17 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const q = searchParams.get("q");
   const category = searchParams.get("category");
+  const categoriesOnly = searchParams.get("categoriesOnly");
+
+  // Return only the list of distinct categories (for the picker filter tabs)
+  if (categoriesOnly) {
+    const rows = await db.priceBookItem.findMany({
+      select: { category: true },
+      distinct: ["category"],
+      orderBy: { category: "asc" },
+    });
+    return NextResponse.json({ categories: rows.map(r => r.category).filter(Boolean) });
+  }
 
   const items = await db.priceBookItem.findMany({
     where: {
@@ -21,12 +32,14 @@ export async function GET(req: NextRequest) {
               { name: { contains: q, mode: "insensitive" } },
               { description: { contains: q, mode: "insensitive" } },
               { category: { contains: q, mode: "insensitive" } },
+              { subcategory1: { contains: q, mode: "insensitive" } },
+              { taskCode: { contains: q, mode: "insensitive" } },
             ],
           }
         : {}),
     },
     orderBy: [{ category: "asc" }, { name: "asc" }],
-    take: q || category ? 200 : 500,
+    take: 200,
   });
 
   return NextResponse.json({ items });
