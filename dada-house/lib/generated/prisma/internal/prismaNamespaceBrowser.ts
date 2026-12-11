@@ -146,6 +146,7 @@ export const ModelName = {
   FinancialPayrollConfig: 'FinancialPayrollConfig',
   PayrollRecord: 'PayrollRecord',
   FinancialReserve: 'FinancialReserve',
+  FinancialAlert: 'FinancialAlert',
   FinancialDailySnapshot: 'FinancialDailySnapshot',
   PricingSettings: 'PricingSettings'
 } as const
@@ -2050,6 +2051,23 @@ export const FinancialReserveScalarFieldEnum = {
 } as const
 
 export type FinancialReserveScalarFieldEnum = (typeof FinancialReserveScalarFieldEnum)[keyof typeof FinancialReserveScalarFieldEnum]
+
+
+export const FinancialAlertScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  severity: 'severity',
+  title: 'title',
+  message: 'message',
+  acknowledged: 'acknowledged',
+  acknowledgedAt: 'acknowledgedAt',
+  expiresAt: 'expiresAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinancialAlertScalarFieldEnum = (typeof FinancialAlertScalarFieldEnum)[keyof typeof FinancialAlertScalarFieldEnum]
 
 
 export const FinancialDailySnapshotScalarFieldEnum = {
