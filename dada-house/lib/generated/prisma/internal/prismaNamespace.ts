@@ -476,6 +476,9 @@ export const ModelName = {
   ServiceLaborRequirement: 'ServiceLaborRequirement',
   ServiceMaterialItem: 'ServiceMaterialItem',
   PricingHistory: 'PricingHistory',
+  FinancialPayrollConfig: 'FinancialPayrollConfig',
+  PayrollRecord: 'PayrollRecord',
+  FinancialReserve: 'FinancialReserve',
   FinancialDailySnapshot: 'FinancialDailySnapshot',
   PricingSettings: 'PricingSettings'
 } as const
@@ -493,7 +496,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialDailySnapshot" | "pricingSettings"
+    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialDailySnapshot" | "pricingSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -7305,6 +7308,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FinancialPayrollConfig: {
+      payload: Prisma.$FinancialPayrollConfigPayload<ExtArgs>
+      fields: Prisma.FinancialPayrollConfigFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FinancialPayrollConfigFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FinancialPayrollConfigFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload>
+        }
+        findFirst: {
+          args: Prisma.FinancialPayrollConfigFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FinancialPayrollConfigFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload>
+        }
+        findMany: {
+          args: Prisma.FinancialPayrollConfigFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload>[]
+        }
+        create: {
+          args: Prisma.FinancialPayrollConfigCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload>
+        }
+        createMany: {
+          args: Prisma.FinancialPayrollConfigCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FinancialPayrollConfigCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload>[]
+        }
+        delete: {
+          args: Prisma.FinancialPayrollConfigDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload>
+        }
+        update: {
+          args: Prisma.FinancialPayrollConfigUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload>
+        }
+        deleteMany: {
+          args: Prisma.FinancialPayrollConfigDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FinancialPayrollConfigUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FinancialPayrollConfigUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload>[]
+        }
+        upsert: {
+          args: Prisma.FinancialPayrollConfigUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialPayrollConfigPayload>
+        }
+        aggregate: {
+          args: Prisma.FinancialPayrollConfigAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFinancialPayrollConfig>
+        }
+        groupBy: {
+          args: Prisma.FinancialPayrollConfigGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinancialPayrollConfigGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FinancialPayrollConfigCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinancialPayrollConfigCountAggregateOutputType> | number
+        }
+      }
+    }
+    PayrollRecord: {
+      payload: Prisma.$PayrollRecordPayload<ExtArgs>
+      fields: Prisma.PayrollRecordFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PayrollRecordFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PayrollRecordFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload>
+        }
+        findFirst: {
+          args: Prisma.PayrollRecordFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PayrollRecordFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload>
+        }
+        findMany: {
+          args: Prisma.PayrollRecordFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload>[]
+        }
+        create: {
+          args: Prisma.PayrollRecordCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload>
+        }
+        createMany: {
+          args: Prisma.PayrollRecordCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PayrollRecordCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload>[]
+        }
+        delete: {
+          args: Prisma.PayrollRecordDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload>
+        }
+        update: {
+          args: Prisma.PayrollRecordUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload>
+        }
+        deleteMany: {
+          args: Prisma.PayrollRecordDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PayrollRecordUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PayrollRecordUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload>[]
+        }
+        upsert: {
+          args: Prisma.PayrollRecordUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayrollRecordPayload>
+        }
+        aggregate: {
+          args: Prisma.PayrollRecordAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePayrollRecord>
+        }
+        groupBy: {
+          args: Prisma.PayrollRecordGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayrollRecordGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PayrollRecordCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayrollRecordCountAggregateOutputType> | number
+        }
+      }
+    }
+    FinancialReserve: {
+      payload: Prisma.$FinancialReservePayload<ExtArgs>
+      fields: Prisma.FinancialReserveFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FinancialReserveFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FinancialReserveFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload>
+        }
+        findFirst: {
+          args: Prisma.FinancialReserveFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FinancialReserveFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload>
+        }
+        findMany: {
+          args: Prisma.FinancialReserveFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload>[]
+        }
+        create: {
+          args: Prisma.FinancialReserveCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload>
+        }
+        createMany: {
+          args: Prisma.FinancialReserveCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FinancialReserveCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload>[]
+        }
+        delete: {
+          args: Prisma.FinancialReserveDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload>
+        }
+        update: {
+          args: Prisma.FinancialReserveUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload>
+        }
+        deleteMany: {
+          args: Prisma.FinancialReserveDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FinancialReserveUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FinancialReserveUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload>[]
+        }
+        upsert: {
+          args: Prisma.FinancialReserveUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancialReservePayload>
+        }
+        aggregate: {
+          args: Prisma.FinancialReserveAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFinancialReserve>
+        }
+        groupBy: {
+          args: Prisma.FinancialReserveGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinancialReserveGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FinancialReserveCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinancialReserveCountAggregateOutputType> | number
+        }
+      }
+    }
     FinancialDailySnapshot: {
       payload: Prisma.$FinancialDailySnapshotPayload<ExtArgs>
       fields: Prisma.FinancialDailySnapshotFieldRefs
@@ -9324,6 +9549,60 @@ export const PricingHistoryScalarFieldEnum = {
 export type PricingHistoryScalarFieldEnum = (typeof PricingHistoryScalarFieldEnum)[keyof typeof PricingHistoryScalarFieldEnum]
 
 
+export const FinancialPayrollConfigScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  displayName: 'displayName',
+  payFrequency: 'payFrequency',
+  grossPerPeriod: 'grossPerPeriod',
+  taxRate: 'taxRate',
+  nextPayday: 'nextPayday',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinancialPayrollConfigScalarFieldEnum = (typeof FinancialPayrollConfigScalarFieldEnum)[keyof typeof FinancialPayrollConfigScalarFieldEnum]
+
+
+export const PayrollRecordScalarFieldEnum = {
+  id: 'id',
+  configId: 'configId',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  payDate: 'payDate',
+  grossAmount: 'grossAmount',
+  taxAmount: 'taxAmount',
+  netAmount: 'netAmount',
+  status: 'status',
+  paidAt: 'paidAt',
+  paidById: 'paidById',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayrollRecordScalarFieldEnum = (typeof PayrollRecordScalarFieldEnum)[keyof typeof PayrollRecordScalarFieldEnum]
+
+
+export const FinancialReserveScalarFieldEnum = {
+  id: 'id',
+  category: 'category',
+  label: 'label',
+  targetAmount: 'targetAmount',
+  fundedAmount: 'fundedAmount',
+  paidAmount: 'paidAmount',
+  periodType: 'periodType',
+  periodDate: 'periodDate',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinancialReserveScalarFieldEnum = (typeof FinancialReserveScalarFieldEnum)[keyof typeof FinancialReserveScalarFieldEnum]
+
+
 export const FinancialDailySnapshotScalarFieldEnum = {
   id: 'id',
   date: 'date',
@@ -9956,6 +10235,9 @@ export type GlobalOmitConfig = {
   serviceLaborRequirement?: Prisma.ServiceLaborRequirementOmit
   serviceMaterialItem?: Prisma.ServiceMaterialItemOmit
   pricingHistory?: Prisma.PricingHistoryOmit
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigOmit
+  payrollRecord?: Prisma.PayrollRecordOmit
+  financialReserve?: Prisma.FinancialReserveOmit
   financialDailySnapshot?: Prisma.FinancialDailySnapshotOmit
   pricingSettings?: Prisma.PricingSettingsOmit
 }

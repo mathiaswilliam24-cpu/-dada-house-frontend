@@ -274,6 +274,7 @@ export type UserWhereInput = {
   sentEmails?: Prisma.EmailMessageListRelationFilter
   readVoicemails?: Prisma.VoicemailListRelationFilter
   customerRecord?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
+  financialPayrollConfig?: Prisma.XOR<Prisma.FinancialPayrollConfigNullableScalarRelationFilter, Prisma.FinancialPayrollConfigWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -318,6 +319,7 @@ export type UserOrderByWithRelationInput = {
   sentEmails?: Prisma.EmailMessageOrderByRelationAggregateInput
   readVoicemails?: Prisma.VoicemailOrderByRelationAggregateInput
   customerRecord?: Prisma.CustomerOrderByWithRelationInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -365,6 +367,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   sentEmails?: Prisma.EmailMessageListRelationFilter
   readVoicemails?: Prisma.VoicemailListRelationFilter
   customerRecord?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
+  financialPayrollConfig?: Prisma.XOR<Prisma.FinancialPayrollConfigNullableScalarRelationFilter, Prisma.FinancialPayrollConfigWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -447,6 +450,7 @@ export type UserCreateInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -491,6 +495,7 @@ export type UserUncheckedCreateInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -535,6 +540,7 @@ export type UserUpdateInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -579,6 +585,7 @@ export type UserUncheckedUpdateInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1137,6 +1144,20 @@ export type UserUpdateOneWithoutSentEmailsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentEmailsInput, Prisma.UserUpdateWithoutSentEmailsInput>, Prisma.UserUncheckedUpdateWithoutSentEmailsInput>
 }
 
+export type UserCreateNestedOneWithoutFinancialPayrollConfigInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFinancialPayrollConfigInput, Prisma.UserUncheckedCreateWithoutFinancialPayrollConfigInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFinancialPayrollConfigInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFinancialPayrollConfigNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFinancialPayrollConfigInput, Prisma.UserUncheckedCreateWithoutFinancialPayrollConfigInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFinancialPayrollConfigInput
+  upsert?: Prisma.UserUpsertWithoutFinancialPayrollConfigInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFinancialPayrollConfigInput, Prisma.UserUpdateWithoutFinancialPayrollConfigInput>, Prisma.UserUncheckedUpdateWithoutFinancialPayrollConfigInput>
+}
+
 export type UserCreateWithoutTechnicianClientsInput = {
   id?: string
   name?: string | null
@@ -1178,6 +1199,7 @@ export type UserCreateWithoutTechnicianClientsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTechnicianClientsInput = {
@@ -1221,6 +1243,7 @@ export type UserUncheckedCreateWithoutTechnicianClientsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTechnicianClientsInput = {
@@ -1280,6 +1303,7 @@ export type UserUpdateWithoutTechnicianClientsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTechnicianClientsInput = {
@@ -1323,6 +1347,7 @@ export type UserUncheckedUpdateWithoutTechnicianClientsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -1366,6 +1391,7 @@ export type UserCreateWithoutAccountsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -1409,6 +1435,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1468,6 +1495,7 @@ export type UserUpdateWithoutAccountsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1511,6 +1539,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1554,6 +1583,7 @@ export type UserCreateWithoutSessionsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1597,6 +1627,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1656,6 +1687,7 @@ export type UserUpdateWithoutSessionsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1699,6 +1731,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAppointmentsInput = {
@@ -1742,6 +1775,7 @@ export type UserCreateWithoutAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAppointmentsInput = {
@@ -1785,6 +1819,7 @@ export type UserUncheckedCreateWithoutAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAppointmentsInput = {
@@ -1833,6 +1868,7 @@ export type UserCreateWithoutTechnicianAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTechnicianAppointmentsInput = {
@@ -1876,6 +1912,7 @@ export type UserUncheckedCreateWithoutTechnicianAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTechnicianAppointmentsInput = {
@@ -1924,6 +1961,7 @@ export type UserCreateWithoutDispatchedAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDispatchedAppointmentsInput = {
@@ -1967,6 +2005,7 @@ export type UserUncheckedCreateWithoutDispatchedAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDispatchedAppointmentsInput = {
@@ -2026,6 +2065,7 @@ export type UserUpdateWithoutAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAppointmentsInput = {
@@ -2069,6 +2109,7 @@ export type UserUncheckedUpdateWithoutAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutTechnicianAppointmentsInput = {
@@ -2123,6 +2164,7 @@ export type UserUpdateWithoutTechnicianAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTechnicianAppointmentsInput = {
@@ -2166,6 +2208,7 @@ export type UserUncheckedUpdateWithoutTechnicianAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutDispatchedAppointmentsInput = {
@@ -2220,6 +2263,7 @@ export type UserUpdateWithoutDispatchedAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDispatchedAppointmentsInput = {
@@ -2263,6 +2307,7 @@ export type UserUncheckedUpdateWithoutDispatchedAppointmentsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReviewsInput = {
@@ -2306,6 +2351,7 @@ export type UserCreateWithoutReviewsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewsInput = {
@@ -2349,6 +2395,7 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewsInput = {
@@ -2408,6 +2455,7 @@ export type UserUpdateWithoutReviewsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -2451,6 +2499,7 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTechnicianRosterInput = {
@@ -2494,6 +2543,7 @@ export type UserCreateWithoutTechnicianRosterInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTechnicianRosterInput = {
@@ -2537,6 +2587,7 @@ export type UserUncheckedCreateWithoutTechnicianRosterInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTechnicianRosterInput = {
@@ -2596,6 +2647,7 @@ export type UserUpdateWithoutTechnicianRosterInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTechnicianRosterInput = {
@@ -2639,6 +2691,7 @@ export type UserUncheckedUpdateWithoutTechnicianRosterInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTechnicianProfileInput = {
@@ -2682,6 +2735,7 @@ export type UserCreateWithoutTechnicianProfileInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTechnicianProfileInput = {
@@ -2725,6 +2779,7 @@ export type UserUncheckedCreateWithoutTechnicianProfileInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTechnicianProfileInput = {
@@ -2784,6 +2839,7 @@ export type UserUpdateWithoutTechnicianProfileInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTechnicianProfileInput = {
@@ -2827,6 +2883,7 @@ export type UserUncheckedUpdateWithoutTechnicianProfileInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTechnicianLocationsInput = {
@@ -2870,6 +2927,7 @@ export type UserCreateWithoutTechnicianLocationsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTechnicianLocationsInput = {
@@ -2913,6 +2971,7 @@ export type UserUncheckedCreateWithoutTechnicianLocationsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTechnicianLocationsInput = {
@@ -2972,6 +3031,7 @@ export type UserUpdateWithoutTechnicianLocationsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTechnicianLocationsInput = {
@@ -3015,6 +3075,7 @@ export type UserUncheckedUpdateWithoutTechnicianLocationsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTechnicianClockEntriesInput = {
@@ -3058,6 +3119,7 @@ export type UserCreateWithoutTechnicianClockEntriesInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTechnicianClockEntriesInput = {
@@ -3101,6 +3163,7 @@ export type UserUncheckedCreateWithoutTechnicianClockEntriesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTechnicianClockEntriesInput = {
@@ -3160,6 +3223,7 @@ export type UserUpdateWithoutTechnicianClockEntriesInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTechnicianClockEntriesInput = {
@@ -3203,6 +3267,7 @@ export type UserUncheckedUpdateWithoutTechnicianClockEntriesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPropertiesInput = {
@@ -3246,6 +3311,7 @@ export type UserCreateWithoutPropertiesInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPropertiesInput = {
@@ -3289,6 +3355,7 @@ export type UserUncheckedCreateWithoutPropertiesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPropertiesInput = {
@@ -3348,6 +3415,7 @@ export type UserUpdateWithoutPropertiesInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPropertiesInput = {
@@ -3391,6 +3459,7 @@ export type UserUncheckedUpdateWithoutPropertiesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutServicePlansInput = {
@@ -3434,6 +3503,7 @@ export type UserCreateWithoutServicePlansInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutServicePlansInput = {
@@ -3477,6 +3547,7 @@ export type UserUncheckedCreateWithoutServicePlansInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutServicePlansInput = {
@@ -3536,6 +3607,7 @@ export type UserUpdateWithoutServicePlansInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutServicePlansInput = {
@@ -3579,6 +3651,7 @@ export type UserUncheckedUpdateWithoutServicePlansInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutWarrantiesInput = {
@@ -3622,6 +3695,7 @@ export type UserCreateWithoutWarrantiesInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWarrantiesInput = {
@@ -3665,6 +3739,7 @@ export type UserUncheckedCreateWithoutWarrantiesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWarrantiesInput = {
@@ -3724,6 +3799,7 @@ export type UserUpdateWithoutWarrantiesInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWarrantiesInput = {
@@ -3767,6 +3843,7 @@ export type UserUncheckedUpdateWithoutWarrantiesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOrdersInput = {
@@ -3810,6 +3887,7 @@ export type UserCreateWithoutOrdersInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOrdersInput = {
@@ -3853,6 +3931,7 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOrdersInput = {
@@ -3912,6 +3991,7 @@ export type UserUpdateWithoutOrdersInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -3955,6 +4035,7 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPushSubscriptionsInput = {
@@ -3998,6 +4079,7 @@ export type UserCreateWithoutPushSubscriptionsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
@@ -4041,6 +4123,7 @@ export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPushSubscriptionsInput = {
@@ -4100,6 +4183,7 @@ export type UserUpdateWithoutPushSubscriptionsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
@@ -4143,6 +4227,7 @@ export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEstimatesInput = {
@@ -4186,6 +4271,7 @@ export type UserCreateWithoutEstimatesInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEstimatesInput = {
@@ -4229,6 +4315,7 @@ export type UserUncheckedCreateWithoutEstimatesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEstimatesInput = {
@@ -4288,6 +4375,7 @@ export type UserUpdateWithoutEstimatesInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEstimatesInput = {
@@ -4331,6 +4419,7 @@ export type UserUncheckedUpdateWithoutEstimatesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJobPhotosInput = {
@@ -4374,6 +4463,7 @@ export type UserCreateWithoutJobPhotosInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobPhotosInput = {
@@ -4417,6 +4507,7 @@ export type UserUncheckedCreateWithoutJobPhotosInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobPhotosInput = {
@@ -4476,6 +4567,7 @@ export type UserUpdateWithoutJobPhotosInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobPhotosInput = {
@@ -4519,6 +4611,7 @@ export type UserUncheckedUpdateWithoutJobPhotosInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJobPaymentsInput = {
@@ -4562,6 +4655,7 @@ export type UserCreateWithoutJobPaymentsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobPaymentsInput = {
@@ -4605,6 +4699,7 @@ export type UserUncheckedCreateWithoutJobPaymentsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobPaymentsInput = {
@@ -4664,6 +4759,7 @@ export type UserUpdateWithoutJobPaymentsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobPaymentsInput = {
@@ -4707,6 +4803,7 @@ export type UserUncheckedUpdateWithoutJobPaymentsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJobPartsInput = {
@@ -4750,6 +4847,7 @@ export type UserCreateWithoutJobPartsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJobPartsInput = {
@@ -4793,6 +4891,7 @@ export type UserUncheckedCreateWithoutJobPartsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJobPartsInput = {
@@ -4852,6 +4951,7 @@ export type UserUpdateWithoutJobPartsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJobPartsInput = {
@@ -4895,6 +4995,7 @@ export type UserUncheckedUpdateWithoutJobPartsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInventoryRequestsInput = {
@@ -4938,6 +5039,7 @@ export type UserCreateWithoutInventoryRequestsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInventoryRequestsInput = {
@@ -4981,6 +5083,7 @@ export type UserUncheckedCreateWithoutInventoryRequestsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInventoryRequestsInput = {
@@ -5040,6 +5143,7 @@ export type UserUpdateWithoutInventoryRequestsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInventoryRequestsInput = {
@@ -5083,6 +5187,7 @@ export type UserUncheckedUpdateWithoutInventoryRequestsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutExpensesInput = {
@@ -5126,6 +5231,7 @@ export type UserCreateWithoutExpensesInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutExpensesInput = {
@@ -5169,6 +5275,7 @@ export type UserUncheckedCreateWithoutExpensesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutExpensesInput = {
@@ -5228,6 +5335,7 @@ export type UserUpdateWithoutExpensesInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpensesInput = {
@@ -5271,6 +5379,7 @@ export type UserUncheckedUpdateWithoutExpensesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutExpenseSubscriptionInput = {
@@ -5314,6 +5423,7 @@ export type UserCreateWithoutExpenseSubscriptionInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutExpenseSubscriptionInput = {
@@ -5357,6 +5467,7 @@ export type UserUncheckedCreateWithoutExpenseSubscriptionInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutExpenseSubscriptionInput = {
@@ -5416,6 +5527,7 @@ export type UserUpdateWithoutExpenseSubscriptionInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpenseSubscriptionInput = {
@@ -5459,6 +5571,7 @@ export type UserUncheckedUpdateWithoutExpenseSubscriptionInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCustomerRecordInput = {
@@ -5502,6 +5615,7 @@ export type UserCreateWithoutCustomerRecordInput = {
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSentByInput
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCustomerRecordInput = {
@@ -5545,6 +5659,7 @@ export type UserUncheckedCreateWithoutCustomerRecordInput = {
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSentByInput
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCustomerRecordInput = {
@@ -5604,6 +5719,7 @@ export type UserUpdateWithoutCustomerRecordInput = {
   sentMessages?: Prisma.MessageUpdateManyWithoutSentByNestedInput
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerRecordInput = {
@@ -5647,6 +5763,7 @@ export type UserUncheckedUpdateWithoutCustomerRecordInput = {
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSentByNestedInput
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCallsInput = {
@@ -5690,6 +5807,7 @@ export type UserCreateWithoutCallsInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCallsInput = {
@@ -5733,6 +5851,7 @@ export type UserUncheckedCreateWithoutCallsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCallsInput = {
@@ -5792,6 +5911,7 @@ export type UserUpdateWithoutCallsInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCallsInput = {
@@ -5835,6 +5955,7 @@ export type UserUncheckedUpdateWithoutCallsInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReadVoicemailsInput = {
@@ -5878,6 +5999,7 @@ export type UserCreateWithoutReadVoicemailsInput = {
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSentByInput
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReadVoicemailsInput = {
@@ -5921,6 +6043,7 @@ export type UserUncheckedCreateWithoutReadVoicemailsInput = {
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSentByInput
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReadVoicemailsInput = {
@@ -5980,6 +6103,7 @@ export type UserUpdateWithoutReadVoicemailsInput = {
   sentMessages?: Prisma.MessageUpdateManyWithoutSentByNestedInput
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReadVoicemailsInput = {
@@ -6023,6 +6147,7 @@ export type UserUncheckedUpdateWithoutReadVoicemailsInput = {
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSentByNestedInput
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSentMessagesInput = {
@@ -6066,6 +6191,7 @@ export type UserCreateWithoutSentMessagesInput = {
   sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentMessagesInput = {
@@ -6109,6 +6235,7 @@ export type UserUncheckedCreateWithoutSentMessagesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentMessagesInput = {
@@ -6168,6 +6295,7 @@ export type UserUpdateWithoutSentMessagesInput = {
   sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentMessagesInput = {
@@ -6211,6 +6339,7 @@ export type UserUncheckedUpdateWithoutSentMessagesInput = {
   sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSentEmailsInput = {
@@ -6254,6 +6383,7 @@ export type UserCreateWithoutSentEmailsInput = {
   sentMessages?: Prisma.MessageCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSentEmailsInput = {
@@ -6297,6 +6427,7 @@ export type UserUncheckedCreateWithoutSentEmailsInput = {
   sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSentByInput
   readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
   customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSentEmailsInput = {
@@ -6356,6 +6487,7 @@ export type UserUpdateWithoutSentEmailsInput = {
   sentMessages?: Prisma.MessageUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentEmailsInput = {
@@ -6397,6 +6529,199 @@ export type UserUncheckedUpdateWithoutSentEmailsInput = {
   expenseSubscription?: Prisma.ExpenseSubscriptionUncheckedUpdateOneWithoutUserNestedInput
   calls?: Prisma.CallUncheckedUpdateManyWithoutAgentNestedInput
   sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSentByNestedInput
+  readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
+  customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
+  financialPayrollConfig?: Prisma.FinancialPayrollConfigUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutFinancialPayrollConfigInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  image?: string | null
+  password?: string | null
+  phone?: string | null
+  role?: $Enums.Role
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  agentStatus?: $Enums.AgentStatus | null
+  agentStatusUpdatedAt?: Date | string | null
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
+  technicianProfile?: Prisma.TechnicianProfileCreateNestedOneWithoutUserInput
+  technicianRoster?: Prisma.TechnicianCreateNestedOneWithoutUserInput
+  technicianLocations?: Prisma.TechnicianLocationCreateNestedManyWithoutUserInput
+  technicianClockEntries?: Prisma.TechnicianClockEntryCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutUserInput
+  servicePlans?: Prisma.CustomerServicePlanCreateNestedManyWithoutUserInput
+  warranties?: Prisma.WarrantyCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  dispatchedAppointments?: Prisma.AppointmentCreateNestedManyWithoutDispatcherInput
+  technicianAppointments?: Prisma.AppointmentCreateNestedManyWithoutTechnicianInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutTechnicianInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutTechnicianInput
+  jobPayments?: Prisma.JobPaymentCreateNestedManyWithoutCollectorInput
+  jobParts?: Prisma.JobPartCreateNestedManyWithoutTechnicianInput
+  inventoryRequests?: Prisma.InventoryRequestCreateNestedManyWithoutTechnicianInput
+  technicianClients?: Prisma.TechnicianClientCreateNestedManyWithoutTechnicianInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutUserInput
+  expenseSubscription?: Prisma.ExpenseSubscriptionCreateNestedOneWithoutUserInput
+  calls?: Prisma.CallCreateNestedManyWithoutAgentInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSentByInput
+  sentEmails?: Prisma.EmailMessageCreateNestedManyWithoutSentByInput
+  readVoicemails?: Prisma.VoicemailCreateNestedManyWithoutReadByInput
+  customerRecord?: Prisma.CustomerCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutFinancialPayrollConfigInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: Date | string | null
+  image?: string | null
+  password?: string | null
+  phone?: string | null
+  role?: $Enums.Role
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  agentStatus?: $Enums.AgentStatus | null
+  agentStatusUpdatedAt?: Date | string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
+  technicianProfile?: Prisma.TechnicianProfileUncheckedCreateNestedOneWithoutUserInput
+  technicianRoster?: Prisma.TechnicianUncheckedCreateNestedOneWithoutUserInput
+  technicianLocations?: Prisma.TechnicianLocationUncheckedCreateNestedManyWithoutUserInput
+  technicianClockEntries?: Prisma.TechnicianClockEntryUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutUserInput
+  servicePlans?: Prisma.CustomerServicePlanUncheckedCreateNestedManyWithoutUserInput
+  warranties?: Prisma.WarrantyUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  dispatchedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutDispatcherInput
+  technicianAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTechnicianInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutTechnicianInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutTechnicianInput
+  jobPayments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutCollectorInput
+  jobParts?: Prisma.JobPartUncheckedCreateNestedManyWithoutTechnicianInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutTechnicianInput
+  technicianClients?: Prisma.TechnicianClientUncheckedCreateNestedManyWithoutTechnicianInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutUserInput
+  expenseSubscription?: Prisma.ExpenseSubscriptionUncheckedCreateNestedOneWithoutUserInput
+  calls?: Prisma.CallUncheckedCreateNestedManyWithoutAgentInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSentByInput
+  sentEmails?: Prisma.EmailMessageUncheckedCreateNestedManyWithoutSentByInput
+  readVoicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutReadByInput
+  customerRecord?: Prisma.CustomerUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutFinancialPayrollConfigInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFinancialPayrollConfigInput, Prisma.UserUncheckedCreateWithoutFinancialPayrollConfigInput>
+}
+
+export type UserUpsertWithoutFinancialPayrollConfigInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFinancialPayrollConfigInput, Prisma.UserUncheckedUpdateWithoutFinancialPayrollConfigInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFinancialPayrollConfigInput, Prisma.UserUncheckedCreateWithoutFinancialPayrollConfigInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFinancialPayrollConfigInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFinancialPayrollConfigInput, Prisma.UserUncheckedUpdateWithoutFinancialPayrollConfigInput>
+}
+
+export type UserUpdateWithoutFinancialPayrollConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agentStatus?: Prisma.NullableEnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus | null
+  agentStatusUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
+  technicianProfile?: Prisma.TechnicianProfileUpdateOneWithoutUserNestedInput
+  technicianRoster?: Prisma.TechnicianUpdateOneWithoutUserNestedInput
+  technicianLocations?: Prisma.TechnicianLocationUpdateManyWithoutUserNestedInput
+  technicianClockEntries?: Prisma.TechnicianClockEntryUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutUserNestedInput
+  servicePlans?: Prisma.CustomerServicePlanUpdateManyWithoutUserNestedInput
+  warranties?: Prisma.WarrantyUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  dispatchedAppointments?: Prisma.AppointmentUpdateManyWithoutDispatcherNestedInput
+  technicianAppointments?: Prisma.AppointmentUpdateManyWithoutTechnicianNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutTechnicianNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutTechnicianNestedInput
+  jobPayments?: Prisma.JobPaymentUpdateManyWithoutCollectorNestedInput
+  jobParts?: Prisma.JobPartUpdateManyWithoutTechnicianNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUpdateManyWithoutTechnicianNestedInput
+  technicianClients?: Prisma.TechnicianClientUpdateManyWithoutTechnicianNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutUserNestedInput
+  expenseSubscription?: Prisma.ExpenseSubscriptionUpdateOneWithoutUserNestedInput
+  calls?: Prisma.CallUpdateManyWithoutAgentNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSentByNestedInput
+  sentEmails?: Prisma.EmailMessageUpdateManyWithoutSentByNestedInput
+  readVoicemails?: Prisma.VoicemailUpdateManyWithoutReadByNestedInput
+  customerRecord?: Prisma.CustomerUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFinancialPayrollConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agentStatus?: Prisma.NullableEnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus | null
+  agentStatusUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
+  technicianProfile?: Prisma.TechnicianProfileUncheckedUpdateOneWithoutUserNestedInput
+  technicianRoster?: Prisma.TechnicianUncheckedUpdateOneWithoutUserNestedInput
+  technicianLocations?: Prisma.TechnicianLocationUncheckedUpdateManyWithoutUserNestedInput
+  technicianClockEntries?: Prisma.TechnicianClockEntryUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutUserNestedInput
+  servicePlans?: Prisma.CustomerServicePlanUncheckedUpdateManyWithoutUserNestedInput
+  warranties?: Prisma.WarrantyUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  dispatchedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutDispatcherNestedInput
+  technicianAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTechnicianNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutTechnicianNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutTechnicianNestedInput
+  jobPayments?: Prisma.JobPaymentUncheckedUpdateManyWithoutCollectorNestedInput
+  jobParts?: Prisma.JobPartUncheckedUpdateManyWithoutTechnicianNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutTechnicianNestedInput
+  technicianClients?: Prisma.TechnicianClientUncheckedUpdateManyWithoutTechnicianNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutUserNestedInput
+  expenseSubscription?: Prisma.ExpenseSubscriptionUncheckedUpdateOneWithoutUserNestedInput
+  calls?: Prisma.CallUncheckedUpdateManyWithoutAgentNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSentByNestedInput
+  sentEmails?: Prisma.EmailMessageUncheckedUpdateManyWithoutSentByNestedInput
   readVoicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutReadByNestedInput
   customerRecord?: Prisma.CustomerUncheckedUpdateOneWithoutUserNestedInput
 }
@@ -6681,6 +7006,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   sentEmails?: boolean | Prisma.User$sentEmailsArgs<ExtArgs>
   readVoicemails?: boolean | Prisma.User$readVoicemailsArgs<ExtArgs>
   customerRecord?: boolean | Prisma.User$customerRecordArgs<ExtArgs>
+  financialPayrollConfig?: boolean | Prisma.User$financialPayrollConfigArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -6762,6 +7088,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sentEmails?: boolean | Prisma.User$sentEmailsArgs<ExtArgs>
   readVoicemails?: boolean | Prisma.User$readVoicemailsArgs<ExtArgs>
   customerRecord?: boolean | Prisma.User$customerRecordArgs<ExtArgs>
+  financialPayrollConfig?: boolean | Prisma.User$financialPayrollConfigArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -6798,6 +7125,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     sentEmails: Prisma.$EmailMessagePayload<ExtArgs>[]
     readVoicemails: Prisma.$VoicemailPayload<ExtArgs>[]
     customerRecord: Prisma.$CustomerPayload<ExtArgs> | null
+    financialPayrollConfig: Prisma.$FinancialPayrollConfigPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -7235,6 +7563,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   sentEmails<T extends Prisma.User$sentEmailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentEmailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   readVoicemails<T extends Prisma.User$readVoicemailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$readVoicemailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoicemailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   customerRecord<T extends Prisma.User$customerRecordArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$customerRecordArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  financialPayrollConfig<T extends Prisma.User$financialPayrollConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$financialPayrollConfigArgs<ExtArgs>>): Prisma.Prisma__FinancialPayrollConfigClient<runtime.Types.Result.GetResult<Prisma.$FinancialPayrollConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8319,6 +8648,25 @@ export type User$customerRecordArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.CustomerInclude<ExtArgs> | null
   where?: Prisma.CustomerWhereInput
+}
+
+/**
+ * User.financialPayrollConfig
+ */
+export type User$financialPayrollConfigArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FinancialPayrollConfig
+   */
+  select?: Prisma.FinancialPayrollConfigSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FinancialPayrollConfig
+   */
+  omit?: Prisma.FinancialPayrollConfigOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinancialPayrollConfigInclude<ExtArgs> | null
+  where?: Prisma.FinancialPayrollConfigWhereInput
 }
 
 /**

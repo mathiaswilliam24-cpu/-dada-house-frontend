@@ -143,6 +143,9 @@ export const ModelName = {
   ServiceLaborRequirement: 'ServiceLaborRequirement',
   ServiceMaterialItem: 'ServiceMaterialItem',
   PricingHistory: 'PricingHistory',
+  FinancialPayrollConfig: 'FinancialPayrollConfig',
+  PayrollRecord: 'PayrollRecord',
+  FinancialReserve: 'FinancialReserve',
   FinancialDailySnapshot: 'FinancialDailySnapshot',
   PricingSettings: 'PricingSettings'
 } as const
@@ -1993,6 +1996,60 @@ export const PricingHistoryScalarFieldEnum = {
 } as const
 
 export type PricingHistoryScalarFieldEnum = (typeof PricingHistoryScalarFieldEnum)[keyof typeof PricingHistoryScalarFieldEnum]
+
+
+export const FinancialPayrollConfigScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  displayName: 'displayName',
+  payFrequency: 'payFrequency',
+  grossPerPeriod: 'grossPerPeriod',
+  taxRate: 'taxRate',
+  nextPayday: 'nextPayday',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinancialPayrollConfigScalarFieldEnum = (typeof FinancialPayrollConfigScalarFieldEnum)[keyof typeof FinancialPayrollConfigScalarFieldEnum]
+
+
+export const PayrollRecordScalarFieldEnum = {
+  id: 'id',
+  configId: 'configId',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  payDate: 'payDate',
+  grossAmount: 'grossAmount',
+  taxAmount: 'taxAmount',
+  netAmount: 'netAmount',
+  status: 'status',
+  paidAt: 'paidAt',
+  paidById: 'paidById',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayrollRecordScalarFieldEnum = (typeof PayrollRecordScalarFieldEnum)[keyof typeof PayrollRecordScalarFieldEnum]
+
+
+export const FinancialReserveScalarFieldEnum = {
+  id: 'id',
+  category: 'category',
+  label: 'label',
+  targetAmount: 'targetAmount',
+  fundedAmount: 'fundedAmount',
+  paidAmount: 'paidAmount',
+  periodType: 'periodType',
+  periodDate: 'periodDate',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinancialReserveScalarFieldEnum = (typeof FinancialReserveScalarFieldEnum)[keyof typeof FinancialReserveScalarFieldEnum]
 
 
 export const FinancialDailySnapshotScalarFieldEnum = {

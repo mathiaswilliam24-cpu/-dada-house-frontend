@@ -485,6 +485,22 @@ export type ServiceMaterialItem = Prisma.ServiceMaterialItemModel
  */
 export type PricingHistory = Prisma.PricingHistoryModel
 /**
+ * Model FinancialPayrollConfig
+ * Per-employee payroll configuration (pay frequency, gross per period, next payday).
+ */
+export type FinancialPayrollConfig = Prisma.FinancialPayrollConfigModel
+/**
+ * Model PayrollRecord
+ * One record per payroll period — tracks pending vs. paid status.
+ */
+export type PayrollRecord = Prisma.PayrollRecordModel
+/**
+ * Model FinancialReserve
+ * Virtual "envelope" reserve tracking — how much of collected revenue is allocated
+ * to each expense category for a given period.
+ */
+export type FinancialReserve = Prisma.FinancialReserveModel
+/**
  * Model FinancialDailySnapshot
  * One row per calendar day: planned target vs. what was actually collected.
  * Computed nightly (or on demand) from Estimate.paidAt + JobPayment records.

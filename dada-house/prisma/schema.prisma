@@ -133,6 +133,9 @@ model User {
   sentEmails     EmailMessage[]
   readVoicemails Voicemail[]
   customerRecord Customer?
+
+  // Accounting
+  financialPayrollConfig FinancialPayrollConfig?
 }
 
 model TechnicianClient {
@@ -2265,6 +2268,66 @@ model PricingHistory {
 }
 
 // ─── Accounting & Financial Performance Engine ────────────────────────────────
+
+/// Per-employee payroll configuration (pay frequency, gross per period, next payday).
+model FinancialPayrollConfig {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  displayName     String
+  payFrequency    String    @default("BIWEEKLY") // WEEKLY | BIWEEKLY | SEMIMONTHLY | MONTHLY
+  grossPerPeriod  Float     @default(0)   // gross pay each pay period
+  taxRate         Float     @default(0.0765) // combined employer + employee tax rate
+  nextPayday      DateTime?
+  isActive        Boolean   @default(true)
+  notes           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  records PayrollRecord[]
+}
+
+/// One record per payroll period — tracks pending vs. paid status.
+model PayrollRecord {
+  id           String    @id @default(cuid())
+  configId     String
+  periodStart  DateTime
+  periodEnd    DateTime
+  payDate      DateTime
+  grossAmount  Float
+  taxAmount    Float     @default(0)
+  netAmount    Float
+  status       String    @default("PENDING") // PENDING | PAID | CANCELLED
+  paidAt       DateTime?
+  paidById     String?
+  notes        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  config FinancialPayrollConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+
+  @@index([payDate, status])
+  @@index([configId])
+}
+
+/// Virtual "envelope" reserve tracking — how much of collected revenue is allocated
+/// to each expense category for a given period.
+model FinancialReserve {
+  id             String   @id @default(cuid())
+  category       String   // PAYROLL | FIXED_EXPENSES | TAXES | PARTS | PROFIT | EMERGENCY | FEES
+  label          String
+  targetAmount   Float    @default(0) // what needs to be in this envelope
+  fundedAmount   Float    @default(0) // what has been allocated so far
+  paidAmount     Float    @default(0) // what has actually been paid out
+  periodType     String   // WEEKLY | MONTHLY
+  periodDate     DateTime // start of the period (Mon for weekly, 1st for monthly)
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([category, periodType, periodDate])
+  @@index([periodType, periodDate])
+}
 
 /// One row per calendar day: planned target vs. what was actually collected.
 /// Computed nightly (or on demand) from Estimate.paidAt + JobPayment records.
