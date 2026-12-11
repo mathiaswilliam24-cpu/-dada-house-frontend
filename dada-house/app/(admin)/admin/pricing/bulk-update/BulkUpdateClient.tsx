@@ -264,11 +264,11 @@ export function BulkUpdateClient({
                           {!isConfigured ? (
                             <span className="text-gray-300">·</span>
                           ) : isBelowCost ? (
-                            <AlertTriangle size={13} className="text-red-500 mx-auto" title="Below cost" />
+                            <AlertTriangle size={13} className="text-red-500 mx-auto" />
                           ) : isBelowTarget ? (
-                            <TrendingUp size={13} className="text-amber-500 mx-auto" title="Below target margin" />
+                            <TrendingUp size={13} className="text-amber-500 mx-auto" />
                           ) : isGood ? (
-                            <CheckCircle size={13} className="text-green-500 mx-auto" title="On target" />
+                            <CheckCircle size={13} className="text-green-500 mx-auto" />
                           ) : (
                             <span className="text-gray-300">·</span>
                           )}
