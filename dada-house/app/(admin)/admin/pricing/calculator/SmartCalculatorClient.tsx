@@ -7,7 +7,7 @@ type LaborProfile = { id: string; name: string; fullyLoadedRate: number; standar
 type InventoryItem = { id: string; name: string; unitCost: number; unit: string };
 
 type LaborLine = { profileId: string; name: string; rate: number; hours: number; qty: number };
-type MaterialLine = { itemId: string; name: string; unitCost: number; qty: number };
+type MaterialLine = { itemId: string; name: string; unitCost: number; qty: number; markup: number };
 
 type Props = {
   laborProfiles: LaborProfile[];
@@ -59,9 +59,12 @@ export function SmartCalculatorClient({ laborProfiles, inventoryItems, overheadP
   }
 
   function addMaterial() {
-    const i = inventoryItems[0];
-    if (!i) return;
-    setMaterials(prev => [...prev, { itemId: i.id, name: i.name, unitCost: i.unitCost, qty: 1 }]);
+    if (inventoryItems.length > 0) {
+      const i = inventoryItems[0];
+      setMaterials(prev => [...prev, { itemId: i.id, name: i.name, unitCost: i.unitCost, qty: 1, markup: 0 }]);
+    } else {
+      setMaterials(prev => [...prev, { itemId: "", name: "", unitCost: 0, qty: 1, markup: 0 }]);
+    }
   }
 
   async function applyPrice() {
@@ -142,25 +145,35 @@ export function SmartCalculatorClient({ laborProfiles, inventoryItems, overheadP
             </div>
             {materials.length === 0 && <p className="text-sm text-gray-400">No materials added.</p>}
             {materials.map((m, i) => (
-              <div key={i} className="grid grid-cols-4 gap-2 mb-2 items-end">
+              <div key={i} className="grid grid-cols-5 gap-2 mb-2 items-end">
                 <div className="col-span-2">
-                  <label className="block text-xs text-gray-500 mb-1">Item</label>
-                  <select value={m.itemId} onChange={e => {
-                    const item = inventoryItems.find(x => x.id === e.target.value)!;
-                    setMaterials(prev => prev.map((x, j) => j === i ? { ...x, itemId: item.id, name: item.name, unitCost: item.unitCost } : x));
-                  }} className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]">
-                    {inventoryItems.map(it => <option key={it.id} value={it.id}>{it.name} (${it.unitCost.toFixed(2)})</option>)}
-                  </select>
+                  <label className="block text-xs text-gray-500 mb-1">Item name</label>
+                  {inventoryItems.length > 0 ? (
+                    <select value={m.itemId} onChange={e => {
+                      const item = inventoryItems.find(x => x.id === e.target.value);
+                      if (item) setMaterials(prev => prev.map((x, j) => j === i ? { ...x, itemId: item.id, name: item.name, unitCost: item.unitCost } : x));
+                      else setMaterials(prev => prev.map((x, j) => j === i ? { ...x, itemId: "", name: e.target.value } : x));
+                    }} className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]">
+                      <option value="">— Manual entry —</option>
+                      {inventoryItems.map(it => <option key={it.id} value={it.id}>{it.name} (${it.unitCost.toFixed(2)})</option>)}
+                    </select>
+                  ) : (
+                    <input value={m.name} onChange={e => setMaterials(prev => prev.map((x, j) => j === i ? { ...x, name: e.target.value, itemId: "" } : x))} placeholder="e.g. Capacitor" className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]" />
+                  )}
+                  {inventoryItems.length > 0 && m.itemId === "" && (
+                    <input value={m.name} onChange={e => setMaterials(prev => prev.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} placeholder="Item name" className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs mt-1 focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]" />
+                  )}
                 </div>
                 <div>
                   <label className="block text-xs text-gray-500 mb-1">Unit Cost ($)</label>
                   <input type="number" min="0" step="0.01" value={m.unitCost} onChange={e => setMaterials(prev => prev.map((x, j) => j === i ? { ...x, unitCost: parseFloat(e.target.value) || 0 } : x))} className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]" />
                 </div>
+                <div>
+                  <label className="block text-xs text-gray-500 mb-1">Qty</label>
+                  <input type="number" min="0" step="0.01" value={m.qty} onChange={e => setMaterials(prev => prev.map((x, j) => j === i ? { ...x, qty: parseFloat(e.target.value) || 0 } : x))} className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]" />
+                </div>
                 <div className="flex items-end gap-1">
-                  <div className="flex-1">
-                    <label className="block text-xs text-gray-500 mb-1">Qty</label>
-                    <input type="number" min="0" step="0.01" value={m.qty} onChange={e => setMaterials(prev => prev.map((x, j) => j === i ? { ...x, qty: parseFloat(e.target.value) || 0 } : x))} className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]" />
-                  </div>
+                  <span className="text-xs font-medium text-gray-700 pb-2">{fmt(m.unitCost * m.qty)}</span>
                   <button onClick={() => setMaterials(prev => prev.filter((_, j) => j !== i))} className="pb-1.5 text-gray-400 hover:text-red-500"><Trash2 size={12} /></button>
                 </div>
               </div>
