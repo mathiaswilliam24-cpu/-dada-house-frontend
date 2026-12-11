@@ -17,7 +17,7 @@ export default async function BulkUpdatePage() {
     db.laborProfile.findFirst({ where: { isActive: true }, orderBy: { createdAt: "desc" } }),
     db.billableHoursConfig.findFirst({ where: { isActive: true }, orderBy: { createdAt: "desc" } }),
     db.businessExpense.findMany({ where: { isActive: true, isDirect: false } }),
-    db.pricingSettings.findFirst({ orderBy: { createdAt: "desc" } }),
+    db.pricingSettings.findFirst(),
   ]);
 
   const freqMultiplier: Record<string, number> = {
