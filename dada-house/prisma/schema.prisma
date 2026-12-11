@@ -714,6 +714,7 @@ model PriceBookItem {
   taskCode      String?
   onlineBooking Boolean @default(false)
   imageUrl      String?
+  standardMinutes Int?  // typical install/labor time in minutes
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1064,6 +1065,8 @@ model InventoryItem {
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  standardMinutes Int? // typical install time in minutes
 
   // Phase 4 — multi-location stock
   sellPrice Float?

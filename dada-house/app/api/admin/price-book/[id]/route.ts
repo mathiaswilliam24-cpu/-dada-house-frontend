@@ -17,7 +17,7 @@ export async function PATCH(
   const allowed = [
     "industry", "category", "subcategory1", "subcategory2",
     "name", "description", "price", "cost", "taxable",
-    "unit", "taskCode", "onlineBooking", "imageUrl",
+    "unit", "taskCode", "onlineBooking", "imageUrl", "standardMinutes",
   ];
 
   const data: Record<string, unknown> = {};

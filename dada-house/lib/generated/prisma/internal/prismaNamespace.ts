@@ -7982,6 +7982,7 @@ export const PriceBookItemScalarFieldEnum = {
   taskCode: 'taskCode',
   onlineBooking: 'onlineBooking',
   imageUrl: 'imageUrl',
+  standardMinutes: 'standardMinutes',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -8264,6 +8265,7 @@ export const InventoryItemScalarFieldEnum = {
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
+  standardMinutes: 'standardMinutes',
   sellPrice: 'sellPrice',
   unit: 'unit'
 } as const

@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { Plus, Trash2, AlertTriangle, CheckCircle, Calculator } from "lucide-react";
 
 type LaborProfile = { id: string; name: string; fullyLoadedRate: number; standardBillingRate: number | null };
-type InventoryItem = { id: string; name: string; unitCost: number; unit: string };
+type InventoryItem = { id: string; name: string; unitCost: number; unit: string; standardMinutes: number | null };
 
 type LaborLine = { profileId: string; name: string; rate: number; hours: number; qty: number };
 type MaterialLine = { itemId: string; name: string; unitCost: number; qty: number; markup: number };
@@ -151,8 +151,22 @@ export function SmartCalculatorClient({ laborProfiles, inventoryItems, overheadP
                   {inventoryItems.length > 0 ? (
                     <select value={m.itemId} onChange={e => {
                       const item = inventoryItems.find(x => x.id === e.target.value);
-                      if (item) setMaterials(prev => prev.map((x, j) => j === i ? { ...x, itemId: item.id, name: item.name, unitCost: item.unitCost } : x));
-                      else setMaterials(prev => prev.map((x, j) => j === i ? { ...x, itemId: "", name: e.target.value } : x));
+                      if (item) {
+                        setMaterials(prev => prev.map((x, j) => j === i ? { ...x, itemId: item.id, name: item.name, unitCost: item.unitCost } : x));
+                        if (item.standardMinutes && item.standardMinutes > 0) {
+                          const hours = Math.round((item.standardMinutes / 60) * 4) / 4; // round to nearest 0.25h
+                          const p = laborProfiles[0];
+                          if (p) setLabor(prev => {
+                            const existing = prev.find(l => l.profileId === p.id);
+                            if (existing) {
+                              return prev.map(l => l.profileId === p.id ? { ...l, hours: Math.max(l.hours, hours) } : l);
+                            }
+                            return [...prev, { profileId: p.id, name: p.name, rate: p.fullyLoadedRate, hours, qty: 1 }];
+                          });
+                        }
+                      } else {
+                        setMaterials(prev => prev.map((x, j) => j === i ? { ...x, itemId: "", name: e.target.value } : x));
+                      }
                     }} className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]">
                       <option value="">— Manual entry —</option>
                       {inventoryItems.map(it => <option key={it.id} value={it.id}>{it.name} (${it.unitCost.toFixed(2)})</option>)}
@@ -163,6 +177,7 @@ export function SmartCalculatorClient({ laborProfiles, inventoryItems, overheadP
                   {inventoryItems.length > 0 && m.itemId === "" && (
                     <input value={m.name} onChange={e => setMaterials(prev => prev.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} placeholder="Item name" className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs mt-1 focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]" />
                   )}
+                  {m.itemId && (() => { const it = inventoryItems.find(x => x.id === m.itemId); return it?.standardMinutes ? <span className="text-[10px] text-blue-500 mt-0.5 block">⏱ {it.standardMinutes} min typical install</span> : null; })()}
                 </div>
                 <div>
                   <label className="block text-xs text-gray-500 mb-1">Unit Cost ($)</label>

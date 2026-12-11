@@ -120,6 +120,7 @@ type PriceBookItem = {
   onlineBooking: boolean;
   industry: string;
   imageUrl?: string | null;
+  standardMinutes?: number | null;
 };
 
 type Props = {
@@ -173,6 +174,20 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
     return () => clearTimeout(timer);
   }, [clientSearch, showClientPicker, clientSearchApi]);
 
+  // Labor rate loaded from pricing settings (used for auto-labor lines)
+  const [laborRate, setLaborRate] = useState(0);
+  const [laborProfileName, setLaborProfileName] = useState("Labor");
+
+  useEffect(() => {
+    fetch("/api/technician/pricing-defaults")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.laborRate > 0) setLaborRate(d.laborRate);
+        if (d.laborProfileName) setLaborProfileName(d.laborProfileName);
+      })
+      .catch(() => {});
+  }, []);
+
   // Price book picker
   const [priceBookSearch, setPriceBookSearch] = useState("");
   const [priceBookResults, setPriceBookResults] = useState<PriceBookItem[]>([]);
@@ -209,8 +224,7 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
   }, []);
 
   function addItemFromPriceBook(p: PriceBookItem) {
-    setItems((prev) => [
-      ...prev,
+    const newItems: LineItem[] = [
       {
         id: crypto.randomUUID(),
         desc: p.name,
@@ -219,7 +233,21 @@ export default function EstimateEditor({ initialData, mode, quick: _quick, baseP
         qty: 1,
         amount: p.price,
       },
-    ]);
+    ];
+
+    if (p.standardMinutes && p.standardMinutes > 0) {
+      const hours = Math.round((p.standardMinutes / 60) * 4) / 4; // round to nearest 0.25h
+      newItems.push({
+        id: crypto.randomUUID(),
+        desc: laborProfileName,
+        details: `${p.standardMinutes} min typical install`,
+        rate: laborRate,
+        qty: hours,
+        amount: laborRate * hours,
+      });
+    }
+
+    setItems((prev) => [...prev, ...newItems]);
     setShowPriceBookPicker(false);
     setPriceBookSearch("");
   }

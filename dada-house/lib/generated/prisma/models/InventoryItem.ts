@@ -30,6 +30,7 @@ export type InventoryItemAvgAggregateOutputType = {
   quantity: number | null
   minQuantity: number | null
   unitCost: number | null
+  standardMinutes: number | null
   sellPrice: number | null
 }
 
@@ -37,6 +38,7 @@ export type InventoryItemSumAggregateOutputType = {
   quantity: number | null
   minQuantity: number | null
   unitCost: number | null
+  standardMinutes: number | null
   sellPrice: number | null
 }
 
@@ -53,6 +55,7 @@ export type InventoryItemMinAggregateOutputType = {
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  standardMinutes: number | null
   sellPrice: number | null
   unit: string | null
 }
@@ -70,6 +73,7 @@ export type InventoryItemMaxAggregateOutputType = {
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  standardMinutes: number | null
   sellPrice: number | null
   unit: string | null
 }
@@ -87,6 +91,7 @@ export type InventoryItemCountAggregateOutputType = {
   isActive: number
   createdAt: number
   updatedAt: number
+  standardMinutes: number
   sellPrice: number
   unit: number
   _all: number
@@ -97,6 +102,7 @@ export type InventoryItemAvgAggregateInputType = {
   quantity?: true
   minQuantity?: true
   unitCost?: true
+  standardMinutes?: true
   sellPrice?: true
 }
 
@@ -104,6 +110,7 @@ export type InventoryItemSumAggregateInputType = {
   quantity?: true
   minQuantity?: true
   unitCost?: true
+  standardMinutes?: true
   sellPrice?: true
 }
 
@@ -120,6 +127,7 @@ export type InventoryItemMinAggregateInputType = {
   isActive?: true
   createdAt?: true
   updatedAt?: true
+  standardMinutes?: true
   sellPrice?: true
   unit?: true
 }
@@ -137,6 +145,7 @@ export type InventoryItemMaxAggregateInputType = {
   isActive?: true
   createdAt?: true
   updatedAt?: true
+  standardMinutes?: true
   sellPrice?: true
   unit?: true
 }
@@ -154,6 +163,7 @@ export type InventoryItemCountAggregateInputType = {
   isActive?: true
   createdAt?: true
   updatedAt?: true
+  standardMinutes?: true
   sellPrice?: true
   unit?: true
   _all?: true
@@ -258,6 +268,7 @@ export type InventoryItemGroupByOutputType = {
   isActive: boolean
   createdAt: Date
   updatedAt: Date
+  standardMinutes: number | null
   sellPrice: number | null
   unit: string | null
   _count: InventoryItemCountAggregateOutputType | null
@@ -298,6 +309,7 @@ export type InventoryItemWhereInput = {
   isActive?: Prisma.BoolFilter<"InventoryItem"> | boolean
   createdAt?: Prisma.DateTimeFilter<"InventoryItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InventoryItem"> | Date | string
+  standardMinutes?: Prisma.IntNullableFilter<"InventoryItem"> | number | null
   sellPrice?: Prisma.FloatNullableFilter<"InventoryItem"> | number | null
   unit?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
   levels?: Prisma.StockLevelListRelationFilter
@@ -319,6 +331,7 @@ export type InventoryItemOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   sellPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   unit?: Prisma.SortOrderInput | Prisma.SortOrder
   levels?: Prisma.StockLevelOrderByRelationAggregateInput
@@ -343,6 +356,7 @@ export type InventoryItemWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"InventoryItem"> | boolean
   createdAt?: Prisma.DateTimeFilter<"InventoryItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"InventoryItem"> | Date | string
+  standardMinutes?: Prisma.IntNullableFilter<"InventoryItem"> | number | null
   sellPrice?: Prisma.FloatNullableFilter<"InventoryItem"> | number | null
   unit?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
   levels?: Prisma.StockLevelListRelationFilter
@@ -364,6 +378,7 @@ export type InventoryItemOrderByWithAggregationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   sellPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   unit?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.InventoryItemCountOrderByAggregateInput
@@ -389,6 +404,7 @@ export type InventoryItemScalarWhereWithAggregatesInput = {
   isActive?: Prisma.BoolWithAggregatesFilter<"InventoryItem"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"InventoryItem"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"InventoryItem"> | Date | string
+  standardMinutes?: Prisma.IntNullableWithAggregatesFilter<"InventoryItem"> | number | null
   sellPrice?: Prisma.FloatNullableWithAggregatesFilter<"InventoryItem"> | number | null
   unit?: Prisma.StringNullableWithAggregatesFilter<"InventoryItem"> | string | null
 }
@@ -406,6 +422,7 @@ export type InventoryItemCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
   levels?: Prisma.StockLevelCreateNestedManyWithoutItemInput
@@ -427,6 +444,7 @@ export type InventoryItemUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
   levels?: Prisma.StockLevelUncheckedCreateNestedManyWithoutItemInput
@@ -448,6 +466,7 @@ export type InventoryItemUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUpdateManyWithoutItemNestedInput
@@ -469,6 +488,7 @@ export type InventoryItemUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUncheckedUpdateManyWithoutItemNestedInput
@@ -490,6 +510,7 @@ export type InventoryItemCreateManyInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
 }
@@ -507,6 +528,7 @@ export type InventoryItemUpdateManyMutationInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -524,6 +546,7 @@ export type InventoryItemUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -541,6 +564,7 @@ export type InventoryItemCountOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrder
   sellPrice?: Prisma.SortOrder
   unit?: Prisma.SortOrder
 }
@@ -549,6 +573,7 @@ export type InventoryItemAvgOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   minQuantity?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrder
   sellPrice?: Prisma.SortOrder
 }
 
@@ -565,6 +590,7 @@ export type InventoryItemMaxOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrder
   sellPrice?: Prisma.SortOrder
   unit?: Prisma.SortOrder
 }
@@ -582,6 +608,7 @@ export type InventoryItemMinOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrder
   sellPrice?: Prisma.SortOrder
   unit?: Prisma.SortOrder
 }
@@ -590,6 +617,7 @@ export type InventoryItemSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   minQuantity?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrder
   sellPrice?: Prisma.SortOrder
 }
 
@@ -676,6 +704,7 @@ export type InventoryItemCreateWithoutRequestsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
   levels?: Prisma.StockLevelCreateNestedManyWithoutItemInput
@@ -696,6 +725,7 @@ export type InventoryItemUncheckedCreateWithoutRequestsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
   levels?: Prisma.StockLevelUncheckedCreateNestedManyWithoutItemInput
@@ -732,6 +762,7 @@ export type InventoryItemUpdateWithoutRequestsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUpdateManyWithoutItemNestedInput
@@ -752,6 +783,7 @@ export type InventoryItemUncheckedUpdateWithoutRequestsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUncheckedUpdateManyWithoutItemNestedInput
@@ -772,6 +804,7 @@ export type InventoryItemCreateWithoutLevelsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
   movements?: Prisma.StockMovementCreateNestedManyWithoutItemInput
@@ -792,6 +825,7 @@ export type InventoryItemUncheckedCreateWithoutLevelsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutItemInput
@@ -828,6 +862,7 @@ export type InventoryItemUpdateWithoutLevelsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   movements?: Prisma.StockMovementUpdateManyWithoutItemNestedInput
@@ -848,6 +883,7 @@ export type InventoryItemUncheckedUpdateWithoutLevelsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutItemNestedInput
@@ -868,6 +904,7 @@ export type InventoryItemCreateWithoutMovementsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
   levels?: Prisma.StockLevelCreateNestedManyWithoutItemInput
@@ -888,6 +925,7 @@ export type InventoryItemUncheckedCreateWithoutMovementsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
   levels?: Prisma.StockLevelUncheckedCreateNestedManyWithoutItemInput
@@ -924,6 +962,7 @@ export type InventoryItemUpdateWithoutMovementsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUpdateManyWithoutItemNestedInput
@@ -944,6 +983,7 @@ export type InventoryItemUncheckedUpdateWithoutMovementsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUncheckedUpdateManyWithoutItemNestedInput
@@ -964,6 +1004,7 @@ export type InventoryItemCreateWithoutPricingMaterialsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
   levels?: Prisma.StockLevelCreateNestedManyWithoutItemInput
@@ -984,6 +1025,7 @@ export type InventoryItemUncheckedCreateWithoutPricingMaterialsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  standardMinutes?: number | null
   sellPrice?: number | null
   unit?: string | null
   levels?: Prisma.StockLevelUncheckedCreateNestedManyWithoutItemInput
@@ -1020,6 +1062,7 @@ export type InventoryItemUpdateWithoutPricingMaterialsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUpdateManyWithoutItemNestedInput
@@ -1040,6 +1083,7 @@ export type InventoryItemUncheckedUpdateWithoutPricingMaterialsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUncheckedUpdateManyWithoutItemNestedInput
@@ -1118,6 +1162,7 @@ export type InventoryItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  standardMinutes?: boolean
   sellPrice?: boolean
   unit?: boolean
   levels?: boolean | Prisma.InventoryItem$levelsArgs<ExtArgs>
@@ -1140,6 +1185,7 @@ export type InventoryItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  standardMinutes?: boolean
   sellPrice?: boolean
   unit?: boolean
 }, ExtArgs["result"]["inventoryItem"]>
@@ -1157,6 +1203,7 @@ export type InventoryItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  standardMinutes?: boolean
   sellPrice?: boolean
   unit?: boolean
 }, ExtArgs["result"]["inventoryItem"]>
@@ -1174,11 +1221,12 @@ export type InventoryItemSelectScalar = {
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  standardMinutes?: boolean
   sellPrice?: boolean
   unit?: boolean
 }
 
-export type InventoryItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "partNumber" | "category" | "quantity" | "minQuantity" | "unitCost" | "supplier" | "location" | "isActive" | "createdAt" | "updatedAt" | "sellPrice" | "unit", ExtArgs["result"]["inventoryItem"]>
+export type InventoryItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "partNumber" | "category" | "quantity" | "minQuantity" | "unitCost" | "supplier" | "location" | "isActive" | "createdAt" | "updatedAt" | "standardMinutes" | "sellPrice" | "unit", ExtArgs["result"]["inventoryItem"]>
 export type InventoryItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   levels?: boolean | Prisma.InventoryItem$levelsArgs<ExtArgs>
   movements?: boolean | Prisma.InventoryItem$movementsArgs<ExtArgs>
@@ -1210,6 +1258,7 @@ export type $InventoryItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
     isActive: boolean
     createdAt: Date
     updatedAt: Date
+    standardMinutes: number | null
     sellPrice: number | null
     unit: string | null
   }, ExtArgs["result"]["inventoryItem"]>
@@ -1651,6 +1700,7 @@ export interface InventoryItemFieldRefs {
   readonly isActive: Prisma.FieldRef<"InventoryItem", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"InventoryItem", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"InventoryItem", 'DateTime'>
+  readonly standardMinutes: Prisma.FieldRef<"InventoryItem", 'Int'>
   readonly sellPrice: Prisma.FieldRef<"InventoryItem", 'Float'>
   readonly unit: Prisma.FieldRef<"InventoryItem", 'String'>
 }

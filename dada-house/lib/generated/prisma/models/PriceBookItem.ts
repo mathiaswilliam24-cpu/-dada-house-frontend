@@ -29,11 +29,13 @@ export type AggregatePriceBookItem = {
 export type PriceBookItemAvgAggregateOutputType = {
   price: number | null
   cost: number | null
+  standardMinutes: number | null
 }
 
 export type PriceBookItemSumAggregateOutputType = {
   price: number | null
   cost: number | null
+  standardMinutes: number | null
 }
 
 export type PriceBookItemMinAggregateOutputType = {
@@ -51,6 +53,7 @@ export type PriceBookItemMinAggregateOutputType = {
   taskCode: string | null
   onlineBooking: boolean | null
   imageUrl: string | null
+  standardMinutes: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -70,6 +73,7 @@ export type PriceBookItemMaxAggregateOutputType = {
   taskCode: string | null
   onlineBooking: boolean | null
   imageUrl: string | null
+  standardMinutes: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -89,6 +93,7 @@ export type PriceBookItemCountAggregateOutputType = {
   taskCode: number
   onlineBooking: number
   imageUrl: number
+  standardMinutes: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -98,11 +103,13 @@ export type PriceBookItemCountAggregateOutputType = {
 export type PriceBookItemAvgAggregateInputType = {
   price?: true
   cost?: true
+  standardMinutes?: true
 }
 
 export type PriceBookItemSumAggregateInputType = {
   price?: true
   cost?: true
+  standardMinutes?: true
 }
 
 export type PriceBookItemMinAggregateInputType = {
@@ -120,6 +127,7 @@ export type PriceBookItemMinAggregateInputType = {
   taskCode?: true
   onlineBooking?: true
   imageUrl?: true
+  standardMinutes?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -139,6 +147,7 @@ export type PriceBookItemMaxAggregateInputType = {
   taskCode?: true
   onlineBooking?: true
   imageUrl?: true
+  standardMinutes?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -158,6 +167,7 @@ export type PriceBookItemCountAggregateInputType = {
   taskCode?: true
   onlineBooking?: true
   imageUrl?: true
+  standardMinutes?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -264,6 +274,7 @@ export type PriceBookItemGroupByOutputType = {
   taskCode: string | null
   onlineBooking: boolean
   imageUrl: string | null
+  standardMinutes: number | null
   createdAt: Date
   updatedAt: Date
   _count: PriceBookItemCountAggregateOutputType | null
@@ -306,6 +317,7 @@ export type PriceBookItemWhereInput = {
   taskCode?: Prisma.StringNullableFilter<"PriceBookItem"> | string | null
   onlineBooking?: Prisma.BoolFilter<"PriceBookItem"> | boolean
   imageUrl?: Prisma.StringNullableFilter<"PriceBookItem"> | string | null
+  standardMinutes?: Prisma.IntNullableFilter<"PriceBookItem"> | number | null
   createdAt?: Prisma.DateTimeFilter<"PriceBookItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PriceBookItem"> | Date | string
   pricingConfig?: Prisma.XOR<Prisma.ServicePricingConfigNullableScalarRelationFilter, Prisma.ServicePricingConfigWhereInput> | null
@@ -326,6 +338,7 @@ export type PriceBookItemOrderByWithRelationInput = {
   taskCode?: Prisma.SortOrderInput | Prisma.SortOrder
   onlineBooking?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   pricingConfig?: Prisma.ServicePricingConfigOrderByWithRelationInput
@@ -349,6 +362,7 @@ export type PriceBookItemWhereUniqueInput = Prisma.AtLeast<{
   taskCode?: Prisma.StringNullableFilter<"PriceBookItem"> | string | null
   onlineBooking?: Prisma.BoolFilter<"PriceBookItem"> | boolean
   imageUrl?: Prisma.StringNullableFilter<"PriceBookItem"> | string | null
+  standardMinutes?: Prisma.IntNullableFilter<"PriceBookItem"> | number | null
   createdAt?: Prisma.DateTimeFilter<"PriceBookItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PriceBookItem"> | Date | string
   pricingConfig?: Prisma.XOR<Prisma.ServicePricingConfigNullableScalarRelationFilter, Prisma.ServicePricingConfigWhereInput> | null
@@ -369,6 +383,7 @@ export type PriceBookItemOrderByWithAggregationInput = {
   taskCode?: Prisma.SortOrderInput | Prisma.SortOrder
   onlineBooking?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PriceBookItemCountOrderByAggregateInput
@@ -396,6 +411,7 @@ export type PriceBookItemScalarWhereWithAggregatesInput = {
   taskCode?: Prisma.StringNullableWithAggregatesFilter<"PriceBookItem"> | string | null
   onlineBooking?: Prisma.BoolWithAggregatesFilter<"PriceBookItem"> | boolean
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"PriceBookItem"> | string | null
+  standardMinutes?: Prisma.IntNullableWithAggregatesFilter<"PriceBookItem"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PriceBookItem"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PriceBookItem"> | Date | string
 }
@@ -415,6 +431,7 @@ export type PriceBookItemCreateInput = {
   taskCode?: string | null
   onlineBooking?: boolean
   imageUrl?: string | null
+  standardMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   pricingConfig?: Prisma.ServicePricingConfigCreateNestedOneWithoutPriceBookItemInput
@@ -435,6 +452,7 @@ export type PriceBookItemUncheckedCreateInput = {
   taskCode?: string | null
   onlineBooking?: boolean
   imageUrl?: string | null
+  standardMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   pricingConfig?: Prisma.ServicePricingConfigUncheckedCreateNestedOneWithoutPriceBookItemInput
@@ -455,6 +473,7 @@ export type PriceBookItemUpdateInput = {
   taskCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pricingConfig?: Prisma.ServicePricingConfigUpdateOneWithoutPriceBookItemNestedInput
@@ -475,6 +494,7 @@ export type PriceBookItemUncheckedUpdateInput = {
   taskCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pricingConfig?: Prisma.ServicePricingConfigUncheckedUpdateOneWithoutPriceBookItemNestedInput
@@ -495,6 +515,7 @@ export type PriceBookItemCreateManyInput = {
   taskCode?: string | null
   onlineBooking?: boolean
   imageUrl?: string | null
+  standardMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -514,6 +535,7 @@ export type PriceBookItemUpdateManyMutationInput = {
   taskCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -533,6 +555,7 @@ export type PriceBookItemUncheckedUpdateManyInput = {
   taskCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -552,6 +575,7 @@ export type PriceBookItemCountOrderByAggregateInput = {
   taskCode?: Prisma.SortOrder
   onlineBooking?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -559,6 +583,7 @@ export type PriceBookItemCountOrderByAggregateInput = {
 export type PriceBookItemAvgOrderByAggregateInput = {
   price?: Prisma.SortOrder
   cost?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrder
 }
 
 export type PriceBookItemMaxOrderByAggregateInput = {
@@ -576,6 +601,7 @@ export type PriceBookItemMaxOrderByAggregateInput = {
   taskCode?: Prisma.SortOrder
   onlineBooking?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -595,6 +621,7 @@ export type PriceBookItemMinOrderByAggregateInput = {
   taskCode?: Prisma.SortOrder
   onlineBooking?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -602,6 +629,7 @@ export type PriceBookItemMinOrderByAggregateInput = {
 export type PriceBookItemSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
   cost?: Prisma.SortOrder
+  standardMinutes?: Prisma.SortOrder
 }
 
 export type PriceBookItemNullableScalarRelationFilter = {
@@ -640,6 +668,7 @@ export type PriceBookItemCreateWithoutPricingConfigInput = {
   taskCode?: string | null
   onlineBooking?: boolean
   imageUrl?: string | null
+  standardMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -659,6 +688,7 @@ export type PriceBookItemUncheckedCreateWithoutPricingConfigInput = {
   taskCode?: string | null
   onlineBooking?: boolean
   imageUrl?: string | null
+  standardMinutes?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -694,6 +724,7 @@ export type PriceBookItemUpdateWithoutPricingConfigInput = {
   taskCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -713,6 +744,7 @@ export type PriceBookItemUncheckedUpdateWithoutPricingConfigInput = {
   taskCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   onlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  standardMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -734,6 +766,7 @@ export type PriceBookItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   taskCode?: boolean
   onlineBooking?: boolean
   imageUrl?: boolean
+  standardMinutes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   pricingConfig?: boolean | Prisma.PriceBookItem$pricingConfigArgs<ExtArgs>
@@ -754,6 +787,7 @@ export type PriceBookItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   taskCode?: boolean
   onlineBooking?: boolean
   imageUrl?: boolean
+  standardMinutes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["priceBookItem"]>
@@ -773,6 +807,7 @@ export type PriceBookItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   taskCode?: boolean
   onlineBooking?: boolean
   imageUrl?: boolean
+  standardMinutes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["priceBookItem"]>
@@ -792,11 +827,12 @@ export type PriceBookItemSelectScalar = {
   taskCode?: boolean
   onlineBooking?: boolean
   imageUrl?: boolean
+  standardMinutes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PriceBookItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "industry" | "category" | "subcategory1" | "subcategory2" | "name" | "description" | "price" | "cost" | "taxable" | "unit" | "taskCode" | "onlineBooking" | "imageUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["priceBookItem"]>
+export type PriceBookItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "industry" | "category" | "subcategory1" | "subcategory2" | "name" | "description" | "price" | "cost" | "taxable" | "unit" | "taskCode" | "onlineBooking" | "imageUrl" | "standardMinutes" | "createdAt" | "updatedAt", ExtArgs["result"]["priceBookItem"]>
 export type PriceBookItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pricingConfig?: boolean | Prisma.PriceBookItem$pricingConfigArgs<ExtArgs>
 }
@@ -823,6 +859,7 @@ export type $PriceBookItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
     taskCode: string | null
     onlineBooking: boolean
     imageUrl: string | null
+    standardMinutes: number | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["priceBookItem"]>
@@ -1263,6 +1300,7 @@ export interface PriceBookItemFieldRefs {
   readonly taskCode: Prisma.FieldRef<"PriceBookItem", 'String'>
   readonly onlineBooking: Prisma.FieldRef<"PriceBookItem", 'Boolean'>
   readonly imageUrl: Prisma.FieldRef<"PriceBookItem", 'String'>
+  readonly standardMinutes: Prisma.FieldRef<"PriceBookItem", 'Int'>
   readonly createdAt: Prisma.FieldRef<"PriceBookItem", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PriceBookItem", 'DateTime'>
 }

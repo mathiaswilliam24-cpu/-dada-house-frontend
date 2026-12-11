@@ -29,7 +29,7 @@ export default async function SmartCalculatorPage() {
   return (
     <SmartCalculatorClient
       laborProfiles={laborProfiles.map(p => ({ id: p.id, name: p.name, fullyLoadedRate: p.fullyLoadedRate, standardBillingRate: p.standardBillingRate }))}
-      inventoryItems={inventoryItems.map(i => ({ id: i.id, name: i.name, unitCost: i.unitCost ?? 0, unit: i.unit ?? "each" }))}
+      inventoryItems={inventoryItems.map(i => ({ id: i.id, name: i.name, unitCost: i.unitCost ?? 0, unit: i.unit ?? "each", standardMinutes: i.standardMinutes ?? null }))}
       overheadPerHour={overheadPerHour}
       defaultMargin={settings?.defaultProfitMargin ?? 0.25}
       defaultCommission={settings?.defaultCommissionRate ?? 0}

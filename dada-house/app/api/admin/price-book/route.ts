@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
   const {
     industry, category, subcategory1, subcategory2,
     name, description, price, cost, taxable,
-    unit, taskCode, onlineBooking, imageUrl,
+    unit, taskCode, onlineBooking, imageUrl, standardMinutes,
   } = body;
 
   if (!name || !category) {
@@ -71,6 +71,7 @@ export async function POST(req: NextRequest) {
       taskCode: taskCode || null,
       onlineBooking: onlineBooking ?? false,
       imageUrl: imageUrl || null,
+      standardMinutes: standardMinutes ?? null,
     },
   });
 

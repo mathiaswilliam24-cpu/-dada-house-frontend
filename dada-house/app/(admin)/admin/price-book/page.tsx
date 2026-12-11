@@ -23,6 +23,7 @@ type PriceBookItem = {
   taskCode: string | null;
   onlineBooking: boolean;
   imageUrl: string | null;
+  standardMinutes: number | null;
 };
 
 const emptyForm = {
@@ -39,6 +40,7 @@ const emptyForm = {
   taskCode: "",
   onlineBooking: false,
   imageUrl: "",
+  standardMinutes: 0,
 };
 
 export default function AdminPriceBookPage() {
@@ -106,6 +108,7 @@ export default function AdminPriceBookPage() {
       taskCode: item.taskCode ?? "",
       onlineBooking: item.onlineBooking,
       imageUrl: item.imageUrl ?? "",
+      standardMinutes: item.standardMinutes ?? 0,
     });
     setError("");
     setShowModal(true);
@@ -249,6 +252,7 @@ export default function AdminPriceBookPage() {
                   <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide">Price</th>
                   <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide hidden lg:table-cell">Cost</th>
                   <th className="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide hidden lg:table-cell">Taxable</th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide hidden md:table-cell">Install Time</th>
                   <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
                 </tr>
               </thead>
@@ -279,6 +283,13 @@ export default function AdminPriceBookPage() {
                       <span className={`text-xs px-2.5 py-1 rounded-full font-medium border ${item.taxable ? "text-green-600 bg-green-50 border-green-200" : "text-gray-500 bg-gray-50 border-gray-200"}`}>
                         {item.taxable ? "Yes" : "No"}
                       </span>
+                    </td>
+                    <td className="px-4 py-3 text-right hidden md:table-cell">
+                      {item.standardMinutes ? (
+                        <span className="text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded-full">{item.standardMinutes} min</span>
+                      ) : (
+                        <span className="text-xs text-gray-300">—</span>
+                      )}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
@@ -430,6 +441,16 @@ export default function AdminPriceBookPage() {
                   placeholder="Task code"
                   className="px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/20 focus:border-[#1B3FA8]"
                 />
+              </div>
+              <div className="relative">
+                <input
+                  type="number" min="0" step="1"
+                  value={form.standardMinutes || ""}
+                  onChange={(e) => setForm((f) => ({ ...f, standardMinutes: parseInt(e.target.value) || 0 }))}
+                  placeholder="Standard install time (minutes)"
+                  className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/20 focus:border-[#1B3FA8]"
+                />
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">min</span>
               </div>
               <div className="flex items-center gap-6 pt-1">
                 <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
