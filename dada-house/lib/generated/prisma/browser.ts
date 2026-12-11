@@ -513,6 +513,16 @@ export type FinancialAlert = Prisma.FinancialAlertModel
  */
 export type FinancialDailySnapshot = Prisma.FinancialDailySnapshotModel
 /**
+ * Model ExpenseRecord
+ * Individual expense transaction — receipt photo or manual entry.
+ */
+export type ExpenseRecord = Prisma.ExpenseRecordModel
+/**
+ * Model YearEndReport
+ * Annual year-end close — frozen financial snapshot for tax purposes.
+ */
+export type YearEndReport = Prisma.YearEndReportModel
+/**
  * Model PricingSettings
  * Global pricing defaults and settings.
  */

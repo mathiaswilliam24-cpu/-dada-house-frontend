@@ -481,6 +481,8 @@ export const ModelName = {
   FinancialReserve: 'FinancialReserve',
   FinancialAlert: 'FinancialAlert',
   FinancialDailySnapshot: 'FinancialDailySnapshot',
+  ExpenseRecord: 'ExpenseRecord',
+  YearEndReport: 'YearEndReport',
   PricingSettings: 'PricingSettings'
 } as const
 
@@ -497,7 +499,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialAlert" | "financialDailySnapshot" | "pricingSettings"
+    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialAlert" | "financialDailySnapshot" | "expenseRecord" | "yearEndReport" | "pricingSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -7679,6 +7681,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ExpenseRecord: {
+      payload: Prisma.$ExpenseRecordPayload<ExtArgs>
+      fields: Prisma.ExpenseRecordFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExpenseRecordFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExpenseRecordFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload>
+        }
+        findFirst: {
+          args: Prisma.ExpenseRecordFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExpenseRecordFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload>
+        }
+        findMany: {
+          args: Prisma.ExpenseRecordFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload>[]
+        }
+        create: {
+          args: Prisma.ExpenseRecordCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload>
+        }
+        createMany: {
+          args: Prisma.ExpenseRecordCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExpenseRecordCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload>[]
+        }
+        delete: {
+          args: Prisma.ExpenseRecordDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload>
+        }
+        update: {
+          args: Prisma.ExpenseRecordUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExpenseRecordDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExpenseRecordUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExpenseRecordUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExpenseRecordUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExpenseRecordPayload>
+        }
+        aggregate: {
+          args: Prisma.ExpenseRecordAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExpenseRecord>
+        }
+        groupBy: {
+          args: Prisma.ExpenseRecordGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExpenseRecordGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExpenseRecordCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExpenseRecordCountAggregateOutputType> | number
+        }
+      }
+    }
+    YearEndReport: {
+      payload: Prisma.$YearEndReportPayload<ExtArgs>
+      fields: Prisma.YearEndReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.YearEndReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.YearEndReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload>
+        }
+        findFirst: {
+          args: Prisma.YearEndReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.YearEndReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload>
+        }
+        findMany: {
+          args: Prisma.YearEndReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload>[]
+        }
+        create: {
+          args: Prisma.YearEndReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload>
+        }
+        createMany: {
+          args: Prisma.YearEndReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.YearEndReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload>[]
+        }
+        delete: {
+          args: Prisma.YearEndReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload>
+        }
+        update: {
+          args: Prisma.YearEndReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.YearEndReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.YearEndReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.YearEndReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.YearEndReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$YearEndReportPayload>
+        }
+        aggregate: {
+          args: Prisma.YearEndReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateYearEndReport>
+        }
+        groupBy: {
+          args: Prisma.YearEndReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.YearEndReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.YearEndReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.YearEndReportCountAggregateOutputType> | number
+        }
+      }
+    }
     PricingSettings: {
       payload: Prisma.$PricingSettingsPayload<ExtArgs>
       fields: Prisma.PricingSettingsFieldRefs
@@ -9720,6 +9870,58 @@ export const FinancialDailySnapshotScalarFieldEnum = {
 export type FinancialDailySnapshotScalarFieldEnum = (typeof FinancialDailySnapshotScalarFieldEnum)[keyof typeof FinancialDailySnapshotScalarFieldEnum]
 
 
+export const ExpenseRecordScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  amount: 'amount',
+  category: 'category',
+  vendor: 'vendor',
+  description: 'description',
+  receiptUrl: 'receiptUrl',
+  paymentMethod: 'paymentMethod',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExpenseRecordScalarFieldEnum = (typeof ExpenseRecordScalarFieldEnum)[keyof typeof ExpenseRecordScalarFieldEnum]
+
+
+export const YearEndReportScalarFieldEnum = {
+  id: 'id',
+  year: 'year',
+  status: 'status',
+  totalRevenue: 'totalRevenue',
+  invoiceRevenue: 'invoiceRevenue',
+  fieldRevenue: 'fieldRevenue',
+  revenueByMethod: 'revenueByMethod',
+  materialCosts: 'materialCosts',
+  grossProfit: 'grossProfit',
+  grossMarginPct: 'grossMarginPct',
+  totalPayroll: 'totalPayroll',
+  totalOverhead: 'totalOverhead',
+  processingFees: 'processingFees',
+  totalOpex: 'totalOpex',
+  netIncome: 'netIncome',
+  netMarginPct: 'netMarginPct',
+  totalJobs: 'totalJobs',
+  totalInvoices: 'totalInvoices',
+  avgRevenuePerJob: 'avgRevenuePerJob',
+  annualTarget: 'annualTarget',
+  pctOfTarget: 'pctOfTarget',
+  monthlyBreakdown: 'monthlyBreakdown',
+  expensesByCategory: 'expensesByCategory',
+  payrollByEmployee: 'payrollByEmployee',
+  taxEmail: 'taxEmail',
+  sentAt: 'sentAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type YearEndReportScalarFieldEnum = (typeof YearEndReportScalarFieldEnum)[keyof typeof YearEndReportScalarFieldEnum]
+
+
 export const PricingSettingsScalarFieldEnum = {
   id: 'id',
   defaultProfitMargin: 'defaultProfitMargin',
@@ -10332,6 +10534,8 @@ export type GlobalOmitConfig = {
   financialReserve?: Prisma.FinancialReserveOmit
   financialAlert?: Prisma.FinancialAlertOmit
   financialDailySnapshot?: Prisma.FinancialDailySnapshotOmit
+  expenseRecord?: Prisma.ExpenseRecordOmit
+  yearEndReport?: Prisma.YearEndReportOmit
   pricingSettings?: Prisma.PricingSettingsOmit
 }
 

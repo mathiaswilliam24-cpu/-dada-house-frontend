@@ -148,6 +148,8 @@ export const ModelName = {
   FinancialReserve: 'FinancialReserve',
   FinancialAlert: 'FinancialAlert',
   FinancialDailySnapshot: 'FinancialDailySnapshot',
+  ExpenseRecord: 'ExpenseRecord',
+  YearEndReport: 'YearEndReport',
   PricingSettings: 'PricingSettings'
 } as const
 
@@ -2093,6 +2095,58 @@ export const FinancialDailySnapshotScalarFieldEnum = {
 } as const
 
 export type FinancialDailySnapshotScalarFieldEnum = (typeof FinancialDailySnapshotScalarFieldEnum)[keyof typeof FinancialDailySnapshotScalarFieldEnum]
+
+
+export const ExpenseRecordScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  amount: 'amount',
+  category: 'category',
+  vendor: 'vendor',
+  description: 'description',
+  receiptUrl: 'receiptUrl',
+  paymentMethod: 'paymentMethod',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExpenseRecordScalarFieldEnum = (typeof ExpenseRecordScalarFieldEnum)[keyof typeof ExpenseRecordScalarFieldEnum]
+
+
+export const YearEndReportScalarFieldEnum = {
+  id: 'id',
+  year: 'year',
+  status: 'status',
+  totalRevenue: 'totalRevenue',
+  invoiceRevenue: 'invoiceRevenue',
+  fieldRevenue: 'fieldRevenue',
+  revenueByMethod: 'revenueByMethod',
+  materialCosts: 'materialCosts',
+  grossProfit: 'grossProfit',
+  grossMarginPct: 'grossMarginPct',
+  totalPayroll: 'totalPayroll',
+  totalOverhead: 'totalOverhead',
+  processingFees: 'processingFees',
+  totalOpex: 'totalOpex',
+  netIncome: 'netIncome',
+  netMarginPct: 'netMarginPct',
+  totalJobs: 'totalJobs',
+  totalInvoices: 'totalInvoices',
+  avgRevenuePerJob: 'avgRevenuePerJob',
+  annualTarget: 'annualTarget',
+  pctOfTarget: 'pctOfTarget',
+  monthlyBreakdown: 'monthlyBreakdown',
+  expensesByCategory: 'expensesByCategory',
+  payrollByEmployee: 'payrollByEmployee',
+  taxEmail: 'taxEmail',
+  sentAt: 'sentAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type YearEndReportScalarFieldEnum = (typeof YearEndReportScalarFieldEnum)[keyof typeof YearEndReportScalarFieldEnum]
 
 
 export const PricingSettingsScalarFieldEnum = {

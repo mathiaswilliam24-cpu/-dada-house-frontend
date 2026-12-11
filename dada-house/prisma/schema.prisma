@@ -2374,6 +2374,79 @@ model FinancialDailySnapshot {
   @@index([date])
 }
 
+/// Individual expense transaction — receipt photo or manual entry.
+model ExpenseRecord {
+  id            String   @id @default(cuid())
+  date          DateTime
+  amount        Float
+  category      String   // RENT | INSURANCE | UTILITIES | VEHICLE | EQUIPMENT | SOFTWARE | MARKETING | SUPPLIES | PAYROLL | FUEL | TOOLS | OTHER
+  vendor        String?
+  description   String
+  receiptUrl    String?  // UploadThing URL
+  paymentMethod String?  // CASH | CARD | CHECK | ACH | ZELLE | OTHER
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([date])
+  @@index([category])
+  @@index([date, category])
+}
+
+/// Annual year-end close — frozen financial snapshot for tax purposes.
+model YearEndReport {
+  id                 String   @id @default(cuid())
+  year               Int      @unique
+
+  status             String   @default("DRAFT") // DRAFT | CLOSED | SENT
+
+  // Revenue
+  totalRevenue       Float
+  invoiceRevenue     Float
+  fieldRevenue       Float
+  revenueByMethod    Json     // { CASH: n, CREDIT_CARD: n, … }
+
+  // COGS
+  materialCosts      Float
+  grossProfit        Float
+  grossMarginPct     Float
+
+  // OpEx
+  totalPayroll       Float
+  totalOverhead      Float
+  processingFees     Float
+  totalOpex          Float
+
+  // Net
+  netIncome          Float
+  netMarginPct       Float
+
+  // Activity
+  totalJobs          Int
+  totalInvoices      Int
+  avgRevenuePerJob   Float
+
+  // Targets
+  annualTarget       Float
+  pctOfTarget        Float
+
+  // Detailed breakdowns (JSON)
+  monthlyBreakdown   Json     // [{ month, revenue, materialCosts, grossProfit, netProfit, jobs }]
+  expensesByCategory Json     // [{ category, amount }]
+  payrollByEmployee  Json     // [{ name, gross, tax, net }]
+
+  // Delivery
+  taxEmail           String?
+  sentAt             DateTime?
+  closedAt           DateTime?
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([year])
+  @@index([status])
+}
+
 /// Global pricing defaults and settings.
 model PricingSettings {
   id                     String   @id @default(cuid())

@@ -8,7 +8,7 @@ import {
   Package, Layers, TrendingUp, MessageCircle, Bell, Shield,
   FolderOpen, ReceiptText, ClipboardList, Monitor, BookOpen, Megaphone,
   PhoneCall, Phone, MessageSquare, Contact, ClipboardCheck, Wrench, Gauge,
-  DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2 } from "lucide-react";
+  DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt } from "lucide-react";
 import { signOut } from "@/auth";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
 
@@ -105,8 +105,10 @@ const navGroups: NavGroup[] = [
       { href: "/admin/accounting/daily", label: "Daily Goals", icon: Target },
       { href: "/admin/accounting/payroll", label: "Payroll", icon: Users2 },
       { href: "/admin/accounting/reserves", label: "Reserves", icon: Wallet },
+      { href: "/admin/accounting/expenses", label: "Expenses", icon: Receipt },
       { href: "/admin/accounting/reports", label: "Reports", icon: FileBarChart },
       { href: "/admin/accounting/pnl", label: "P&L Statement", icon: BarChart2 },
+      { href: "/admin/accounting/year-end", label: "Year-End Reports", icon: Archive },
     ],
   },
   {
