@@ -449,3 +449,43 @@ export type HvacValidationCase = Prisma.HvacValidationCaseModel
  * Result of replaying all verified cases through the engine version in use.
  */
 export type HvacEvaluationRun = Prisma.HvacEvaluationRunModel
+/**
+ * Model BusinessExpense
+ * Company-level operating expense tracked for overhead calculations.
+ */
+export type BusinessExpense = Prisma.BusinessExpenseModel
+/**
+ * Model LaborProfile
+ * Labor role profile — cost rate vs. billing rate kept separate.
+ */
+export type LaborProfile = Prisma.LaborProfileModel
+/**
+ * Model BillableHoursConfig
+ * Single configuration record for available vs. billable technician hours.
+ */
+export type BillableHoursConfig = Prisma.BillableHoursConfigModel
+/**
+ * Model ServicePricingConfig
+ * Per-service cost breakdown configuration, linked optionally to a PriceBookItem.
+ */
+export type ServicePricingConfig = Prisma.ServicePricingConfigModel
+/**
+ * Model ServiceLaborRequirement
+ * Junction: labor profiles required for a service.
+ */
+export type ServiceLaborRequirement = Prisma.ServiceLaborRequirementModel
+/**
+ * Model ServiceMaterialItem
+ * Junction: materials attached to a service pricing config.
+ */
+export type ServiceMaterialItem = Prisma.ServiceMaterialItemModel
+/**
+ * Model PricingHistory
+ * Audit log of every price change.
+ */
+export type PricingHistory = Prisma.PricingHistoryModel
+/**
+ * Model PricingSettings
+ * Global pricing defaults and settings.
+ */
+export type PricingSettings = Prisma.PricingSettingsModel

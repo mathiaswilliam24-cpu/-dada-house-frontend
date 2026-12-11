@@ -718,6 +718,8 @@ model PriceBookItem {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  pricingConfig ServicePricingConfig?
+
   @@index([category])
 }
 
@@ -1069,7 +1071,8 @@ model InventoryItem {
   levels    StockLevel[]
   movements StockMovement[]
 
-  requests InventoryRequest[]
+  requests         InventoryRequest[]
+  pricingMaterials ServiceMaterialItem[]
 }
 
 model InventoryRequest {
@@ -2097,4 +2100,184 @@ model HvacEvaluationRun {
   createdAt         DateTime @default(now())
 
   @@index([createdAt])
+}
+
+// ── Smart Pricing & Profitability Engine ──────────────────────────────────────
+
+/// Company-level operating expense tracked for overhead calculations.
+model BusinessExpense {
+  id            String    @id @default(cuid())
+  name          String
+  category      String    // FACILITY | PAYROLL | VEHICLES | INSURANCE | MARKETING | TOOLS | TECHNOLOGY | TAXES | OTHER
+  subcategory   String?
+  amount        Float
+  frequency     String    // WEEKLY | MONTHLY | QUARTERLY | SEMI_ANNUAL | ANNUAL | ONE_TIME
+  isFixed       Boolean   @default(true)
+  isDirect      Boolean   @default(false)
+  department    String?
+  location      String?
+  effectiveDate DateTime  @default(now())
+  endDate       DateTime?
+  isActive      Boolean   @default(true)
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([category, isActive])
+}
+
+/// Labor role profile — cost rate vs. billing rate kept separate.
+model LaborProfile {
+  id                   String   @id @default(cuid())
+  name                 String
+  description          String?
+  baseHourlyWage       Float
+  payrollTaxRate       Float    @default(0.0765)
+  benefitsRate         Float    @default(0)
+  workersCompRate      Float    @default(0)
+  otherBurdenRate      Float    @default(0)
+  fullyLoadedRate      Float
+  standardBillingRate  Float?
+  overtimeMultiplier   Float    @default(1.5)
+  weekendMultiplier    Float    @default(1.0)
+  emergencyMultiplier  Float    @default(2.0)
+  isActive             Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  serviceRequirements ServiceLaborRequirement[]
+}
+
+/// Single configuration record for available vs. billable technician hours.
+model BillableHoursConfig {
+  id                      String   @id @default(cuid())
+  label                   String   @default("Default")
+  numTechnicians          Int      @default(1)
+  workDaysPerWeek         Float    @default(5)
+  workHoursPerDay         Float    @default(8)
+  workWeeksPerYear        Float    @default(52)
+  vacationDays            Float    @default(10)
+  holidayDays             Float    @default(8)
+  trainingHours           Float    @default(0)
+  adminHoursPerWeek       Float    @default(0)
+  nonBillableTravelHours  Float    @default(0)
+  billableUtilizationRate Float    @default(0.6)
+  isActive                Boolean  @default(true)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
+
+/// Per-service cost breakdown configuration, linked optionally to a PriceBookItem.
+model ServicePricingConfig {
+  id               String  @id @default(cuid())
+  priceBookItemId  String? @unique
+  serviceName      String
+  serviceCategory  String
+  pricingMethod    String  @default("FLAT_RATE")
+
+  transportationCost  Float @default(0)
+  equipmentRental     Float @default(0)
+  disposalFees        Float @default(0)
+  permitFees          Float @default(0)
+  subcontractorFees   Float @default(0)
+  consumables         Float @default(0)
+  warrantyReserve     Float @default(0)
+  otherDirectCosts    Float @default(0)
+
+  targetMargin    Float?
+  materialMarkup  Float  @default(0)
+
+  totalMaterialCost Float @default(0)
+  totalLaborCost    Float @default(0)
+  allocatedOverhead Float @default(0)
+  totalJobCost      Float @default(0)
+  recommendedPrice  Float @default(0)
+  currentProfit     Float @default(0)
+  currentMargin     Float @default(0)
+
+  lastCalculatedAt DateTime?
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  priceBookItem PriceBookItem?           @relation(fields: [priceBookItemId], references: [id], onDelete: SetNull)
+  laborItems    ServiceLaborRequirement[]
+  materialItems ServiceMaterialItem[]
+
+  @@index([serviceCategory])
+}
+
+/// Junction: labor profiles required for a service.
+model ServiceLaborRequirement {
+  id             String  @id @default(cuid())
+  configId       String
+  laborProfileId String
+  role           String?
+  estimatedHours Float   @default(1)
+  quantity       Int     @default(1)
+
+  config  ServicePricingConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+  profile LaborProfile         @relation(fields: [laborProfileId], references: [id], onDelete: Cascade)
+
+  @@index([configId])
+}
+
+/// Junction: materials attached to a service pricing config.
+model ServiceMaterialItem {
+  id              String  @id @default(cuid())
+  configId        String
+  inventoryItemId String?
+  name            String
+  quantity        Float   @default(1)
+  unitCost        Float   @default(0)
+  markup          Float   @default(0)
+
+  config        ServicePricingConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+  inventoryItem InventoryItem?        @relation(fields: [inventoryItemId], references: [id], onDelete: SetNull)
+
+  @@index([configId])
+}
+
+/// Audit log of every price change.
+model PricingHistory {
+  id              String   @id @default(cuid())
+  priceBookItemId String?
+  configId        String?
+  serviceName     String?
+  previousPrice   Float?
+  newPrice        Float?
+  previousCost    Float?
+  newCost         Float?
+  previousMargin  Float?
+  newMargin       Float?
+  changeReason    String?
+  changedById     String?
+  changedByName   String?
+  configSnapshot  Json?
+  approvalStatus  String   @default("APPROVED")
+  createdAt       DateTime @default(now())
+
+  @@index([priceBookItemId])
+  @@index([createdAt])
+}
+
+/// Global pricing defaults and settings.
+model PricingSettings {
+  id                     String   @id @default(cuid())
+  defaultProfitMargin    Float    @default(0.25)
+  defaultMaterialMarkup  Float    @default(0)
+  minimumServiceCharge   Float    @default(0)
+  minimumProfitPerJob    Float    @default(0)
+  defaultWarrantyReserve Float    @default(0.02)
+  defaultCommissionRate  Float    @default(0)
+  paymentProcessingFee   Float    @default(0.029)
+  fixedTransactionFee    Float    @default(0.30)
+  standardLaborRate      Float    @default(0)
+  emergencyLaborRate     Float    @default(0)
+  weekendRate            Float    @default(0)
+  afterHoursRate         Float    @default(0)
+  roundingRule           String   @default("NEAREST_DOLLAR")
+  currency               String   @default("USD")
+  salesTaxRate           Float    @default(0)
+  updatedAt              DateTime @updatedAt
 }

@@ -308,6 +308,7 @@ export type PriceBookItemWhereInput = {
   imageUrl?: Prisma.StringNullableFilter<"PriceBookItem"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PriceBookItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PriceBookItem"> | Date | string
+  pricingConfig?: Prisma.XOR<Prisma.ServicePricingConfigNullableScalarRelationFilter, Prisma.ServicePricingConfigWhereInput> | null
 }
 
 export type PriceBookItemOrderByWithRelationInput = {
@@ -327,6 +328,7 @@ export type PriceBookItemOrderByWithRelationInput = {
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  pricingConfig?: Prisma.ServicePricingConfigOrderByWithRelationInput
 }
 
 export type PriceBookItemWhereUniqueInput = Prisma.AtLeast<{
@@ -349,6 +351,7 @@ export type PriceBookItemWhereUniqueInput = Prisma.AtLeast<{
   imageUrl?: Prisma.StringNullableFilter<"PriceBookItem"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PriceBookItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PriceBookItem"> | Date | string
+  pricingConfig?: Prisma.XOR<Prisma.ServicePricingConfigNullableScalarRelationFilter, Prisma.ServicePricingConfigWhereInput> | null
 }, "id">
 
 export type PriceBookItemOrderByWithAggregationInput = {
@@ -414,6 +417,7 @@ export type PriceBookItemCreateInput = {
   imageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  pricingConfig?: Prisma.ServicePricingConfigCreateNestedOneWithoutPriceBookItemInput
 }
 
 export type PriceBookItemUncheckedCreateInput = {
@@ -433,6 +437,7 @@ export type PriceBookItemUncheckedCreateInput = {
   imageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  pricingConfig?: Prisma.ServicePricingConfigUncheckedCreateNestedOneWithoutPriceBookItemInput
 }
 
 export type PriceBookItemUpdateInput = {
@@ -452,6 +457,7 @@ export type PriceBookItemUpdateInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pricingConfig?: Prisma.ServicePricingConfigUpdateOneWithoutPriceBookItemNestedInput
 }
 
 export type PriceBookItemUncheckedUpdateInput = {
@@ -471,6 +477,7 @@ export type PriceBookItemUncheckedUpdateInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pricingConfig?: Prisma.ServicePricingConfigUncheckedUpdateOneWithoutPriceBookItemNestedInput
 }
 
 export type PriceBookItemCreateManyInput = {
@@ -597,6 +604,119 @@ export type PriceBookItemSumOrderByAggregateInput = {
   cost?: Prisma.SortOrder
 }
 
+export type PriceBookItemNullableScalarRelationFilter = {
+  is?: Prisma.PriceBookItemWhereInput | null
+  isNot?: Prisma.PriceBookItemWhereInput | null
+}
+
+export type PriceBookItemCreateNestedOneWithoutPricingConfigInput = {
+  create?: Prisma.XOR<Prisma.PriceBookItemCreateWithoutPricingConfigInput, Prisma.PriceBookItemUncheckedCreateWithoutPricingConfigInput>
+  connectOrCreate?: Prisma.PriceBookItemCreateOrConnectWithoutPricingConfigInput
+  connect?: Prisma.PriceBookItemWhereUniqueInput
+}
+
+export type PriceBookItemUpdateOneWithoutPricingConfigNestedInput = {
+  create?: Prisma.XOR<Prisma.PriceBookItemCreateWithoutPricingConfigInput, Prisma.PriceBookItemUncheckedCreateWithoutPricingConfigInput>
+  connectOrCreate?: Prisma.PriceBookItemCreateOrConnectWithoutPricingConfigInput
+  upsert?: Prisma.PriceBookItemUpsertWithoutPricingConfigInput
+  disconnect?: Prisma.PriceBookItemWhereInput | boolean
+  delete?: Prisma.PriceBookItemWhereInput | boolean
+  connect?: Prisma.PriceBookItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PriceBookItemUpdateToOneWithWhereWithoutPricingConfigInput, Prisma.PriceBookItemUpdateWithoutPricingConfigInput>, Prisma.PriceBookItemUncheckedUpdateWithoutPricingConfigInput>
+}
+
+export type PriceBookItemCreateWithoutPricingConfigInput = {
+  id?: string
+  industry: string
+  category: string
+  subcategory1?: string | null
+  subcategory2?: string | null
+  name: string
+  description?: string | null
+  price?: number
+  cost?: number
+  taxable?: boolean
+  unit?: string | null
+  taskCode?: string | null
+  onlineBooking?: boolean
+  imageUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PriceBookItemUncheckedCreateWithoutPricingConfigInput = {
+  id?: string
+  industry: string
+  category: string
+  subcategory1?: string | null
+  subcategory2?: string | null
+  name: string
+  description?: string | null
+  price?: number
+  cost?: number
+  taxable?: boolean
+  unit?: string | null
+  taskCode?: string | null
+  onlineBooking?: boolean
+  imageUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PriceBookItemCreateOrConnectWithoutPricingConfigInput = {
+  where: Prisma.PriceBookItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.PriceBookItemCreateWithoutPricingConfigInput, Prisma.PriceBookItemUncheckedCreateWithoutPricingConfigInput>
+}
+
+export type PriceBookItemUpsertWithoutPricingConfigInput = {
+  update: Prisma.XOR<Prisma.PriceBookItemUpdateWithoutPricingConfigInput, Prisma.PriceBookItemUncheckedUpdateWithoutPricingConfigInput>
+  create: Prisma.XOR<Prisma.PriceBookItemCreateWithoutPricingConfigInput, Prisma.PriceBookItemUncheckedCreateWithoutPricingConfigInput>
+  where?: Prisma.PriceBookItemWhereInput
+}
+
+export type PriceBookItemUpdateToOneWithWhereWithoutPricingConfigInput = {
+  where?: Prisma.PriceBookItemWhereInput
+  data: Prisma.XOR<Prisma.PriceBookItemUpdateWithoutPricingConfigInput, Prisma.PriceBookItemUncheckedUpdateWithoutPricingConfigInput>
+}
+
+export type PriceBookItemUpdateWithoutPricingConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  subcategory1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subcategory2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  cost?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PriceBookItemUncheckedUpdateWithoutPricingConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  subcategory1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subcategory2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.FloatFieldUpdateOperationsInput | number
+  cost?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taskCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type PriceBookItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -616,6 +736,7 @@ export type PriceBookItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   imageUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  pricingConfig?: boolean | Prisma.PriceBookItem$pricingConfigArgs<ExtArgs>
 }, ExtArgs["result"]["priceBookItem"]>
 
 export type PriceBookItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -676,10 +797,17 @@ export type PriceBookItemSelectScalar = {
 }
 
 export type PriceBookItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "industry" | "category" | "subcategory1" | "subcategory2" | "name" | "description" | "price" | "cost" | "taxable" | "unit" | "taskCode" | "onlineBooking" | "imageUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["priceBookItem"]>
+export type PriceBookItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pricingConfig?: boolean | Prisma.PriceBookItem$pricingConfigArgs<ExtArgs>
+}
+export type PriceBookItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type PriceBookItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $PriceBookItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PriceBookItem"
-  objects: {}
+  objects: {
+    pricingConfig: Prisma.$ServicePricingConfigPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     industry: string
@@ -1091,6 +1219,7 @@ readonly fields: PriceBookItemFieldRefs;
  */
 export interface Prisma__PriceBookItemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  pricingConfig<T extends Prisma.PriceBookItem$pricingConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PriceBookItem$pricingConfigArgs<ExtArgs>>): Prisma.Prisma__ServicePricingConfigClient<runtime.Types.Result.GetResult<Prisma.$ServicePricingConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1153,6 +1282,10 @@ export type PriceBookItemFindUniqueArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.PriceBookItemOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceBookItemInclude<ExtArgs> | null
+  /**
    * Filter, which PriceBookItem to fetch.
    */
   where: Prisma.PriceBookItemWhereUniqueInput
@@ -1171,6 +1304,10 @@ export type PriceBookItemFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Ext
    */
   omit?: Prisma.PriceBookItemOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceBookItemInclude<ExtArgs> | null
+  /**
    * Filter, which PriceBookItem to fetch.
    */
   where: Prisma.PriceBookItemWhereUniqueInput
@@ -1188,6 +1325,10 @@ export type PriceBookItemFindFirstArgs<ExtArgs extends runtime.Types.Extensions.
    * Omit specific fields from the PriceBookItem
    */
   omit?: Prisma.PriceBookItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceBookItemInclude<ExtArgs> | null
   /**
    * Filter, which PriceBookItem to fetch.
    */
@@ -1237,6 +1378,10 @@ export type PriceBookItemFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Exte
    */
   omit?: Prisma.PriceBookItemOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceBookItemInclude<ExtArgs> | null
+  /**
    * Filter, which PriceBookItem to fetch.
    */
   where?: Prisma.PriceBookItemWhereInput
@@ -1284,6 +1429,10 @@ export type PriceBookItemFindManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the PriceBookItem
    */
   omit?: Prisma.PriceBookItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceBookItemInclude<ExtArgs> | null
   /**
    * Filter, which PriceBookItems to fetch.
    */
@@ -1333,6 +1482,10 @@ export type PriceBookItemCreateArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.PriceBookItemOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceBookItemInclude<ExtArgs> | null
+  /**
    * The data needed to create a PriceBookItem.
    */
   data: Prisma.XOR<Prisma.PriceBookItemCreateInput, Prisma.PriceBookItemUncheckedCreateInput>
@@ -1380,6 +1533,10 @@ export type PriceBookItemUpdateArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the PriceBookItem
    */
   omit?: Prisma.PriceBookItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceBookItemInclude<ExtArgs> | null
   /**
    * The data needed to update a PriceBookItem.
    */
@@ -1447,6 +1604,10 @@ export type PriceBookItemUpsertArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.PriceBookItemOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceBookItemInclude<ExtArgs> | null
+  /**
    * The filter to search for the PriceBookItem to update in case it exists.
    */
   where: Prisma.PriceBookItemWhereUniqueInput
@@ -1473,6 +1634,10 @@ export type PriceBookItemDeleteArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.PriceBookItemOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceBookItemInclude<ExtArgs> | null
+  /**
    * Filter which PriceBookItem to delete.
    */
   where: Prisma.PriceBookItemWhereUniqueInput
@@ -1493,6 +1658,25 @@ export type PriceBookItemDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * PriceBookItem.pricingConfig
+ */
+export type PriceBookItem$pricingConfigArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServicePricingConfig
+   */
+  select?: Prisma.ServicePricingConfigSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServicePricingConfig
+   */
+  omit?: Prisma.ServicePricingConfigOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServicePricingConfigInclude<ExtArgs> | null
+  where?: Prisma.ServicePricingConfigWhereInput
+}
+
+/**
  * PriceBookItem without action
  */
 export type PriceBookItemDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1504,4 +1688,8 @@ export type PriceBookItemDefaultArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the PriceBookItem
    */
   omit?: Prisma.PriceBookItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PriceBookItemInclude<ExtArgs> | null
 }

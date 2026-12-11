@@ -135,7 +135,15 @@ export const ModelName = {
   HvacTechnicianFeedback: 'HvacTechnicianFeedback',
   HvacAssistantReview: 'HvacAssistantReview',
   HvacValidationCase: 'HvacValidationCase',
-  HvacEvaluationRun: 'HvacEvaluationRun'
+  HvacEvaluationRun: 'HvacEvaluationRun',
+  BusinessExpense: 'BusinessExpense',
+  LaborProfile: 'LaborProfile',
+  BillableHoursConfig: 'BillableHoursConfig',
+  ServicePricingConfig: 'ServicePricingConfig',
+  ServiceLaborRequirement: 'ServiceLaborRequirement',
+  ServiceMaterialItem: 'ServiceMaterialItem',
+  PricingHistory: 'PricingHistory',
+  PricingSettings: 'PricingSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1838,6 +1846,173 @@ export const HvacEvaluationRunScalarFieldEnum = {
 } as const
 
 export type HvacEvaluationRunScalarFieldEnum = (typeof HvacEvaluationRunScalarFieldEnum)[keyof typeof HvacEvaluationRunScalarFieldEnum]
+
+
+export const BusinessExpenseScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  category: 'category',
+  subcategory: 'subcategory',
+  amount: 'amount',
+  frequency: 'frequency',
+  isFixed: 'isFixed',
+  isDirect: 'isDirect',
+  department: 'department',
+  location: 'location',
+  effectiveDate: 'effectiveDate',
+  endDate: 'endDate',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BusinessExpenseScalarFieldEnum = (typeof BusinessExpenseScalarFieldEnum)[keyof typeof BusinessExpenseScalarFieldEnum]
+
+
+export const LaborProfileScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  baseHourlyWage: 'baseHourlyWage',
+  payrollTaxRate: 'payrollTaxRate',
+  benefitsRate: 'benefitsRate',
+  workersCompRate: 'workersCompRate',
+  otherBurdenRate: 'otherBurdenRate',
+  fullyLoadedRate: 'fullyLoadedRate',
+  standardBillingRate: 'standardBillingRate',
+  overtimeMultiplier: 'overtimeMultiplier',
+  weekendMultiplier: 'weekendMultiplier',
+  emergencyMultiplier: 'emergencyMultiplier',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LaborProfileScalarFieldEnum = (typeof LaborProfileScalarFieldEnum)[keyof typeof LaborProfileScalarFieldEnum]
+
+
+export const BillableHoursConfigScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  numTechnicians: 'numTechnicians',
+  workDaysPerWeek: 'workDaysPerWeek',
+  workHoursPerDay: 'workHoursPerDay',
+  workWeeksPerYear: 'workWeeksPerYear',
+  vacationDays: 'vacationDays',
+  holidayDays: 'holidayDays',
+  trainingHours: 'trainingHours',
+  adminHoursPerWeek: 'adminHoursPerWeek',
+  nonBillableTravelHours: 'nonBillableTravelHours',
+  billableUtilizationRate: 'billableUtilizationRate',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BillableHoursConfigScalarFieldEnum = (typeof BillableHoursConfigScalarFieldEnum)[keyof typeof BillableHoursConfigScalarFieldEnum]
+
+
+export const ServicePricingConfigScalarFieldEnum = {
+  id: 'id',
+  priceBookItemId: 'priceBookItemId',
+  serviceName: 'serviceName',
+  serviceCategory: 'serviceCategory',
+  pricingMethod: 'pricingMethod',
+  transportationCost: 'transportationCost',
+  equipmentRental: 'equipmentRental',
+  disposalFees: 'disposalFees',
+  permitFees: 'permitFees',
+  subcontractorFees: 'subcontractorFees',
+  consumables: 'consumables',
+  warrantyReserve: 'warrantyReserve',
+  otherDirectCosts: 'otherDirectCosts',
+  targetMargin: 'targetMargin',
+  materialMarkup: 'materialMarkup',
+  totalMaterialCost: 'totalMaterialCost',
+  totalLaborCost: 'totalLaborCost',
+  allocatedOverhead: 'allocatedOverhead',
+  totalJobCost: 'totalJobCost',
+  recommendedPrice: 'recommendedPrice',
+  currentProfit: 'currentProfit',
+  currentMargin: 'currentMargin',
+  lastCalculatedAt: 'lastCalculatedAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ServicePricingConfigScalarFieldEnum = (typeof ServicePricingConfigScalarFieldEnum)[keyof typeof ServicePricingConfigScalarFieldEnum]
+
+
+export const ServiceLaborRequirementScalarFieldEnum = {
+  id: 'id',
+  configId: 'configId',
+  laborProfileId: 'laborProfileId',
+  role: 'role',
+  estimatedHours: 'estimatedHours',
+  quantity: 'quantity'
+} as const
+
+export type ServiceLaborRequirementScalarFieldEnum = (typeof ServiceLaborRequirementScalarFieldEnum)[keyof typeof ServiceLaborRequirementScalarFieldEnum]
+
+
+export const ServiceMaterialItemScalarFieldEnum = {
+  id: 'id',
+  configId: 'configId',
+  inventoryItemId: 'inventoryItemId',
+  name: 'name',
+  quantity: 'quantity',
+  unitCost: 'unitCost',
+  markup: 'markup'
+} as const
+
+export type ServiceMaterialItemScalarFieldEnum = (typeof ServiceMaterialItemScalarFieldEnum)[keyof typeof ServiceMaterialItemScalarFieldEnum]
+
+
+export const PricingHistoryScalarFieldEnum = {
+  id: 'id',
+  priceBookItemId: 'priceBookItemId',
+  configId: 'configId',
+  serviceName: 'serviceName',
+  previousPrice: 'previousPrice',
+  newPrice: 'newPrice',
+  previousCost: 'previousCost',
+  newCost: 'newCost',
+  previousMargin: 'previousMargin',
+  newMargin: 'newMargin',
+  changeReason: 'changeReason',
+  changedById: 'changedById',
+  changedByName: 'changedByName',
+  configSnapshot: 'configSnapshot',
+  approvalStatus: 'approvalStatus',
+  createdAt: 'createdAt'
+} as const
+
+export type PricingHistoryScalarFieldEnum = (typeof PricingHistoryScalarFieldEnum)[keyof typeof PricingHistoryScalarFieldEnum]
+
+
+export const PricingSettingsScalarFieldEnum = {
+  id: 'id',
+  defaultProfitMargin: 'defaultProfitMargin',
+  defaultMaterialMarkup: 'defaultMaterialMarkup',
+  minimumServiceCharge: 'minimumServiceCharge',
+  minimumProfitPerJob: 'minimumProfitPerJob',
+  defaultWarrantyReserve: 'defaultWarrantyReserve',
+  defaultCommissionRate: 'defaultCommissionRate',
+  paymentProcessingFee: 'paymentProcessingFee',
+  fixedTransactionFee: 'fixedTransactionFee',
+  standardLaborRate: 'standardLaborRate',
+  emergencyLaborRate: 'emergencyLaborRate',
+  weekendRate: 'weekendRate',
+  afterHoursRate: 'afterHoursRate',
+  roundingRule: 'roundingRule',
+  currency: 'currency',
+  salesTaxRate: 'salesTaxRate',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PricingSettingsScalarFieldEnum = (typeof PricingSettingsScalarFieldEnum)[keyof typeof PricingSettingsScalarFieldEnum]
 
 
 export const SortOrder = {

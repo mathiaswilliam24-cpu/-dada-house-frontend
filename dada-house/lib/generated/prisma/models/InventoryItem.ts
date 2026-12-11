@@ -303,6 +303,7 @@ export type InventoryItemWhereInput = {
   levels?: Prisma.StockLevelListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
   requests?: Prisma.InventoryRequestListRelationFilter
+  pricingMaterials?: Prisma.ServiceMaterialItemListRelationFilter
 }
 
 export type InventoryItemOrderByWithRelationInput = {
@@ -323,6 +324,7 @@ export type InventoryItemOrderByWithRelationInput = {
   levels?: Prisma.StockLevelOrderByRelationAggregateInput
   movements?: Prisma.StockMovementOrderByRelationAggregateInput
   requests?: Prisma.InventoryRequestOrderByRelationAggregateInput
+  pricingMaterials?: Prisma.ServiceMaterialItemOrderByRelationAggregateInput
 }
 
 export type InventoryItemWhereUniqueInput = Prisma.AtLeast<{
@@ -346,6 +348,7 @@ export type InventoryItemWhereUniqueInput = Prisma.AtLeast<{
   levels?: Prisma.StockLevelListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
   requests?: Prisma.InventoryRequestListRelationFilter
+  pricingMaterials?: Prisma.ServiceMaterialItemListRelationFilter
 }, "id">
 
 export type InventoryItemOrderByWithAggregationInput = {
@@ -408,6 +411,7 @@ export type InventoryItemCreateInput = {
   levels?: Prisma.StockLevelCreateNestedManyWithoutItemInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutItemInput
   requests?: Prisma.InventoryRequestCreateNestedManyWithoutItemInput
+  pricingMaterials?: Prisma.ServiceMaterialItemCreateNestedManyWithoutInventoryItemInput
 }
 
 export type InventoryItemUncheckedCreateInput = {
@@ -428,6 +432,7 @@ export type InventoryItemUncheckedCreateInput = {
   levels?: Prisma.StockLevelUncheckedCreateNestedManyWithoutItemInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutItemInput
   requests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutItemInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUncheckedCreateNestedManyWithoutInventoryItemInput
 }
 
 export type InventoryItemUpdateInput = {
@@ -448,6 +453,7 @@ export type InventoryItemUpdateInput = {
   levels?: Prisma.StockLevelUpdateManyWithoutItemNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutItemNestedInput
   requests?: Prisma.InventoryRequestUpdateManyWithoutItemNestedInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUpdateManyWithoutInventoryItemNestedInput
 }
 
 export type InventoryItemUncheckedUpdateInput = {
@@ -468,6 +474,7 @@ export type InventoryItemUncheckedUpdateInput = {
   levels?: Prisma.StockLevelUncheckedUpdateManyWithoutItemNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutItemNestedInput
   requests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutItemNestedInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUncheckedUpdateManyWithoutInventoryItemNestedInput
 }
 
 export type InventoryItemCreateManyInput = {
@@ -640,6 +647,22 @@ export type InventoryItemUpdateOneRequiredWithoutMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryItemUpdateToOneWithWhereWithoutMovementsInput, Prisma.InventoryItemUpdateWithoutMovementsInput>, Prisma.InventoryItemUncheckedUpdateWithoutMovementsInput>
 }
 
+export type InventoryItemCreateNestedOneWithoutPricingMaterialsInput = {
+  create?: Prisma.XOR<Prisma.InventoryItemCreateWithoutPricingMaterialsInput, Prisma.InventoryItemUncheckedCreateWithoutPricingMaterialsInput>
+  connectOrCreate?: Prisma.InventoryItemCreateOrConnectWithoutPricingMaterialsInput
+  connect?: Prisma.InventoryItemWhereUniqueInput
+}
+
+export type InventoryItemUpdateOneWithoutPricingMaterialsNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryItemCreateWithoutPricingMaterialsInput, Prisma.InventoryItemUncheckedCreateWithoutPricingMaterialsInput>
+  connectOrCreate?: Prisma.InventoryItemCreateOrConnectWithoutPricingMaterialsInput
+  upsert?: Prisma.InventoryItemUpsertWithoutPricingMaterialsInput
+  disconnect?: Prisma.InventoryItemWhereInput | boolean
+  delete?: Prisma.InventoryItemWhereInput | boolean
+  connect?: Prisma.InventoryItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryItemUpdateToOneWithWhereWithoutPricingMaterialsInput, Prisma.InventoryItemUpdateWithoutPricingMaterialsInput>, Prisma.InventoryItemUncheckedUpdateWithoutPricingMaterialsInput>
+}
+
 export type InventoryItemCreateWithoutRequestsInput = {
   id?: string
   name: string
@@ -657,6 +680,7 @@ export type InventoryItemCreateWithoutRequestsInput = {
   unit?: string | null
   levels?: Prisma.StockLevelCreateNestedManyWithoutItemInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutItemInput
+  pricingMaterials?: Prisma.ServiceMaterialItemCreateNestedManyWithoutInventoryItemInput
 }
 
 export type InventoryItemUncheckedCreateWithoutRequestsInput = {
@@ -676,6 +700,7 @@ export type InventoryItemUncheckedCreateWithoutRequestsInput = {
   unit?: string | null
   levels?: Prisma.StockLevelUncheckedCreateNestedManyWithoutItemInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutItemInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUncheckedCreateNestedManyWithoutInventoryItemInput
 }
 
 export type InventoryItemCreateOrConnectWithoutRequestsInput = {
@@ -711,6 +736,7 @@ export type InventoryItemUpdateWithoutRequestsInput = {
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUpdateManyWithoutItemNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutItemNestedInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUpdateManyWithoutInventoryItemNestedInput
 }
 
 export type InventoryItemUncheckedUpdateWithoutRequestsInput = {
@@ -730,6 +756,7 @@ export type InventoryItemUncheckedUpdateWithoutRequestsInput = {
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUncheckedUpdateManyWithoutItemNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutItemNestedInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUncheckedUpdateManyWithoutInventoryItemNestedInput
 }
 
 export type InventoryItemCreateWithoutLevelsInput = {
@@ -749,6 +776,7 @@ export type InventoryItemCreateWithoutLevelsInput = {
   unit?: string | null
   movements?: Prisma.StockMovementCreateNestedManyWithoutItemInput
   requests?: Prisma.InventoryRequestCreateNestedManyWithoutItemInput
+  pricingMaterials?: Prisma.ServiceMaterialItemCreateNestedManyWithoutInventoryItemInput
 }
 
 export type InventoryItemUncheckedCreateWithoutLevelsInput = {
@@ -768,6 +796,7 @@ export type InventoryItemUncheckedCreateWithoutLevelsInput = {
   unit?: string | null
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutItemInput
   requests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutItemInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUncheckedCreateNestedManyWithoutInventoryItemInput
 }
 
 export type InventoryItemCreateOrConnectWithoutLevelsInput = {
@@ -803,6 +832,7 @@ export type InventoryItemUpdateWithoutLevelsInput = {
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   movements?: Prisma.StockMovementUpdateManyWithoutItemNestedInput
   requests?: Prisma.InventoryRequestUpdateManyWithoutItemNestedInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUpdateManyWithoutInventoryItemNestedInput
 }
 
 export type InventoryItemUncheckedUpdateWithoutLevelsInput = {
@@ -822,6 +852,7 @@ export type InventoryItemUncheckedUpdateWithoutLevelsInput = {
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutItemNestedInput
   requests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutItemNestedInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUncheckedUpdateManyWithoutInventoryItemNestedInput
 }
 
 export type InventoryItemCreateWithoutMovementsInput = {
@@ -841,6 +872,7 @@ export type InventoryItemCreateWithoutMovementsInput = {
   unit?: string | null
   levels?: Prisma.StockLevelCreateNestedManyWithoutItemInput
   requests?: Prisma.InventoryRequestCreateNestedManyWithoutItemInput
+  pricingMaterials?: Prisma.ServiceMaterialItemCreateNestedManyWithoutInventoryItemInput
 }
 
 export type InventoryItemUncheckedCreateWithoutMovementsInput = {
@@ -860,6 +892,7 @@ export type InventoryItemUncheckedCreateWithoutMovementsInput = {
   unit?: string | null
   levels?: Prisma.StockLevelUncheckedCreateNestedManyWithoutItemInput
   requests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutItemInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUncheckedCreateNestedManyWithoutInventoryItemInput
 }
 
 export type InventoryItemCreateOrConnectWithoutMovementsInput = {
@@ -895,6 +928,7 @@ export type InventoryItemUpdateWithoutMovementsInput = {
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUpdateManyWithoutItemNestedInput
   requests?: Prisma.InventoryRequestUpdateManyWithoutItemNestedInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUpdateManyWithoutInventoryItemNestedInput
 }
 
 export type InventoryItemUncheckedUpdateWithoutMovementsInput = {
@@ -914,6 +948,103 @@ export type InventoryItemUncheckedUpdateWithoutMovementsInput = {
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levels?: Prisma.StockLevelUncheckedUpdateManyWithoutItemNestedInput
   requests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutItemNestedInput
+  pricingMaterials?: Prisma.ServiceMaterialItemUncheckedUpdateManyWithoutInventoryItemNestedInput
+}
+
+export type InventoryItemCreateWithoutPricingMaterialsInput = {
+  id?: string
+  name: string
+  partNumber?: string | null
+  category?: string | null
+  quantity?: number
+  minQuantity?: number
+  unitCost?: number | null
+  supplier?: string | null
+  location?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sellPrice?: number | null
+  unit?: string | null
+  levels?: Prisma.StockLevelCreateNestedManyWithoutItemInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutItemInput
+  requests?: Prisma.InventoryRequestCreateNestedManyWithoutItemInput
+}
+
+export type InventoryItemUncheckedCreateWithoutPricingMaterialsInput = {
+  id?: string
+  name: string
+  partNumber?: string | null
+  category?: string | null
+  quantity?: number
+  minQuantity?: number
+  unitCost?: number | null
+  supplier?: string | null
+  location?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sellPrice?: number | null
+  unit?: string | null
+  levels?: Prisma.StockLevelUncheckedCreateNestedManyWithoutItemInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutItemInput
+  requests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutItemInput
+}
+
+export type InventoryItemCreateOrConnectWithoutPricingMaterialsInput = {
+  where: Prisma.InventoryItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryItemCreateWithoutPricingMaterialsInput, Prisma.InventoryItemUncheckedCreateWithoutPricingMaterialsInput>
+}
+
+export type InventoryItemUpsertWithoutPricingMaterialsInput = {
+  update: Prisma.XOR<Prisma.InventoryItemUpdateWithoutPricingMaterialsInput, Prisma.InventoryItemUncheckedUpdateWithoutPricingMaterialsInput>
+  create: Prisma.XOR<Prisma.InventoryItemCreateWithoutPricingMaterialsInput, Prisma.InventoryItemUncheckedCreateWithoutPricingMaterialsInput>
+  where?: Prisma.InventoryItemWhereInput
+}
+
+export type InventoryItemUpdateToOneWithWhereWithoutPricingMaterialsInput = {
+  where?: Prisma.InventoryItemWhereInput
+  data: Prisma.XOR<Prisma.InventoryItemUpdateWithoutPricingMaterialsInput, Prisma.InventoryItemUncheckedUpdateWithoutPricingMaterialsInput>
+}
+
+export type InventoryItemUpdateWithoutPricingMaterialsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  partNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitCost?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  levels?: Prisma.StockLevelUpdateManyWithoutItemNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutItemNestedInput
+  requests?: Prisma.InventoryRequestUpdateManyWithoutItemNestedInput
+}
+
+export type InventoryItemUncheckedUpdateWithoutPricingMaterialsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  partNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unitCost?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sellPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  levels?: Prisma.StockLevelUncheckedUpdateManyWithoutItemNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutItemNestedInput
+  requests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutItemNestedInput
 }
 
 
@@ -925,12 +1056,14 @@ export type InventoryItemCountOutputType = {
   levels: number
   movements: number
   requests: number
+  pricingMaterials: number
 }
 
 export type InventoryItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   levels?: boolean | InventoryItemCountOutputTypeCountLevelsArgs
   movements?: boolean | InventoryItemCountOutputTypeCountMovementsArgs
   requests?: boolean | InventoryItemCountOutputTypeCountRequestsArgs
+  pricingMaterials?: boolean | InventoryItemCountOutputTypeCountPricingMaterialsArgs
 }
 
 /**
@@ -964,6 +1097,13 @@ export type InventoryItemCountOutputTypeCountRequestsArgs<ExtArgs extends runtim
   where?: Prisma.InventoryRequestWhereInput
 }
 
+/**
+ * InventoryItemCountOutputType without action
+ */
+export type InventoryItemCountOutputTypeCountPricingMaterialsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceMaterialItemWhereInput
+}
+
 
 export type InventoryItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -983,6 +1123,7 @@ export type InventoryItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   levels?: boolean | Prisma.InventoryItem$levelsArgs<ExtArgs>
   movements?: boolean | Prisma.InventoryItem$movementsArgs<ExtArgs>
   requests?: boolean | Prisma.InventoryItem$requestsArgs<ExtArgs>
+  pricingMaterials?: boolean | Prisma.InventoryItem$pricingMaterialsArgs<ExtArgs>
   _count?: boolean | Prisma.InventoryItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inventoryItem"]>
 
@@ -1042,6 +1183,7 @@ export type InventoryItemInclude<ExtArgs extends runtime.Types.Extensions.Intern
   levels?: boolean | Prisma.InventoryItem$levelsArgs<ExtArgs>
   movements?: boolean | Prisma.InventoryItem$movementsArgs<ExtArgs>
   requests?: boolean | Prisma.InventoryItem$requestsArgs<ExtArgs>
+  pricingMaterials?: boolean | Prisma.InventoryItem$pricingMaterialsArgs<ExtArgs>
   _count?: boolean | Prisma.InventoryItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InventoryItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1053,6 +1195,7 @@ export type $InventoryItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
     levels: Prisma.$StockLevelPayload<ExtArgs>[]
     movements: Prisma.$StockMovementPayload<ExtArgs>[]
     requests: Prisma.$InventoryRequestPayload<ExtArgs>[]
+    pricingMaterials: Prisma.$ServiceMaterialItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1466,6 +1609,7 @@ export interface Prisma__InventoryItemClient<T, Null = never, ExtArgs extends ru
   levels<T extends Prisma.InventoryItem$levelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$levelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movements<T extends Prisma.InventoryItem$movementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requests<T extends Prisma.InventoryItem$requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$requestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pricingMaterials<T extends Prisma.InventoryItem$pricingMaterialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItem$pricingMaterialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceMaterialItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1971,6 +2115,30 @@ export type InventoryItem$requestsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.InventoryRequestScalarFieldEnum | Prisma.InventoryRequestScalarFieldEnum[]
+}
+
+/**
+ * InventoryItem.pricingMaterials
+ */
+export type InventoryItem$pricingMaterialsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceMaterialItem
+   */
+  select?: Prisma.ServiceMaterialItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceMaterialItem
+   */
+  omit?: Prisma.ServiceMaterialItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceMaterialItemInclude<ExtArgs> | null
+  where?: Prisma.ServiceMaterialItemWhereInput
+  orderBy?: Prisma.ServiceMaterialItemOrderByWithRelationInput | Prisma.ServiceMaterialItemOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceMaterialItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceMaterialItemScalarFieldEnum | Prisma.ServiceMaterialItemScalarFieldEnum[]
 }
 
 /**

@@ -468,7 +468,15 @@ export const ModelName = {
   HvacTechnicianFeedback: 'HvacTechnicianFeedback',
   HvacAssistantReview: 'HvacAssistantReview',
   HvacValidationCase: 'HvacValidationCase',
-  HvacEvaluationRun: 'HvacEvaluationRun'
+  HvacEvaluationRun: 'HvacEvaluationRun',
+  BusinessExpense: 'BusinessExpense',
+  LaborProfile: 'LaborProfile',
+  BillableHoursConfig: 'BillableHoursConfig',
+  ServicePricingConfig: 'ServicePricingConfig',
+  ServiceLaborRequirement: 'ServiceLaborRequirement',
+  ServiceMaterialItem: 'ServiceMaterialItem',
+  PricingHistory: 'PricingHistory',
+  PricingSettings: 'PricingSettings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -484,7 +492,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun"
+    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "pricingSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -6778,6 +6786,598 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BusinessExpense: {
+      payload: Prisma.$BusinessExpensePayload<ExtArgs>
+      fields: Prisma.BusinessExpenseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BusinessExpenseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BusinessExpenseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload>
+        }
+        findFirst: {
+          args: Prisma.BusinessExpenseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BusinessExpenseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload>
+        }
+        findMany: {
+          args: Prisma.BusinessExpenseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload>[]
+        }
+        create: {
+          args: Prisma.BusinessExpenseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload>
+        }
+        createMany: {
+          args: Prisma.BusinessExpenseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BusinessExpenseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload>[]
+        }
+        delete: {
+          args: Prisma.BusinessExpenseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload>
+        }
+        update: {
+          args: Prisma.BusinessExpenseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload>
+        }
+        deleteMany: {
+          args: Prisma.BusinessExpenseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BusinessExpenseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BusinessExpenseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload>[]
+        }
+        upsert: {
+          args: Prisma.BusinessExpenseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessExpensePayload>
+        }
+        aggregate: {
+          args: Prisma.BusinessExpenseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBusinessExpense>
+        }
+        groupBy: {
+          args: Prisma.BusinessExpenseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BusinessExpenseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BusinessExpenseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BusinessExpenseCountAggregateOutputType> | number
+        }
+      }
+    }
+    LaborProfile: {
+      payload: Prisma.$LaborProfilePayload<ExtArgs>
+      fields: Prisma.LaborProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LaborProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LaborProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.LaborProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LaborProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload>
+        }
+        findMany: {
+          args: Prisma.LaborProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload>[]
+        }
+        create: {
+          args: Prisma.LaborProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload>
+        }
+        createMany: {
+          args: Prisma.LaborProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LaborProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.LaborProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload>
+        }
+        update: {
+          args: Prisma.LaborProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.LaborProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LaborProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LaborProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.LaborProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LaborProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.LaborProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLaborProfile>
+        }
+        groupBy: {
+          args: Prisma.LaborProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LaborProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LaborProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LaborProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    BillableHoursConfig: {
+      payload: Prisma.$BillableHoursConfigPayload<ExtArgs>
+      fields: Prisma.BillableHoursConfigFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BillableHoursConfigFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BillableHoursConfigFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload>
+        }
+        findFirst: {
+          args: Prisma.BillableHoursConfigFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BillableHoursConfigFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload>
+        }
+        findMany: {
+          args: Prisma.BillableHoursConfigFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload>[]
+        }
+        create: {
+          args: Prisma.BillableHoursConfigCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload>
+        }
+        createMany: {
+          args: Prisma.BillableHoursConfigCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BillableHoursConfigCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload>[]
+        }
+        delete: {
+          args: Prisma.BillableHoursConfigDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload>
+        }
+        update: {
+          args: Prisma.BillableHoursConfigUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload>
+        }
+        deleteMany: {
+          args: Prisma.BillableHoursConfigDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BillableHoursConfigUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BillableHoursConfigUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload>[]
+        }
+        upsert: {
+          args: Prisma.BillableHoursConfigUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillableHoursConfigPayload>
+        }
+        aggregate: {
+          args: Prisma.BillableHoursConfigAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBillableHoursConfig>
+        }
+        groupBy: {
+          args: Prisma.BillableHoursConfigGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BillableHoursConfigGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BillableHoursConfigCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BillableHoursConfigCountAggregateOutputType> | number
+        }
+      }
+    }
+    ServicePricingConfig: {
+      payload: Prisma.$ServicePricingConfigPayload<ExtArgs>
+      fields: Prisma.ServicePricingConfigFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ServicePricingConfigFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ServicePricingConfigFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload>
+        }
+        findFirst: {
+          args: Prisma.ServicePricingConfigFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ServicePricingConfigFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload>
+        }
+        findMany: {
+          args: Prisma.ServicePricingConfigFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload>[]
+        }
+        create: {
+          args: Prisma.ServicePricingConfigCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload>
+        }
+        createMany: {
+          args: Prisma.ServicePricingConfigCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ServicePricingConfigCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload>[]
+        }
+        delete: {
+          args: Prisma.ServicePricingConfigDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload>
+        }
+        update: {
+          args: Prisma.ServicePricingConfigUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload>
+        }
+        deleteMany: {
+          args: Prisma.ServicePricingConfigDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ServicePricingConfigUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ServicePricingConfigUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload>[]
+        }
+        upsert: {
+          args: Prisma.ServicePricingConfigUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePricingConfigPayload>
+        }
+        aggregate: {
+          args: Prisma.ServicePricingConfigAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateServicePricingConfig>
+        }
+        groupBy: {
+          args: Prisma.ServicePricingConfigGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServicePricingConfigGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ServicePricingConfigCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServicePricingConfigCountAggregateOutputType> | number
+        }
+      }
+    }
+    ServiceLaborRequirement: {
+      payload: Prisma.$ServiceLaborRequirementPayload<ExtArgs>
+      fields: Prisma.ServiceLaborRequirementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ServiceLaborRequirementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ServiceLaborRequirementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload>
+        }
+        findFirst: {
+          args: Prisma.ServiceLaborRequirementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ServiceLaborRequirementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload>
+        }
+        findMany: {
+          args: Prisma.ServiceLaborRequirementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload>[]
+        }
+        create: {
+          args: Prisma.ServiceLaborRequirementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload>
+        }
+        createMany: {
+          args: Prisma.ServiceLaborRequirementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ServiceLaborRequirementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload>[]
+        }
+        delete: {
+          args: Prisma.ServiceLaborRequirementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload>
+        }
+        update: {
+          args: Prisma.ServiceLaborRequirementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload>
+        }
+        deleteMany: {
+          args: Prisma.ServiceLaborRequirementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ServiceLaborRequirementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ServiceLaborRequirementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload>[]
+        }
+        upsert: {
+          args: Prisma.ServiceLaborRequirementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLaborRequirementPayload>
+        }
+        aggregate: {
+          args: Prisma.ServiceLaborRequirementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateServiceLaborRequirement>
+        }
+        groupBy: {
+          args: Prisma.ServiceLaborRequirementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServiceLaborRequirementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ServiceLaborRequirementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServiceLaborRequirementCountAggregateOutputType> | number
+        }
+      }
+    }
+    ServiceMaterialItem: {
+      payload: Prisma.$ServiceMaterialItemPayload<ExtArgs>
+      fields: Prisma.ServiceMaterialItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ServiceMaterialItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ServiceMaterialItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload>
+        }
+        findFirst: {
+          args: Prisma.ServiceMaterialItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ServiceMaterialItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload>
+        }
+        findMany: {
+          args: Prisma.ServiceMaterialItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload>[]
+        }
+        create: {
+          args: Prisma.ServiceMaterialItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload>
+        }
+        createMany: {
+          args: Prisma.ServiceMaterialItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ServiceMaterialItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload>[]
+        }
+        delete: {
+          args: Prisma.ServiceMaterialItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload>
+        }
+        update: {
+          args: Prisma.ServiceMaterialItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.ServiceMaterialItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ServiceMaterialItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ServiceMaterialItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.ServiceMaterialItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceMaterialItemPayload>
+        }
+        aggregate: {
+          args: Prisma.ServiceMaterialItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateServiceMaterialItem>
+        }
+        groupBy: {
+          args: Prisma.ServiceMaterialItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServiceMaterialItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ServiceMaterialItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServiceMaterialItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    PricingHistory: {
+      payload: Prisma.$PricingHistoryPayload<ExtArgs>
+      fields: Prisma.PricingHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PricingHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PricingHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.PricingHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PricingHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.PricingHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.PricingHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.PricingHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PricingHistoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload>[]
+        }
+        delete: {
+          args: Prisma.PricingHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload>
+        }
+        update: {
+          args: Prisma.PricingHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.PricingHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PricingHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PricingHistoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.PricingHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.PricingHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePricingHistory>
+        }
+        groupBy: {
+          args: Prisma.PricingHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PricingHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PricingHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PricingHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    PricingSettings: {
+      payload: Prisma.$PricingSettingsPayload<ExtArgs>
+      fields: Prisma.PricingSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PricingSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PricingSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.PricingSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PricingSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.PricingSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.PricingSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.PricingSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PricingSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.PricingSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload>
+        }
+        update: {
+          args: Prisma.PricingSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.PricingSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PricingSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PricingSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.PricingSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.PricingSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePricingSettings>
+        }
+        groupBy: {
+          args: Prisma.PricingSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PricingSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PricingSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PricingSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -8503,6 +9103,173 @@ export const HvacEvaluationRunScalarFieldEnum = {
 export type HvacEvaluationRunScalarFieldEnum = (typeof HvacEvaluationRunScalarFieldEnum)[keyof typeof HvacEvaluationRunScalarFieldEnum]
 
 
+export const BusinessExpenseScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  category: 'category',
+  subcategory: 'subcategory',
+  amount: 'amount',
+  frequency: 'frequency',
+  isFixed: 'isFixed',
+  isDirect: 'isDirect',
+  department: 'department',
+  location: 'location',
+  effectiveDate: 'effectiveDate',
+  endDate: 'endDate',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BusinessExpenseScalarFieldEnum = (typeof BusinessExpenseScalarFieldEnum)[keyof typeof BusinessExpenseScalarFieldEnum]
+
+
+export const LaborProfileScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  baseHourlyWage: 'baseHourlyWage',
+  payrollTaxRate: 'payrollTaxRate',
+  benefitsRate: 'benefitsRate',
+  workersCompRate: 'workersCompRate',
+  otherBurdenRate: 'otherBurdenRate',
+  fullyLoadedRate: 'fullyLoadedRate',
+  standardBillingRate: 'standardBillingRate',
+  overtimeMultiplier: 'overtimeMultiplier',
+  weekendMultiplier: 'weekendMultiplier',
+  emergencyMultiplier: 'emergencyMultiplier',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LaborProfileScalarFieldEnum = (typeof LaborProfileScalarFieldEnum)[keyof typeof LaborProfileScalarFieldEnum]
+
+
+export const BillableHoursConfigScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  numTechnicians: 'numTechnicians',
+  workDaysPerWeek: 'workDaysPerWeek',
+  workHoursPerDay: 'workHoursPerDay',
+  workWeeksPerYear: 'workWeeksPerYear',
+  vacationDays: 'vacationDays',
+  holidayDays: 'holidayDays',
+  trainingHours: 'trainingHours',
+  adminHoursPerWeek: 'adminHoursPerWeek',
+  nonBillableTravelHours: 'nonBillableTravelHours',
+  billableUtilizationRate: 'billableUtilizationRate',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BillableHoursConfigScalarFieldEnum = (typeof BillableHoursConfigScalarFieldEnum)[keyof typeof BillableHoursConfigScalarFieldEnum]
+
+
+export const ServicePricingConfigScalarFieldEnum = {
+  id: 'id',
+  priceBookItemId: 'priceBookItemId',
+  serviceName: 'serviceName',
+  serviceCategory: 'serviceCategory',
+  pricingMethod: 'pricingMethod',
+  transportationCost: 'transportationCost',
+  equipmentRental: 'equipmentRental',
+  disposalFees: 'disposalFees',
+  permitFees: 'permitFees',
+  subcontractorFees: 'subcontractorFees',
+  consumables: 'consumables',
+  warrantyReserve: 'warrantyReserve',
+  otherDirectCosts: 'otherDirectCosts',
+  targetMargin: 'targetMargin',
+  materialMarkup: 'materialMarkup',
+  totalMaterialCost: 'totalMaterialCost',
+  totalLaborCost: 'totalLaborCost',
+  allocatedOverhead: 'allocatedOverhead',
+  totalJobCost: 'totalJobCost',
+  recommendedPrice: 'recommendedPrice',
+  currentProfit: 'currentProfit',
+  currentMargin: 'currentMargin',
+  lastCalculatedAt: 'lastCalculatedAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ServicePricingConfigScalarFieldEnum = (typeof ServicePricingConfigScalarFieldEnum)[keyof typeof ServicePricingConfigScalarFieldEnum]
+
+
+export const ServiceLaborRequirementScalarFieldEnum = {
+  id: 'id',
+  configId: 'configId',
+  laborProfileId: 'laborProfileId',
+  role: 'role',
+  estimatedHours: 'estimatedHours',
+  quantity: 'quantity'
+} as const
+
+export type ServiceLaborRequirementScalarFieldEnum = (typeof ServiceLaborRequirementScalarFieldEnum)[keyof typeof ServiceLaborRequirementScalarFieldEnum]
+
+
+export const ServiceMaterialItemScalarFieldEnum = {
+  id: 'id',
+  configId: 'configId',
+  inventoryItemId: 'inventoryItemId',
+  name: 'name',
+  quantity: 'quantity',
+  unitCost: 'unitCost',
+  markup: 'markup'
+} as const
+
+export type ServiceMaterialItemScalarFieldEnum = (typeof ServiceMaterialItemScalarFieldEnum)[keyof typeof ServiceMaterialItemScalarFieldEnum]
+
+
+export const PricingHistoryScalarFieldEnum = {
+  id: 'id',
+  priceBookItemId: 'priceBookItemId',
+  configId: 'configId',
+  serviceName: 'serviceName',
+  previousPrice: 'previousPrice',
+  newPrice: 'newPrice',
+  previousCost: 'previousCost',
+  newCost: 'newCost',
+  previousMargin: 'previousMargin',
+  newMargin: 'newMargin',
+  changeReason: 'changeReason',
+  changedById: 'changedById',
+  changedByName: 'changedByName',
+  configSnapshot: 'configSnapshot',
+  approvalStatus: 'approvalStatus',
+  createdAt: 'createdAt'
+} as const
+
+export type PricingHistoryScalarFieldEnum = (typeof PricingHistoryScalarFieldEnum)[keyof typeof PricingHistoryScalarFieldEnum]
+
+
+export const PricingSettingsScalarFieldEnum = {
+  id: 'id',
+  defaultProfitMargin: 'defaultProfitMargin',
+  defaultMaterialMarkup: 'defaultMaterialMarkup',
+  minimumServiceCharge: 'minimumServiceCharge',
+  minimumProfitPerJob: 'minimumProfitPerJob',
+  defaultWarrantyReserve: 'defaultWarrantyReserve',
+  defaultCommissionRate: 'defaultCommissionRate',
+  paymentProcessingFee: 'paymentProcessingFee',
+  fixedTransactionFee: 'fixedTransactionFee',
+  standardLaborRate: 'standardLaborRate',
+  emergencyLaborRate: 'emergencyLaborRate',
+  weekendRate: 'weekendRate',
+  afterHoursRate: 'afterHoursRate',
+  roundingRule: 'roundingRule',
+  currency: 'currency',
+  salesTaxRate: 'salesTaxRate',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PricingSettingsScalarFieldEnum = (typeof PricingSettingsScalarFieldEnum)[keyof typeof PricingSettingsScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -9080,6 +9847,14 @@ export type GlobalOmitConfig = {
   hvacAssistantReview?: Prisma.HvacAssistantReviewOmit
   hvacValidationCase?: Prisma.HvacValidationCaseOmit
   hvacEvaluationRun?: Prisma.HvacEvaluationRunOmit
+  businessExpense?: Prisma.BusinessExpenseOmit
+  laborProfile?: Prisma.LaborProfileOmit
+  billableHoursConfig?: Prisma.BillableHoursConfigOmit
+  servicePricingConfig?: Prisma.ServicePricingConfigOmit
+  serviceLaborRequirement?: Prisma.ServiceLaborRequirementOmit
+  serviceMaterialItem?: Prisma.ServiceMaterialItemOmit
+  pricingHistory?: Prisma.PricingHistoryOmit
+  pricingSettings?: Prisma.PricingSettingsOmit
 }
 
 /* Types for Logging */

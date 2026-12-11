@@ -7,7 +7,8 @@ import {
   Images, HardHat, Map, BarChart3, ShoppingBag, FileText, Radio,
   Package, Layers, TrendingUp, MessageCircle, Bell, Shield,
   FolderOpen, ReceiptText, ClipboardList, Monitor, BookOpen, Megaphone,
-  PhoneCall, Phone, MessageSquare, Contact, ClipboardCheck, Wrench, Gauge } from "lucide-react";
+  PhoneCall, Phone, MessageSquare, Contact, ClipboardCheck, Wrench, Gauge,
+  DollarSign, Clock, Calculator } from "lucide-react";
 import { signOut } from "@/auth";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
 
@@ -95,6 +96,22 @@ const navGroups: NavGroup[] = [
     items: [
       { href: "/admin/marketing", label: "Campaigns", icon: Megaphone },
       { href: "/admin/google-ads", label: "Google Ads", icon: TrendingUp },
+    ],
+  },
+  {
+    label: "PRICING & PROFITABILITY",
+    items: [
+      { href: "/admin/pricing/overview",      label: "Pricing Overview",   icon: TrendingUp },
+      { href: "/admin/pricing/expenses",      label: "Business Expenses",  icon: DollarSign },
+      { href: "/admin/pricing/labor-rates",   label: "Labor Rates",        icon: HardHat },
+      { href: "/admin/pricing/billable-hours",label: "Billable Hours",     icon: Clock },
+      { href: "/admin/pricing/materials",     label: "Materials",          icon: Package },
+      { href: "/admin/pricing/calculator",    label: "Smart Calculator",   icon: Calculator },
+      { href: "/admin/pricing/pricebook",     label: "Service Pricebook",  icon: BookOpen },
+      { href: "/admin/pricing/bulk-update",   label: "Bulk Price Update",  icon: BarChart3 },
+      { href: "/admin/pricing/simulator",     label: "Simulator",          icon: TrendingUp },
+      { href: "/admin/pricing/history",       label: "Pricing History",    icon: FileText },
+      { href: "/admin/pricing/settings",      label: "Pricing Settings",   icon: Settings },
     ],
   },
   {
