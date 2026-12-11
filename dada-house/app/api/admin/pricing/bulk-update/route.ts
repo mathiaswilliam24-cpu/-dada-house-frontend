@@ -23,14 +23,13 @@ export async function POST(req: NextRequest) {
 
   await db.pricingHistory.create({
     data: {
-      entityType: "PriceBookItem",
-      entityId: id,
-      entityName: item.name,
-      changeType: "BULK_UPDATE",
+      priceBookItemId: id,
+      serviceName: item.name,
       newPrice: price,
-      changedBy: session.user.id as string,
+      newCost: typeof cost === "number" ? cost : undefined,
+      changedById: session.user.id as string,
       changedByName: session.user.name ?? "Admin",
-      notes: "Bulk pricebook editor update",
+      changeReason: "Bulk pricebook editor update",
     },
   });
 
