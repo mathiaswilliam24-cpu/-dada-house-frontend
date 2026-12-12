@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Phone, AlertTriangle } from "lucide-react";
 import CTASection from "@/components/home/cta-section";
 
@@ -14,6 +15,8 @@ const services = [
     slug: "air-conditioning",
     label: "Air Conditioning",
     emoji: "❄️",
+    image: "https://images.unsplash.com/photo-1631545806609-aa233c79e266?w=640&q=80&fit=crop",
+    imageAlt: "HVAC technician repairing an air conditioning unit",
     description:
       "Expert AC installation, repair, and seasonal tune-ups. Keep your home cool and energy-efficient all summer long with our professional HVAC technicians.",
     features: [
@@ -29,6 +32,8 @@ const services = [
     slug: "heating",
     label: "Heating",
     emoji: "🔥",
+    image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=640&q=80&fit=crop",
+    imageAlt: "Heating system and furnace installation",
     description:
       "Furnace and heat pump installation, repair, and seasonal tune-ups. Stay warm and efficient all winter with our heating experts.",
     features: [
@@ -44,6 +49,8 @@ const services = [
     slug: "air-duct-cleaning",
     label: "Air Duct Cleaning",
     emoji: "💨",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=640&q=80&fit=crop",
+    imageAlt: "Professional air duct cleaning service",
     description:
       "Professional duct cleaning removes dust, allergens, mold spores, and debris — improving your indoor air quality and HVAC efficiency.",
     features: [
@@ -59,6 +66,8 @@ const services = [
     slug: "services/maintenance-plan",
     label: "HVAC Maintenance Plan",
     emoji: "🛡️",
+    image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=640&q=80&fit=crop",
+    imageAlt: "HVAC technician performing annual maintenance inspection",
     description:
       "Annual maintenance plan — 2 professional tune-ups per year (spring AC + fall heating), priority scheduling, $69 service calls, and 10% off all repairs.",
     features: [
@@ -74,6 +83,8 @@ const services = [
     slug: "services/plumbing",
     label: "Plumbing",
     emoji: "🔧",
+    image: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=640&q=80&fit=crop",
+    imageAlt: "Professional plumber repairing pipes under sink",
     description:
       "Expert plumbing repairs and installations for Texas & North Carolina homes. Leaks, water heaters, faucets, drain cleaning, and emergency plumbing — fast and reliable.",
     features: [
@@ -89,6 +100,8 @@ const services = [
     slug: "services/handyman",
     label: "Handyman Services",
     emoji: "🪛",
+    image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=640&q=80&fit=crop",
+    imageAlt: "Handyman installing a ceiling fan in a home",
     description:
       "TV mounting, furniture assembly, door repairs, ceiling fan installation, pressure washing & more. Flat-rate pricing, no diagnostic fee, same-day availability.",
     features: [
@@ -104,6 +117,8 @@ const services = [
     slug: "services/remodeling",
     label: "Remodeling & Renovation",
     emoji: "🏠",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=640&q=80&fit=crop",
+    imageAlt: "Modern kitchen remodel with new cabinets and countertops",
     description:
       "Kitchen and bathroom remodels, flooring, painting, drywall, and storm-damage repairs. Free on-site estimates. No deposit required. We quote before we start.",
     features: [
@@ -119,6 +134,8 @@ const services = [
     slug: "home-maintenance-plan",
     label: "Home Maintenance Plan",
     emoji: "🏡",
+    image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=640&q=80&fit=crop",
+    imageAlt: "Beautiful clean house exterior after professional maintenance",
     description:
       "$389/year — 2 full exterior service visits. House washing, AC coil cleaning, gutter cleaning, driveway pressure washing & preventive inspection. Military discount. No contracts.",
     features: [
@@ -208,8 +225,16 @@ export default function ServicesPage() {
                   </Link>
                 </div>
 
-                <div className="w-full lg:w-80 h-64 bg-[#1B3FA8] border border-[#1A3490] rounded-2xl flex items-center justify-center flex-shrink-0">
-                  <span className="text-8xl">{service.emoji}</span>
+                <div className="w-full lg:w-80 h-64 rounded-2xl overflow-hidden flex-shrink-0 relative shadow-lg">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 320px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1B3FA8]/60 to-transparent" />
+                  <span className="absolute bottom-3 left-4 text-3xl">{service.emoji}</span>
                 </div>
               </div>
             ))}
