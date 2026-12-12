@@ -4,9 +4,9 @@ import { ArrowRight, Phone, AlertTriangle } from "lucide-react";
 import CTASection from "@/components/home/cta-section";
 
 export const metadata: Metadata = {
-  title: "HVAC & Air Duct Cleaning Services — Texas & North Carolina | DADA HOUSE",
+  title: "Home Services — HVAC, Plumbing, Handyman & Remodeling | DADA HOUSE",
   description:
-    "DADA HOUSE offers professional HVAC and air duct cleaning services in Texas & North Carolina. AC installation & repair, heating, duct cleaning, and maintenance plans. Same-day service. Call (844) 928-0875.",
+    "DADA HOUSE offers AC, heating, plumbing, handyman, remodeling & home maintenance plan services in Texas & North Carolina. Same-day service. Call (844) 928-0875.",
 };
 
 const services = [
@@ -70,6 +70,66 @@ const services = [
       "Military Discount",
     ],
   },
+  {
+    slug: "services/plumbing",
+    label: "Plumbing",
+    emoji: "🔧",
+    description:
+      "Expert plumbing repairs and installations for Texas & North Carolina homes. Leaks, water heaters, faucets, drain cleaning, and emergency plumbing — fast and reliable.",
+    features: [
+      "Leak Detection & Repair",
+      "Water Heater Installation",
+      "Faucet & Fixture Repair",
+      "Drain Cleaning",
+      "Toilet Repair & Replacement",
+      "Emergency Plumbing",
+    ],
+  },
+  {
+    slug: "services/handyman",
+    label: "Handyman Services",
+    emoji: "🪛",
+    description:
+      "TV mounting, furniture assembly, door repairs, ceiling fan installation, pressure washing & more. Flat-rate pricing, no diagnostic fee, same-day availability.",
+    features: [
+      "TV Mounting",
+      "Furniture Assembly",
+      "Door & Lock Repair",
+      "Ceiling Fan Installation",
+      "Drywall Patching",
+      "Pressure Washing",
+    ],
+  },
+  {
+    slug: "services/remodeling",
+    label: "Remodeling & Renovation",
+    emoji: "🏠",
+    description:
+      "Kitchen and bathroom remodels, flooring, painting, drywall, and storm-damage repairs. Free on-site estimates. No deposit required. We quote before we start.",
+    features: [
+      "Kitchen Remodeling",
+      "Bathroom Renovation",
+      "Flooring Installation",
+      "Interior Painting",
+      "Drywall & Finishing",
+      "Storm Damage Repair",
+    ],
+  },
+  {
+    slug: "home-maintenance-plan",
+    label: "Home Maintenance Plan",
+    emoji: "🏡",
+    description:
+      "$389/year — 2 full exterior service visits. House washing, AC coil cleaning, gutter cleaning, driveway pressure washing & preventive inspection. Military discount. No contracts.",
+    features: [
+      "Exterior House Washing",
+      "AC Coil Cleaning",
+      "Gutter Cleaning",
+      "Driveway Pressure Washing",
+      "Preventive Inspection",
+      "Military Discount",
+    ],
+  },
 ];
 
 export default function ServicesPage() {
@@ -82,10 +142,10 @@ export default function ServicesPage() {
             What We Do
           </span>
           <h1 className="text-4xl sm:text-5xl font-black text-white mb-5">
-            HVAC &amp; Air Quality Services
+            All Home Services
           </h1>
           <p className="text-blue-200 text-xl max-w-2xl mx-auto mb-8">
-            Professional technicians across Texas &amp; North Carolina — same-day service, 24/7 emergency, background-checked professionals.
+            HVAC, plumbing, handyman, remodeling & home maintenance — professional technicians across Texas &amp; North Carolina. Same-day service, 24/7 emergency.
           </p>
           <div className="flex items-center justify-center gap-4 flex-wrap">
             <a
