@@ -89,6 +89,10 @@ export default function PMRegisterPage() {
     }
   }
 
+  const isIndividual =
+    form.businessType === "LANDLORD" ||
+    form.businessType === "INDEPENDENT_PROPERTY_MANAGER";
+
   const stepLabels = ["Business Info", "Account Admin", "Review & Agree"];
 
   return (
@@ -155,8 +159,12 @@ export default function PMRegisterPage() {
             {step === 1 && (
               <div className="space-y-6">
                 <div>
-                  <h1 className="text-2xl font-black text-white mb-1">Company Information</h1>
-                  <p className="text-white/50 text-sm">Tell us about your business.</p>
+                  <h1 className="text-2xl font-black text-white mb-1">
+                    {isIndividual ? "Your Information" : "Company Information"}
+                  </h1>
+                  <p className="text-white/50 text-sm">
+                    {isIndividual ? "Tell us about yourself." : "Tell us about your business."}
+                  </p>
                 </div>
 
                 {/* Business type */}
@@ -181,11 +189,11 @@ export default function PMRegisterPage() {
                   </div>
                 </div>
 
-                <Field label="Company Name *" icon={<Building2 size={15} />}>
-                  <input required value={form.companyName} onChange={(e) => set("companyName", e.target.value)} placeholder="ABC Property Management LLC" className={inputCls} />
+                <Field label={isIndividual ? "Full Name *" : "Company Name *"} icon={<Building2 size={15} />}>
+                  <input required value={form.companyName} onChange={(e) => set("companyName", e.target.value)} placeholder={isIndividual ? "John Smith" : "ABC Property Management LLC"} className={inputCls} />
                 </Field>
 
-                <Field label="Business Address *" icon={null}>
+                <Field label={isIndividual ? "Home / Mailing Address *" : "Business Address *"} icon={null}>
                   <input required value={form.address} onChange={(e) => set("address", e.target.value)} placeholder="123 Main Street" className={inputCls} />
                 </Field>
 
@@ -204,17 +212,17 @@ export default function PMRegisterPage() {
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <Field label="Company Phone *" icon={<Phone size={15} />}>
+                  <Field label={isIndividual ? "Phone *" : "Company Phone *"} icon={<Phone size={15} />}>
                     <input required type="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="(910) 555-0100" className={inputCls} />
                   </Field>
-                  <Field label="Company Email *" icon={<Mail size={15} />}>
-                    <input required type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="info@company.com" className={inputCls} />
+                  <Field label={isIndividual ? "Email *" : "Company Email *"} icon={<Mail size={15} />}>
+                    <input required type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder={isIndividual ? "john@email.com" : "info@company.com"} className={inputCls} />
                   </Field>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <Field label="Company Website" icon={null}>
-                    <input type="url" value={form.website} onChange={(e) => set("website", e.target.value)} placeholder="https://company.com" className={inputCls} />
+                  <Field label={isIndividual ? "Website (optional)" : "Company Website"} icon={null}>
+                    <input type="url" value={form.website} onChange={(e) => set("website", e.target.value)} placeholder="https://yoursite.com" className={inputCls} />
                   </Field>
                   <Field label="Number of Properties Managed" icon={null}>
                     <input type="number" min="0" value={form.propertyCount} onChange={(e) => set("propertyCount", e.target.value)} placeholder="12" className={inputCls} />
@@ -322,8 +330,8 @@ export default function PMRegisterPage() {
 
                 {/* Summary */}
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4">
-                  <Section title="Company">
-                    <Row label="Company Name" value={form.companyName} />
+                  <Section title={isIndividual ? "Your Profile" : "Company"}>
+                    <Row label={isIndividual ? "Name" : "Company Name"} value={form.companyName} />
                     <Row label="Business Type" value={BUSINESS_TYPES.find(t => t.value === form.businessType)?.label ?? ""} />
                     <Row label="Address" value={`${form.address}, ${form.city}, ${form.state} ${form.zipCode}`} />
                     <Row label="Email" value={form.email} />
