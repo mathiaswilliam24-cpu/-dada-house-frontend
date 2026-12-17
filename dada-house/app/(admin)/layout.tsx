@@ -8,7 +8,7 @@ import {
   Package, Layers, TrendingUp, MessageCircle, Bell, Shield,
   FolderOpen, ReceiptText, ClipboardList, Monitor, BookOpen, Megaphone,
   PhoneCall, Phone, MessageSquare, Contact, ClipboardCheck, Wrench, Gauge,
-  DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt } from "lucide-react";
+  DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt, Building2 } from "lucide-react";
 import { signOut } from "@/auth";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
 
@@ -89,6 +89,19 @@ const navGroups: NavGroup[] = [
       { href: "/admin/promo-codes", label: "Promo Codes", icon: TrendingUp },
       { href: "/admin/service-forms", label: "Service Forms", icon: ClipboardList, superAdminOnly: true },
       { href: "/admin/system-types", label: "System Types", icon: Settings, superAdminOnly: true },
+    ],
+  },
+  {
+    label: "PROPERTY MANAGEMENT",
+    items: [
+      { href: "/admin/pm", label: "PM Overview", icon: Building2 },
+      { href: "/admin/pm/agencies", label: "Real Estate Agencies", icon: Users },
+      { href: "/admin/pm/properties", label: "Property Portfolio", icon: Home },
+      { href: "/admin/pm/bookings", label: "Bookings", icon: Calendar },
+      { href: "/admin/pm/work-orders", label: "Work Orders", icon: ClipboardList },
+      { href: "/admin/pm/payments", label: "Payments", icon: DollarSign },
+      { href: "/admin/pm/packages", label: "Packages & Pricing", icon: Package },
+      { href: "/admin/pm/service-areas", label: "Service Areas", icon: Map },
     ],
   },
   {

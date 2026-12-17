@@ -31,6 +31,7 @@ const PUBLIC_PATHS = [
 const PROTECTED_PATHS = [
   "/dashboard",
   "/portal",
+  "/pm-portal",
   "/technician",
   "/dispatcher",
   "/admin",
@@ -64,7 +65,7 @@ function isProtected(pathname: string): boolean {
  * "licensing in progress" page. Staff areas, staff sign-in and all APIs (phones, texts, AI receptionist,
  * payments webhooks) keep working. Remove the env var (or set 0) and redeploy to reopen the site.
  */
-const LOCK_OPEN = ["/api", "/auth", "/admin", "/dispatcher", "/technician", "/call-center", "/calls", "/messages", "/customers", "/print", "/licensing-notice"];
+const LOCK_OPEN = ["/api", "/auth", "/admin", "/dispatcher", "/technician", "/pm-portal", "/call-center", "/calls", "/messages", "/customers", "/print", "/licensing-notice"];
 const siteLocked = () => process.env.SITE_LOCKED === "1";
 
 export function proxy(req: NextRequest) {

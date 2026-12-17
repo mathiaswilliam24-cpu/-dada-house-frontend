@@ -16,7 +16,12 @@ export const Role = {
   DISPATCHER: 'DISPATCHER',
   SUPER_ADMIN: 'SUPER_ADMIN',
   MANAGER: 'MANAGER',
-  CUSTOMER_SERVICE_REP: 'CUSTOMER_SERVICE_REP'
+  CUSTOMER_SERVICE_REP: 'CUSTOMER_SERVICE_REP',
+  PM_OWNER: 'PM_OWNER',
+  PM_MANAGER: 'PM_MANAGER',
+  PM_ACCOUNTING: 'PM_ACCOUNTING',
+  PM_COORDINATOR: 'PM_COORDINATOR',
+  PM_VIEWER: 'PM_VIEWER'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
@@ -212,3 +217,102 @@ export const MaintenanceContractStatus = {
 } as const
 
 export type MaintenanceContractStatus = (typeof MaintenanceContractStatus)[keyof typeof MaintenanceContractStatus]
+
+
+export const PMCompanyType = {
+  REAL_ESTATE_AGENCY: 'REAL_ESTATE_AGENCY',
+  PROPERTY_MANAGEMENT_COMPANY: 'PROPERTY_MANAGEMENT_COMPANY',
+  INDEPENDENT_PROPERTY_MANAGER: 'INDEPENDENT_PROPERTY_MANAGER',
+  LANDLORD: 'LANDLORD',
+  REAL_ESTATE_INVESTOR: 'REAL_ESTATE_INVESTOR'
+} as const
+
+export type PMCompanyType = (typeof PMCompanyType)[keyof typeof PMCompanyType]
+
+
+export const PMBookingStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_PAYMENT: 'PENDING_PAYMENT',
+  PAYMENT_FAILED: 'PAYMENT_FAILED',
+  CONFIRMED: 'CONFIRMED',
+  TEAM_ASSIGNED: 'TEAM_ASSIGNED',
+  TEAM_EN_ROUTE: 'TEAM_EN_ROUTE',
+  TEAM_ARRIVED: 'TEAM_ARRIVED',
+  ASSESSMENT: 'ASSESSMENT',
+  IN_PROGRESS: 'IN_PROGRESS',
+  APPROVAL_REQUIRED: 'APPROVAL_REQUIRED',
+  QUALITY_INSPECTION: 'QUALITY_INSPECTION',
+  FINAL_CLEANING: 'FINAL_CLEANING',
+  COMPLETED: 'COMPLETED',
+  REPORT_AVAILABLE: 'REPORT_AVAILABLE',
+  CANCELLED: 'CANCELLED',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type PMBookingStatus = (typeof PMBookingStatus)[keyof typeof PMBookingStatus]
+
+
+export const PMPaymentStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  PAID: 'PAID',
+  FAILED: 'FAILED',
+  PARTIALLY_REFUNDED: 'PARTIALLY_REFUNDED',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type PMPaymentStatus = (typeof PMPaymentStatus)[keyof typeof PMPaymentStatus]
+
+
+export const PMPropertyType = {
+  SINGLE_FAMILY: 'SINGLE_FAMILY',
+  APARTMENT: 'APARTMENT',
+  TOWNHOUSE: 'TOWNHOUSE',
+  CONDO: 'CONDO',
+  DUPLEX: 'DUPLEX',
+  MULTI_FAMILY: 'MULTI_FAMILY',
+  OTHER: 'OTHER'
+} as const
+
+export type PMPropertyType = (typeof PMPropertyType)[keyof typeof PMPropertyType]
+
+
+export const PMTaskStatus = {
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  NOT_APPLICABLE: 'NOT_APPLICABLE',
+  ISSUE_DETECTED: 'ISSUE_DETECTED'
+} as const
+
+export type PMTaskStatus = (typeof PMTaskStatus)[keyof typeof PMTaskStatus]
+
+
+export const PMAdditionalWorkStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  DECLINED: 'DECLINED',
+  INFO_REQUESTED: 'INFO_REQUESTED'
+} as const
+
+export type PMAdditionalWorkStatus = (typeof PMAdditionalWorkStatus)[keyof typeof PMAdditionalWorkStatus]
+
+
+export const PMPartnerLevel = {
+  STANDARD: 'STANDARD',
+  SILVER: 'SILVER',
+  GOLD: 'GOLD',
+  PLATINUM: 'PLATINUM'
+} as const
+
+export type PMPartnerLevel = (typeof PMPartnerLevel)[keyof typeof PMPartnerLevel]
+
+
+export const PMReportStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  APPROVED: 'APPROVED',
+  SENT: 'SENT'
+} as const
+
+export type PMReportStatus = (typeof PMReportStatus)[keyof typeof PMReportStatus]

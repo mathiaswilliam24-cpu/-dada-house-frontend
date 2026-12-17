@@ -15,6 +15,11 @@ enum Role {
   SUPER_ADMIN
   MANAGER
   CUSTOMER_SERVICE_REP
+  PM_OWNER
+  PM_MANAGER
+  PM_ACCOUNTING
+  PM_COORDINATOR
+  PM_VIEWER
 }
 
 enum AgentStatus {
@@ -136,6 +141,9 @@ model User {
 
   // Accounting
   financialPayrollConfig FinancialPayrollConfig?
+
+  // Property Management Portal
+  pmMemberships PMCompanyMember[]
 }
 
 model TechnicianClient {
@@ -2445,6 +2453,678 @@ model YearEndReport {
 
   @@index([year])
   @@index([status])
+}
+
+// ─── PROPERTY MANAGEMENT PORTAL ─────────────────────────────────────────────
+
+enum PMCompanyType {
+  REAL_ESTATE_AGENCY
+  PROPERTY_MANAGEMENT_COMPANY
+  INDEPENDENT_PROPERTY_MANAGER
+  LANDLORD
+  REAL_ESTATE_INVESTOR
+}
+
+enum PMBookingStatus {
+  DRAFT
+  PENDING_PAYMENT
+  PAYMENT_FAILED
+  CONFIRMED
+  TEAM_ASSIGNED
+  TEAM_EN_ROUTE
+  TEAM_ARRIVED
+  ASSESSMENT
+  IN_PROGRESS
+  APPROVAL_REQUIRED
+  QUALITY_INSPECTION
+  FINAL_CLEANING
+  COMPLETED
+  REPORT_AVAILABLE
+  CANCELLED
+  REFUNDED
+}
+
+enum PMPaymentStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+  PARTIALLY_REFUNDED
+  REFUNDED
+}
+
+enum PMPropertyType {
+  SINGLE_FAMILY
+  APARTMENT
+  TOWNHOUSE
+  CONDO
+  DUPLEX
+  MULTI_FAMILY
+  OTHER
+}
+
+enum PMTaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  NOT_APPLICABLE
+  ISSUE_DETECTED
+}
+
+enum PMAdditionalWorkStatus {
+  PENDING
+  APPROVED
+  DECLINED
+  INFO_REQUESTED
+}
+
+enum PMPartnerLevel {
+  STANDARD
+  SILVER
+  GOLD
+  PLATINUM
+}
+
+enum PMReportStatus {
+  DRAFT
+  PENDING_REVIEW
+  APPROVED
+  SENT
+}
+
+/// A property management company / agency / landlord account.
+model PMCompany {
+  id            String        @id @default(cuid())
+  accountNumber String        @unique // DH-PM-NC-000001
+  companyName   String
+  businessType  PMCompanyType
+  address       String
+  city          String
+  state         String        @default("NC")
+  zipCode       String
+  phone         String
+  email         String        @unique
+  website       String?
+  propertyCount Int?
+  isActive      Boolean       @default(true)
+  isVerified    Boolean       @default(false)
+  partnerLevel  PMPartnerLevel @default(STANDARD)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  members       PMCompanyMember[]
+  properties    PMProperty[]
+  bookings      PMBooking[]
+  pmInvoices    PMInvoice[]
+  pmPayments    PMPayment[]
+  notifications PMNotification[]
+  auditLogs     PMAuditLog[]
+  campaigns     PMMarketingLead[]
+
+  @@index([accountNumber])
+  @@index([email])
+}
+
+/// A user who belongs to a property management company.
+model PMCompanyMember {
+  id            String   @id @default(cuid())
+  companyId     String
+  userId        String
+  jobTitle      String?
+  approvalLimit Float?   // max $ they can approve without owner sign-off
+  isOwner       Boolean  @default(false)
+  propertyAccess String[] @default([]) // empty = all properties, else list of PMProperty ids
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  company PMCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, userId])
+  @@index([companyId])
+  @@index([userId])
+}
+
+/// A rental property belonging to a PM company.
+model PMProperty {
+  id                  String         @id @default(cuid())
+  companyId           String
+  propertyName        String?
+  internalRef         String?
+  propertyType        PMPropertyType @default(SINGLE_FAMILY)
+  address             String
+  unit                String?
+  city                String
+  state               String         @default("NC")
+  zipCode             String
+  sqft                Int?
+  bedrooms            Int?
+  bathrooms           Int?
+  floors              Int?
+  hasGarage           Boolean        @default(false)
+  photos              String[]       @default([])
+  assignedManagerId   String?        // PMCompanyMember id
+  notes               String?
+  isActive            Boolean        @default(true)
+  lat                 Float?
+  lng                 Float?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  company  PMCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  units    PMPropertyUnit[]
+  bookings PMBooking[]
+  access   PMAccessCredential?
+
+  @@index([companyId])
+  @@index([zipCode])
+}
+
+/// For multi-unit buildings: individual units under a PMProperty.
+model PMPropertyUnit {
+  id         String   @id @default(cuid())
+  propertyId String
+  unitNumber String
+  floor      Int?
+  sqft       Int?
+  bedrooms   Int?
+  bathrooms  Int?
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  property PMProperty @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  bookings PMBooking[]
+
+  @@index([propertyId])
+}
+
+/// Encrypted access instructions for a property — visible only to assigned team.
+model PMAccessCredential {
+  id                 String   @id @default(cuid())
+  propertyId         String   @unique
+  accessType         String   // LOCKBOX | SMART_LOCK | KEY_PICKUP_OFFICE | KEY_PICKUP_PROPERTY | ON_SITE | OTHER
+  lockboxLocation    String?
+  accessCode         String?  // encrypted at app layer
+  gateCode           String?  // encrypted at app layer
+  alarmInstructions  String?
+  parkingInstructions String?
+  keyPickupAddress   String?
+  emergencyContact   String?
+  specialInstructions String?
+  updatedAt          DateTime @updatedAt
+
+  property PMProperty @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+/// Make-ready service package (admin-configurable, not hardcoded).
+model PMServicePackage {
+  id             String   @id @default(cuid())
+  name           String
+  slug           String   @unique
+  description    String?
+  basePrice      Float
+  maxSqft        Int
+  maxBedrooms    Int
+  maxBathrooms   Int
+  maxPaintGallons Int
+  maxDrywallHoles Int
+  maxAirFilters  Int
+  maxLightBulbs  Int
+  maxPressureWashSqft Int
+  maxTrashBags   Int
+  isActive       Boolean  @default(true)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  items          PMPackageItem[]
+  bookings       PMBooking[]
+  additionalServices PMAdditionalService[]
+}
+
+/// Individual line items included in a package.
+model PMPackageItem {
+  id          String   @id @default(cuid())
+  packageId   String
+  category    String
+  description String
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  package PMServicePackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@index([packageId])
+}
+
+/// À-la-carte add-on services (prices admin-configurable).
+model PMAdditionalService {
+  id            String   @id @default(cuid())
+  packageId     String?  // null = available on all packages
+  name          String
+  description   String?
+  basePrice     Float
+  priceType     String   @default("FIXED") // FIXED | STARTING_AT | PER_UNIT | QUOTE_REQUIRED
+  unit          String?  // e.g. "per room", "per door"
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  package           PMServicePackage?    @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  bookingAddons     PMBookingAddon[]
+}
+
+/// Configurable service areas (cities + ZIP codes).
+model PMServiceArea {
+  id              String   @id @default(cuid())
+  city            String
+  state           String   @default("NC")
+  zipCodes        String[] @default([])
+  serviceRadius   Float?
+  travelFee       Float    @default(0)
+  minimumOrder    Float    @default(879)
+  isActive        Boolean  @default(true)
+  operatingHours  Json?    // { mon: { start, end } | null, ... }
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([state, city])
+}
+
+/// A make-ready booking placed by a PM company.
+model PMBooking {
+  id              String          @id @default(cuid())
+  bookingNumber   String          @unique // DH-MR-NC-2027-000001
+  companyId       String
+  propertyId      String
+  unitId          String?
+  packageId       String
+  status          PMBookingStatus @default(DRAFT)
+  paymentStatus   PMPaymentStatus @default(PENDING)
+
+  // Property condition answers (Section 3)
+  isVacant            Boolean?
+  hasElectricity      Boolean?
+  hasWater            Boolean?
+  isAccessible        Boolean?
+  hasExcessTrash      Boolean?
+  hasLargeFurniture   Boolean?
+  hasWallDamage       Boolean?
+  hasPetDamage        Boolean?
+  hasOdors            Boolean?
+  needsFullPainting   Boolean?
+  hasWaterDamage      Boolean?
+  hasSafetyHazards    Boolean?
+  conditionPhotos     String[]    @default([])
+  conditionNotes      String?
+
+  // Scheduling
+  preferredDate       DateTime?
+  preferredTime       String?
+  requiredByDate      DateTime?
+  isFlexible          Boolean     @default(true)
+  isPriority          Boolean     @default(false)
+  scheduledStart      DateTime?
+  scheduledEnd        DateTime?
+  estimatedHours      Float?
+
+  // Financial
+  subtotal            Float       @default(0)
+  addonsTotal         Float       @default(0)
+  discountAmount      Float       @default(0)
+  travelFee           Float       @default(0)
+  taxAmount           Float       @default(0)
+  total               Float       @default(0)
+  promoCode           String?
+
+  // Stripe
+  stripePaymentIntentId String?
+  stripeCustomerId      String?
+
+  // Agreements accepted at checkout
+  agreedToTermsAt       DateTime?
+  agreedToTermsVersion  String?
+
+  // AI assessment
+  aiAssessmentNotes     String?
+  aiSuggestedServices   Json?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  company    PMCompany         @relation(fields: [companyId], references: [id])
+  property   PMProperty        @relation(fields: [propertyId], references: [id])
+  unit       PMPropertyUnit?   @relation(fields: [unitId], references: [id])
+  package    PMServicePackage  @relation(fields: [packageId], references: [id])
+  addons     PMBookingAddon[]
+  workOrder  PMWorkOrder?
+  invoice    PMInvoice?
+  payments   PMPayment[]
+  statusHistory PMBookingStatusHistory[]
+  notifications PMNotification[]
+
+  @@index([companyId])
+  @@index([status])
+  @@index([scheduledStart])
+}
+
+/// Junction between a booking and its selected add-on services.
+model PMBookingAddon {
+  id          String  @id @default(cuid())
+  bookingId   String
+  serviceId   String
+  quantity    Int     @default(1)
+  unitPrice   Float
+  total       Float
+  notes       String?
+
+  booking PMBooking           @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  service PMAdditionalService @relation(fields: [serviceId], references: [id])
+
+  @@index([bookingId])
+}
+
+/// Audit trail of booking status changes.
+model PMBookingStatusHistory {
+  id        String          @id @default(cuid())
+  bookingId String
+  status    PMBookingStatus
+  note      String?
+  changedBy String?         // userId
+  changedAt DateTime        @default(now())
+
+  booking PMBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+}
+
+/// Work order created after a booking is confirmed and paid.
+model PMWorkOrder {
+  id              String   @id @default(cuid())
+  bookingId       String   @unique
+  workOrderNumber String   @unique
+  assignedTeam    Json?    // array of userId strings
+  leadTechId      String?
+  startedAt       DateTime?
+  completedAt     DateTime?
+  checkInAt       DateTime?
+  checkOutAt      DateTime?
+  checkInLat      Float?
+  checkInLng      Float?
+  checkOutLat     Float?
+  checkOutLng     Float?
+  laborHours      Float?
+  laborCost       Float?
+  materialCost    Float?
+  travelCost      Float?
+  otherCost       Float?
+  grossProfit     Float?
+  grossMargin     Float?
+  supervisorNotes String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  booking          PMBooking @relation(fields: [bookingId], references: [id])
+  tasks            PMWorkOrderTask[]
+  photos           PMWorkOrderPhoto[]
+  additionalWork   PMAdditionalWorkRequest[]
+  completionReport PMCompletionReport?
+  qualityInspection PMQualityInspection?
+
+  @@index([bookingId])
+}
+
+/// Individual checklist task on a work order.
+model PMWorkOrderTask {
+  id          String       @id @default(cuid())
+  workOrderId String
+  category    String       // Living Room | Bedrooms | Kitchen | Bathrooms | Exterior | General
+  description String
+  status      PMTaskStatus @default(PENDING)
+  completedBy String?      // userId
+  completedAt DateTime?
+  notes       String?
+  photos      String[]     @default([])
+  sortOrder   Int          @default(0)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  workOrder PMWorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+
+  @@index([workOrderId])
+}
+
+/// Photos attached to a work order (before / during / after / issues).
+model PMWorkOrderPhoto {
+  id          String   @id @default(cuid())
+  workOrderId String
+  taskId      String?
+  category    String   // BEFORE | DURING | AFTER | ISSUE | ADDITIONAL
+  room        String?
+  url         String
+  description String?
+  uploadedBy  String   // userId
+  uploadedAt  DateTime @default(now())
+
+  workOrder PMWorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+
+  @@index([workOrderId, category])
+}
+
+/// Request for extra work discovered on-site (must be approved + paid before work begins).
+model PMAdditionalWorkRequest {
+  id          String                 @id @default(cuid())
+  workOrderId String
+  description String
+  photos      String[]               @default([])
+  justification String?
+  price       Float
+  extraHours  Float?
+  status      PMAdditionalWorkStatus @default(PENDING)
+  requestedBy String                 // userId (technician)
+  requestedAt DateTime               @default(now())
+  respondedAt DateTime?
+  respondedBy String?                // userId (PM company member)
+  responseNote String?
+  stripePaymentIntentId String?
+  paidAt      DateTime?
+
+  workOrder PMWorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+
+  @@index([workOrderId])
+}
+
+/// Quality inspection record submitted before report is published.
+model PMQualityInspection {
+  id          String   @id @default(cuid())
+  workOrderId String   @unique
+  inspectedBy String   // userId
+  passedAt    DateTime?
+  notes       String?
+  photos      String[] @default([])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workOrder PMWorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+}
+
+/// Final completion report — reviewed before being sent to the PM company.
+model PMCompletionReport {
+  id              String         @id @default(cuid())
+  workOrderId     String         @unique
+  status          PMReportStatus @default(DRAFT)
+  propertyCondition String?
+  workCompleted   Json?          // array of completed task descriptions
+  workNotCompleted Json?         // with reasons
+  recommendations Json?
+  issuesFound     Json?
+  supervisorId    String?
+  approvedAt      DateTime?
+  sentAt          DateTime?
+  pdfUrl          String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  workOrder PMWorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}
+
+/// PM-specific invoice (separate from the existing HVAC Invoice model).
+model PMInvoice {
+  id            String          @id @default(cuid())
+  invoiceNumber String          @unique
+  companyId     String
+  bookingId     String          @unique
+  status        PMPaymentStatus @default(PENDING)
+  lineItems     Json            @default("[]")
+  subtotal      Float
+  discounts     Float           @default(0)
+  taxAmount     Float           @default(0)
+  total         Float
+  amountPaid    Float           @default(0)
+  balanceDue    Float
+  dueDate       DateTime?
+  paidAt        DateTime?
+  pdfUrl        String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  company PMCompany @relation(fields: [companyId], references: [id])
+  booking PMBooking @relation(fields: [bookingId], references: [id])
+  payments PMPayment[]
+
+  @@index([companyId])
+  @@index([status])
+}
+
+/// PM payment record (Stripe-backed).
+model PMPayment {
+  id                    String          @id @default(cuid())
+  companyId             String
+  bookingId             String?
+  invoiceId             String?
+  amount                Float
+  currency              String          @default("usd")
+  status                PMPaymentStatus @default(PENDING)
+  stripePaymentIntentId String?         @unique
+  stripeChargeId        String?
+  method                String?         // CARD | ACH | APPLE_PAY | GOOGLE_PAY
+  metadata              Json?
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  company PMCompany  @relation(fields: [companyId], references: [id])
+  booking PMBooking? @relation(fields: [bookingId], references: [id])
+  invoice PMInvoice? @relation(fields: [invoiceId], references: [id])
+
+  @@index([companyId])
+  @@index([stripePaymentIntentId])
+}
+
+/// PM-specific notifications (email + SMS + in-app).
+model PMNotification {
+  id        String   @id @default(cuid())
+  companyId String
+  bookingId String?
+  userId    String?  // recipient user id (PMCompanyMember.userId)
+  type      String   // BOOKING_CONFIRMED | PAYMENT_RECEIVED | TEAM_ON_WAY | etc.
+  channel   String   // EMAIL | SMS | IN_APP
+  subject   String?
+  body      String?
+  sentAt    DateTime @default(now())
+  readAt    DateTime?
+  error     String?
+
+  company PMCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  booking PMBooking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  @@index([companyId])
+  @@index([userId])
+}
+
+/// Immutable audit log — every sensitive action recorded.
+model PMAuditLog {
+  id        String   @id @default(cuid())
+  companyId String?
+  userId    String?
+  action    String   // ACCESS_CREDENTIALS | APPROVE_WORK | etc.
+  resource  String?
+  resourceId String?
+  ipAddress String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  company PMCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  @@index([companyId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+/// Marketing campaign tracking (UTM + conversions).
+model PMMarketingCampaign {
+  id        String   @id @default(cuid())
+  name      String
+  source    String?  // email | facebook | google
+  medium    String?
+  campaign  String?
+  content   String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  leads PMMarketingLead[]
+}
+
+/// A visitor/lead attributed to a marketing campaign.
+model PMMarketingLead {
+  id         String   @id @default(cuid())
+  campaignId String?
+  companyId  String?  // set when they register
+  source     String?
+  utm        Json?
+  event      String   // VISIT | REGISTER_START | REGISTER_COMPLETE | BOOKING_START | BOOKING_COMPLETE | PAYMENT
+  createdAt  DateTime @default(now())
+
+  campaign PMMarketingCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  company  PMCompany?           @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  @@index([campaignId])
+  @@index([companyId])
+}
+
+/// Promo codes for PM make-ready services.
+model PMPromoCode {
+  id              String    @id @default(cuid())
+  code            String    @unique
+  description     String?
+  discountType    String    @default("PERCENT") // PERCENT | FIXED
+  discountValue   Float
+  maxUses         Int?
+  usedCount       Int       @default(0)
+  minOrderAmount  Float?
+  expiresAt       DateTime?
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([code])
+}
+
+/// Partner program tiers for PM companies.
+model PMPartnerProgram {
+  id                   String         @id @default(cuid())
+  level                PMPartnerLevel @unique
+  name                 String
+  minJobsPerYear       Int?
+  volumeDiscountPct    Float          @default(0)
+  hasPriorityScheduling Boolean       @default(false)
+  hasDedicatedSupport  Boolean        @default(false)
+  hasMonthlyInvoicing  Boolean        @default(false)
+  description          String?
+  updatedAt            DateTime       @updatedAt
 }
 
 /// Global pricing defaults and settings.

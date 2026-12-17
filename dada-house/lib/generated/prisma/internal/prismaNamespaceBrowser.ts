@@ -150,6 +150,32 @@ export const ModelName = {
   FinancialDailySnapshot: 'FinancialDailySnapshot',
   ExpenseRecord: 'ExpenseRecord',
   YearEndReport: 'YearEndReport',
+  PMCompany: 'PMCompany',
+  PMCompanyMember: 'PMCompanyMember',
+  PMProperty: 'PMProperty',
+  PMPropertyUnit: 'PMPropertyUnit',
+  PMAccessCredential: 'PMAccessCredential',
+  PMServicePackage: 'PMServicePackage',
+  PMPackageItem: 'PMPackageItem',
+  PMAdditionalService: 'PMAdditionalService',
+  PMServiceArea: 'PMServiceArea',
+  PMBooking: 'PMBooking',
+  PMBookingAddon: 'PMBookingAddon',
+  PMBookingStatusHistory: 'PMBookingStatusHistory',
+  PMWorkOrder: 'PMWorkOrder',
+  PMWorkOrderTask: 'PMWorkOrderTask',
+  PMWorkOrderPhoto: 'PMWorkOrderPhoto',
+  PMAdditionalWorkRequest: 'PMAdditionalWorkRequest',
+  PMQualityInspection: 'PMQualityInspection',
+  PMCompletionReport: 'PMCompletionReport',
+  PMInvoice: 'PMInvoice',
+  PMPayment: 'PMPayment',
+  PMNotification: 'PMNotification',
+  PMAuditLog: 'PMAuditLog',
+  PMMarketingCampaign: 'PMMarketingCampaign',
+  PMMarketingLead: 'PMMarketingLead',
+  PMPromoCode: 'PMPromoCode',
+  PMPartnerProgram: 'PMPartnerProgram',
   PricingSettings: 'PricingSettings'
 } as const
 
@@ -2147,6 +2173,506 @@ export const YearEndReportScalarFieldEnum = {
 } as const
 
 export type YearEndReportScalarFieldEnum = (typeof YearEndReportScalarFieldEnum)[keyof typeof YearEndReportScalarFieldEnum]
+
+
+export const PMCompanyScalarFieldEnum = {
+  id: 'id',
+  accountNumber: 'accountNumber',
+  companyName: 'companyName',
+  businessType: 'businessType',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  zipCode: 'zipCode',
+  phone: 'phone',
+  email: 'email',
+  website: 'website',
+  propertyCount: 'propertyCount',
+  isActive: 'isActive',
+  isVerified: 'isVerified',
+  partnerLevel: 'partnerLevel',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMCompanyScalarFieldEnum = (typeof PMCompanyScalarFieldEnum)[keyof typeof PMCompanyScalarFieldEnum]
+
+
+export const PMCompanyMemberScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  userId: 'userId',
+  jobTitle: 'jobTitle',
+  approvalLimit: 'approvalLimit',
+  isOwner: 'isOwner',
+  propertyAccess: 'propertyAccess',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMCompanyMemberScalarFieldEnum = (typeof PMCompanyMemberScalarFieldEnum)[keyof typeof PMCompanyMemberScalarFieldEnum]
+
+
+export const PMPropertyScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  propertyName: 'propertyName',
+  internalRef: 'internalRef',
+  propertyType: 'propertyType',
+  address: 'address',
+  unit: 'unit',
+  city: 'city',
+  state: 'state',
+  zipCode: 'zipCode',
+  sqft: 'sqft',
+  bedrooms: 'bedrooms',
+  bathrooms: 'bathrooms',
+  floors: 'floors',
+  hasGarage: 'hasGarage',
+  photos: 'photos',
+  assignedManagerId: 'assignedManagerId',
+  notes: 'notes',
+  isActive: 'isActive',
+  lat: 'lat',
+  lng: 'lng',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMPropertyScalarFieldEnum = (typeof PMPropertyScalarFieldEnum)[keyof typeof PMPropertyScalarFieldEnum]
+
+
+export const PMPropertyUnitScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  unitNumber: 'unitNumber',
+  floor: 'floor',
+  sqft: 'sqft',
+  bedrooms: 'bedrooms',
+  bathrooms: 'bathrooms',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMPropertyUnitScalarFieldEnum = (typeof PMPropertyUnitScalarFieldEnum)[keyof typeof PMPropertyUnitScalarFieldEnum]
+
+
+export const PMAccessCredentialScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  accessType: 'accessType',
+  lockboxLocation: 'lockboxLocation',
+  accessCode: 'accessCode',
+  gateCode: 'gateCode',
+  alarmInstructions: 'alarmInstructions',
+  parkingInstructions: 'parkingInstructions',
+  keyPickupAddress: 'keyPickupAddress',
+  emergencyContact: 'emergencyContact',
+  specialInstructions: 'specialInstructions',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMAccessCredentialScalarFieldEnum = (typeof PMAccessCredentialScalarFieldEnum)[keyof typeof PMAccessCredentialScalarFieldEnum]
+
+
+export const PMServicePackageScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  basePrice: 'basePrice',
+  maxSqft: 'maxSqft',
+  maxBedrooms: 'maxBedrooms',
+  maxBathrooms: 'maxBathrooms',
+  maxPaintGallons: 'maxPaintGallons',
+  maxDrywallHoles: 'maxDrywallHoles',
+  maxAirFilters: 'maxAirFilters',
+  maxLightBulbs: 'maxLightBulbs',
+  maxPressureWashSqft: 'maxPressureWashSqft',
+  maxTrashBags: 'maxTrashBags',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMServicePackageScalarFieldEnum = (typeof PMServicePackageScalarFieldEnum)[keyof typeof PMServicePackageScalarFieldEnum]
+
+
+export const PMPackageItemScalarFieldEnum = {
+  id: 'id',
+  packageId: 'packageId',
+  category: 'category',
+  description: 'description',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type PMPackageItemScalarFieldEnum = (typeof PMPackageItemScalarFieldEnum)[keyof typeof PMPackageItemScalarFieldEnum]
+
+
+export const PMAdditionalServiceScalarFieldEnum = {
+  id: 'id',
+  packageId: 'packageId',
+  name: 'name',
+  description: 'description',
+  basePrice: 'basePrice',
+  priceType: 'priceType',
+  unit: 'unit',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMAdditionalServiceScalarFieldEnum = (typeof PMAdditionalServiceScalarFieldEnum)[keyof typeof PMAdditionalServiceScalarFieldEnum]
+
+
+export const PMServiceAreaScalarFieldEnum = {
+  id: 'id',
+  city: 'city',
+  state: 'state',
+  zipCodes: 'zipCodes',
+  serviceRadius: 'serviceRadius',
+  travelFee: 'travelFee',
+  minimumOrder: 'minimumOrder',
+  isActive: 'isActive',
+  operatingHours: 'operatingHours',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMServiceAreaScalarFieldEnum = (typeof PMServiceAreaScalarFieldEnum)[keyof typeof PMServiceAreaScalarFieldEnum]
+
+
+export const PMBookingScalarFieldEnum = {
+  id: 'id',
+  bookingNumber: 'bookingNumber',
+  companyId: 'companyId',
+  propertyId: 'propertyId',
+  unitId: 'unitId',
+  packageId: 'packageId',
+  status: 'status',
+  paymentStatus: 'paymentStatus',
+  isVacant: 'isVacant',
+  hasElectricity: 'hasElectricity',
+  hasWater: 'hasWater',
+  isAccessible: 'isAccessible',
+  hasExcessTrash: 'hasExcessTrash',
+  hasLargeFurniture: 'hasLargeFurniture',
+  hasWallDamage: 'hasWallDamage',
+  hasPetDamage: 'hasPetDamage',
+  hasOdors: 'hasOdors',
+  needsFullPainting: 'needsFullPainting',
+  hasWaterDamage: 'hasWaterDamage',
+  hasSafetyHazards: 'hasSafetyHazards',
+  conditionPhotos: 'conditionPhotos',
+  conditionNotes: 'conditionNotes',
+  preferredDate: 'preferredDate',
+  preferredTime: 'preferredTime',
+  requiredByDate: 'requiredByDate',
+  isFlexible: 'isFlexible',
+  isPriority: 'isPriority',
+  scheduledStart: 'scheduledStart',
+  scheduledEnd: 'scheduledEnd',
+  estimatedHours: 'estimatedHours',
+  subtotal: 'subtotal',
+  addonsTotal: 'addonsTotal',
+  discountAmount: 'discountAmount',
+  travelFee: 'travelFee',
+  taxAmount: 'taxAmount',
+  total: 'total',
+  promoCode: 'promoCode',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  stripeCustomerId: 'stripeCustomerId',
+  agreedToTermsAt: 'agreedToTermsAt',
+  agreedToTermsVersion: 'agreedToTermsVersion',
+  aiAssessmentNotes: 'aiAssessmentNotes',
+  aiSuggestedServices: 'aiSuggestedServices',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMBookingScalarFieldEnum = (typeof PMBookingScalarFieldEnum)[keyof typeof PMBookingScalarFieldEnum]
+
+
+export const PMBookingAddonScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  serviceId: 'serviceId',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  total: 'total',
+  notes: 'notes'
+} as const
+
+export type PMBookingAddonScalarFieldEnum = (typeof PMBookingAddonScalarFieldEnum)[keyof typeof PMBookingAddonScalarFieldEnum]
+
+
+export const PMBookingStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  status: 'status',
+  note: 'note',
+  changedBy: 'changedBy',
+  changedAt: 'changedAt'
+} as const
+
+export type PMBookingStatusHistoryScalarFieldEnum = (typeof PMBookingStatusHistoryScalarFieldEnum)[keyof typeof PMBookingStatusHistoryScalarFieldEnum]
+
+
+export const PMWorkOrderScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  workOrderNumber: 'workOrderNumber',
+  assignedTeam: 'assignedTeam',
+  leadTechId: 'leadTechId',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  checkInAt: 'checkInAt',
+  checkOutAt: 'checkOutAt',
+  checkInLat: 'checkInLat',
+  checkInLng: 'checkInLng',
+  checkOutLat: 'checkOutLat',
+  checkOutLng: 'checkOutLng',
+  laborHours: 'laborHours',
+  laborCost: 'laborCost',
+  materialCost: 'materialCost',
+  travelCost: 'travelCost',
+  otherCost: 'otherCost',
+  grossProfit: 'grossProfit',
+  grossMargin: 'grossMargin',
+  supervisorNotes: 'supervisorNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMWorkOrderScalarFieldEnum = (typeof PMWorkOrderScalarFieldEnum)[keyof typeof PMWorkOrderScalarFieldEnum]
+
+
+export const PMWorkOrderTaskScalarFieldEnum = {
+  id: 'id',
+  workOrderId: 'workOrderId',
+  category: 'category',
+  description: 'description',
+  status: 'status',
+  completedBy: 'completedBy',
+  completedAt: 'completedAt',
+  notes: 'notes',
+  photos: 'photos',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMWorkOrderTaskScalarFieldEnum = (typeof PMWorkOrderTaskScalarFieldEnum)[keyof typeof PMWorkOrderTaskScalarFieldEnum]
+
+
+export const PMWorkOrderPhotoScalarFieldEnum = {
+  id: 'id',
+  workOrderId: 'workOrderId',
+  taskId: 'taskId',
+  category: 'category',
+  room: 'room',
+  url: 'url',
+  description: 'description',
+  uploadedBy: 'uploadedBy',
+  uploadedAt: 'uploadedAt'
+} as const
+
+export type PMWorkOrderPhotoScalarFieldEnum = (typeof PMWorkOrderPhotoScalarFieldEnum)[keyof typeof PMWorkOrderPhotoScalarFieldEnum]
+
+
+export const PMAdditionalWorkRequestScalarFieldEnum = {
+  id: 'id',
+  workOrderId: 'workOrderId',
+  description: 'description',
+  photos: 'photos',
+  justification: 'justification',
+  price: 'price',
+  extraHours: 'extraHours',
+  status: 'status',
+  requestedBy: 'requestedBy',
+  requestedAt: 'requestedAt',
+  respondedAt: 'respondedAt',
+  respondedBy: 'respondedBy',
+  responseNote: 'responseNote',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  paidAt: 'paidAt'
+} as const
+
+export type PMAdditionalWorkRequestScalarFieldEnum = (typeof PMAdditionalWorkRequestScalarFieldEnum)[keyof typeof PMAdditionalWorkRequestScalarFieldEnum]
+
+
+export const PMQualityInspectionScalarFieldEnum = {
+  id: 'id',
+  workOrderId: 'workOrderId',
+  inspectedBy: 'inspectedBy',
+  passedAt: 'passedAt',
+  notes: 'notes',
+  photos: 'photos',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMQualityInspectionScalarFieldEnum = (typeof PMQualityInspectionScalarFieldEnum)[keyof typeof PMQualityInspectionScalarFieldEnum]
+
+
+export const PMCompletionReportScalarFieldEnum = {
+  id: 'id',
+  workOrderId: 'workOrderId',
+  status: 'status',
+  propertyCondition: 'propertyCondition',
+  workCompleted: 'workCompleted',
+  workNotCompleted: 'workNotCompleted',
+  recommendations: 'recommendations',
+  issuesFound: 'issuesFound',
+  supervisorId: 'supervisorId',
+  approvedAt: 'approvedAt',
+  sentAt: 'sentAt',
+  pdfUrl: 'pdfUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMCompletionReportScalarFieldEnum = (typeof PMCompletionReportScalarFieldEnum)[keyof typeof PMCompletionReportScalarFieldEnum]
+
+
+export const PMInvoiceScalarFieldEnum = {
+  id: 'id',
+  invoiceNumber: 'invoiceNumber',
+  companyId: 'companyId',
+  bookingId: 'bookingId',
+  status: 'status',
+  lineItems: 'lineItems',
+  subtotal: 'subtotal',
+  discounts: 'discounts',
+  taxAmount: 'taxAmount',
+  total: 'total',
+  amountPaid: 'amountPaid',
+  balanceDue: 'balanceDue',
+  dueDate: 'dueDate',
+  paidAt: 'paidAt',
+  pdfUrl: 'pdfUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMInvoiceScalarFieldEnum = (typeof PMInvoiceScalarFieldEnum)[keyof typeof PMInvoiceScalarFieldEnum]
+
+
+export const PMPaymentScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  bookingId: 'bookingId',
+  invoiceId: 'invoiceId',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  stripeChargeId: 'stripeChargeId',
+  method: 'method',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMPaymentScalarFieldEnum = (typeof PMPaymentScalarFieldEnum)[keyof typeof PMPaymentScalarFieldEnum]
+
+
+export const PMNotificationScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  bookingId: 'bookingId',
+  userId: 'userId',
+  type: 'type',
+  channel: 'channel',
+  subject: 'subject',
+  body: 'body',
+  sentAt: 'sentAt',
+  readAt: 'readAt',
+  error: 'error'
+} as const
+
+export type PMNotificationScalarFieldEnum = (typeof PMNotificationScalarFieldEnum)[keyof typeof PMNotificationScalarFieldEnum]
+
+
+export const PMAuditLogScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  userId: 'userId',
+  action: 'action',
+  resource: 'resource',
+  resourceId: 'resourceId',
+  ipAddress: 'ipAddress',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type PMAuditLogScalarFieldEnum = (typeof PMAuditLogScalarFieldEnum)[keyof typeof PMAuditLogScalarFieldEnum]
+
+
+export const PMMarketingCampaignScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  source: 'source',
+  medium: 'medium',
+  campaign: 'campaign',
+  content: 'content',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMMarketingCampaignScalarFieldEnum = (typeof PMMarketingCampaignScalarFieldEnum)[keyof typeof PMMarketingCampaignScalarFieldEnum]
+
+
+export const PMMarketingLeadScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  companyId: 'companyId',
+  source: 'source',
+  utm: 'utm',
+  event: 'event',
+  createdAt: 'createdAt'
+} as const
+
+export type PMMarketingLeadScalarFieldEnum = (typeof PMMarketingLeadScalarFieldEnum)[keyof typeof PMMarketingLeadScalarFieldEnum]
+
+
+export const PMPromoCodeScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  description: 'description',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  maxUses: 'maxUses',
+  usedCount: 'usedCount',
+  minOrderAmount: 'minOrderAmount',
+  expiresAt: 'expiresAt',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMPromoCodeScalarFieldEnum = (typeof PMPromoCodeScalarFieldEnum)[keyof typeof PMPromoCodeScalarFieldEnum]
+
+
+export const PMPartnerProgramScalarFieldEnum = {
+  id: 'id',
+  level: 'level',
+  name: 'name',
+  minJobsPerYear: 'minJobsPerYear',
+  volumeDiscountPct: 'volumeDiscountPct',
+  hasPriorityScheduling: 'hasPriorityScheduling',
+  hasDedicatedSupport: 'hasDedicatedSupport',
+  hasMonthlyInvoicing: 'hasMonthlyInvoicing',
+  description: 'description',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMPartnerProgramScalarFieldEnum = (typeof PMPartnerProgramScalarFieldEnum)[keyof typeof PMPartnerProgramScalarFieldEnum]
 
 
 export const PricingSettingsScalarFieldEnum = {

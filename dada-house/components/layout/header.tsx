@@ -7,7 +7,7 @@ import { signOut, useSession } from "next-auth/react";
 import Image from "next/image";
 import {
   Wrench, Star, Info, Mail, ShoppingBag, Images,
-  Calendar, User, LogOut, ShieldCheck, Phone, Menu, X, Thermometer,
+  Calendar, User, LogOut, ShieldCheck, Phone, Menu, X, Thermometer, Building2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
@@ -17,6 +17,8 @@ function getRoleHome(role: string | undefined): { href: string; label: string } 
   if (role === "TECHNICIAN") return { href: "/technician", label: "Technician App" };
   if (role === "DISPATCHER") return { href: "/dispatcher", label: "Dispatch" };
   if (role === "MANAGER" || role === "CUSTOMER_SERVICE_REP") return { href: "/call-center", label: "Call Center" };
+  if (role && ["PM_OWNER","PM_MANAGER","PM_ACCOUNTING","PM_COORDINATOR","PM_VIEWER"].includes(role))
+    return { href: "/pm-portal", label: "PM Portal" };
   return { href: "/portal", label: "My Portal" };
 }
 
@@ -24,6 +26,7 @@ const navLinks = [
   { href: "/services",              label: "Services",           icon: Wrench },
   { href: "/hvac-maintenance-plan", label: "HVAC Plan",          icon: Thermometer },
   { href: "/home-maintenance-plan", label: "Home Plan",          icon: Wrench },
+  { href: "/property-management",   label: "Property Managers",  icon: Building2 },
   { href: "/about",                 label: "About",              icon: Info },
   { href: "/reviews",               label: "Reviews",            icon: Star },
   { href: "/store",                 label: "Store",              icon: ShoppingBag },

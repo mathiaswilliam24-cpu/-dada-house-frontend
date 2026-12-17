@@ -523,6 +523,136 @@ export type ExpenseRecord = Prisma.ExpenseRecordModel
  */
 export type YearEndReport = Prisma.YearEndReportModel
 /**
+ * Model PMCompany
+ * A property management company / agency / landlord account.
+ */
+export type PMCompany = Prisma.PMCompanyModel
+/**
+ * Model PMCompanyMember
+ * A user who belongs to a property management company.
+ */
+export type PMCompanyMember = Prisma.PMCompanyMemberModel
+/**
+ * Model PMProperty
+ * A rental property belonging to a PM company.
+ */
+export type PMProperty = Prisma.PMPropertyModel
+/**
+ * Model PMPropertyUnit
+ * For multi-unit buildings: individual units under a PMProperty.
+ */
+export type PMPropertyUnit = Prisma.PMPropertyUnitModel
+/**
+ * Model PMAccessCredential
+ * Encrypted access instructions for a property — visible only to assigned team.
+ */
+export type PMAccessCredential = Prisma.PMAccessCredentialModel
+/**
+ * Model PMServicePackage
+ * Make-ready service package (admin-configurable, not hardcoded).
+ */
+export type PMServicePackage = Prisma.PMServicePackageModel
+/**
+ * Model PMPackageItem
+ * Individual line items included in a package.
+ */
+export type PMPackageItem = Prisma.PMPackageItemModel
+/**
+ * Model PMAdditionalService
+ * À-la-carte add-on services (prices admin-configurable).
+ */
+export type PMAdditionalService = Prisma.PMAdditionalServiceModel
+/**
+ * Model PMServiceArea
+ * Configurable service areas (cities + ZIP codes).
+ */
+export type PMServiceArea = Prisma.PMServiceAreaModel
+/**
+ * Model PMBooking
+ * A make-ready booking placed by a PM company.
+ */
+export type PMBooking = Prisma.PMBookingModel
+/**
+ * Model PMBookingAddon
+ * Junction between a booking and its selected add-on services.
+ */
+export type PMBookingAddon = Prisma.PMBookingAddonModel
+/**
+ * Model PMBookingStatusHistory
+ * Audit trail of booking status changes.
+ */
+export type PMBookingStatusHistory = Prisma.PMBookingStatusHistoryModel
+/**
+ * Model PMWorkOrder
+ * Work order created after a booking is confirmed and paid.
+ */
+export type PMWorkOrder = Prisma.PMWorkOrderModel
+/**
+ * Model PMWorkOrderTask
+ * Individual checklist task on a work order.
+ */
+export type PMWorkOrderTask = Prisma.PMWorkOrderTaskModel
+/**
+ * Model PMWorkOrderPhoto
+ * Photos attached to a work order (before / during / after / issues).
+ */
+export type PMWorkOrderPhoto = Prisma.PMWorkOrderPhotoModel
+/**
+ * Model PMAdditionalWorkRequest
+ * Request for extra work discovered on-site (must be approved + paid before work begins).
+ */
+export type PMAdditionalWorkRequest = Prisma.PMAdditionalWorkRequestModel
+/**
+ * Model PMQualityInspection
+ * Quality inspection record submitted before report is published.
+ */
+export type PMQualityInspection = Prisma.PMQualityInspectionModel
+/**
+ * Model PMCompletionReport
+ * Final completion report — reviewed before being sent to the PM company.
+ */
+export type PMCompletionReport = Prisma.PMCompletionReportModel
+/**
+ * Model PMInvoice
+ * PM-specific invoice (separate from the existing HVAC Invoice model).
+ */
+export type PMInvoice = Prisma.PMInvoiceModel
+/**
+ * Model PMPayment
+ * PM payment record (Stripe-backed).
+ */
+export type PMPayment = Prisma.PMPaymentModel
+/**
+ * Model PMNotification
+ * PM-specific notifications (email + SMS + in-app).
+ */
+export type PMNotification = Prisma.PMNotificationModel
+/**
+ * Model PMAuditLog
+ * Immutable audit log — every sensitive action recorded.
+ */
+export type PMAuditLog = Prisma.PMAuditLogModel
+/**
+ * Model PMMarketingCampaign
+ * Marketing campaign tracking (UTM + conversions).
+ */
+export type PMMarketingCampaign = Prisma.PMMarketingCampaignModel
+/**
+ * Model PMMarketingLead
+ * A visitor/lead attributed to a marketing campaign.
+ */
+export type PMMarketingLead = Prisma.PMMarketingLeadModel
+/**
+ * Model PMPromoCode
+ * Promo codes for PM make-ready services.
+ */
+export type PMPromoCode = Prisma.PMPromoCodeModel
+/**
+ * Model PMPartnerProgram
+ * Partner program tiers for PM companies.
+ */
+export type PMPartnerProgram = Prisma.PMPartnerProgramModel
+/**
  * Model PricingSettings
  * Global pricing defaults and settings.
  */

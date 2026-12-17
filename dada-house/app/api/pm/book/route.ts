@@ -1,0 +1,111 @@
+import { NextResponse } from "next/server";
+import { auth } from "@/auth";
+import { db } from "@/lib/db";
+import { z } from "zod";
+
+const BookSchema = z.object({
+  propertyId: z.string(),
+  packageId: z.string(),
+  addonIds: z.array(z.string()).optional().default([]),
+  preferredDate: z.string(),
+  preferredTime: z.string().optional(),
+  conditionNotes: z.string().optional(),
+  notes: z.string().optional(),
+});
+
+async function generateBookingNumber(companyId: string): Promise<string> {
+  const count = await db.pMBooking.count({ where: { companyId } });
+  const pad = String(count + 1).padStart(4, "0");
+  const year = new Date().getFullYear();
+  return `BK-${year}-${pad}`;
+}
+
+export async function POST(req: Request) {
+  const session = await auth();
+  if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  const member = await db.pMCompanyMember.findFirst({
+    where: { userId: session.user.id },
+    select: { companyId: true, role: true },
+  });
+  if (!member) return NextResponse.json({ error: "No company" }, { status: 403 });
+
+  const body = await req.json();
+  const parsed = BookSchema.safeParse(body);
+  if (!parsed.success) return NextResponse.json({ error: "Validation failed", issues: parsed.error.issues }, { status: 400 });
+
+  const { propertyId, packageId, addonIds, preferredDate, preferredTime, conditionNotes, notes } = parsed.data;
+
+  const property = await db.pMProperty.findFirst({
+    where: { id: propertyId, companyId: member.companyId, isActive: true },
+  });
+  if (!property) return NextResponse.json({ error: "Property not found" }, { status: 404 });
+
+  const pkg = await db.pMServicePackage.findFirst({
+    where: { id: packageId, isActive: true },
+  });
+  if (!pkg) return NextResponse.json({ error: "Package not found" }, { status: 404 });
+
+  const addons = addonIds.length > 0
+    ? await db.pMAdditionalService.findMany({ where: { id: { in: addonIds }, isActive: true } })
+    : [];
+
+  const addonsTotal = addons.reduce((sum, a) => sum + a.basePrice, 0);
+  const subtotal = pkg.basePrice + addonsTotal;
+
+  const bookingNumber = await generateBookingNumber(member.companyId);
+
+  const booking = await db.pMBooking.create({
+    data: {
+      companyId: member.companyId,
+      propertyId,
+      packageId,
+      bookingNumber,
+      status: "DRAFT",
+      preferredDate: new Date(preferredDate),
+      preferredTime: preferredTime ?? null,
+      conditionNotes: conditionNotes ?? null,
+      subtotal,
+      addonsTotal,
+      total: subtotal,
+      addons: {
+        create: addons.map((a) => ({
+          serviceId: a.id,
+          quantity: 1,
+          unitPrice: a.basePrice,
+          total: a.basePrice,
+        })),
+      },
+      statusHistory: {
+        create: {
+          status: "DRAFT",
+          changedBy: session.user.id,
+          note: "Booking created via PM portal",
+        },
+      },
+    },
+  });
+
+  await db.pMAuditLog.create({
+    data: {
+      companyId: member.companyId,
+      userId: session.user.id,
+      action: "BOOKING_CREATED",
+      resource: "BOOKING",
+      resourceId: booking.id,
+    },
+  });
+
+  await db.pMNotification.create({
+    data: {
+      companyId: member.companyId,
+      type: "BOOKING_CONFIRMED",
+      channel: "IN_APP",
+      subject: "Booking Submitted",
+      body: `Your booking #${bookingNumber} has been submitted and is pending confirmation.`,
+      bookingId: booking.id,
+    },
+  });
+
+  return NextResponse.json({ booking }, { status: 201 });
+}
