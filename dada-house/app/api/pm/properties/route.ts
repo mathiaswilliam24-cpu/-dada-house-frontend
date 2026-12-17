@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ property }, { status: 201 });
   } catch (err) {
-    if (err instanceof z.ZodError) return NextResponse.json({ error: "Invalid data", details: err.errors }, { status: 400 });
+    if (err instanceof z.ZodError) return NextResponse.json({ error: "Invalid data", details: err.issues }, { status: 400 });
     console.error("[PM Properties POST]", err);
     return NextResponse.json({ error: "Failed to create property" }, { status: 500 });
   }

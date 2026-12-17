@@ -41,7 +41,7 @@ export async function PATCH(req: Request) {
   const member = await db.pMCompanyMember.findFirst({
     where: { userId: session.user.id },
   });
-  if (!member || !["OWNER", "MANAGER"].includes(member.role)) {
+  if (!member || !member.isOwner) {
     return NextResponse.json({ error: "Insufficient permissions" }, { status: 403 });
   }
 

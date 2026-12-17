@@ -22,7 +22,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const booking = await db.pMBooking.findFirst({
     where: { id, companyId },
     include: {
-      property: { select: { address: true, city: true, state: true, type: true } },
+      property: { select: { address: true, city: true, state: true, propertyType: true } },
       package: { select: { name: true, description: true } },
       workOrder: {
         include: {

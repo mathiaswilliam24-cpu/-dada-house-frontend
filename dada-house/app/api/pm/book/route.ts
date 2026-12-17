@@ -26,7 +26,7 @@ export async function POST(req: Request) {
 
   const member = await db.pMCompanyMember.findFirst({
     where: { userId: session.user.id },
-    select: { companyId: true, role: true },
+    select: { companyId: true, isOwner: true },
   });
   if (!member) return NextResponse.json({ error: "No company" }, { status: 403 });
 

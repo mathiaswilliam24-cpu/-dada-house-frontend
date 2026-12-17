@@ -163,7 +163,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, accountNumber });
   } catch (err) {
     if (err instanceof z.ZodError) {
-      return NextResponse.json({ error: "Invalid form data.", details: err.errors }, { status: 400 });
+      return NextResponse.json({ error: "Invalid form data.", details: err.issues }, { status: 400 });
     }
     console.error("[PM Register]", err);
     return NextResponse.json({ error: "Registration failed. Please try again." }, { status: 500 });
