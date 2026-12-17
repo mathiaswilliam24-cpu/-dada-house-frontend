@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       include: { pmMemberships: { take: 1 } },
     });
     if (existingUser?.pmMemberships.length) {
-      return NextResponse.json({ error: "You already have a PM portal account. Please sign in." }, { status: 409 });
+      return NextResponse.json({ error: "ALREADY_EXISTS" }, { status: 409 });
     }
 
     // Check company name uniqueness

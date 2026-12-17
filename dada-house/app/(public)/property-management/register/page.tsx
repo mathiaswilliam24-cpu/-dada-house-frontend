@@ -53,7 +53,16 @@ export default function PMRegisterPage() {
         body: JSON.stringify(form),
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || "Registration failed."); return; }
+      if (!res.ok) {
+        if (data.error === "ALREADY_EXISTS") {
+          // Already registered — just sign in
+          await signIn("credentials", { email: form.email, password: form.password, redirect: false });
+          router.push("/pm-portal");
+          return;
+        }
+        setError(data.error || "Registration failed.");
+        return;
+      }
       // Auto-login after registration
       await signIn("credentials", { email: form.email, password: form.password, redirect: false });
       router.push("/pm-portal");
