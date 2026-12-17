@@ -9,6 +9,7 @@ import ReviewsStrip from "@/components/home/reviews-strip";
 import StoreTeaser from "@/components/home/store-teaser";
 import AppDownloadSection from "@/components/home/app-download-section";
 import CTASection from "@/components/home/cta-section";
+import PMBanner from "@/components/home/pm-banner";
 import { db } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -44,6 +45,7 @@ export default async function HomePage() {
       <HeroSection heroImage={heroImage} />
       <MaintenancePlanBanner />
       <ServicesGrid />
+      <PMBanner />
       <StatsBanner />
       <WhyChooseUs />
       <GallerySection projects={galleryProjects} />
