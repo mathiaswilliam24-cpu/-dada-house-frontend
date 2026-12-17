@@ -50,9 +50,15 @@ export async function POST(req: NextRequest) {
     }
 
     // Check existing user email
-    const existingUser = await db.user.findUnique({ where: { email: data.adminEmail } });
+    const existingUser = await db.user.findUnique({
+      where: { email: data.adminEmail },
+      include: { pmMemberships: { take: 1 } },
+    });
     if (existingUser) {
-      return NextResponse.json({ error: "An account with this email address already exists. Please sign in." }, { status: 409 });
+      if (existingUser.pmMemberships.length > 0) {
+        return NextResponse.json({ error: "You already have a PM portal account. Please sign in." }, { status: 409 });
+      }
+      // Existing DADA HOUSE customer — they will be upgraded to PM_OWNER below
     }
 
     const hashedPassword = await bcrypt.hash(data.password, 12);
@@ -69,17 +75,31 @@ export async function POST(req: NextRequest) {
       attempts++;
     }
 
-    // Create user + company + membership in a transaction
+    // Create/upgrade user + company + membership in a transaction
     await db.$transaction(async (tx) => {
-      const user = await tx.user.create({
-        data: {
-          name: `${data.firstName} ${data.lastName}`,
-          email: data.adminEmail,
-          password: hashedPassword,
-          phone: data.adminPhone,
-          role: "PM_OWNER",
-        },
-      });
+      let user: { id: string };
+
+      if (existingUser) {
+        // Upgrade existing account to PM_OWNER
+        user = await tx.user.update({
+          where: { id: existingUser.id },
+          data: {
+            name: `${data.firstName} ${data.lastName}`,
+            phone: data.adminPhone,
+            role: "PM_OWNER",
+          },
+        });
+      } else {
+        user = await tx.user.create({
+          data: {
+            name: `${data.firstName} ${data.lastName}`,
+            email: data.adminEmail,
+            password: hashedPassword,
+            phone: data.adminPhone,
+            role: "PM_OWNER",
+          },
+        });
+      }
 
       // Store email verification token
       await tx.verificationToken.create({
@@ -128,7 +148,7 @@ export async function POST(req: NextRequest) {
     });
 
     // Send verification email
-    const verifyUrl = `${process.env.NEXTAUTH_URL || "https://dada-house.vercel.app"}/property-management/register/verify?token=${verificationToken}&email=${encodeURIComponent(data.adminEmail)}`;
+    const verifyUrl = `${process.env.NEXTAUTH_URL || "https://dada-house.vercel.app"}/api/pm/verify?token=${verificationToken}&email=${encodeURIComponent(data.adminEmail)}`;
 
     await resend.emails.send({
       from: FROM_EMAIL,
