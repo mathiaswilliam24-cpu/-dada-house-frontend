@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { sendPMPaymentConfirmed } from "@/lib/pm-emails";
 
 export const dynamic = "force-dynamic";
 
@@ -34,16 +35,14 @@ export async function POST(req: NextRequest) {
 
     const amountPaid = (checkoutSession.amount_total ?? 0) / 100;
 
+    let paidInvoiceNumber = "";
+
     await db.$transaction(async tx => {
       const invoice = await tx.pMInvoice.update({
         where: { id: invoiceId },
-        data: {
-          status: "PAID",
-          amountPaid,
-          balanceDue: 0,
-          paidAt: new Date(),
-        },
+        data: { status: "PAID", amountPaid, balanceDue: 0, paidAt: new Date() },
       });
+      paidInvoiceNumber = invoice.invoiceNumber;
 
       await tx.pMPayment.create({
         data: {
@@ -59,10 +58,7 @@ export async function POST(req: NextRequest) {
       });
 
       if (bookingId) {
-        await tx.pMBooking.update({
-          where: { id: bookingId },
-          data: { status: "COMPLETED" },
-        });
+        await tx.pMBooking.update({ where: { id: bookingId }, data: { status: "COMPLETED" } });
         await tx.pMBookingStatusHistory.create({
           data: {
             bookingId,
@@ -88,6 +84,24 @@ export async function POST(req: NextRequest) {
         });
       }
     });
+
+    // Send email + SMS after transaction (non-blocking)
+    if (companyId) {
+      db.pMCompany.findUnique({
+        where: { id: companyId },
+        select: { email: true, companyName: true, phone: true },
+      }).then(company => {
+        if (company) {
+          sendPMPaymentConfirmed({
+            to: company.email,
+            companyName: company.companyName,
+            phone: company.phone ?? undefined,
+            invoiceNumber: paidInvoiceNumber,
+            amount: amountPaid,
+          }).catch(console.error);
+        }
+      }).catch(console.error);
+    }
   }
 
   return NextResponse.json({ received: true });

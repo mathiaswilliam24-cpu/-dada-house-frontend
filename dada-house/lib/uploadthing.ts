@@ -94,6 +94,16 @@ export const ourFileRouter = {
       return { url: file.ufsUrl ?? file.url };
     }),
 
+  pmWorkOrderPhotos: f({ image: { maxFileSize: "16MB", maxFileCount: 10 } })
+    .middleware(async () => {
+      const session = await auth();
+      if (!session?.user) throw new Error("Unauthorized");
+      return { userId: session.user.id };
+    })
+    .onUploadComplete(async ({ file }) => {
+      return { url: file.ufsUrl ?? file.url };
+    }),
+
   campaignFlyer: f({
     image: { maxFileSize: "16MB", maxFileCount: 1 },
     video: { maxFileSize: "128MB", maxFileCount: 1 },

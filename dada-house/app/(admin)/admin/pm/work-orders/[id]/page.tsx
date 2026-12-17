@@ -5,14 +5,17 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft, CheckCircle2, Circle, AlertTriangle, MinusCircle,
-  LogIn, LogOut, Wrench, FileText, DollarSign, Camera, ChevronDown, ChevronRight
+  LogIn, LogOut, Wrench, FileText, DollarSign, Camera, ChevronDown, ChevronRight, Trash2
 } from "lucide-react";
+import { UploadButton } from "@/lib/uploadthing-components";
 
 type Task = { id: string; category: string; description: string; status: string; notes: string | null };
+type Photo = { id: string; url: string; category: string; room: string | null; description: string | null };
 type WorkOrder = {
   id: string; workOrderNumber: string; checkInAt: string | null; checkOutAt: string | null;
   startedAt: string | null; completedAt: string | null; supervisorNotes: string | null;
   laborCost: number | null; materialCost: number | null; travelCost: number | null; otherCost: number | null;
+  photos: Photo[];
   tasks: Task[];
   booking: {
     id: string; bookingNumber: string; status: string; total: number;
@@ -41,6 +44,8 @@ export default function AdminWorkOrderDetail() {
   const [expandedTask, setExpandedTask] = useState<string | null>(null);
   const [taskNotes, setTaskNotes] = useState<Record<string, string>>({});
   const [costs, setCosts] = useState({ laborCost: "", materialCost: "", travelCost: "", otherCost: "", supervisorNotes: "" });
+  const [photoCategory, setPhotoCategory] = useState("BEFORE");
+  const [photoRoom, setPhotoRoom] = useState("");
 
   const load = useCallback(() =>
     fetch(`/api/admin/pm/work-orders/${id}`).then(r => r.json()).then(d => { setWo(d.workOrder); setLoading(false); }),
@@ -237,6 +242,49 @@ export default function AdminWorkOrderDetail() {
         <button onClick={saveCosts} disabled={busy === "costs"} className="bg-gray-800 hover:bg-gray-700 text-white font-bold px-4 py-2 rounded-lg text-sm">
           {busy === "costs" ? "Saving…" : "Save Costs"}
         </button>
+      </div>
+
+      {/* Photo upload */}
+      <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
+        <h2 className="font-bold text-gray-700 text-sm flex items-center gap-1.5"><Camera size={14} className="text-orange-500" /> Photos</h2>
+        <div className="flex gap-2 flex-wrap">
+          {["BEFORE", "AFTER", "DURING", "ISSUE", "ADDITIONAL"].map(c => (
+            <button key={c} onClick={() => setPhotoCategory(c)} className={`text-xs font-bold px-2.5 py-1 rounded-lg border ${photoCategory === c ? "bg-orange-500 text-white border-orange-500" : "border-gray-200 text-gray-500 hover:border-orange-300"}`}>{c}</button>
+          ))}
+          <input value={photoRoom} onChange={e => setPhotoRoom(e.target.value)} placeholder="Room (optional)" className="flex-1 min-w-32 text-xs border border-gray-200 rounded-lg px-3 py-1" />
+        </div>
+        <UploadButton
+          endpoint="pmWorkOrderPhotos"
+          onClientUploadComplete={async (res) => {
+            for (const file of res) {
+              await fetch(`/api/admin/pm/work-orders/${id}/photos`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ url: file.url, category: photoCategory, room: photoRoom || undefined }),
+              });
+            }
+            await load();
+          }}
+        />
+        {wo.photos && wo.photos.length > 0 && (
+          <div className="grid grid-cols-3 gap-2">
+            {wo.photos.map(photo => (
+              <div key={photo.id} className="relative group">
+                <img src={photo.url} alt={photo.category} className="w-full h-24 object-cover rounded-lg" />
+                <span className="absolute top-1 left-1 text-[10px] font-bold bg-black/50 text-white px-1.5 py-0.5 rounded">{photo.category}</span>
+                <button
+                  onClick={async () => {
+                    await fetch(`/api/admin/pm/work-orders/${id}/photos`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ photoId: photo.id }) });
+                    await load();
+                  }}
+                  className="absolute top-1 right-1 hidden group-hover:flex bg-red-500 text-white rounded p-0.5"
+                >
+                  <Trash2 size={10} />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

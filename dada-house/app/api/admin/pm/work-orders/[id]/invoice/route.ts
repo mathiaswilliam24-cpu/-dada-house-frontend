@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
+import { sendPMInvoiceReady } from "@/lib/pm-emails";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +24,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
           addons: { include: { service: true } },
           invoice: true,
           company: true,
+          property: { select: { address: true } },
         },
       },
     },
@@ -71,6 +73,16 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       dueDate: dueDate ? new Date(dueDate) : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     },
   });
+
+  // Send email + SMS (non-blocking)
+  sendPMInvoiceReady({
+    to: booking.company.email,
+    companyName: booking.company.companyName,
+    phone: (booking.company as { phone?: string }).phone,
+    invoiceNumber,
+    amount: total,
+    propertyAddress: booking.property?.address,
+  }).catch(console.error);
 
   // Notify PM company
   await db.pMNotification.create({

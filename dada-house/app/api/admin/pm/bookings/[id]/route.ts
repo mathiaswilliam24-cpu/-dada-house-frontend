@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
+import { sendPMBookingConfirmed } from "@/lib/pm-emails";
 
 async function requireAdmin() {
   const session = await auth();
@@ -56,6 +57,8 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     include: {
       package: { include: { items: { orderBy: { sortOrder: "asc" } } } },
       workOrder: { select: { id: true } },
+      company: { select: { email: true, companyName: true, phone: true } },
+      property: { select: { address: true } },
     },
   });
   if (!booking) return NextResponse.json({ error: "Not found" }, { status: 404 });
@@ -111,6 +114,15 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
       return workOrder;
     });
+
+    // Send confirmation email (non-blocking)
+    sendPMBookingConfirmed({
+      to: booking.company.email,
+      companyName: booking.company.companyName,
+      bookingNumber: booking.bookingNumber,
+      propertyAddress: booking.property?.address,
+      scheduledDate: scheduledStart ? new Date(scheduledStart).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) : undefined,
+    }).catch(console.error);
 
     return NextResponse.json({ workOrder: result });
   }

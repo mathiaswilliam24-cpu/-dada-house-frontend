@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
+import { sendPMTeamEnRoute } from "@/lib/pm-emails";
 
 async function requireAdmin() {
   const session = await auth();
@@ -45,7 +46,14 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
   const workOrder = await db.pMWorkOrder.findUnique({
     where: { id },
-    include: { booking: true },
+    include: {
+      booking: {
+        include: {
+          company: { select: { email: true, companyName: true, phone: true } },
+          property: { select: { address: true } },
+        },
+      },
+    },
   });
   if (!workOrder) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
@@ -66,6 +74,14 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
         },
       },
     });
+    // Send "team en route" email + SMS (non-blocking)
+    sendPMTeamEnRoute({
+      to: workOrder.booking.company.email,
+      companyName: workOrder.booking.company.companyName,
+      phone: workOrder.booking.company.phone ?? undefined,
+      workOrderNumber: workOrder.workOrderNumber,
+      propertyAddress: workOrder.booking.property?.address,
+    }).catch(console.error);
     return NextResponse.json({ workOrder: updated });
   }
 

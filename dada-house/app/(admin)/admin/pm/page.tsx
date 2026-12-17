@@ -1,14 +1,20 @@
 import { db } from "@/lib/db";
 import Link from "next/link";
-import { Building2, Users, CalendarCheck, Wrench, DollarSign, MapPin } from "lucide-react";
+import { Building2, Users, CalendarCheck, Wrench, DollarSign, MapPin, Phone, Bot } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminPMOverview() {
-  const [companies, bookings, workOrders] = await Promise.all([
+  const [companies, bookings, workOrders, recentCalls] = await Promise.all([
     db.pMCompany.count({ where: { isActive: true } }),
     db.pMBooking.count(),
     db.pMWorkOrder.count(),
+    db.call.findMany({
+      where: { vapiCallId: { not: null } },
+      orderBy: { startedAt: "desc" },
+      take: 5,
+      select: { id: true, fromNumber: true, startedAt: true, durationSeconds: true, aiSummary: true, aiEndedReason: true },
+    }),
   ]);
 
   const stats = [
@@ -55,6 +61,35 @@ export default async function AdminPMOverview() {
             </Link>
           );
         })}
+      </div>
+
+      {/* Vapi AI Voice Agent calls */}
+      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+        <div className="px-5 py-3 border-b border-gray-100 flex items-center gap-2">
+          <Bot size={16} className="text-blue-500" />
+          <span className="font-bold text-gray-700 text-sm">Recent AI Voice Agent Calls</span>
+          <Link href="/calls" className="ml-auto text-xs text-orange-500 font-bold hover:underline">View All</Link>
+        </div>
+        {recentCalls.length === 0 ? (
+          <div className="px-5 py-6 text-sm text-gray-400 text-center">No AI calls recorded yet.</div>
+        ) : (
+          <div className="divide-y divide-gray-100">
+            {recentCalls.map(call => (
+              <div key={call.id} className="px-5 py-3 flex items-start gap-3">
+                <div className="p-1.5 bg-blue-50 rounded-lg"><Phone size={14} className="text-blue-500" /></div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-sm text-gray-800">{call.fromNumber}</span>
+                    <span className="text-xs text-gray-400">{call.startedAt.toLocaleDateString()}</span>
+                    {call.durationSeconds && <span className="text-xs text-gray-400">{Math.round(call.durationSeconds / 60)}min</span>}
+                  </div>
+                  {call.aiSummary && <p className="text-xs text-gray-500 mt-0.5 truncate">{call.aiSummary}</p>}
+                  {call.aiEndedReason && <span className="text-[10px] font-bold text-blue-500">{call.aiEndedReason}</span>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

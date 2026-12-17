@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
+import { sendPMReportReady } from "@/lib/pm-emails";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     where: { id },
     include: {
       tasks: true,
-      booking: { include: { package: { include: { items: true } } } },
+      booking: {
+        include: {
+          package: { include: { items: true } },
+          company: { select: { email: true, companyName: true, phone: true } },
+          property: { select: { address: true } },
+        },
+      },
     },
   });
 
@@ -78,24 +85,27 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     },
   });
 
-  // Notify PM company
-  const booking = await db.pMBooking.findUnique({
-    where: { id: workOrder.bookingId },
-    select: { companyId: true },
+  // Notify PM company in-app
+  await db.pMNotification.create({
+    data: {
+      companyId: workOrder.booking.companyId,
+      bookingId: workOrder.bookingId,
+      type: "REPORT_AVAILABLE",
+      subject: "Completion Report Ready",
+      body: `Your service report for work order ${workOrder.workOrderNumber} is now available.`,
+      channel: "IN_APP",
+      sentAt: new Date(),
+    },
   });
-  if (booking) {
-    await db.pMNotification.create({
-      data: {
-        companyId: booking.companyId,
-        bookingId: workOrder.bookingId,
-        type: "REPORT_AVAILABLE",
-        subject: "Completion Report Ready",
-        body: `Your service report for work order ${workOrder.workOrderNumber} is now available.`,
-        channel: "IN_APP",
-        sentAt: new Date(),
-      },
-    });
-  }
+
+  // Send email + SMS (non-blocking)
+  sendPMReportReady({
+    to: workOrder.booking.company.email,
+    companyName: workOrder.booking.company.companyName,
+    phone: workOrder.booking.company.phone ?? undefined,
+    workOrderNumber: workOrder.workOrderNumber,
+    propertyAddress: workOrder.booking.property?.address,
+  }).catch(console.error);
 
   return NextResponse.json({ report });
 }
