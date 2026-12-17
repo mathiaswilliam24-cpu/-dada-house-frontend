@@ -1,29 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Building2, MapPin, Home, CheckCircle } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, Building2, MapPin, Home, CheckCircle, Loader2, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const GOOGLE_MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
+
 const PROPERTY_TYPES = [
-  { value: "SINGLE_FAMILY", label: "Single-Family House", icon: "🏠" },
-  { value: "APARTMENT",     label: "Apartment",           icon: "🏢" },
-  { value: "TOWNHOUSE",     label: "Townhouse",           icon: "🏘️" },
-  { value: "CONDO",         label: "Condo",               icon: "🏙️" },
-  { value: "DUPLEX",        label: "Duplex",              icon: "🏡" },
-  { value: "MULTI_FAMILY",  label: "Multi-Family",        icon: "🏗️" },
-  { value: "OTHER",         label: "Other",               icon: "📍" },
+  { value: "SINGLE_FAMILY", label: "Single-Family House", icon: "/property-type-icons/single-family-house.webp" },
+  { value: "APARTMENT",     label: "Apartment",           icon: "/property-type-icons/apartment.webp" },
+  { value: "TOWNHOUSE",     label: "Townhouse",           icon: "/property-type-icons/townhouse.webp" },
+  { value: "CONDO",         label: "Condo",               icon: "/property-type-icons/condo.webp" },
+  { value: "DUPLEX",        label: "Duplex",              icon: "/property-type-icons/duplex.webp" },
+  { value: "MULTI_FAMILY",  label: "Multi-Family",        icon: "/property-type-icons/multi-family.webp" },
+  { value: "OTHER",         label: "Other",               icon: "/property-type-icons/other.webp" },
 ];
 
 const US_STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
 
 const inputCls = "w-full border border-slate-200 rounded-xl px-4 py-3 text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:border-[#F97316]/60 bg-white";
 
+declare global {
+  interface Window { google: any; initGoogleMaps: () => void; }
+}
+
 export default function NewPropertyPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [lookingUp, setLookingUp] = useState(false);
   const [error, setError] = useState("");
+  const [streetViewUrl, setStreetViewUrl] = useState("");
+  const addressInputRef = useRef<HTMLInputElement>(null);
+  const autocompleteRef = useRef<any>(null);
 
   const [form, setForm] = useState({
     propertyType: "SINGLE_FAMILY",
@@ -45,6 +56,79 @@ export default function NewPropertyPage() {
   const set = (k: keyof typeof form, v: string | boolean) =>
     setForm((f) => ({ ...f, [k]: v }));
 
+  const lookupRentcast = useCallback(async (address: string, city: string, state: string, zipCode: string) => {
+    setLookingUp(true);
+    try {
+      const params = new URLSearchParams({ address, city, state, zipCode });
+      const res = await fetch(`/api/pm/property-lookup?${params}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      setForm((f) => ({
+        ...f,
+        sqft:      data.sqft      ? String(data.sqft)      : f.sqft,
+        bedrooms:  data.bedrooms  ? String(data.bedrooms)  : f.bedrooms,
+        bathrooms: data.bathrooms ? String(data.bathrooms) : f.bathrooms,
+      }));
+    } catch {
+      // silent — user fills manually
+    } finally {
+      setLookingUp(false);
+    }
+  }, []);
+
+  const initAutocomplete = useCallback(() => {
+    if (!addressInputRef.current || !window.google) return;
+    autocompleteRef.current = new window.google.maps.places.Autocomplete(
+      addressInputRef.current,
+      { types: ["address"], componentRestrictions: { country: "us" } }
+    );
+    autocompleteRef.current.addListener("place_changed", () => {
+      const place = autocompleteRef.current.getPlace();
+      if (!place.address_components) return;
+
+      let streetNumber = "", route = "", city = "", state = "", zip = "";
+      for (const c of place.address_components) {
+        if (c.types.includes("street_number"))               streetNumber = c.long_name;
+        if (c.types.includes("route"))                       route        = c.short_name;
+        if (c.types.includes("locality"))                    city         = c.long_name;
+        if (c.types.includes("administrative_area_level_1")) state        = c.short_name;
+        if (c.types.includes("postal_code"))                 zip          = c.long_name;
+      }
+
+      const streetAddress = `${streetNumber} ${route}`.trim();
+      const fullAddress = place.formatted_address ?? streetAddress;
+
+      setForm((f) => ({
+        ...f,
+        address: streetAddress,
+        city,
+        state: state || f.state,
+        zipCode: zip,
+      }));
+
+      // Street View preview
+      const encoded = encodeURIComponent(fullAddress);
+      setStreetViewUrl(
+        `https://maps.googleapis.com/maps/api/streetview?size=640x240&location=${encoded}&key=${GOOGLE_MAPS_KEY}&return_error_code=true`
+      );
+
+      // Rentcast lookup
+      if (streetAddress && city && state && zip) {
+        lookupRentcast(streetAddress, city, state, zip);
+      }
+    });
+  }, [lookupRentcast]);
+
+  useEffect(() => {
+    if (window.google?.maps?.places) { initAutocomplete(); return; }
+    window.initGoogleMaps = initAutocomplete;
+    const script = document.createElement("script");
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_KEY}&libraries=places&callback=initGoogleMaps`;
+    script.async = true;
+    script.defer = true;
+    document.head.appendChild(script);
+  }, [initAutocomplete]);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -55,10 +139,10 @@ export default function NewPropertyPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          sqft:      form.sqft ? Number(form.sqft) : undefined,
-          bedrooms:  form.bedrooms ? Number(form.bedrooms) : undefined,
+          sqft:      form.sqft      ? Number(form.sqft)      : undefined,
+          bedrooms:  form.bedrooms  ? Number(form.bedrooms)  : undefined,
           bathrooms: form.bathrooms ? Number(form.bathrooms) : undefined,
-          floors:    form.floors ? Number(form.floors) : undefined,
+          floors:    form.floors    ? Number(form.floors)    : undefined,
         }),
       });
       const data = await res.json();
@@ -73,7 +157,6 @@ export default function NewPropertyPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
-      {/* Header */}
       <div>
         <Link href="/pm-portal/properties" className="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-700 text-sm font-semibold mb-4">
           <ArrowLeft size={14} /> My Properties
@@ -83,9 +166,11 @@ export default function NewPropertyPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Type */}
+        {/* Property Type */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6">
-          <h2 className="font-black text-[#0A1628] mb-4 flex items-center gap-2"><Building2 size={17} className="text-[#F97316]" /> Property Type</h2>
+          <h2 className="font-black text-[#0A1628] mb-4 flex items-center gap-2">
+            <Building2 size={17} className="text-[#F97316]" /> Property Type
+          </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {PROPERTY_TYPES.map((t) => (
               <button
@@ -99,31 +184,56 @@ export default function NewPropertyPage() {
                     : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-400"
                 )}
               >
-                <span className="text-xl">{t.icon}</span>
+                <Image src={t.icon} alt={t.label} width={40} height={40} className="object-contain" />
                 <span className="text-xs leading-tight text-center">{t.label}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Address */}
+        {/* Address with autocomplete */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-          <h2 className="font-black text-[#0A1628] flex items-center gap-2"><MapPin size={17} className="text-[#F97316]" /> Property Address</h2>
+          <h2 className="font-black text-[#0A1628] flex items-center gap-2">
+            <MapPin size={17} className="text-[#F97316]" /> Property Address
+          </h2>
 
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-slate-600 text-xs font-bold mb-1.5">Property Name <span className="text-slate-400 font-normal">(optional)</span></label>
-              <input value={form.propertyName} onChange={(e) => set("propertyName", e.target.value)} placeholder="e.g. Oak Street House" className={inputCls} />
+          {/* Street View preview */}
+          {streetViewUrl && (
+            <div className="relative rounded-xl overflow-hidden border border-slate-200 h-44 bg-slate-100">
+              <img
+                src={streetViewUrl}
+                alt="Street view"
+                className="w-full h-full object-cover"
+                onError={() => setStreetViewUrl("")}
+              />
+              {lookingUp && (
+                <div className="absolute inset-0 bg-white/70 flex items-center justify-center gap-2 text-sm font-semibold text-[#F97316]">
+                  <Loader2 size={16} className="animate-spin" />
+                  Looking up property data…
+                </div>
+              )}
             </div>
-            <div>
-              <label className="block text-slate-600 text-xs font-bold mb-1.5">Internal Reference <span className="text-slate-400 font-normal">(optional)</span></label>
-              <input value={form.internalRef} onChange={(e) => set("internalRef", e.target.value)} placeholder="e.g. PROP-042" className={inputCls} />
+          )}
+
+          {/* Rentcast auto-fill indicator */}
+          {!lookingUp && (form.sqft || form.bedrooms) && (
+            <div className="flex items-center gap-2 text-xs text-emerald-600 font-semibold bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+              <Sparkles size={13} /> Property data auto-filled from public records
             </div>
-          </div>
+          )}
 
           <div>
             <label className="block text-slate-600 text-xs font-bold mb-1.5">Street Address *</label>
-            <input required value={form.address} onChange={(e) => set("address", e.target.value)} placeholder="123 Oak Street" className={inputCls} />
+            <input
+              ref={addressInputRef}
+              required
+              value={form.address}
+              onChange={(e) => set("address", e.target.value)}
+              placeholder="Start typing an address…"
+              className={inputCls}
+              autoComplete="off"
+            />
+            <p className="text-slate-400 text-xs mt-1">Select from the dropdown — Google will auto-fill city, state & ZIP</p>
           </div>
 
           <div className="grid grid-cols-4 gap-3">
@@ -143,15 +253,24 @@ export default function NewPropertyPage() {
             </div>
           </div>
 
-          <div>
-            <label className="block text-slate-600 text-xs font-bold mb-1.5">Unit / Apt # <span className="text-slate-400 font-normal">(optional)</span></label>
-            <input value={form.unit} onChange={(e) => set("unit", e.target.value)} placeholder="Apt 2B" className={inputCls} />
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-slate-600 text-xs font-bold mb-1.5">Unit / Apt # <span className="text-slate-400 font-normal">(optional)</span></label>
+              <input value={form.unit} onChange={(e) => set("unit", e.target.value)} placeholder="Apt 2B" className={inputCls} />
+            </div>
+            <div>
+              <label className="block text-slate-600 text-xs font-bold mb-1.5">Property Name <span className="text-slate-400 font-normal">(optional)</span></label>
+              <input value={form.propertyName} onChange={(e) => set("propertyName", e.target.value)} placeholder="e.g. Oak Street House" className={inputCls} />
+            </div>
           </div>
         </div>
 
-        {/* Details */}
+        {/* Property Details — auto-filled by Rentcast */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-          <h2 className="font-black text-[#0A1628] flex items-center gap-2"><Home size={17} className="text-[#F97316]" /> Property Details</h2>
+          <h2 className="font-black text-[#0A1628] flex items-center gap-2">
+            <Home size={17} className="text-[#F97316]" /> Property Details
+            {lookingUp && <Loader2 size={14} className="animate-spin text-[#F97316] ml-1" />}
+          </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
@@ -181,6 +300,11 @@ export default function NewPropertyPage() {
             />
             <span className="text-slate-600 text-sm font-semibold">Property has a garage</span>
           </label>
+
+          <div>
+            <label className="block text-slate-600 text-xs font-bold mb-1.5">Internal Reference <span className="text-slate-400 font-normal">(optional)</span></label>
+            <input value={form.internalRef} onChange={(e) => set("internalRef", e.target.value)} placeholder="e.g. PROP-042" className={inputCls} />
+          </div>
 
           <div>
             <label className="block text-slate-600 text-xs font-bold mb-1.5">Additional Notes <span className="text-slate-400 font-normal">(optional)</span></label>
