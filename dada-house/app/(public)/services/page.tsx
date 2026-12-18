@@ -194,7 +194,7 @@ export default function ServicesPage() {
                     <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-4">
                       <AlertTriangle size={16} className="text-amber-500 mt-0.5 flex-shrink-0" />
                       <p className="text-amber-800 text-sm font-medium leading-snug">
-                        We are currently in the process of obtaining our HVAC contractor license. This service is not yet available. Please check back soon or call us for more information.
+                        For AC and heating specifically, we work in partnership with a licensed HVAC contractor who handles the contract and the work. DADA HOUSE coordinates everything for you, so your experience is seamless.
                       </p>
                     </div>
                   )}
