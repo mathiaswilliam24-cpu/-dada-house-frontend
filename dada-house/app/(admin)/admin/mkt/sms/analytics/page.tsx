@@ -3,15 +3,17 @@ import { useEffect, useState } from "react";
 import { BarChart3, Loader2, TrendingUp, MessageSquare, MousePointerClick, UserMinus } from "lucide-react";
 
 type Campaign = {
-  id: string; name: string; status: string; body: string;
+  id: string; name: string; status: string; listName: string | null;
   totalSent: number; totalDelivered: number; totalReplies: number;
-  totalClicks: number; totalOptOuts: number; totalFailed: number;
-  createdAt: string;
+  totalClicked: number; totalOptOuts: number; totalFailed: number;
+  totalConversions: number; totalRevenue: number;
+  clickRate: string; cost: number; sentAt: string | null;
 };
 
-type Stats = {
-  totalSent: number; totalDelivered: number; totalReplies: number;
-  totalClicks: number; totalOptOuts: number;
+type Overview = {
+  sent: number; delivered: number; replies: number;
+  clicked: number; optOuts: number; cost: number;
+  clickRate: string; optOutRate: string;
 };
 
 function pct(num: number, den: number) {
@@ -33,24 +35,24 @@ const STATUS_COLORS: Record<string, string> = {
 
 export default function SmsAnalyticsPage() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
-  const [stats, setStats] = useState<Stats | null>(null);
+  const [overview, setOverview] = useState<Overview | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch("/api/admin/mkt/sms/analytics").then(r => r.json()).then(d => {
       setCampaigns(d.campaigns ?? []);
-      setStats(d.stats ?? null);
+      setOverview(d.overview ?? null);
       setLoading(false);
     });
   }, []);
 
   if (loading) return <div className="flex justify-center py-16"><Loader2 className="w-5 h-5 animate-spin text-[#F97316]" /></div>;
 
-  const tiles = stats ? [
-    { label: "Total Sent", value: stats.totalSent, icon: MessageSquare, color: "text-blue-600 bg-blue-50" },
-    { label: "Delivered", value: stats.totalDelivered, sub: pct(stats.totalDelivered, stats.totalSent), icon: TrendingUp, color: "text-green-600 bg-green-50" },
-    { label: "Clicks", value: stats.totalClicks, sub: pct(stats.totalClicks, stats.totalSent), icon: MousePointerClick, color: "text-orange-500 bg-orange-50" },
-    { label: "Opt-Outs", value: stats.totalOptOuts, sub: pct(stats.totalOptOuts, stats.totalSent), icon: UserMinus, color: "text-red-500 bg-red-50" },
+  const tiles = overview ? [
+    { label: "Total Sent", value: overview.sent, icon: MessageSquare, color: "text-blue-600 bg-blue-50" },
+    { label: "Delivered", value: overview.delivered, sub: pct(overview.delivered, overview.sent), icon: TrendingUp, color: "text-green-600 bg-green-50" },
+    { label: "Clicks", value: overview.clicked, sub: overview.clickRate + "%", icon: MousePointerClick, color: "text-orange-500 bg-orange-50" },
+    { label: "Opt-Outs", value: overview.optOuts, sub: overview.optOutRate + "%", icon: UserMinus, color: "text-red-500 bg-red-50" },
   ] : [];
 
   return (
@@ -103,7 +105,7 @@ export default function SmsAnalyticsPage() {
                   <tr key={c.id} className="hover:bg-slate-50">
                     <td className="px-5 py-3">
                       <p className="font-semibold text-[#0A1628]">{c.name}</p>
-                      <p className="text-xs text-slate-400 truncate max-w-xs">{c.body.slice(0, 60)}{c.body.length > 60 ? "…" : ""}</p>
+                      {c.listName && <p className="text-xs text-slate-400">{c.listName}</p>}
                     </td>
                     <td className="px-5 py-3">
                       <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${STATUS_COLORS[c.status] ?? "bg-slate-100 text-slate-500"}`}>
@@ -116,8 +118,8 @@ export default function SmsAnalyticsPage() {
                       <span className="text-xs text-slate-400 ml-1">{pct(c.totalDelivered, c.totalSent)}</span>
                     </td>
                     <td className="px-5 py-3 text-right">
-                      <span className="font-mono">{c.totalClicks}</span>
-                      <span className="text-xs text-slate-400 ml-1">{pct(c.totalClicks, c.totalSent)}</span>
+                      <span className="font-mono">{c.totalClicked}</span>
+                      <span className="text-xs text-slate-400 ml-1">{c.clickRate}%</span>
                     </td>
                     <td className="px-5 py-3 text-right font-mono">{c.totalReplies}</td>
                     <td className="px-5 py-3 text-right">
@@ -130,7 +132,7 @@ export default function SmsAnalyticsPage() {
                         ? <span className="text-orange-500 font-mono">{c.totalFailed}</span>
                         : <span className="font-mono text-slate-400">0</span>}
                     </td>
-                    <td className="px-5 py-3 text-slate-400 text-xs">{fmt(c.createdAt)}</td>
+                    <td className="px-5 py-3 text-slate-400 text-xs">{c.sentAt ? fmt(c.sentAt) : "—"}</td>
                   </tr>
                 ))}
               </tbody>
