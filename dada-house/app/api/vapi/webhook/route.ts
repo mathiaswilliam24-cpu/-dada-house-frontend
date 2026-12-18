@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { inferJobType, JOB_TYPE_KEYS, type JobType } from "@/lib/dispatch-catalog";
 import { findOpenWindows } from "@/lib/dispatch-availability";
 import { maintenanceWindows } from "@/lib/voice-agent";
+import { sendSMS } from "@/lib/twilio";
 
 export const dynamic = "force-dynamic";
 
@@ -126,6 +127,38 @@ async function handleTool(name: string, args: Record<string, unknown>): Promise<
 
     case "transferCall":
       return { action: "transfer", destination: { type: "number", number: process.env.TECHNICIAN_PHONE || process.env.EMERGENCY_PHONE || "+12816971900", message: "Thank you for calling DADA HOUSE. Please hold for a moment — I am connecting you with our team." } };
+
+    case "sendExteriorCleaningLink": {
+      const phone = String(args.phone ?? "");
+      const name  = String(args.name ?? "there");
+      if (!phone) return { success: false, message: "No phone number provided." };
+      try {
+        await sendSMS(
+          phone,
+          `Hi ${name}! Here's the DADA HOUSE Exterior Cleaning Plan — $199 flat:\n${BASE}/exterior-cleaning-plan\n\nIncludes: Home exterior wash, driveway cleaning & gutter cleaning. Book online in 2 min!`
+        );
+        return { success: true, message: `Exterior Cleaning Plan link sent to ${phone}. Tell the caller to check their texts.` };
+      } catch (e) {
+        console.error("[vapi-webhook] sendExteriorCleaningLink SMS failed:", e);
+        return { success: false, message: `Could not send SMS. Give the link verbally: dadahouse.com/exterior-cleaning-plan — $199 for exterior wash, driveway cleaning, and gutter cleaning.` };
+      }
+    }
+
+    case "sendPMRegistrationLink": {
+      const phone = String(args.phone ?? "");
+      const name  = String(args.name ?? "there");
+      if (!phone) return { success: false, message: "No phone number provided." };
+      try {
+        await sendSMS(
+          phone,
+          `Hi ${name}! Here's your DADA HOUSE Property Management Portal registration link:\n${BASE}/property-management/register\n\nFree account — takes less than 1 minute. Questions? Call us back anytime.`
+        );
+        return { success: true, message: `Registration link sent to ${phone}. Tell the caller to check their texts — the link is on its way.` };
+      } catch (e) {
+        console.error("[vapi-webhook] sendPMRegistrationLink SMS failed:", e);
+        return { success: false, message: "Could not send the SMS. Give the caller the link verbally: dadahouse.com/property-management/register" };
+      }
+    }
 
     case "endCall":
       return { action: "end", message: "Thank you for calling DADA HOUSE. Have a great day!" };
