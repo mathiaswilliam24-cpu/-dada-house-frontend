@@ -23,7 +23,11 @@ const services = [
   { label: "Air Conditioning", emoji: "❄️", color: "border-cyan-500/40 hover:border-cyan-400" },
   { label: "Heating", emoji: "🔥", color: "border-orange-500/40 hover:border-orange-400" },
   { label: "Remodeling", emoji: "🏠", color: "border-purple-500/40 hover:border-purple-400" },
-  { label: "Home Maintenance Plan", emoji: "🏡", color: "border-green-500/40 hover:border-green-400" },
+  { label: "HVAC Maintenance Plan", emoji: "🛡️", color: "border-cyan-500/40 hover:border-cyan-400", badge: "$199/yr" },
+  { label: "Home Maintenance Plan", emoji: "🏡", color: "border-green-500/40 hover:border-green-400", badge: "$389/yr" },
+  { label: "Exterior Cleaning Plan", emoji: "🚿", color: "border-orange-500/40 hover:border-orange-400", badge: "$199 flat" },
+  { label: "Handyman", emoji: "🔨", color: "border-yellow-500/40 hover:border-yellow-400" },
+  { label: "Air Duct Cleaning", emoji: "💨", color: "border-slate-500/40 hover:border-slate-400" },
 ];
 
 function StepIndicator({ current, total }: { current: number; total: number }) {
@@ -302,12 +306,15 @@ function BookingFormInner() {
                   }`}
                 >
                   <span className="text-3xl">{s.emoji}</span>
-                  <div>
+                  <div className="flex-1 min-w-0">
                     <p className="text-white font-bold">{s.label}</p>
-                    <p className="text-slate-400 text-xs">Tap to select</p>
+                    {"badge" in s && s.badge
+                      ? <p className="text-[#F7921A] text-xs font-bold">{s.badge}</p>
+                      : <p className="text-slate-400 text-xs">Tap to select</p>
+                    }
                   </div>
                   {selectedService === s.label && (
-                    <CheckCircle size={18} className="text-[#F7921A] ml-auto" />
+                    <CheckCircle size={18} className="text-[#F7921A] ml-auto shrink-0" />
                   )}
                 </button>
               ))}

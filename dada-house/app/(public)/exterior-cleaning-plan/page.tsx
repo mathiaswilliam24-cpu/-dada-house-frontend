@@ -27,7 +27,7 @@ export default function ExteriorCleaningPlanPage() {
         {/* Overlay CTA at bottom of image on mobile */}
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-full max-w-xs px-4 sm:hidden">
           <Link
-            href="/booking?service=Exterior+Cleaning+Plan"
+            href="/booking"
             className={cn(buttonVariants(), "w-full justify-center bg-[#F97316] hover:bg-[#ea6a0a] text-white font-black py-4 rounded-xl text-base")}
           >
             Book Now — $199 <ArrowRight size={16} className="ml-2" />
@@ -39,7 +39,7 @@ export default function ExteriorCleaningPlanPage() {
       <section className="bg-[#0A1628] py-6 px-4 hidden sm:block">
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
-            href="/booking?service=Exterior+Cleaning+Plan"
+            href="/booking"
             className={cn(buttonVariants(), "bg-[#F97316] hover:bg-[#ea6a0a] text-white font-black px-10 py-4 rounded-xl text-lg justify-center")}
           >
             Book Now — $199 <ArrowRight size={18} className="ml-2" />
@@ -95,7 +95,7 @@ export default function ExteriorCleaningPlanPage() {
           <p className="text-white/60 mb-8">Schedule online in 2 minutes or call us directly.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/booking?service=Exterior+Cleaning+Plan"
+              href="/booking"
               className={cn(buttonVariants(), "bg-[#F97316] hover:bg-[#ea6a0a] text-white font-black px-8 py-4 rounded-xl text-base justify-center")}
             >
               Book Online — $199 <ArrowRight size={16} className="ml-2" />
