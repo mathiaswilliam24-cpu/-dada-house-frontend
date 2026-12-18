@@ -210,11 +210,14 @@ export default function MktOverviewPage() {
       </div>
 
       {/* Quick links */}
-      <div className="grid sm:grid-cols-3 gap-4">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {[
           { href: "/admin/mkt/import", label: "Import Contacts", desc: "Upload Excel / CSV", icon: Building2, color: "bg-orange-50 border-orange-200 text-orange-700" },
           { href: "/admin/mkt/prospects", label: "Prospect Database", desc: "Browse & manage leads", icon: Users2, color: "bg-blue-50 border-blue-200 text-blue-700" },
-          { href: "/admin/mkt/sequences", label: "Automated Sequences", desc: "Build drip campaigns", icon: TrendingUp, color: "bg-green-50 border-green-200 text-green-700" },
+          { href: "/admin/mkt/sequences", label: "Automated Sequences", desc: "Email + SMS drip campaigns", icon: TrendingUp, color: "bg-green-50 border-green-200 text-green-700" },
+          { href: "/admin/mkt/sms/campaigns", label: "SMS Campaigns", desc: "Send & track SMS blasts", icon: BarChart3, color: "bg-purple-50 border-purple-200 text-purple-700" },
+          { href: "/admin/mkt/sms/inbox", label: "SMS Inbox", desc: "Replies & conversations", icon: Mail, color: "bg-teal-50 border-teal-200 text-teal-700" },
+          { href: "/admin/mkt/sms/analytics", label: "SMS Analytics", desc: "Delivery, clicks, ROI", icon: BarChart3, color: "bg-indigo-50 border-indigo-200 text-indigo-700" },
         ].map(item => (
           <Link key={item.href} href={item.href}
             className={`flex items-center gap-4 p-5 rounded-2xl border ${item.color} hover:opacity-90 transition-opacity`}>

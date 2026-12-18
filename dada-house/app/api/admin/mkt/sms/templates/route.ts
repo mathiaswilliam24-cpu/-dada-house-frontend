@@ -20,14 +20,14 @@ export async function POST(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (auth instanceof NextResponse) return auth;
 
-  const { name, body, notes } = await req.json();
+  const { name, body, notes } = await req.json() as { name: string; body: string; notes?: string };
   if (!name || !body) return NextResponse.json({ error: "name and body required" }, { status: 400 });
 
   const template = await db.mktTemplate.create({
     data: {
       name: name.startsWith("[SMS]") ? name : `[SMS] ${name}`,
-      subject: null,
-      htmlContent: null,
+      subject: name,
+      htmlContent: body,
       textContent: body,
       previewText: notes ?? null,
     },
