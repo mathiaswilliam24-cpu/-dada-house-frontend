@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { inferJobType, JOB_TYPE_KEYS, type JobType } from "@/lib/dispatch";
+import { inferJobType, JOB_TYPE_KEYS, geocodeAddress, type JobType } from "@/lib/dispatch";
 import { findOpenWindows } from "@/lib/dispatch-availability";
 import { maintenanceWindows, voiceAuthError, toolArgs, vapiTool } from "@/lib/voice-agent";
 
@@ -20,9 +20,23 @@ export async function GET(req: NextRequest) {
   const date = /^\d{4}-\d{2}-\d{2}$/.test(sp.get("date") ?? "") ? sp.get("date")! : undefined;
   const days = Number(sp.get("days") ?? 3) || 3;
   const limit = Math.min(20, Number(sp.get("limit") ?? 6) || 6);
+  const address = sp.get("address") ?? "";
+  const city = sp.get("city") ?? "";
+
+  // Geocode client's address for zone-aware filtering
+  let clientCoords: { lat: number; lng: number } | null = null;
+  if (address) {
+    const full = city ? `${address}, ${city}` : address;
+    clientCoords = await geocodeAddress(full).catch(() => null);
+  }
 
   // Maintenance tune-ups: only 2-hour windows between 8 AM and 4 PM.
-  const r = jobType === "MAINTENANCE" ? await maintenanceWindows({ fromYmd: date, days, limit }) : await findOpenWindows({ jobType, fromYmd: date, days, limit });
+  const r = jobType === "MAINTENANCE"
+    ? await maintenanceWindows({ fromYmd: date, days, limit })
+    : await findOpenWindows({
+        jobType, fromYmd: date, days, limit,
+        ...(clientCoords ? { clientLat: clientCoords.lat, clientLng: clientCoords.lng } : {}),
+      });
   return NextResponse.json({
     timezone: "America/New_York",
     jobType,
@@ -46,7 +60,19 @@ export const POST = vapiTool(async (req: NextRequest) => {
   const date = /^\d{4}-\d{2}-\d{2}$/.test(String(a.date ?? "")) ? String(a.date) : undefined;
   const days = Math.min(14, Number(a.days ?? 3) || 3);
   const limit = Math.min(20, Number(a.limit ?? 6) || 6);
-  const r = jobType === "MAINTENANCE" ? await maintenanceWindows({ fromYmd: date, days, limit }) : await findOpenWindows({ jobType, fromYmd: date, days, limit });
+  const addrPost = a.address ? String(a.address) : "";
+  const cityPost = a.city ? String(a.city) : "";
+  let coordsPost: { lat: number; lng: number } | null = null;
+  if (addrPost) {
+    const full = cityPost ? `${addrPost}, ${cityPost}` : addrPost;
+    coordsPost = await geocodeAddress(full).catch(() => null);
+  }
+  const r = jobType === "MAINTENANCE"
+    ? await maintenanceWindows({ fromYmd: date, days, limit })
+    : await findOpenWindows({
+        jobType, fromYmd: date, days, limit,
+        ...(coordsPost ? { clientLat: coordsPost.lat, clientLng: coordsPost.lng } : {}),
+      });
   return NextResponse.json({
     timezone: "America/New_York", jobType, durationMinutes: r.durationMinutes, slots: r.windows,
     message: r.windows.length ? `Offer only these arrival windows: ${r.windows.map((w) => w.label).join("; ")}.` : "No open arrival windows in this range. Offer to have a dispatcher call back, or check later dates.",
