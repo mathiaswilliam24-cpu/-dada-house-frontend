@@ -200,7 +200,14 @@ export const ModelName = {
   MktImportLog: 'MktImportLog',
   MktCampaignCost: 'MktCampaignCost',
   MktAbTest: 'MktAbTest',
-  MktAuditLog: 'MktAuditLog'
+  MktAuditLog: 'MktAuditLog',
+  SmsConsent: 'SmsConsent',
+  SmsCampaign: 'SmsCampaign',
+  SmsDelivery: 'SmsDelivery',
+  SmsTrackingLink: 'SmsTrackingLink',
+  SmsClickEvent: 'SmsClickEvent',
+  SmsInboxMessage: 'SmsInboxMessage',
+  MktSmsQueue: 'MktSmsQueue'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2858,9 +2865,11 @@ export const MktSequenceStepScalarFieldEnum = {
   id: 'id',
   sequenceId: 'sequenceId',
   stepNumber: 'stepNumber',
+  stepType: 'stepType',
   templateId: 'templateId',
   subject: 'subject',
   htmlContent: 'htmlContent',
+  smsContent: 'smsContent',
   delayDays: 'delayDays',
   sendHour: 'sendHour',
   conditions: 'conditions',
@@ -3143,6 +3152,138 @@ export const MktAuditLogScalarFieldEnum = {
 } as const
 
 export type MktAuditLogScalarFieldEnum = (typeof MktAuditLogScalarFieldEnum)[keyof typeof MktAuditLogScalarFieldEnum]
+
+
+export const SmsConsentScalarFieldEnum = {
+  id: 'id',
+  phone: 'phone',
+  companyId: 'companyId',
+  status: 'status',
+  source: 'source',
+  consentDate: 'consentDate',
+  consentText: 'consentText',
+  textVersion: 'textVersion',
+  optOutDate: 'optOutDate',
+  optOutKeyword: 'optOutKeyword',
+  proofUrl: 'proofUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SmsConsentScalarFieldEnum = (typeof SmsConsentScalarFieldEnum)[keyof typeof SmsConsentScalarFieldEnum]
+
+
+export const SmsCampaignScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  body: 'body',
+  targetListId: 'targetListId',
+  ctaUrl: 'ctaUrl',
+  status: 'status',
+  scheduledAt: 'scheduledAt',
+  sentAt: 'sentAt',
+  requireConsent: 'requireConsent',
+  totalRecipients: 'totalRecipients',
+  totalSent: 'totalSent',
+  totalDelivered: 'totalDelivered',
+  totalFailed: 'totalFailed',
+  totalClicked: 'totalClicked',
+  totalReplies: 'totalReplies',
+  totalOptOuts: 'totalOptOuts',
+  totalConversions: 'totalConversions',
+  totalRevenue: 'totalRevenue',
+  estimatedCost: 'estimatedCost',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SmsCampaignScalarFieldEnum = (typeof SmsCampaignScalarFieldEnum)[keyof typeof SmsCampaignScalarFieldEnum]
+
+
+export const SmsDeliveryScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  companyId: 'companyId',
+  phone: 'phone',
+  body: 'body',
+  twilioSid: 'twilioSid',
+  status: 'status',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  clickedAt: 'clickedAt',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SmsDeliveryScalarFieldEnum = (typeof SmsDeliveryScalarFieldEnum)[keyof typeof SmsDeliveryScalarFieldEnum]
+
+
+export const SmsTrackingLinkScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  campaignId: 'campaignId',
+  deliveryId: 'deliveryId',
+  companyId: 'companyId',
+  phone: 'phone',
+  destinationUrl: 'destinationUrl',
+  totalClicks: 'totalClicks',
+  firstClickedAt: 'firstClickedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SmsTrackingLinkScalarFieldEnum = (typeof SmsTrackingLinkScalarFieldEnum)[keyof typeof SmsTrackingLinkScalarFieldEnum]
+
+
+export const SmsClickEventScalarFieldEnum = {
+  id: 'id',
+  linkId: 'linkId',
+  ip: 'ip',
+  userAgent: 'userAgent',
+  occurredAt: 'occurredAt'
+} as const
+
+export type SmsClickEventScalarFieldEnum = (typeof SmsClickEventScalarFieldEnum)[keyof typeof SmsClickEventScalarFieldEnum]
+
+
+export const SmsInboxMessageScalarFieldEnum = {
+  id: 'id',
+  from: 'from',
+  to: 'to',
+  body: 'body',
+  twilioSid: 'twilioSid',
+  companyId: 'companyId',
+  isOptOut: 'isOptOut',
+  isRead: 'isRead',
+  readAt: 'readAt',
+  replyBody: 'replyBody',
+  replyTwilioSid: 'replyTwilioSid',
+  repliedAt: 'repliedAt',
+  receivedAt: 'receivedAt'
+} as const
+
+export type SmsInboxMessageScalarFieldEnum = (typeof SmsInboxMessageScalarFieldEnum)[keyof typeof SmsInboxMessageScalarFieldEnum]
+
+
+export const MktSmsQueueScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  stepId: 'stepId',
+  recipientPhone: 'recipientPhone',
+  companyId: 'companyId',
+  body: 'body',
+  scheduledAt: 'scheduledAt',
+  status: 'status',
+  sentAt: 'sentAt',
+  twilioSid: 'twilioSid',
+  errorMessage: 'errorMessage',
+  attempts: 'attempts',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktSmsQueueScalarFieldEnum = (typeof MktSmsQueueScalarFieldEnum)[keyof typeof MktSmsQueueScalarFieldEnum]
 
 
 export const SortOrder = {

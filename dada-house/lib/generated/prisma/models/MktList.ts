@@ -192,6 +192,7 @@ export type MktListWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"MktList"> | Date | string
   members?: Prisma.MktListMemberListRelationFilter
   campaigns?: Prisma.MktCampaignListRelationFilter
+  smsCampaigns?: Prisma.SmsCampaignListRelationFilter
 }
 
 export type MktListOrderByWithRelationInput = {
@@ -203,6 +204,7 @@ export type MktListOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   members?: Prisma.MktListMemberOrderByRelationAggregateInput
   campaigns?: Prisma.MktCampaignOrderByRelationAggregateInput
+  smsCampaigns?: Prisma.SmsCampaignOrderByRelationAggregateInput
 }
 
 export type MktListWhereUniqueInput = Prisma.AtLeast<{
@@ -217,6 +219,7 @@ export type MktListWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"MktList"> | Date | string
   members?: Prisma.MktListMemberListRelationFilter
   campaigns?: Prisma.MktCampaignListRelationFilter
+  smsCampaigns?: Prisma.SmsCampaignListRelationFilter
 }, "id">
 
 export type MktListOrderByWithAggregationInput = {
@@ -252,6 +255,7 @@ export type MktListCreateInput = {
   updatedAt?: Date | string
   members?: Prisma.MktListMemberCreateNestedManyWithoutListInput
   campaigns?: Prisma.MktCampaignCreateNestedManyWithoutTargetListInput
+  smsCampaigns?: Prisma.SmsCampaignCreateNestedManyWithoutTargetListInput
 }
 
 export type MktListUncheckedCreateInput = {
@@ -263,6 +267,7 @@ export type MktListUncheckedCreateInput = {
   updatedAt?: Date | string
   members?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutListInput
   campaigns?: Prisma.MktCampaignUncheckedCreateNestedManyWithoutTargetListInput
+  smsCampaigns?: Prisma.SmsCampaignUncheckedCreateNestedManyWithoutTargetListInput
 }
 
 export type MktListUpdateInput = {
@@ -274,6 +279,7 @@ export type MktListUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.MktListMemberUpdateManyWithoutListNestedInput
   campaigns?: Prisma.MktCampaignUpdateManyWithoutTargetListNestedInput
+  smsCampaigns?: Prisma.SmsCampaignUpdateManyWithoutTargetListNestedInput
 }
 
 export type MktListUncheckedUpdateInput = {
@@ -285,6 +291,7 @@ export type MktListUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.MktListMemberUncheckedUpdateManyWithoutListNestedInput
   campaigns?: Prisma.MktCampaignUncheckedUpdateManyWithoutTargetListNestedInput
+  smsCampaigns?: Prisma.SmsCampaignUncheckedUpdateManyWithoutTargetListNestedInput
 }
 
 export type MktListCreateManyInput = {
@@ -381,6 +388,22 @@ export type MktListUpdateOneWithoutCampaignsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MktListUpdateToOneWithWhereWithoutCampaignsInput, Prisma.MktListUpdateWithoutCampaignsInput>, Prisma.MktListUncheckedUpdateWithoutCampaignsInput>
 }
 
+export type MktListCreateNestedOneWithoutSmsCampaignsInput = {
+  create?: Prisma.XOR<Prisma.MktListCreateWithoutSmsCampaignsInput, Prisma.MktListUncheckedCreateWithoutSmsCampaignsInput>
+  connectOrCreate?: Prisma.MktListCreateOrConnectWithoutSmsCampaignsInput
+  connect?: Prisma.MktListWhereUniqueInput
+}
+
+export type MktListUpdateOneWithoutSmsCampaignsNestedInput = {
+  create?: Prisma.XOR<Prisma.MktListCreateWithoutSmsCampaignsInput, Prisma.MktListUncheckedCreateWithoutSmsCampaignsInput>
+  connectOrCreate?: Prisma.MktListCreateOrConnectWithoutSmsCampaignsInput
+  upsert?: Prisma.MktListUpsertWithoutSmsCampaignsInput
+  disconnect?: Prisma.MktListWhereInput | boolean
+  delete?: Prisma.MktListWhereInput | boolean
+  connect?: Prisma.MktListWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MktListUpdateToOneWithWhereWithoutSmsCampaignsInput, Prisma.MktListUpdateWithoutSmsCampaignsInput>, Prisma.MktListUncheckedUpdateWithoutSmsCampaignsInput>
+}
+
 export type MktListCreateWithoutMembersInput = {
   id?: string
   name: string
@@ -389,6 +412,7 @@ export type MktListCreateWithoutMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   campaigns?: Prisma.MktCampaignCreateNestedManyWithoutTargetListInput
+  smsCampaigns?: Prisma.SmsCampaignCreateNestedManyWithoutTargetListInput
 }
 
 export type MktListUncheckedCreateWithoutMembersInput = {
@@ -399,6 +423,7 @@ export type MktListUncheckedCreateWithoutMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   campaigns?: Prisma.MktCampaignUncheckedCreateNestedManyWithoutTargetListInput
+  smsCampaigns?: Prisma.SmsCampaignUncheckedCreateNestedManyWithoutTargetListInput
 }
 
 export type MktListCreateOrConnectWithoutMembersInput = {
@@ -425,6 +450,7 @@ export type MktListUpdateWithoutMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaigns?: Prisma.MktCampaignUpdateManyWithoutTargetListNestedInput
+  smsCampaigns?: Prisma.SmsCampaignUpdateManyWithoutTargetListNestedInput
 }
 
 export type MktListUncheckedUpdateWithoutMembersInput = {
@@ -435,6 +461,7 @@ export type MktListUncheckedUpdateWithoutMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   campaigns?: Prisma.MktCampaignUncheckedUpdateManyWithoutTargetListNestedInput
+  smsCampaigns?: Prisma.SmsCampaignUncheckedUpdateManyWithoutTargetListNestedInput
 }
 
 export type MktListCreateWithoutCampaignsInput = {
@@ -445,6 +472,7 @@ export type MktListCreateWithoutCampaignsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.MktListMemberCreateNestedManyWithoutListInput
+  smsCampaigns?: Prisma.SmsCampaignCreateNestedManyWithoutTargetListInput
 }
 
 export type MktListUncheckedCreateWithoutCampaignsInput = {
@@ -455,6 +483,7 @@ export type MktListUncheckedCreateWithoutCampaignsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutListInput
+  smsCampaigns?: Prisma.SmsCampaignUncheckedCreateNestedManyWithoutTargetListInput
 }
 
 export type MktListCreateOrConnectWithoutCampaignsInput = {
@@ -481,6 +510,7 @@ export type MktListUpdateWithoutCampaignsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.MktListMemberUpdateManyWithoutListNestedInput
+  smsCampaigns?: Prisma.SmsCampaignUpdateManyWithoutTargetListNestedInput
 }
 
 export type MktListUncheckedUpdateWithoutCampaignsInput = {
@@ -491,6 +521,67 @@ export type MktListUncheckedUpdateWithoutCampaignsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.MktListMemberUncheckedUpdateManyWithoutListNestedInput
+  smsCampaigns?: Prisma.SmsCampaignUncheckedUpdateManyWithoutTargetListNestedInput
+}
+
+export type MktListCreateWithoutSmsCampaignsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  isSystem?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.MktListMemberCreateNestedManyWithoutListInput
+  campaigns?: Prisma.MktCampaignCreateNestedManyWithoutTargetListInput
+}
+
+export type MktListUncheckedCreateWithoutSmsCampaignsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  isSystem?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutListInput
+  campaigns?: Prisma.MktCampaignUncheckedCreateNestedManyWithoutTargetListInput
+}
+
+export type MktListCreateOrConnectWithoutSmsCampaignsInput = {
+  where: Prisma.MktListWhereUniqueInput
+  create: Prisma.XOR<Prisma.MktListCreateWithoutSmsCampaignsInput, Prisma.MktListUncheckedCreateWithoutSmsCampaignsInput>
+}
+
+export type MktListUpsertWithoutSmsCampaignsInput = {
+  update: Prisma.XOR<Prisma.MktListUpdateWithoutSmsCampaignsInput, Prisma.MktListUncheckedUpdateWithoutSmsCampaignsInput>
+  create: Prisma.XOR<Prisma.MktListCreateWithoutSmsCampaignsInput, Prisma.MktListUncheckedCreateWithoutSmsCampaignsInput>
+  where?: Prisma.MktListWhereInput
+}
+
+export type MktListUpdateToOneWithWhereWithoutSmsCampaignsInput = {
+  where?: Prisma.MktListWhereInput
+  data: Prisma.XOR<Prisma.MktListUpdateWithoutSmsCampaignsInput, Prisma.MktListUncheckedUpdateWithoutSmsCampaignsInput>
+}
+
+export type MktListUpdateWithoutSmsCampaignsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.MktListMemberUpdateManyWithoutListNestedInput
+  campaigns?: Prisma.MktCampaignUpdateManyWithoutTargetListNestedInput
+}
+
+export type MktListUncheckedUpdateWithoutSmsCampaignsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.MktListMemberUncheckedUpdateManyWithoutListNestedInput
+  campaigns?: Prisma.MktCampaignUncheckedUpdateManyWithoutTargetListNestedInput
 }
 
 
@@ -501,11 +592,13 @@ export type MktListUncheckedUpdateWithoutCampaignsInput = {
 export type MktListCountOutputType = {
   members: number
   campaigns: number
+  smsCampaigns: number
 }
 
 export type MktListCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | MktListCountOutputTypeCountMembersArgs
   campaigns?: boolean | MktListCountOutputTypeCountCampaignsArgs
+  smsCampaigns?: boolean | MktListCountOutputTypeCountSmsCampaignsArgs
 }
 
 /**
@@ -532,6 +625,13 @@ export type MktListCountOutputTypeCountCampaignsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.MktCampaignWhereInput
 }
 
+/**
+ * MktListCountOutputType without action
+ */
+export type MktListCountOutputTypeCountSmsCampaignsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SmsCampaignWhereInput
+}
+
 
 export type MktListSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -542,6 +642,7 @@ export type MktListSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   members?: boolean | Prisma.MktList$membersArgs<ExtArgs>
   campaigns?: boolean | Prisma.MktList$campaignsArgs<ExtArgs>
+  smsCampaigns?: boolean | Prisma.MktList$smsCampaignsArgs<ExtArgs>
   _count?: boolean | Prisma.MktListCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mktList"]>
 
@@ -576,6 +677,7 @@ export type MktListOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type MktListInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | Prisma.MktList$membersArgs<ExtArgs>
   campaigns?: boolean | Prisma.MktList$campaignsArgs<ExtArgs>
+  smsCampaigns?: boolean | Prisma.MktList$smsCampaignsArgs<ExtArgs>
   _count?: boolean | Prisma.MktListCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MktListIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -586,6 +688,7 @@ export type $MktListPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     members: Prisma.$MktListMemberPayload<ExtArgs>[]
     campaigns: Prisma.$MktCampaignPayload<ExtArgs>[]
+    smsCampaigns: Prisma.$SmsCampaignPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -990,6 +1093,7 @@ export interface Prisma__MktListClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   members<T extends Prisma.MktList$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktList$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MktListMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   campaigns<T extends Prisma.MktList$campaignsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktList$campaignsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MktCampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  smsCampaigns<T extends Prisma.MktList$smsCampaignsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktList$smsCampaignsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SmsCampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1463,6 +1567,30 @@ export type MktList$campaignsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.MktCampaignScalarFieldEnum | Prisma.MktCampaignScalarFieldEnum[]
+}
+
+/**
+ * MktList.smsCampaigns
+ */
+export type MktList$smsCampaignsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SmsCampaign
+   */
+  select?: Prisma.SmsCampaignSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SmsCampaign
+   */
+  omit?: Prisma.SmsCampaignOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SmsCampaignInclude<ExtArgs> | null
+  where?: Prisma.SmsCampaignWhereInput
+  orderBy?: Prisma.SmsCampaignOrderByWithRelationInput | Prisma.SmsCampaignOrderByWithRelationInput[]
+  cursor?: Prisma.SmsCampaignWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SmsCampaignScalarFieldEnum | Prisma.SmsCampaignScalarFieldEnum[]
 }
 
 /**

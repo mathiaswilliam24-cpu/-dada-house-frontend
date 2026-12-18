@@ -533,7 +533,14 @@ export const ModelName = {
   MktImportLog: 'MktImportLog',
   MktCampaignCost: 'MktCampaignCost',
   MktAbTest: 'MktAbTest',
-  MktAuditLog: 'MktAuditLog'
+  MktAuditLog: 'MktAuditLog',
+  SmsConsent: 'SmsConsent',
+  SmsCampaign: 'SmsCampaign',
+  SmsDelivery: 'SmsDelivery',
+  SmsTrackingLink: 'SmsTrackingLink',
+  SmsClickEvent: 'SmsClickEvent',
+  SmsInboxMessage: 'SmsInboxMessage',
+  MktSmsQueue: 'MktSmsQueue'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -549,7 +556,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialAlert" | "financialDailySnapshot" | "expenseRecord" | "yearEndReport" | "pMCompany" | "pMCompanyMember" | "pMProperty" | "pMTenant" | "pMPropertyUnit" | "pMAccessCredential" | "pMServicePackage" | "pMPackageItem" | "pMAdditionalService" | "pMServiceArea" | "pMBooking" | "pMBookingAddon" | "pMBookingStatusHistory" | "pMWorkOrder" | "pMWorkOrderTask" | "pMWorkOrderPhoto" | "pMAdditionalWorkRequest" | "pMQualityInspection" | "pMCompletionReport" | "pMInvoice" | "pMPayment" | "pMNotification" | "pMAuditLog" | "pMMarketingCampaign" | "pMMarketingLead" | "pMPromoCode" | "pMPartnerProgram" | "pricingSettings" | "mktCompany" | "mktContact" | "mktList" | "mktListMember" | "mktTemplate" | "mktSequence" | "mktSequenceStep" | "mktCampaign" | "mktEnrollment" | "mktEmailQueue" | "mktEmailDelivery" | "mktEmailEvent" | "mktTrackingLink" | "mktClickEvent" | "mktWebsiteEvent" | "mktConversion" | "mktRevenueAttribution" | "mktSuppression" | "mktPreference" | "mktImportLog" | "mktCampaignCost" | "mktAbTest" | "mktAuditLog"
+    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialAlert" | "financialDailySnapshot" | "expenseRecord" | "yearEndReport" | "pMCompany" | "pMCompanyMember" | "pMProperty" | "pMTenant" | "pMPropertyUnit" | "pMAccessCredential" | "pMServicePackage" | "pMPackageItem" | "pMAdditionalService" | "pMServiceArea" | "pMBooking" | "pMBookingAddon" | "pMBookingStatusHistory" | "pMWorkOrder" | "pMWorkOrderTask" | "pMWorkOrderPhoto" | "pMAdditionalWorkRequest" | "pMQualityInspection" | "pMCompletionReport" | "pMInvoice" | "pMPayment" | "pMNotification" | "pMAuditLog" | "pMMarketingCampaign" | "pMMarketingLead" | "pMPromoCode" | "pMPartnerProgram" | "pricingSettings" | "mktCompany" | "mktContact" | "mktList" | "mktListMember" | "mktTemplate" | "mktSequence" | "mktSequenceStep" | "mktCampaign" | "mktEnrollment" | "mktEmailQueue" | "mktEmailDelivery" | "mktEmailEvent" | "mktTrackingLink" | "mktClickEvent" | "mktWebsiteEvent" | "mktConversion" | "mktRevenueAttribution" | "mktSuppression" | "mktPreference" | "mktImportLog" | "mktCampaignCost" | "mktAbTest" | "mktAuditLog" | "smsConsent" | "smsCampaign" | "smsDelivery" | "smsTrackingLink" | "smsClickEvent" | "smsInboxMessage" | "mktSmsQueue"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -11653,6 +11660,524 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SmsConsent: {
+      payload: Prisma.$SmsConsentPayload<ExtArgs>
+      fields: Prisma.SmsConsentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SmsConsentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SmsConsentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload>
+        }
+        findFirst: {
+          args: Prisma.SmsConsentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SmsConsentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload>
+        }
+        findMany: {
+          args: Prisma.SmsConsentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload>[]
+        }
+        create: {
+          args: Prisma.SmsConsentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload>
+        }
+        createMany: {
+          args: Prisma.SmsConsentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SmsConsentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload>[]
+        }
+        delete: {
+          args: Prisma.SmsConsentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload>
+        }
+        update: {
+          args: Prisma.SmsConsentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SmsConsentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SmsConsentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SmsConsentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SmsConsentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsConsentPayload>
+        }
+        aggregate: {
+          args: Prisma.SmsConsentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSmsConsent>
+        }
+        groupBy: {
+          args: Prisma.SmsConsentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsConsentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SmsConsentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsConsentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SmsCampaign: {
+      payload: Prisma.$SmsCampaignPayload<ExtArgs>
+      fields: Prisma.SmsCampaignFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SmsCampaignFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SmsCampaignFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload>
+        }
+        findFirst: {
+          args: Prisma.SmsCampaignFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SmsCampaignFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload>
+        }
+        findMany: {
+          args: Prisma.SmsCampaignFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload>[]
+        }
+        create: {
+          args: Prisma.SmsCampaignCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload>
+        }
+        createMany: {
+          args: Prisma.SmsCampaignCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SmsCampaignCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload>[]
+        }
+        delete: {
+          args: Prisma.SmsCampaignDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload>
+        }
+        update: {
+          args: Prisma.SmsCampaignUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload>
+        }
+        deleteMany: {
+          args: Prisma.SmsCampaignDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SmsCampaignUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SmsCampaignUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload>[]
+        }
+        upsert: {
+          args: Prisma.SmsCampaignUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsCampaignPayload>
+        }
+        aggregate: {
+          args: Prisma.SmsCampaignAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSmsCampaign>
+        }
+        groupBy: {
+          args: Prisma.SmsCampaignGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsCampaignGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SmsCampaignCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsCampaignCountAggregateOutputType> | number
+        }
+      }
+    }
+    SmsDelivery: {
+      payload: Prisma.$SmsDeliveryPayload<ExtArgs>
+      fields: Prisma.SmsDeliveryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SmsDeliveryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SmsDeliveryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload>
+        }
+        findFirst: {
+          args: Prisma.SmsDeliveryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SmsDeliveryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload>
+        }
+        findMany: {
+          args: Prisma.SmsDeliveryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload>[]
+        }
+        create: {
+          args: Prisma.SmsDeliveryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload>
+        }
+        createMany: {
+          args: Prisma.SmsDeliveryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SmsDeliveryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload>[]
+        }
+        delete: {
+          args: Prisma.SmsDeliveryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload>
+        }
+        update: {
+          args: Prisma.SmsDeliveryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload>
+        }
+        deleteMany: {
+          args: Prisma.SmsDeliveryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SmsDeliveryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SmsDeliveryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload>[]
+        }
+        upsert: {
+          args: Prisma.SmsDeliveryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsDeliveryPayload>
+        }
+        aggregate: {
+          args: Prisma.SmsDeliveryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSmsDelivery>
+        }
+        groupBy: {
+          args: Prisma.SmsDeliveryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsDeliveryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SmsDeliveryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsDeliveryCountAggregateOutputType> | number
+        }
+      }
+    }
+    SmsTrackingLink: {
+      payload: Prisma.$SmsTrackingLinkPayload<ExtArgs>
+      fields: Prisma.SmsTrackingLinkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SmsTrackingLinkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SmsTrackingLinkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload>
+        }
+        findFirst: {
+          args: Prisma.SmsTrackingLinkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SmsTrackingLinkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload>
+        }
+        findMany: {
+          args: Prisma.SmsTrackingLinkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload>[]
+        }
+        create: {
+          args: Prisma.SmsTrackingLinkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload>
+        }
+        createMany: {
+          args: Prisma.SmsTrackingLinkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SmsTrackingLinkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload>[]
+        }
+        delete: {
+          args: Prisma.SmsTrackingLinkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload>
+        }
+        update: {
+          args: Prisma.SmsTrackingLinkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload>
+        }
+        deleteMany: {
+          args: Prisma.SmsTrackingLinkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SmsTrackingLinkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SmsTrackingLinkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload>[]
+        }
+        upsert: {
+          args: Prisma.SmsTrackingLinkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsTrackingLinkPayload>
+        }
+        aggregate: {
+          args: Prisma.SmsTrackingLinkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSmsTrackingLink>
+        }
+        groupBy: {
+          args: Prisma.SmsTrackingLinkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsTrackingLinkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SmsTrackingLinkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsTrackingLinkCountAggregateOutputType> | number
+        }
+      }
+    }
+    SmsClickEvent: {
+      payload: Prisma.$SmsClickEventPayload<ExtArgs>
+      fields: Prisma.SmsClickEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SmsClickEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SmsClickEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload>
+        }
+        findFirst: {
+          args: Prisma.SmsClickEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SmsClickEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload>
+        }
+        findMany: {
+          args: Prisma.SmsClickEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload>[]
+        }
+        create: {
+          args: Prisma.SmsClickEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload>
+        }
+        createMany: {
+          args: Prisma.SmsClickEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SmsClickEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload>[]
+        }
+        delete: {
+          args: Prisma.SmsClickEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload>
+        }
+        update: {
+          args: Prisma.SmsClickEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.SmsClickEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SmsClickEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SmsClickEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.SmsClickEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsClickEventPayload>
+        }
+        aggregate: {
+          args: Prisma.SmsClickEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSmsClickEvent>
+        }
+        groupBy: {
+          args: Prisma.SmsClickEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsClickEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SmsClickEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsClickEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    SmsInboxMessage: {
+      payload: Prisma.$SmsInboxMessagePayload<ExtArgs>
+      fields: Prisma.SmsInboxMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SmsInboxMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SmsInboxMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.SmsInboxMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SmsInboxMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload>
+        }
+        findMany: {
+          args: Prisma.SmsInboxMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload>[]
+        }
+        create: {
+          args: Prisma.SmsInboxMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload>
+        }
+        createMany: {
+          args: Prisma.SmsInboxMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SmsInboxMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.SmsInboxMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload>
+        }
+        update: {
+          args: Prisma.SmsInboxMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.SmsInboxMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SmsInboxMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SmsInboxMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.SmsInboxMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SmsInboxMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.SmsInboxMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSmsInboxMessage>
+        }
+        groupBy: {
+          args: Prisma.SmsInboxMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsInboxMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SmsInboxMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SmsInboxMessageCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktSmsQueue: {
+      payload: Prisma.$MktSmsQueuePayload<ExtArgs>
+      fields: Prisma.MktSmsQueueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktSmsQueueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktSmsQueueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload>
+        }
+        findFirst: {
+          args: Prisma.MktSmsQueueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktSmsQueueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload>
+        }
+        findMany: {
+          args: Prisma.MktSmsQueueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload>[]
+        }
+        create: {
+          args: Prisma.MktSmsQueueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload>
+        }
+        createMany: {
+          args: Prisma.MktSmsQueueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktSmsQueueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload>[]
+        }
+        delete: {
+          args: Prisma.MktSmsQueueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload>
+        }
+        update: {
+          args: Prisma.MktSmsQueueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload>
+        }
+        deleteMany: {
+          args: Prisma.MktSmsQueueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktSmsQueueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktSmsQueueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload>[]
+        }
+        upsert: {
+          args: Prisma.MktSmsQueueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSmsQueuePayload>
+        }
+        aggregate: {
+          args: Prisma.MktSmsQueueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktSmsQueue>
+        }
+        groupBy: {
+          args: Prisma.MktSmsQueueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktSmsQueueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktSmsQueueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktSmsQueueCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -14331,9 +14856,11 @@ export const MktSequenceStepScalarFieldEnum = {
   id: 'id',
   sequenceId: 'sequenceId',
   stepNumber: 'stepNumber',
+  stepType: 'stepType',
   templateId: 'templateId',
   subject: 'subject',
   htmlContent: 'htmlContent',
+  smsContent: 'smsContent',
   delayDays: 'delayDays',
   sendHour: 'sendHour',
   conditions: 'conditions',
@@ -14616,6 +15143,138 @@ export const MktAuditLogScalarFieldEnum = {
 } as const
 
 export type MktAuditLogScalarFieldEnum = (typeof MktAuditLogScalarFieldEnum)[keyof typeof MktAuditLogScalarFieldEnum]
+
+
+export const SmsConsentScalarFieldEnum = {
+  id: 'id',
+  phone: 'phone',
+  companyId: 'companyId',
+  status: 'status',
+  source: 'source',
+  consentDate: 'consentDate',
+  consentText: 'consentText',
+  textVersion: 'textVersion',
+  optOutDate: 'optOutDate',
+  optOutKeyword: 'optOutKeyword',
+  proofUrl: 'proofUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SmsConsentScalarFieldEnum = (typeof SmsConsentScalarFieldEnum)[keyof typeof SmsConsentScalarFieldEnum]
+
+
+export const SmsCampaignScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  body: 'body',
+  targetListId: 'targetListId',
+  ctaUrl: 'ctaUrl',
+  status: 'status',
+  scheduledAt: 'scheduledAt',
+  sentAt: 'sentAt',
+  requireConsent: 'requireConsent',
+  totalRecipients: 'totalRecipients',
+  totalSent: 'totalSent',
+  totalDelivered: 'totalDelivered',
+  totalFailed: 'totalFailed',
+  totalClicked: 'totalClicked',
+  totalReplies: 'totalReplies',
+  totalOptOuts: 'totalOptOuts',
+  totalConversions: 'totalConversions',
+  totalRevenue: 'totalRevenue',
+  estimatedCost: 'estimatedCost',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SmsCampaignScalarFieldEnum = (typeof SmsCampaignScalarFieldEnum)[keyof typeof SmsCampaignScalarFieldEnum]
+
+
+export const SmsDeliveryScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  companyId: 'companyId',
+  phone: 'phone',
+  body: 'body',
+  twilioSid: 'twilioSid',
+  status: 'status',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  clickedAt: 'clickedAt',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SmsDeliveryScalarFieldEnum = (typeof SmsDeliveryScalarFieldEnum)[keyof typeof SmsDeliveryScalarFieldEnum]
+
+
+export const SmsTrackingLinkScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  campaignId: 'campaignId',
+  deliveryId: 'deliveryId',
+  companyId: 'companyId',
+  phone: 'phone',
+  destinationUrl: 'destinationUrl',
+  totalClicks: 'totalClicks',
+  firstClickedAt: 'firstClickedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SmsTrackingLinkScalarFieldEnum = (typeof SmsTrackingLinkScalarFieldEnum)[keyof typeof SmsTrackingLinkScalarFieldEnum]
+
+
+export const SmsClickEventScalarFieldEnum = {
+  id: 'id',
+  linkId: 'linkId',
+  ip: 'ip',
+  userAgent: 'userAgent',
+  occurredAt: 'occurredAt'
+} as const
+
+export type SmsClickEventScalarFieldEnum = (typeof SmsClickEventScalarFieldEnum)[keyof typeof SmsClickEventScalarFieldEnum]
+
+
+export const SmsInboxMessageScalarFieldEnum = {
+  id: 'id',
+  from: 'from',
+  to: 'to',
+  body: 'body',
+  twilioSid: 'twilioSid',
+  companyId: 'companyId',
+  isOptOut: 'isOptOut',
+  isRead: 'isRead',
+  readAt: 'readAt',
+  replyBody: 'replyBody',
+  replyTwilioSid: 'replyTwilioSid',
+  repliedAt: 'repliedAt',
+  receivedAt: 'receivedAt'
+} as const
+
+export type SmsInboxMessageScalarFieldEnum = (typeof SmsInboxMessageScalarFieldEnum)[keyof typeof SmsInboxMessageScalarFieldEnum]
+
+
+export const MktSmsQueueScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  stepId: 'stepId',
+  recipientPhone: 'recipientPhone',
+  companyId: 'companyId',
+  body: 'body',
+  scheduledAt: 'scheduledAt',
+  status: 'status',
+  sentAt: 'sentAt',
+  twilioSid: 'twilioSid',
+  errorMessage: 'errorMessage',
+  attempts: 'attempts',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktSmsQueueScalarFieldEnum = (typeof MktSmsQueueScalarFieldEnum)[keyof typeof MktSmsQueueScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -15372,6 +16031,13 @@ export type GlobalOmitConfig = {
   mktCampaignCost?: Prisma.MktCampaignCostOmit
   mktAbTest?: Prisma.MktAbTestOmit
   mktAuditLog?: Prisma.MktAuditLogOmit
+  smsConsent?: Prisma.SmsConsentOmit
+  smsCampaign?: Prisma.SmsCampaignOmit
+  smsDelivery?: Prisma.SmsDeliveryOmit
+  smsTrackingLink?: Prisma.SmsTrackingLinkOmit
+  smsClickEvent?: Prisma.SmsClickEventOmit
+  smsInboxMessage?: Prisma.SmsInboxMessageOmit
+  mktSmsQueue?: Prisma.MktSmsQueueOmit
 }
 
 /* Types for Logging */

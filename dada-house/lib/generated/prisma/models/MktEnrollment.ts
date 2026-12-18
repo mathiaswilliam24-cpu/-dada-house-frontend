@@ -267,6 +267,7 @@ export type MktEnrollmentWhereInput = {
   company?: Prisma.XOR<Prisma.MktCompanyScalarRelationFilter, Prisma.MktCompanyWhereInput>
   sequence?: Prisma.XOR<Prisma.MktSequenceScalarRelationFilter, Prisma.MktSequenceWhereInput>
   queueItems?: Prisma.MktEmailQueueListRelationFilter
+  smsQueue?: Prisma.MktSmsQueueListRelationFilter
 }
 
 export type MktEnrollmentOrderByWithRelationInput = {
@@ -284,6 +285,7 @@ export type MktEnrollmentOrderByWithRelationInput = {
   company?: Prisma.MktCompanyOrderByWithRelationInput
   sequence?: Prisma.MktSequenceOrderByWithRelationInput
   queueItems?: Prisma.MktEmailQueueOrderByRelationAggregateInput
+  smsQueue?: Prisma.MktSmsQueueOrderByRelationAggregateInput
 }
 
 export type MktEnrollmentWhereUniqueInput = Prisma.AtLeast<{
@@ -305,6 +307,7 @@ export type MktEnrollmentWhereUniqueInput = Prisma.AtLeast<{
   company?: Prisma.XOR<Prisma.MktCompanyScalarRelationFilter, Prisma.MktCompanyWhereInput>
   sequence?: Prisma.XOR<Prisma.MktSequenceScalarRelationFilter, Prisma.MktSequenceWhereInput>
   queueItems?: Prisma.MktEmailQueueListRelationFilter
+  smsQueue?: Prisma.MktSmsQueueListRelationFilter
 }, "id" | "companyId_sequenceId">
 
 export type MktEnrollmentOrderByWithAggregationInput = {
@@ -356,6 +359,7 @@ export type MktEnrollmentCreateInput = {
   company: Prisma.MktCompanyCreateNestedOneWithoutEnrollmentsInput
   sequence: Prisma.MktSequenceCreateNestedOneWithoutEnrollmentsInput
   queueItems?: Prisma.MktEmailQueueCreateNestedManyWithoutEnrollmentInput
+  smsQueue?: Prisma.MktSmsQueueCreateNestedManyWithoutEnrollmentInput
 }
 
 export type MktEnrollmentUncheckedCreateInput = {
@@ -371,6 +375,7 @@ export type MktEnrollmentUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedCreateNestedManyWithoutEnrollmentInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type MktEnrollmentUpdateInput = {
@@ -386,6 +391,7 @@ export type MktEnrollmentUpdateInput = {
   company?: Prisma.MktCompanyUpdateOneRequiredWithoutEnrollmentsNestedInput
   sequence?: Prisma.MktSequenceUpdateOneRequiredWithoutEnrollmentsNestedInput
   queueItems?: Prisma.MktEmailQueueUpdateManyWithoutEnrollmentNestedInput
+  smsQueue?: Prisma.MktSmsQueueUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type MktEnrollmentUncheckedUpdateInput = {
@@ -401,6 +407,7 @@ export type MktEnrollmentUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedUpdateManyWithoutEnrollmentNestedInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type MktEnrollmentCreateManyInput = {
@@ -613,6 +620,22 @@ export type MktEnrollmentUpdateOneWithoutQueueItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MktEnrollmentUpdateToOneWithWhereWithoutQueueItemsInput, Prisma.MktEnrollmentUpdateWithoutQueueItemsInput>, Prisma.MktEnrollmentUncheckedUpdateWithoutQueueItemsInput>
 }
 
+export type MktEnrollmentCreateNestedOneWithoutSmsQueueInput = {
+  create?: Prisma.XOR<Prisma.MktEnrollmentCreateWithoutSmsQueueInput, Prisma.MktEnrollmentUncheckedCreateWithoutSmsQueueInput>
+  connectOrCreate?: Prisma.MktEnrollmentCreateOrConnectWithoutSmsQueueInput
+  connect?: Prisma.MktEnrollmentWhereUniqueInput
+}
+
+export type MktEnrollmentUpdateOneWithoutSmsQueueNestedInput = {
+  create?: Prisma.XOR<Prisma.MktEnrollmentCreateWithoutSmsQueueInput, Prisma.MktEnrollmentUncheckedCreateWithoutSmsQueueInput>
+  connectOrCreate?: Prisma.MktEnrollmentCreateOrConnectWithoutSmsQueueInput
+  upsert?: Prisma.MktEnrollmentUpsertWithoutSmsQueueInput
+  disconnect?: Prisma.MktEnrollmentWhereInput | boolean
+  delete?: Prisma.MktEnrollmentWhereInput | boolean
+  connect?: Prisma.MktEnrollmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MktEnrollmentUpdateToOneWithWhereWithoutSmsQueueInput, Prisma.MktEnrollmentUpdateWithoutSmsQueueInput>, Prisma.MktEnrollmentUncheckedUpdateWithoutSmsQueueInput>
+}
+
 export type MktEnrollmentCreateWithoutCompanyInput = {
   id?: string
   currentStep?: number
@@ -625,6 +648,7 @@ export type MktEnrollmentCreateWithoutCompanyInput = {
   updatedAt?: Date | string
   sequence: Prisma.MktSequenceCreateNestedOneWithoutEnrollmentsInput
   queueItems?: Prisma.MktEmailQueueCreateNestedManyWithoutEnrollmentInput
+  smsQueue?: Prisma.MktSmsQueueCreateNestedManyWithoutEnrollmentInput
 }
 
 export type MktEnrollmentUncheckedCreateWithoutCompanyInput = {
@@ -639,6 +663,7 @@ export type MktEnrollmentUncheckedCreateWithoutCompanyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedCreateNestedManyWithoutEnrollmentInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type MktEnrollmentCreateOrConnectWithoutCompanyInput = {
@@ -696,6 +721,7 @@ export type MktEnrollmentCreateWithoutSequenceInput = {
   updatedAt?: Date | string
   company: Prisma.MktCompanyCreateNestedOneWithoutEnrollmentsInput
   queueItems?: Prisma.MktEmailQueueCreateNestedManyWithoutEnrollmentInput
+  smsQueue?: Prisma.MktSmsQueueCreateNestedManyWithoutEnrollmentInput
 }
 
 export type MktEnrollmentUncheckedCreateWithoutSequenceInput = {
@@ -710,6 +736,7 @@ export type MktEnrollmentUncheckedCreateWithoutSequenceInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedCreateNestedManyWithoutEnrollmentInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type MktEnrollmentCreateOrConnectWithoutSequenceInput = {
@@ -750,6 +777,7 @@ export type MktEnrollmentCreateWithoutQueueItemsInput = {
   updatedAt?: Date | string
   company: Prisma.MktCompanyCreateNestedOneWithoutEnrollmentsInput
   sequence: Prisma.MktSequenceCreateNestedOneWithoutEnrollmentsInput
+  smsQueue?: Prisma.MktSmsQueueCreateNestedManyWithoutEnrollmentInput
 }
 
 export type MktEnrollmentUncheckedCreateWithoutQueueItemsInput = {
@@ -764,6 +792,7 @@ export type MktEnrollmentUncheckedCreateWithoutQueueItemsInput = {
   conversionAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  smsQueue?: Prisma.MktSmsQueueUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type MktEnrollmentCreateOrConnectWithoutQueueItemsInput = {
@@ -794,6 +823,7 @@ export type MktEnrollmentUpdateWithoutQueueItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.MktCompanyUpdateOneRequiredWithoutEnrollmentsNestedInput
   sequence?: Prisma.MktSequenceUpdateOneRequiredWithoutEnrollmentsNestedInput
+  smsQueue?: Prisma.MktSmsQueueUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type MktEnrollmentUncheckedUpdateWithoutQueueItemsInput = {
@@ -808,6 +838,83 @@ export type MktEnrollmentUncheckedUpdateWithoutQueueItemsInput = {
   conversionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  smsQueue?: Prisma.MktSmsQueueUncheckedUpdateManyWithoutEnrollmentNestedInput
+}
+
+export type MktEnrollmentCreateWithoutSmsQueueInput = {
+  id?: string
+  currentStep?: number
+  status?: string
+  startedAt?: Date | string
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
+  conversionAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.MktCompanyCreateNestedOneWithoutEnrollmentsInput
+  sequence: Prisma.MktSequenceCreateNestedOneWithoutEnrollmentsInput
+  queueItems?: Prisma.MktEmailQueueCreateNestedManyWithoutEnrollmentInput
+}
+
+export type MktEnrollmentUncheckedCreateWithoutSmsQueueInput = {
+  id?: string
+  companyId: string
+  sequenceId: string
+  currentStep?: number
+  status?: string
+  startedAt?: Date | string
+  stoppedAt?: Date | string | null
+  stopReason?: string | null
+  conversionAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  queueItems?: Prisma.MktEmailQueueUncheckedCreateNestedManyWithoutEnrollmentInput
+}
+
+export type MktEnrollmentCreateOrConnectWithoutSmsQueueInput = {
+  where: Prisma.MktEnrollmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.MktEnrollmentCreateWithoutSmsQueueInput, Prisma.MktEnrollmentUncheckedCreateWithoutSmsQueueInput>
+}
+
+export type MktEnrollmentUpsertWithoutSmsQueueInput = {
+  update: Prisma.XOR<Prisma.MktEnrollmentUpdateWithoutSmsQueueInput, Prisma.MktEnrollmentUncheckedUpdateWithoutSmsQueueInput>
+  create: Prisma.XOR<Prisma.MktEnrollmentCreateWithoutSmsQueueInput, Prisma.MktEnrollmentUncheckedCreateWithoutSmsQueueInput>
+  where?: Prisma.MktEnrollmentWhereInput
+}
+
+export type MktEnrollmentUpdateToOneWithWhereWithoutSmsQueueInput = {
+  where?: Prisma.MktEnrollmentWhereInput
+  data: Prisma.XOR<Prisma.MktEnrollmentUpdateWithoutSmsQueueInput, Prisma.MktEnrollmentUncheckedUpdateWithoutSmsQueueInput>
+}
+
+export type MktEnrollmentUpdateWithoutSmsQueueInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  currentStep?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.MktCompanyUpdateOneRequiredWithoutEnrollmentsNestedInput
+  sequence?: Prisma.MktSequenceUpdateOneRequiredWithoutEnrollmentsNestedInput
+  queueItems?: Prisma.MktEmailQueueUpdateManyWithoutEnrollmentNestedInput
+}
+
+export type MktEnrollmentUncheckedUpdateWithoutSmsQueueInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  sequenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  currentStep?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueItems?: Prisma.MktEmailQueueUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type MktEnrollmentCreateManyCompanyInput = {
@@ -835,6 +942,7 @@ export type MktEnrollmentUpdateWithoutCompanyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sequence?: Prisma.MktSequenceUpdateOneRequiredWithoutEnrollmentsNestedInput
   queueItems?: Prisma.MktEmailQueueUpdateManyWithoutEnrollmentNestedInput
+  smsQueue?: Prisma.MktSmsQueueUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type MktEnrollmentUncheckedUpdateWithoutCompanyInput = {
@@ -849,6 +957,7 @@ export type MktEnrollmentUncheckedUpdateWithoutCompanyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedUpdateManyWithoutEnrollmentNestedInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type MktEnrollmentUncheckedUpdateManyWithoutCompanyInput = {
@@ -889,6 +998,7 @@ export type MktEnrollmentUpdateWithoutSequenceInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.MktCompanyUpdateOneRequiredWithoutEnrollmentsNestedInput
   queueItems?: Prisma.MktEmailQueueUpdateManyWithoutEnrollmentNestedInput
+  smsQueue?: Prisma.MktSmsQueueUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type MktEnrollmentUncheckedUpdateWithoutSequenceInput = {
@@ -903,6 +1013,7 @@ export type MktEnrollmentUncheckedUpdateWithoutSequenceInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedUpdateManyWithoutEnrollmentNestedInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type MktEnrollmentUncheckedUpdateManyWithoutSequenceInput = {
@@ -925,10 +1036,12 @@ export type MktEnrollmentUncheckedUpdateManyWithoutSequenceInput = {
 
 export type MktEnrollmentCountOutputType = {
   queueItems: number
+  smsQueue: number
 }
 
 export type MktEnrollmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   queueItems?: boolean | MktEnrollmentCountOutputTypeCountQueueItemsArgs
+  smsQueue?: boolean | MktEnrollmentCountOutputTypeCountSmsQueueArgs
 }
 
 /**
@@ -948,6 +1061,13 @@ export type MktEnrollmentCountOutputTypeCountQueueItemsArgs<ExtArgs extends runt
   where?: Prisma.MktEmailQueueWhereInput
 }
 
+/**
+ * MktEnrollmentCountOutputType without action
+ */
+export type MktEnrollmentCountOutputTypeCountSmsQueueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MktSmsQueueWhereInput
+}
+
 
 export type MktEnrollmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -964,6 +1084,7 @@ export type MktEnrollmentSelect<ExtArgs extends runtime.Types.Extensions.Interna
   company?: boolean | Prisma.MktCompanyDefaultArgs<ExtArgs>
   sequence?: boolean | Prisma.MktSequenceDefaultArgs<ExtArgs>
   queueItems?: boolean | Prisma.MktEnrollment$queueItemsArgs<ExtArgs>
+  smsQueue?: boolean | Prisma.MktEnrollment$smsQueueArgs<ExtArgs>
   _count?: boolean | Prisma.MktEnrollmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mktEnrollment"]>
 
@@ -1018,6 +1139,7 @@ export type MktEnrollmentInclude<ExtArgs extends runtime.Types.Extensions.Intern
   company?: boolean | Prisma.MktCompanyDefaultArgs<ExtArgs>
   sequence?: boolean | Prisma.MktSequenceDefaultArgs<ExtArgs>
   queueItems?: boolean | Prisma.MktEnrollment$queueItemsArgs<ExtArgs>
+  smsQueue?: boolean | Prisma.MktEnrollment$smsQueueArgs<ExtArgs>
   _count?: boolean | Prisma.MktEnrollmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MktEnrollmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1035,6 +1157,7 @@ export type $MktEnrollmentPayload<ExtArgs extends runtime.Types.Extensions.Inter
     company: Prisma.$MktCompanyPayload<ExtArgs>
     sequence: Prisma.$MktSequencePayload<ExtArgs>
     queueItems: Prisma.$MktEmailQueuePayload<ExtArgs>[]
+    smsQueue: Prisma.$MktSmsQueuePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1445,6 +1568,7 @@ export interface Prisma__MktEnrollmentClient<T, Null = never, ExtArgs extends ru
   company<T extends Prisma.MktCompanyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktCompanyDefaultArgs<ExtArgs>>): Prisma.Prisma__MktCompanyClient<runtime.Types.Result.GetResult<Prisma.$MktCompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   sequence<T extends Prisma.MktSequenceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktSequenceDefaultArgs<ExtArgs>>): Prisma.Prisma__MktSequenceClient<runtime.Types.Result.GetResult<Prisma.$MktSequencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   queueItems<T extends Prisma.MktEnrollment$queueItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktEnrollment$queueItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MktEmailQueuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  smsQueue<T extends Prisma.MktEnrollment$smsQueueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktEnrollment$smsQueueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MktSmsQueuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1907,6 +2031,30 @@ export type MktEnrollment$queueItemsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.MktEmailQueueScalarFieldEnum | Prisma.MktEmailQueueScalarFieldEnum[]
+}
+
+/**
+ * MktEnrollment.smsQueue
+ */
+export type MktEnrollment$smsQueueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MktSmsQueue
+   */
+  select?: Prisma.MktSmsQueueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MktSmsQueue
+   */
+  omit?: Prisma.MktSmsQueueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MktSmsQueueInclude<ExtArgs> | null
+  where?: Prisma.MktSmsQueueWhereInput
+  orderBy?: Prisma.MktSmsQueueOrderByWithRelationInput | Prisma.MktSmsQueueOrderByWithRelationInput[]
+  cursor?: Prisma.MktSmsQueueWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MktSmsQueueScalarFieldEnum | Prisma.MktSmsQueueScalarFieldEnum[]
 }
 
 /**

@@ -42,9 +42,11 @@ export type MktSequenceStepMinAggregateOutputType = {
   id: string | null
   sequenceId: string | null
   stepNumber: number | null
+  stepType: string | null
   templateId: string | null
   subject: string | null
   htmlContent: string | null
+  smsContent: string | null
   delayDays: number | null
   sendHour: number | null
   createdAt: Date | null
@@ -55,9 +57,11 @@ export type MktSequenceStepMaxAggregateOutputType = {
   id: string | null
   sequenceId: string | null
   stepNumber: number | null
+  stepType: string | null
   templateId: string | null
   subject: string | null
   htmlContent: string | null
+  smsContent: string | null
   delayDays: number | null
   sendHour: number | null
   createdAt: Date | null
@@ -68,9 +72,11 @@ export type MktSequenceStepCountAggregateOutputType = {
   id: number
   sequenceId: number
   stepNumber: number
+  stepType: number
   templateId: number
   subject: number
   htmlContent: number
+  smsContent: number
   delayDays: number
   sendHour: number
   conditions: number
@@ -96,9 +102,11 @@ export type MktSequenceStepMinAggregateInputType = {
   id?: true
   sequenceId?: true
   stepNumber?: true
+  stepType?: true
   templateId?: true
   subject?: true
   htmlContent?: true
+  smsContent?: true
   delayDays?: true
   sendHour?: true
   createdAt?: true
@@ -109,9 +117,11 @@ export type MktSequenceStepMaxAggregateInputType = {
   id?: true
   sequenceId?: true
   stepNumber?: true
+  stepType?: true
   templateId?: true
   subject?: true
   htmlContent?: true
+  smsContent?: true
   delayDays?: true
   sendHour?: true
   createdAt?: true
@@ -122,9 +132,11 @@ export type MktSequenceStepCountAggregateInputType = {
   id?: true
   sequenceId?: true
   stepNumber?: true
+  stepType?: true
   templateId?: true
   subject?: true
   htmlContent?: true
+  smsContent?: true
   delayDays?: true
   sendHour?: true
   conditions?: true
@@ -223,9 +235,11 @@ export type MktSequenceStepGroupByOutputType = {
   id: string
   sequenceId: string
   stepNumber: number
+  stepType: string
   templateId: string | null
   subject: string | null
   htmlContent: string | null
+  smsContent: string | null
   delayDays: number
   sendHour: number
   conditions: runtime.JsonValue | null
@@ -260,9 +274,11 @@ export type MktSequenceStepWhereInput = {
   id?: Prisma.StringFilter<"MktSequenceStep"> | string
   sequenceId?: Prisma.StringFilter<"MktSequenceStep"> | string
   stepNumber?: Prisma.IntFilter<"MktSequenceStep"> | number
+  stepType?: Prisma.StringFilter<"MktSequenceStep"> | string
   templateId?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
   subject?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
   htmlContent?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
+  smsContent?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
   delayDays?: Prisma.IntFilter<"MktSequenceStep"> | number
   sendHour?: Prisma.IntFilter<"MktSequenceStep"> | number
   conditions?: Prisma.JsonNullableFilter<"MktSequenceStep">
@@ -271,15 +287,18 @@ export type MktSequenceStepWhereInput = {
   sequence?: Prisma.XOR<Prisma.MktSequenceScalarRelationFilter, Prisma.MktSequenceWhereInput>
   template?: Prisma.XOR<Prisma.MktTemplateNullableScalarRelationFilter, Prisma.MktTemplateWhereInput> | null
   queueItems?: Prisma.MktEmailQueueListRelationFilter
+  smsQueue?: Prisma.MktSmsQueueListRelationFilter
 }
 
 export type MktSequenceStepOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   sequenceId?: Prisma.SortOrder
   stepNumber?: Prisma.SortOrder
+  stepType?: Prisma.SortOrder
   templateId?: Prisma.SortOrderInput | Prisma.SortOrder
   subject?: Prisma.SortOrderInput | Prisma.SortOrder
   htmlContent?: Prisma.SortOrderInput | Prisma.SortOrder
+  smsContent?: Prisma.SortOrderInput | Prisma.SortOrder
   delayDays?: Prisma.SortOrder
   sendHour?: Prisma.SortOrder
   conditions?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -288,6 +307,7 @@ export type MktSequenceStepOrderByWithRelationInput = {
   sequence?: Prisma.MktSequenceOrderByWithRelationInput
   template?: Prisma.MktTemplateOrderByWithRelationInput
   queueItems?: Prisma.MktEmailQueueOrderByRelationAggregateInput
+  smsQueue?: Prisma.MktSmsQueueOrderByRelationAggregateInput
 }
 
 export type MktSequenceStepWhereUniqueInput = Prisma.AtLeast<{
@@ -297,9 +317,11 @@ export type MktSequenceStepWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.MktSequenceStepWhereInput | Prisma.MktSequenceStepWhereInput[]
   sequenceId?: Prisma.StringFilter<"MktSequenceStep"> | string
   stepNumber?: Prisma.IntFilter<"MktSequenceStep"> | number
+  stepType?: Prisma.StringFilter<"MktSequenceStep"> | string
   templateId?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
   subject?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
   htmlContent?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
+  smsContent?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
   delayDays?: Prisma.IntFilter<"MktSequenceStep"> | number
   sendHour?: Prisma.IntFilter<"MktSequenceStep"> | number
   conditions?: Prisma.JsonNullableFilter<"MktSequenceStep">
@@ -308,15 +330,18 @@ export type MktSequenceStepWhereUniqueInput = Prisma.AtLeast<{
   sequence?: Prisma.XOR<Prisma.MktSequenceScalarRelationFilter, Prisma.MktSequenceWhereInput>
   template?: Prisma.XOR<Prisma.MktTemplateNullableScalarRelationFilter, Prisma.MktTemplateWhereInput> | null
   queueItems?: Prisma.MktEmailQueueListRelationFilter
+  smsQueue?: Prisma.MktSmsQueueListRelationFilter
 }, "id">
 
 export type MktSequenceStepOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   sequenceId?: Prisma.SortOrder
   stepNumber?: Prisma.SortOrder
+  stepType?: Prisma.SortOrder
   templateId?: Prisma.SortOrderInput | Prisma.SortOrder
   subject?: Prisma.SortOrderInput | Prisma.SortOrder
   htmlContent?: Prisma.SortOrderInput | Prisma.SortOrder
+  smsContent?: Prisma.SortOrderInput | Prisma.SortOrder
   delayDays?: Prisma.SortOrder
   sendHour?: Prisma.SortOrder
   conditions?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -336,9 +361,11 @@ export type MktSequenceStepScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"MktSequenceStep"> | string
   sequenceId?: Prisma.StringWithAggregatesFilter<"MktSequenceStep"> | string
   stepNumber?: Prisma.IntWithAggregatesFilter<"MktSequenceStep"> | number
+  stepType?: Prisma.StringWithAggregatesFilter<"MktSequenceStep"> | string
   templateId?: Prisma.StringNullableWithAggregatesFilter<"MktSequenceStep"> | string | null
   subject?: Prisma.StringNullableWithAggregatesFilter<"MktSequenceStep"> | string | null
   htmlContent?: Prisma.StringNullableWithAggregatesFilter<"MktSequenceStep"> | string | null
+  smsContent?: Prisma.StringNullableWithAggregatesFilter<"MktSequenceStep"> | string | null
   delayDays?: Prisma.IntWithAggregatesFilter<"MktSequenceStep"> | number
   sendHour?: Prisma.IntWithAggregatesFilter<"MktSequenceStep"> | number
   conditions?: Prisma.JsonNullableWithAggregatesFilter<"MktSequenceStep">
@@ -349,8 +376,10 @@ export type MktSequenceStepScalarWhereWithAggregatesInput = {
 export type MktSequenceStepCreateInput = {
   id?: string
   stepNumber: number
+  stepType?: string
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -359,28 +388,34 @@ export type MktSequenceStepCreateInput = {
   sequence: Prisma.MktSequenceCreateNestedOneWithoutStepsInput
   template?: Prisma.MktTemplateCreateNestedOneWithoutSequenceStepsInput
   queueItems?: Prisma.MktEmailQueueCreateNestedManyWithoutStepInput
+  smsQueue?: Prisma.MktSmsQueueCreateNestedManyWithoutStepInput
 }
 
 export type MktSequenceStepUncheckedCreateInput = {
   id?: string
   sequenceId: string
   stepNumber: number
+  stepType?: string
   templateId?: string | null
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedCreateNestedManyWithoutStepInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedCreateNestedManyWithoutStepInput
 }
 
 export type MktSequenceStepUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -389,30 +424,36 @@ export type MktSequenceStepUpdateInput = {
   sequence?: Prisma.MktSequenceUpdateOneRequiredWithoutStepsNestedInput
   template?: Prisma.MktTemplateUpdateOneWithoutSequenceStepsNestedInput
   queueItems?: Prisma.MktEmailQueueUpdateManyWithoutStepNestedInput
+  smsQueue?: Prisma.MktSmsQueueUpdateManyWithoutStepNestedInput
 }
 
 export type MktSequenceStepUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sequenceId?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedUpdateManyWithoutStepNestedInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedUpdateManyWithoutStepNestedInput
 }
 
 export type MktSequenceStepCreateManyInput = {
   id?: string
   sequenceId: string
   stepNumber: number
+  stepType?: string
   templateId?: string | null
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -423,8 +464,10 @@ export type MktSequenceStepCreateManyInput = {
 export type MktSequenceStepUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -436,9 +479,11 @@ export type MktSequenceStepUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sequenceId?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -460,9 +505,11 @@ export type MktSequenceStepCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   sequenceId?: Prisma.SortOrder
   stepNumber?: Prisma.SortOrder
+  stepType?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   htmlContent?: Prisma.SortOrder
+  smsContent?: Prisma.SortOrder
   delayDays?: Prisma.SortOrder
   sendHour?: Prisma.SortOrder
   conditions?: Prisma.SortOrder
@@ -480,9 +527,11 @@ export type MktSequenceStepMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   sequenceId?: Prisma.SortOrder
   stepNumber?: Prisma.SortOrder
+  stepType?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   htmlContent?: Prisma.SortOrder
+  smsContent?: Prisma.SortOrder
   delayDays?: Prisma.SortOrder
   sendHour?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -493,9 +542,11 @@ export type MktSequenceStepMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   sequenceId?: Prisma.SortOrder
   stepNumber?: Prisma.SortOrder
+  stepType?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   htmlContent?: Prisma.SortOrder
+  smsContent?: Prisma.SortOrder
   delayDays?: Prisma.SortOrder
   sendHour?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -613,11 +664,29 @@ export type MktSequenceStepUpdateOneWithoutQueueItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MktSequenceStepUpdateToOneWithWhereWithoutQueueItemsInput, Prisma.MktSequenceStepUpdateWithoutQueueItemsInput>, Prisma.MktSequenceStepUncheckedUpdateWithoutQueueItemsInput>
 }
 
+export type MktSequenceStepCreateNestedOneWithoutSmsQueueInput = {
+  create?: Prisma.XOR<Prisma.MktSequenceStepCreateWithoutSmsQueueInput, Prisma.MktSequenceStepUncheckedCreateWithoutSmsQueueInput>
+  connectOrCreate?: Prisma.MktSequenceStepCreateOrConnectWithoutSmsQueueInput
+  connect?: Prisma.MktSequenceStepWhereUniqueInput
+}
+
+export type MktSequenceStepUpdateOneWithoutSmsQueueNestedInput = {
+  create?: Prisma.XOR<Prisma.MktSequenceStepCreateWithoutSmsQueueInput, Prisma.MktSequenceStepUncheckedCreateWithoutSmsQueueInput>
+  connectOrCreate?: Prisma.MktSequenceStepCreateOrConnectWithoutSmsQueueInput
+  upsert?: Prisma.MktSequenceStepUpsertWithoutSmsQueueInput
+  disconnect?: Prisma.MktSequenceStepWhereInput | boolean
+  delete?: Prisma.MktSequenceStepWhereInput | boolean
+  connect?: Prisma.MktSequenceStepWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MktSequenceStepUpdateToOneWithWhereWithoutSmsQueueInput, Prisma.MktSequenceStepUpdateWithoutSmsQueueInput>, Prisma.MktSequenceStepUncheckedUpdateWithoutSmsQueueInput>
+}
+
 export type MktSequenceStepCreateWithoutTemplateInput = {
   id?: string
   stepNumber: number
+  stepType?: string
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -625,20 +694,24 @@ export type MktSequenceStepCreateWithoutTemplateInput = {
   updatedAt?: Date | string
   sequence: Prisma.MktSequenceCreateNestedOneWithoutStepsInput
   queueItems?: Prisma.MktEmailQueueCreateNestedManyWithoutStepInput
+  smsQueue?: Prisma.MktSmsQueueCreateNestedManyWithoutStepInput
 }
 
 export type MktSequenceStepUncheckedCreateWithoutTemplateInput = {
   id?: string
   sequenceId: string
   stepNumber: number
+  stepType?: string
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedCreateNestedManyWithoutStepInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedCreateNestedManyWithoutStepInput
 }
 
 export type MktSequenceStepCreateOrConnectWithoutTemplateInput = {
@@ -674,9 +747,11 @@ export type MktSequenceStepScalarWhereInput = {
   id?: Prisma.StringFilter<"MktSequenceStep"> | string
   sequenceId?: Prisma.StringFilter<"MktSequenceStep"> | string
   stepNumber?: Prisma.IntFilter<"MktSequenceStep"> | number
+  stepType?: Prisma.StringFilter<"MktSequenceStep"> | string
   templateId?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
   subject?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
   htmlContent?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
+  smsContent?: Prisma.StringNullableFilter<"MktSequenceStep"> | string | null
   delayDays?: Prisma.IntFilter<"MktSequenceStep"> | number
   sendHour?: Prisma.IntFilter<"MktSequenceStep"> | number
   conditions?: Prisma.JsonNullableFilter<"MktSequenceStep">
@@ -687,8 +762,10 @@ export type MktSequenceStepScalarWhereInput = {
 export type MktSequenceStepCreateWithoutSequenceInput = {
   id?: string
   stepNumber: number
+  stepType?: string
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -696,20 +773,24 @@ export type MktSequenceStepCreateWithoutSequenceInput = {
   updatedAt?: Date | string
   template?: Prisma.MktTemplateCreateNestedOneWithoutSequenceStepsInput
   queueItems?: Prisma.MktEmailQueueCreateNestedManyWithoutStepInput
+  smsQueue?: Prisma.MktSmsQueueCreateNestedManyWithoutStepInput
 }
 
 export type MktSequenceStepUncheckedCreateWithoutSequenceInput = {
   id?: string
   stepNumber: number
+  stepType?: string
   templateId?: string | null
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedCreateNestedManyWithoutStepInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedCreateNestedManyWithoutStepInput
 }
 
 export type MktSequenceStepCreateOrConnectWithoutSequenceInput = {
@@ -741,8 +822,10 @@ export type MktSequenceStepUpdateManyWithWhereWithoutSequenceInput = {
 export type MktSequenceStepCreateWithoutQueueItemsInput = {
   id?: string
   stepNumber: number
+  stepType?: string
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -750,20 +833,24 @@ export type MktSequenceStepCreateWithoutQueueItemsInput = {
   updatedAt?: Date | string
   sequence: Prisma.MktSequenceCreateNestedOneWithoutStepsInput
   template?: Prisma.MktTemplateCreateNestedOneWithoutSequenceStepsInput
+  smsQueue?: Prisma.MktSmsQueueCreateNestedManyWithoutStepInput
 }
 
 export type MktSequenceStepUncheckedCreateWithoutQueueItemsInput = {
   id?: string
   sequenceId: string
   stepNumber: number
+  stepType?: string
   templateId?: string | null
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  smsQueue?: Prisma.MktSmsQueueUncheckedCreateNestedManyWithoutStepInput
 }
 
 export type MktSequenceStepCreateOrConnectWithoutQueueItemsInput = {
@@ -785,8 +872,10 @@ export type MktSequenceStepUpdateToOneWithWhereWithoutQueueItemsInput = {
 export type MktSequenceStepUpdateWithoutQueueItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -794,28 +883,118 @@ export type MktSequenceStepUpdateWithoutQueueItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sequence?: Prisma.MktSequenceUpdateOneRequiredWithoutStepsNestedInput
   template?: Prisma.MktTemplateUpdateOneWithoutSequenceStepsNestedInput
+  smsQueue?: Prisma.MktSmsQueueUpdateManyWithoutStepNestedInput
 }
 
 export type MktSequenceStepUncheckedUpdateWithoutQueueItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sequenceId?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  smsQueue?: Prisma.MktSmsQueueUncheckedUpdateManyWithoutStepNestedInput
+}
+
+export type MktSequenceStepCreateWithoutSmsQueueInput = {
+  id?: string
+  stepNumber: number
+  stepType?: string
+  subject?: string | null
+  htmlContent?: string | null
+  smsContent?: string | null
+  delayDays?: number
+  sendHour?: number
+  conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sequence: Prisma.MktSequenceCreateNestedOneWithoutStepsInput
+  template?: Prisma.MktTemplateCreateNestedOneWithoutSequenceStepsInput
+  queueItems?: Prisma.MktEmailQueueCreateNestedManyWithoutStepInput
+}
+
+export type MktSequenceStepUncheckedCreateWithoutSmsQueueInput = {
+  id?: string
+  sequenceId: string
+  stepNumber: number
+  stepType?: string
+  templateId?: string | null
+  subject?: string | null
+  htmlContent?: string | null
+  smsContent?: string | null
+  delayDays?: number
+  sendHour?: number
+  conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  queueItems?: Prisma.MktEmailQueueUncheckedCreateNestedManyWithoutStepInput
+}
+
+export type MktSequenceStepCreateOrConnectWithoutSmsQueueInput = {
+  where: Prisma.MktSequenceStepWhereUniqueInput
+  create: Prisma.XOR<Prisma.MktSequenceStepCreateWithoutSmsQueueInput, Prisma.MktSequenceStepUncheckedCreateWithoutSmsQueueInput>
+}
+
+export type MktSequenceStepUpsertWithoutSmsQueueInput = {
+  update: Prisma.XOR<Prisma.MktSequenceStepUpdateWithoutSmsQueueInput, Prisma.MktSequenceStepUncheckedUpdateWithoutSmsQueueInput>
+  create: Prisma.XOR<Prisma.MktSequenceStepCreateWithoutSmsQueueInput, Prisma.MktSequenceStepUncheckedCreateWithoutSmsQueueInput>
+  where?: Prisma.MktSequenceStepWhereInput
+}
+
+export type MktSequenceStepUpdateToOneWithWhereWithoutSmsQueueInput = {
+  where?: Prisma.MktSequenceStepWhereInput
+  data: Prisma.XOR<Prisma.MktSequenceStepUpdateWithoutSmsQueueInput, Prisma.MktSequenceStepUncheckedUpdateWithoutSmsQueueInput>
+}
+
+export type MktSequenceStepUpdateWithoutSmsQueueInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  delayDays?: Prisma.IntFieldUpdateOperationsInput | number
+  sendHour?: Prisma.IntFieldUpdateOperationsInput | number
+  conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sequence?: Prisma.MktSequenceUpdateOneRequiredWithoutStepsNestedInput
+  template?: Prisma.MktTemplateUpdateOneWithoutSequenceStepsNestedInput
+  queueItems?: Prisma.MktEmailQueueUpdateManyWithoutStepNestedInput
+}
+
+export type MktSequenceStepUncheckedUpdateWithoutSmsQueueInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sequenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  delayDays?: Prisma.IntFieldUpdateOperationsInput | number
+  sendHour?: Prisma.IntFieldUpdateOperationsInput | number
+  conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  queueItems?: Prisma.MktEmailQueueUncheckedUpdateManyWithoutStepNestedInput
 }
 
 export type MktSequenceStepCreateManyTemplateInput = {
   id?: string
   sequenceId: string
   stepNumber: number
+  stepType?: string
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -826,8 +1005,10 @@ export type MktSequenceStepCreateManyTemplateInput = {
 export type MktSequenceStepUpdateWithoutTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -835,28 +1016,34 @@ export type MktSequenceStepUpdateWithoutTemplateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sequence?: Prisma.MktSequenceUpdateOneRequiredWithoutStepsNestedInput
   queueItems?: Prisma.MktEmailQueueUpdateManyWithoutStepNestedInput
+  smsQueue?: Prisma.MktSmsQueueUpdateManyWithoutStepNestedInput
 }
 
 export type MktSequenceStepUncheckedUpdateWithoutTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sequenceId?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedUpdateManyWithoutStepNestedInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedUpdateManyWithoutStepNestedInput
 }
 
 export type MktSequenceStepUncheckedUpdateManyWithoutTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sequenceId?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -867,9 +1054,11 @@ export type MktSequenceStepUncheckedUpdateManyWithoutTemplateInput = {
 export type MktSequenceStepCreateManySequenceInput = {
   id?: string
   stepNumber: number
+  stepType?: string
   templateId?: string | null
   subject?: string | null
   htmlContent?: string | null
+  smsContent?: string | null
   delayDays?: number
   sendHour?: number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -880,8 +1069,10 @@ export type MktSequenceStepCreateManySequenceInput = {
 export type MktSequenceStepUpdateWithoutSequenceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -889,28 +1080,34 @@ export type MktSequenceStepUpdateWithoutSequenceInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   template?: Prisma.MktTemplateUpdateOneWithoutSequenceStepsNestedInput
   queueItems?: Prisma.MktEmailQueueUpdateManyWithoutStepNestedInput
+  smsQueue?: Prisma.MktSmsQueueUpdateManyWithoutStepNestedInput
 }
 
 export type MktSequenceStepUncheckedUpdateWithoutSequenceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   queueItems?: Prisma.MktEmailQueueUncheckedUpdateManyWithoutStepNestedInput
+  smsQueue?: Prisma.MktSmsQueueUncheckedUpdateManyWithoutStepNestedInput
 }
 
 export type MktSequenceStepUncheckedUpdateManyWithoutSequenceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stepNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  stepType?: Prisma.StringFieldUpdateOperationsInput | string
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subject?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   htmlContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  smsContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delayDays?: Prisma.IntFieldUpdateOperationsInput | number
   sendHour?: Prisma.IntFieldUpdateOperationsInput | number
   conditions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -925,10 +1122,12 @@ export type MktSequenceStepUncheckedUpdateManyWithoutSequenceInput = {
 
 export type MktSequenceStepCountOutputType = {
   queueItems: number
+  smsQueue: number
 }
 
 export type MktSequenceStepCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   queueItems?: boolean | MktSequenceStepCountOutputTypeCountQueueItemsArgs
+  smsQueue?: boolean | MktSequenceStepCountOutputTypeCountSmsQueueArgs
 }
 
 /**
@@ -948,14 +1147,23 @@ export type MktSequenceStepCountOutputTypeCountQueueItemsArgs<ExtArgs extends ru
   where?: Prisma.MktEmailQueueWhereInput
 }
 
+/**
+ * MktSequenceStepCountOutputType without action
+ */
+export type MktSequenceStepCountOutputTypeCountSmsQueueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MktSmsQueueWhereInput
+}
+
 
 export type MktSequenceStepSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   sequenceId?: boolean
   stepNumber?: boolean
+  stepType?: boolean
   templateId?: boolean
   subject?: boolean
   htmlContent?: boolean
+  smsContent?: boolean
   delayDays?: boolean
   sendHour?: boolean
   conditions?: boolean
@@ -964,6 +1172,7 @@ export type MktSequenceStepSelect<ExtArgs extends runtime.Types.Extensions.Inter
   sequence?: boolean | Prisma.MktSequenceDefaultArgs<ExtArgs>
   template?: boolean | Prisma.MktSequenceStep$templateArgs<ExtArgs>
   queueItems?: boolean | Prisma.MktSequenceStep$queueItemsArgs<ExtArgs>
+  smsQueue?: boolean | Prisma.MktSequenceStep$smsQueueArgs<ExtArgs>
   _count?: boolean | Prisma.MktSequenceStepCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mktSequenceStep"]>
 
@@ -971,9 +1180,11 @@ export type MktSequenceStepSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   sequenceId?: boolean
   stepNumber?: boolean
+  stepType?: boolean
   templateId?: boolean
   subject?: boolean
   htmlContent?: boolean
+  smsContent?: boolean
   delayDays?: boolean
   sendHour?: boolean
   conditions?: boolean
@@ -987,9 +1198,11 @@ export type MktSequenceStepSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   sequenceId?: boolean
   stepNumber?: boolean
+  stepType?: boolean
   templateId?: boolean
   subject?: boolean
   htmlContent?: boolean
+  smsContent?: boolean
   delayDays?: boolean
   sendHour?: boolean
   conditions?: boolean
@@ -1003,9 +1216,11 @@ export type MktSequenceStepSelectScalar = {
   id?: boolean
   sequenceId?: boolean
   stepNumber?: boolean
+  stepType?: boolean
   templateId?: boolean
   subject?: boolean
   htmlContent?: boolean
+  smsContent?: boolean
   delayDays?: boolean
   sendHour?: boolean
   conditions?: boolean
@@ -1013,11 +1228,12 @@ export type MktSequenceStepSelectScalar = {
   updatedAt?: boolean
 }
 
-export type MktSequenceStepOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sequenceId" | "stepNumber" | "templateId" | "subject" | "htmlContent" | "delayDays" | "sendHour" | "conditions" | "createdAt" | "updatedAt", ExtArgs["result"]["mktSequenceStep"]>
+export type MktSequenceStepOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sequenceId" | "stepNumber" | "stepType" | "templateId" | "subject" | "htmlContent" | "smsContent" | "delayDays" | "sendHour" | "conditions" | "createdAt" | "updatedAt", ExtArgs["result"]["mktSequenceStep"]>
 export type MktSequenceStepInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sequence?: boolean | Prisma.MktSequenceDefaultArgs<ExtArgs>
   template?: boolean | Prisma.MktSequenceStep$templateArgs<ExtArgs>
   queueItems?: boolean | Prisma.MktSequenceStep$queueItemsArgs<ExtArgs>
+  smsQueue?: boolean | Prisma.MktSequenceStep$smsQueueArgs<ExtArgs>
   _count?: boolean | Prisma.MktSequenceStepCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MktSequenceStepIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1035,14 +1251,17 @@ export type $MktSequenceStepPayload<ExtArgs extends runtime.Types.Extensions.Int
     sequence: Prisma.$MktSequencePayload<ExtArgs>
     template: Prisma.$MktTemplatePayload<ExtArgs> | null
     queueItems: Prisma.$MktEmailQueuePayload<ExtArgs>[]
+    smsQueue: Prisma.$MktSmsQueuePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     sequenceId: string
     stepNumber: number
+    stepType: string
     templateId: string | null
     subject: string | null
     htmlContent: string | null
+    smsContent: string | null
     delayDays: number
     sendHour: number
     conditions: runtime.JsonValue | null
@@ -1445,6 +1664,7 @@ export interface Prisma__MktSequenceStepClient<T, Null = never, ExtArgs extends 
   sequence<T extends Prisma.MktSequenceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktSequenceDefaultArgs<ExtArgs>>): Prisma.Prisma__MktSequenceClient<runtime.Types.Result.GetResult<Prisma.$MktSequencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   template<T extends Prisma.MktSequenceStep$templateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktSequenceStep$templateArgs<ExtArgs>>): Prisma.Prisma__MktTemplateClient<runtime.Types.Result.GetResult<Prisma.$MktTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   queueItems<T extends Prisma.MktSequenceStep$queueItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktSequenceStep$queueItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MktEmailQueuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  smsQueue<T extends Prisma.MktSequenceStep$smsQueueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktSequenceStep$smsQueueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MktSmsQueuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1477,9 +1697,11 @@ export interface MktSequenceStepFieldRefs {
   readonly id: Prisma.FieldRef<"MktSequenceStep", 'String'>
   readonly sequenceId: Prisma.FieldRef<"MktSequenceStep", 'String'>
   readonly stepNumber: Prisma.FieldRef<"MktSequenceStep", 'Int'>
+  readonly stepType: Prisma.FieldRef<"MktSequenceStep", 'String'>
   readonly templateId: Prisma.FieldRef<"MktSequenceStep", 'String'>
   readonly subject: Prisma.FieldRef<"MktSequenceStep", 'String'>
   readonly htmlContent: Prisma.FieldRef<"MktSequenceStep", 'String'>
+  readonly smsContent: Prisma.FieldRef<"MktSequenceStep", 'String'>
   readonly delayDays: Prisma.FieldRef<"MktSequenceStep", 'Int'>
   readonly sendHour: Prisma.FieldRef<"MktSequenceStep", 'Int'>
   readonly conditions: Prisma.FieldRef<"MktSequenceStep", 'Json'>
@@ -1926,6 +2148,30 @@ export type MktSequenceStep$queueItemsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.MktEmailQueueScalarFieldEnum | Prisma.MktEmailQueueScalarFieldEnum[]
+}
+
+/**
+ * MktSequenceStep.smsQueue
+ */
+export type MktSequenceStep$smsQueueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MktSmsQueue
+   */
+  select?: Prisma.MktSmsQueueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MktSmsQueue
+   */
+  omit?: Prisma.MktSmsQueueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MktSmsQueueInclude<ExtArgs> | null
+  where?: Prisma.MktSmsQueueWhereInput
+  orderBy?: Prisma.MktSmsQueueOrderByWithRelationInput | Prisma.MktSmsQueueOrderByWithRelationInput[]
+  cursor?: Prisma.MktSmsQueueWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MktSmsQueueScalarFieldEnum | Prisma.MktSmsQueueScalarFieldEnum[]
 }
 
 /**

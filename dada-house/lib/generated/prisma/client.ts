@@ -801,3 +801,38 @@ export type MktAbTest = Prisma.MktAbTestModel
  * Audit log for marketing admin actions.
  */
 export type MktAuditLog = Prisma.MktAuditLogModel
+/**
+ * Model SmsConsent
+ * TCPA consent registry — one record per phone number.
+ */
+export type SmsConsent = Prisma.SmsConsentModel
+/**
+ * Model SmsCampaign
+ * One-time SMS campaign blast.
+ */
+export type SmsCampaign = Prisma.SmsCampaignModel
+/**
+ * Model SmsDelivery
+ * Individual SMS send record.
+ */
+export type SmsDelivery = Prisma.SmsDeliveryModel
+/**
+ * Model SmsTrackingLink
+ * Per-recipient tracking link for SMS (token → destination URL).
+ */
+export type SmsTrackingLink = Prisma.SmsTrackingLinkModel
+/**
+ * Model SmsClickEvent
+ * Click event on an SMS tracking link.
+ */
+export type SmsClickEvent = Prisma.SmsClickEventModel
+/**
+ * Model SmsInboxMessage
+ * Incoming SMS message from a prospect.
+ */
+export type SmsInboxMessage = Prisma.SmsInboxMessageModel
+/**
+ * Model MktSmsQueue
+ * SMS queue item for sequence-triggered SMS steps.
+ */
+export type MktSmsQueue = Prisma.MktSmsQueueModel

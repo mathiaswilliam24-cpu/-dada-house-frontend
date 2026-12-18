@@ -369,6 +369,9 @@ export type MktCompanyWhereInput = {
   websiteEvents?: Prisma.MktWebsiteEventListRelationFilter
   listMembers?: Prisma.MktListMemberListRelationFilter
   auditLogs?: Prisma.MktAuditLogListRelationFilter
+  smsDeliveries?: Prisma.SmsDeliveryListRelationFilter
+  smsInbox?: Prisma.SmsInboxMessageListRelationFilter
+  smsConsent?: Prisma.XOR<Prisma.SmsConsentNullableScalarRelationFilter, Prisma.SmsConsentWhereInput> | null
 }
 
 export type MktCompanyOrderByWithRelationInput = {
@@ -403,6 +406,9 @@ export type MktCompanyOrderByWithRelationInput = {
   websiteEvents?: Prisma.MktWebsiteEventOrderByRelationAggregateInput
   listMembers?: Prisma.MktListMemberOrderByRelationAggregateInput
   auditLogs?: Prisma.MktAuditLogOrderByRelationAggregateInput
+  smsDeliveries?: Prisma.SmsDeliveryOrderByRelationAggregateInput
+  smsInbox?: Prisma.SmsInboxMessageOrderByRelationAggregateInput
+  smsConsent?: Prisma.SmsConsentOrderByWithRelationInput
 }
 
 export type MktCompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -440,6 +446,9 @@ export type MktCompanyWhereUniqueInput = Prisma.AtLeast<{
   websiteEvents?: Prisma.MktWebsiteEventListRelationFilter
   listMembers?: Prisma.MktListMemberListRelationFilter
   auditLogs?: Prisma.MktAuditLogListRelationFilter
+  smsDeliveries?: Prisma.SmsDeliveryListRelationFilter
+  smsInbox?: Prisma.SmsInboxMessageListRelationFilter
+  smsConsent?: Prisma.XOR<Prisma.SmsConsentNullableScalarRelationFilter, Prisma.SmsConsentWhereInput> | null
 }, "id" | "pmCompanyId">
 
 export type MktCompanyOrderByWithAggregationInput = {
@@ -531,6 +540,9 @@ export type MktCompanyCreateInput = {
   websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUncheckedCreateInput = {
@@ -564,6 +576,9 @@ export type MktCompanyUncheckedCreateInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUpdateInput = {
@@ -597,6 +612,9 @@ export type MktCompanyUpdateInput = {
   websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyUncheckedUpdateInput = {
@@ -630,6 +648,9 @@ export type MktCompanyUncheckedUpdateInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyCreateManyInput = {
@@ -966,6 +987,54 @@ export type MktCompanyUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MktCompanyUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.MktCompanyUpdateWithoutAuditLogsInput>, Prisma.MktCompanyUncheckedUpdateWithoutAuditLogsInput>
 }
 
+export type MktCompanyCreateNestedOneWithoutSmsConsentInput = {
+  create?: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsConsentInput, Prisma.MktCompanyUncheckedCreateWithoutSmsConsentInput>
+  connectOrCreate?: Prisma.MktCompanyCreateOrConnectWithoutSmsConsentInput
+  connect?: Prisma.MktCompanyWhereUniqueInput
+}
+
+export type MktCompanyUpdateOneWithoutSmsConsentNestedInput = {
+  create?: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsConsentInput, Prisma.MktCompanyUncheckedCreateWithoutSmsConsentInput>
+  connectOrCreate?: Prisma.MktCompanyCreateOrConnectWithoutSmsConsentInput
+  upsert?: Prisma.MktCompanyUpsertWithoutSmsConsentInput
+  disconnect?: Prisma.MktCompanyWhereInput | boolean
+  delete?: Prisma.MktCompanyWhereInput | boolean
+  connect?: Prisma.MktCompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MktCompanyUpdateToOneWithWhereWithoutSmsConsentInput, Prisma.MktCompanyUpdateWithoutSmsConsentInput>, Prisma.MktCompanyUncheckedUpdateWithoutSmsConsentInput>
+}
+
+export type MktCompanyCreateNestedOneWithoutSmsDeliveriesInput = {
+  create?: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsDeliveriesInput, Prisma.MktCompanyUncheckedCreateWithoutSmsDeliveriesInput>
+  connectOrCreate?: Prisma.MktCompanyCreateOrConnectWithoutSmsDeliveriesInput
+  connect?: Prisma.MktCompanyWhereUniqueInput
+}
+
+export type MktCompanyUpdateOneWithoutSmsDeliveriesNestedInput = {
+  create?: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsDeliveriesInput, Prisma.MktCompanyUncheckedCreateWithoutSmsDeliveriesInput>
+  connectOrCreate?: Prisma.MktCompanyCreateOrConnectWithoutSmsDeliveriesInput
+  upsert?: Prisma.MktCompanyUpsertWithoutSmsDeliveriesInput
+  disconnect?: Prisma.MktCompanyWhereInput | boolean
+  delete?: Prisma.MktCompanyWhereInput | boolean
+  connect?: Prisma.MktCompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MktCompanyUpdateToOneWithWhereWithoutSmsDeliveriesInput, Prisma.MktCompanyUpdateWithoutSmsDeliveriesInput>, Prisma.MktCompanyUncheckedUpdateWithoutSmsDeliveriesInput>
+}
+
+export type MktCompanyCreateNestedOneWithoutSmsInboxInput = {
+  create?: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsInboxInput, Prisma.MktCompanyUncheckedCreateWithoutSmsInboxInput>
+  connectOrCreate?: Prisma.MktCompanyCreateOrConnectWithoutSmsInboxInput
+  connect?: Prisma.MktCompanyWhereUniqueInput
+}
+
+export type MktCompanyUpdateOneWithoutSmsInboxNestedInput = {
+  create?: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsInboxInput, Prisma.MktCompanyUncheckedCreateWithoutSmsInboxInput>
+  connectOrCreate?: Prisma.MktCompanyCreateOrConnectWithoutSmsInboxInput
+  upsert?: Prisma.MktCompanyUpsertWithoutSmsInboxInput
+  disconnect?: Prisma.MktCompanyWhereInput | boolean
+  delete?: Prisma.MktCompanyWhereInput | boolean
+  connect?: Prisma.MktCompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MktCompanyUpdateToOneWithWhereWithoutSmsInboxInput, Prisma.MktCompanyUpdateWithoutSmsInboxInput>, Prisma.MktCompanyUncheckedUpdateWithoutSmsInboxInput>
+}
+
 export type MktCompanyCreateWithoutPmCompanyInput = {
   id?: string
   name: string
@@ -996,6 +1065,9 @@ export type MktCompanyCreateWithoutPmCompanyInput = {
   websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUncheckedCreateWithoutPmCompanyInput = {
@@ -1028,6 +1100,9 @@ export type MktCompanyUncheckedCreateWithoutPmCompanyInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyCreateOrConnectWithoutPmCompanyInput = {
@@ -1076,6 +1151,9 @@ export type MktCompanyUpdateWithoutPmCompanyInput = {
   websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyUncheckedUpdateWithoutPmCompanyInput = {
@@ -1108,6 +1186,9 @@ export type MktCompanyUncheckedUpdateWithoutPmCompanyInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyCreateWithoutContactsInput = {
@@ -1140,6 +1221,9 @@ export type MktCompanyCreateWithoutContactsInput = {
   websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUncheckedCreateWithoutContactsInput = {
@@ -1172,6 +1256,9 @@ export type MktCompanyUncheckedCreateWithoutContactsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyCreateOrConnectWithoutContactsInput = {
@@ -1220,6 +1307,9 @@ export type MktCompanyUpdateWithoutContactsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyUncheckedUpdateWithoutContactsInput = {
@@ -1252,6 +1342,9 @@ export type MktCompanyUncheckedUpdateWithoutContactsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyCreateWithoutListMembersInput = {
@@ -1284,6 +1377,9 @@ export type MktCompanyCreateWithoutListMembersInput = {
   clickEvents?: Prisma.MktClickEventCreateNestedManyWithoutCompanyInput
   websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUncheckedCreateWithoutListMembersInput = {
@@ -1316,6 +1412,9 @@ export type MktCompanyUncheckedCreateWithoutListMembersInput = {
   clickEvents?: Prisma.MktClickEventUncheckedCreateNestedManyWithoutCompanyInput
   websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyCreateOrConnectWithoutListMembersInput = {
@@ -1364,6 +1463,9 @@ export type MktCompanyUpdateWithoutListMembersInput = {
   clickEvents?: Prisma.MktClickEventUpdateManyWithoutCompanyNestedInput
   websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyUncheckedUpdateWithoutListMembersInput = {
@@ -1396,6 +1498,9 @@ export type MktCompanyUncheckedUpdateWithoutListMembersInput = {
   clickEvents?: Prisma.MktClickEventUncheckedUpdateManyWithoutCompanyNestedInput
   websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyCreateWithoutEnrollmentsInput = {
@@ -1428,6 +1533,9 @@ export type MktCompanyCreateWithoutEnrollmentsInput = {
   websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUncheckedCreateWithoutEnrollmentsInput = {
@@ -1460,6 +1568,9 @@ export type MktCompanyUncheckedCreateWithoutEnrollmentsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyCreateOrConnectWithoutEnrollmentsInput = {
@@ -1508,6 +1619,9 @@ export type MktCompanyUpdateWithoutEnrollmentsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyUncheckedUpdateWithoutEnrollmentsInput = {
@@ -1540,6 +1654,9 @@ export type MktCompanyUncheckedUpdateWithoutEnrollmentsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyCreateWithoutClickEventsInput = {
@@ -1572,6 +1689,9 @@ export type MktCompanyCreateWithoutClickEventsInput = {
   websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUncheckedCreateWithoutClickEventsInput = {
@@ -1604,6 +1724,9 @@ export type MktCompanyUncheckedCreateWithoutClickEventsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyCreateOrConnectWithoutClickEventsInput = {
@@ -1652,6 +1775,9 @@ export type MktCompanyUpdateWithoutClickEventsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyUncheckedUpdateWithoutClickEventsInput = {
@@ -1684,6 +1810,9 @@ export type MktCompanyUncheckedUpdateWithoutClickEventsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyCreateWithoutWebsiteEventsInput = {
@@ -1716,6 +1845,9 @@ export type MktCompanyCreateWithoutWebsiteEventsInput = {
   clickEvents?: Prisma.MktClickEventCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUncheckedCreateWithoutWebsiteEventsInput = {
@@ -1748,6 +1880,9 @@ export type MktCompanyUncheckedCreateWithoutWebsiteEventsInput = {
   clickEvents?: Prisma.MktClickEventUncheckedCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyCreateOrConnectWithoutWebsiteEventsInput = {
@@ -1796,6 +1931,9 @@ export type MktCompanyUpdateWithoutWebsiteEventsInput = {
   clickEvents?: Prisma.MktClickEventUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyUncheckedUpdateWithoutWebsiteEventsInput = {
@@ -1828,6 +1966,9 @@ export type MktCompanyUncheckedUpdateWithoutWebsiteEventsInput = {
   clickEvents?: Prisma.MktClickEventUncheckedUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyCreateWithoutConversionsInput = {
@@ -1860,6 +2001,9 @@ export type MktCompanyCreateWithoutConversionsInput = {
   websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUncheckedCreateWithoutConversionsInput = {
@@ -1892,6 +2036,9 @@ export type MktCompanyUncheckedCreateWithoutConversionsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyCreateOrConnectWithoutConversionsInput = {
@@ -1940,6 +2087,9 @@ export type MktCompanyUpdateWithoutConversionsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyUncheckedUpdateWithoutConversionsInput = {
@@ -1972,6 +2122,9 @@ export type MktCompanyUncheckedUpdateWithoutConversionsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyCreateWithoutRevenueAttrsInput = {
@@ -2004,6 +2157,9 @@ export type MktCompanyCreateWithoutRevenueAttrsInput = {
   websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUncheckedCreateWithoutRevenueAttrsInput = {
@@ -2036,6 +2192,9 @@ export type MktCompanyUncheckedCreateWithoutRevenueAttrsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyCreateOrConnectWithoutRevenueAttrsInput = {
@@ -2084,6 +2243,9 @@ export type MktCompanyUpdateWithoutRevenueAttrsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyUncheckedUpdateWithoutRevenueAttrsInput = {
@@ -2116,6 +2278,9 @@ export type MktCompanyUncheckedUpdateWithoutRevenueAttrsInput = {
   websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyCreateWithoutAuditLogsInput = {
@@ -2148,6 +2313,9 @@ export type MktCompanyCreateWithoutAuditLogsInput = {
   clickEvents?: Prisma.MktClickEventCreateNestedManyWithoutCompanyInput
   websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyUncheckedCreateWithoutAuditLogsInput = {
@@ -2180,6 +2348,9 @@ export type MktCompanyUncheckedCreateWithoutAuditLogsInput = {
   clickEvents?: Prisma.MktClickEventUncheckedCreateNestedManyWithoutCompanyInput
   websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
   listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
 }
 
 export type MktCompanyCreateOrConnectWithoutAuditLogsInput = {
@@ -2228,6 +2399,9 @@ export type MktCompanyUpdateWithoutAuditLogsInput = {
   clickEvents?: Prisma.MktClickEventUpdateManyWithoutCompanyNestedInput
   websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
 }
 
 export type MktCompanyUncheckedUpdateWithoutAuditLogsInput = {
@@ -2260,6 +2434,477 @@ export type MktCompanyUncheckedUpdateWithoutAuditLogsInput = {
   clickEvents?: Prisma.MktClickEventUncheckedUpdateManyWithoutCompanyNestedInput
   websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
   listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
+}
+
+export type MktCompanyCreateWithoutSmsConsentInput = {
+  id?: string
+  name: string
+  website?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  companyType?: string | null
+  managedUnits?: number | null
+  source?: string | null
+  tags?: Prisma.MktCompanyCreatetagsInput | string[]
+  status?: string
+  registeredAt?: Date | string | null
+  firstBookingAt?: Date | string | null
+  totalBookings?: number
+  totalRevenue?: number
+  leadScore?: number
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pmCompany?: Prisma.PMCompanyCreateNestedOneWithoutMktProspectInput
+  contacts?: Prisma.MktContactCreateNestedManyWithoutCompanyInput
+  enrollments?: Prisma.MktEnrollmentCreateNestedManyWithoutCompanyInput
+  conversions?: Prisma.MktConversionCreateNestedManyWithoutCompanyInput
+  revenueAttrs?: Prisma.MktRevenueAttributionCreateNestedManyWithoutCompanyInput
+  clickEvents?: Prisma.MktClickEventCreateNestedManyWithoutCompanyInput
+  websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
+  listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
+  auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+}
+
+export type MktCompanyUncheckedCreateWithoutSmsConsentInput = {
+  id?: string
+  name: string
+  website?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  companyType?: string | null
+  managedUnits?: number | null
+  source?: string | null
+  tags?: Prisma.MktCompanyCreatetagsInput | string[]
+  status?: string
+  pmCompanyId?: string | null
+  registeredAt?: Date | string | null
+  firstBookingAt?: Date | string | null
+  totalBookings?: number
+  totalRevenue?: number
+  leadScore?: number
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contacts?: Prisma.MktContactUncheckedCreateNestedManyWithoutCompanyInput
+  enrollments?: Prisma.MktEnrollmentUncheckedCreateNestedManyWithoutCompanyInput
+  conversions?: Prisma.MktConversionUncheckedCreateNestedManyWithoutCompanyInput
+  revenueAttrs?: Prisma.MktRevenueAttributionUncheckedCreateNestedManyWithoutCompanyInput
+  clickEvents?: Prisma.MktClickEventUncheckedCreateNestedManyWithoutCompanyInput
+  websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
+  listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
+  auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type MktCompanyCreateOrConnectWithoutSmsConsentInput = {
+  where: Prisma.MktCompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsConsentInput, Prisma.MktCompanyUncheckedCreateWithoutSmsConsentInput>
+}
+
+export type MktCompanyUpsertWithoutSmsConsentInput = {
+  update: Prisma.XOR<Prisma.MktCompanyUpdateWithoutSmsConsentInput, Prisma.MktCompanyUncheckedUpdateWithoutSmsConsentInput>
+  create: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsConsentInput, Prisma.MktCompanyUncheckedCreateWithoutSmsConsentInput>
+  where?: Prisma.MktCompanyWhereInput
+}
+
+export type MktCompanyUpdateToOneWithWhereWithoutSmsConsentInput = {
+  where?: Prisma.MktCompanyWhereInput
+  data: Prisma.XOR<Prisma.MktCompanyUpdateWithoutSmsConsentInput, Prisma.MktCompanyUncheckedUpdateWithoutSmsConsentInput>
+}
+
+export type MktCompanyUpdateWithoutSmsConsentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managedUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.MktCompanyUpdatetagsInput | string[]
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstBookingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBookings?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenue?: Prisma.FloatFieldUpdateOperationsInput | number
+  leadScore?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pmCompany?: Prisma.PMCompanyUpdateOneWithoutMktProspectNestedInput
+  contacts?: Prisma.MktContactUpdateManyWithoutCompanyNestedInput
+  enrollments?: Prisma.MktEnrollmentUpdateManyWithoutCompanyNestedInput
+  conversions?: Prisma.MktConversionUpdateManyWithoutCompanyNestedInput
+  revenueAttrs?: Prisma.MktRevenueAttributionUpdateManyWithoutCompanyNestedInput
+  clickEvents?: Prisma.MktClickEventUpdateManyWithoutCompanyNestedInput
+  websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
+  listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
+  auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+}
+
+export type MktCompanyUncheckedUpdateWithoutSmsConsentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managedUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.MktCompanyUpdatetagsInput | string[]
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pmCompanyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstBookingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBookings?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenue?: Prisma.FloatFieldUpdateOperationsInput | number
+  leadScore?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contacts?: Prisma.MktContactUncheckedUpdateManyWithoutCompanyNestedInput
+  enrollments?: Prisma.MktEnrollmentUncheckedUpdateManyWithoutCompanyNestedInput
+  conversions?: Prisma.MktConversionUncheckedUpdateManyWithoutCompanyNestedInput
+  revenueAttrs?: Prisma.MktRevenueAttributionUncheckedUpdateManyWithoutCompanyNestedInput
+  clickEvents?: Prisma.MktClickEventUncheckedUpdateManyWithoutCompanyNestedInput
+  websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
+  listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
+  auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type MktCompanyCreateWithoutSmsDeliveriesInput = {
+  id?: string
+  name: string
+  website?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  companyType?: string | null
+  managedUnits?: number | null
+  source?: string | null
+  tags?: Prisma.MktCompanyCreatetagsInput | string[]
+  status?: string
+  registeredAt?: Date | string | null
+  firstBookingAt?: Date | string | null
+  totalBookings?: number
+  totalRevenue?: number
+  leadScore?: number
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pmCompany?: Prisma.PMCompanyCreateNestedOneWithoutMktProspectInput
+  contacts?: Prisma.MktContactCreateNestedManyWithoutCompanyInput
+  enrollments?: Prisma.MktEnrollmentCreateNestedManyWithoutCompanyInput
+  conversions?: Prisma.MktConversionCreateNestedManyWithoutCompanyInput
+  revenueAttrs?: Prisma.MktRevenueAttributionCreateNestedManyWithoutCompanyInput
+  clickEvents?: Prisma.MktClickEventCreateNestedManyWithoutCompanyInput
+  websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
+  listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
+  auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
+}
+
+export type MktCompanyUncheckedCreateWithoutSmsDeliveriesInput = {
+  id?: string
+  name: string
+  website?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  companyType?: string | null
+  managedUnits?: number | null
+  source?: string | null
+  tags?: Prisma.MktCompanyCreatetagsInput | string[]
+  status?: string
+  pmCompanyId?: string | null
+  registeredAt?: Date | string | null
+  firstBookingAt?: Date | string | null
+  totalBookings?: number
+  totalRevenue?: number
+  leadScore?: number
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contacts?: Prisma.MktContactUncheckedCreateNestedManyWithoutCompanyInput
+  enrollments?: Prisma.MktEnrollmentUncheckedCreateNestedManyWithoutCompanyInput
+  conversions?: Prisma.MktConversionUncheckedCreateNestedManyWithoutCompanyInput
+  revenueAttrs?: Prisma.MktRevenueAttributionUncheckedCreateNestedManyWithoutCompanyInput
+  clickEvents?: Prisma.MktClickEventUncheckedCreateNestedManyWithoutCompanyInput
+  websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
+  listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
+  auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
+}
+
+export type MktCompanyCreateOrConnectWithoutSmsDeliveriesInput = {
+  where: Prisma.MktCompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsDeliveriesInput, Prisma.MktCompanyUncheckedCreateWithoutSmsDeliveriesInput>
+}
+
+export type MktCompanyUpsertWithoutSmsDeliveriesInput = {
+  update: Prisma.XOR<Prisma.MktCompanyUpdateWithoutSmsDeliveriesInput, Prisma.MktCompanyUncheckedUpdateWithoutSmsDeliveriesInput>
+  create: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsDeliveriesInput, Prisma.MktCompanyUncheckedCreateWithoutSmsDeliveriesInput>
+  where?: Prisma.MktCompanyWhereInput
+}
+
+export type MktCompanyUpdateToOneWithWhereWithoutSmsDeliveriesInput = {
+  where?: Prisma.MktCompanyWhereInput
+  data: Prisma.XOR<Prisma.MktCompanyUpdateWithoutSmsDeliveriesInput, Prisma.MktCompanyUncheckedUpdateWithoutSmsDeliveriesInput>
+}
+
+export type MktCompanyUpdateWithoutSmsDeliveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managedUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.MktCompanyUpdatetagsInput | string[]
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstBookingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBookings?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenue?: Prisma.FloatFieldUpdateOperationsInput | number
+  leadScore?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pmCompany?: Prisma.PMCompanyUpdateOneWithoutMktProspectNestedInput
+  contacts?: Prisma.MktContactUpdateManyWithoutCompanyNestedInput
+  enrollments?: Prisma.MktEnrollmentUpdateManyWithoutCompanyNestedInput
+  conversions?: Prisma.MktConversionUpdateManyWithoutCompanyNestedInput
+  revenueAttrs?: Prisma.MktRevenueAttributionUpdateManyWithoutCompanyNestedInput
+  clickEvents?: Prisma.MktClickEventUpdateManyWithoutCompanyNestedInput
+  websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
+  listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
+  auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
+}
+
+export type MktCompanyUncheckedUpdateWithoutSmsDeliveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managedUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.MktCompanyUpdatetagsInput | string[]
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pmCompanyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstBookingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBookings?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenue?: Prisma.FloatFieldUpdateOperationsInput | number
+  leadScore?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contacts?: Prisma.MktContactUncheckedUpdateManyWithoutCompanyNestedInput
+  enrollments?: Prisma.MktEnrollmentUncheckedUpdateManyWithoutCompanyNestedInput
+  conversions?: Prisma.MktConversionUncheckedUpdateManyWithoutCompanyNestedInput
+  revenueAttrs?: Prisma.MktRevenueAttributionUncheckedUpdateManyWithoutCompanyNestedInput
+  clickEvents?: Prisma.MktClickEventUncheckedUpdateManyWithoutCompanyNestedInput
+  websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
+  listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
+  auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsInbox?: Prisma.SmsInboxMessageUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
+}
+
+export type MktCompanyCreateWithoutSmsInboxInput = {
+  id?: string
+  name: string
+  website?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  companyType?: string | null
+  managedUnits?: number | null
+  source?: string | null
+  tags?: Prisma.MktCompanyCreatetagsInput | string[]
+  status?: string
+  registeredAt?: Date | string | null
+  firstBookingAt?: Date | string | null
+  totalBookings?: number
+  totalRevenue?: number
+  leadScore?: number
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pmCompany?: Prisma.PMCompanyCreateNestedOneWithoutMktProspectInput
+  contacts?: Prisma.MktContactCreateNestedManyWithoutCompanyInput
+  enrollments?: Prisma.MktEnrollmentCreateNestedManyWithoutCompanyInput
+  conversions?: Prisma.MktConversionCreateNestedManyWithoutCompanyInput
+  revenueAttrs?: Prisma.MktRevenueAttributionCreateNestedManyWithoutCompanyInput
+  clickEvents?: Prisma.MktClickEventCreateNestedManyWithoutCompanyInput
+  websiteEvents?: Prisma.MktWebsiteEventCreateNestedManyWithoutCompanyInput
+  listMembers?: Prisma.MktListMemberCreateNestedManyWithoutCompanyInput
+  auditLogs?: Prisma.MktAuditLogCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentCreateNestedOneWithoutCompanyInput
+}
+
+export type MktCompanyUncheckedCreateWithoutSmsInboxInput = {
+  id?: string
+  name: string
+  website?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  companyType?: string | null
+  managedUnits?: number | null
+  source?: string | null
+  tags?: Prisma.MktCompanyCreatetagsInput | string[]
+  status?: string
+  pmCompanyId?: string | null
+  registeredAt?: Date | string | null
+  firstBookingAt?: Date | string | null
+  totalBookings?: number
+  totalRevenue?: number
+  leadScore?: number
+  notes?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contacts?: Prisma.MktContactUncheckedCreateNestedManyWithoutCompanyInput
+  enrollments?: Prisma.MktEnrollmentUncheckedCreateNestedManyWithoutCompanyInput
+  conversions?: Prisma.MktConversionUncheckedCreateNestedManyWithoutCompanyInput
+  revenueAttrs?: Prisma.MktRevenueAttributionUncheckedCreateNestedManyWithoutCompanyInput
+  clickEvents?: Prisma.MktClickEventUncheckedCreateNestedManyWithoutCompanyInput
+  websiteEvents?: Prisma.MktWebsiteEventUncheckedCreateNestedManyWithoutCompanyInput
+  listMembers?: Prisma.MktListMemberUncheckedCreateNestedManyWithoutCompanyInput
+  auditLogs?: Prisma.MktAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedCreateNestedManyWithoutCompanyInput
+  smsConsent?: Prisma.SmsConsentUncheckedCreateNestedOneWithoutCompanyInput
+}
+
+export type MktCompanyCreateOrConnectWithoutSmsInboxInput = {
+  where: Prisma.MktCompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsInboxInput, Prisma.MktCompanyUncheckedCreateWithoutSmsInboxInput>
+}
+
+export type MktCompanyUpsertWithoutSmsInboxInput = {
+  update: Prisma.XOR<Prisma.MktCompanyUpdateWithoutSmsInboxInput, Prisma.MktCompanyUncheckedUpdateWithoutSmsInboxInput>
+  create: Prisma.XOR<Prisma.MktCompanyCreateWithoutSmsInboxInput, Prisma.MktCompanyUncheckedCreateWithoutSmsInboxInput>
+  where?: Prisma.MktCompanyWhereInput
+}
+
+export type MktCompanyUpdateToOneWithWhereWithoutSmsInboxInput = {
+  where?: Prisma.MktCompanyWhereInput
+  data: Prisma.XOR<Prisma.MktCompanyUpdateWithoutSmsInboxInput, Prisma.MktCompanyUncheckedUpdateWithoutSmsInboxInput>
+}
+
+export type MktCompanyUpdateWithoutSmsInboxInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managedUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.MktCompanyUpdatetagsInput | string[]
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstBookingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBookings?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenue?: Prisma.FloatFieldUpdateOperationsInput | number
+  leadScore?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pmCompany?: Prisma.PMCompanyUpdateOneWithoutMktProspectNestedInput
+  contacts?: Prisma.MktContactUpdateManyWithoutCompanyNestedInput
+  enrollments?: Prisma.MktEnrollmentUpdateManyWithoutCompanyNestedInput
+  conversions?: Prisma.MktConversionUpdateManyWithoutCompanyNestedInput
+  revenueAttrs?: Prisma.MktRevenueAttributionUpdateManyWithoutCompanyNestedInput
+  clickEvents?: Prisma.MktClickEventUpdateManyWithoutCompanyNestedInput
+  websiteEvents?: Prisma.MktWebsiteEventUpdateManyWithoutCompanyNestedInput
+  listMembers?: Prisma.MktListMemberUpdateManyWithoutCompanyNestedInput
+  auditLogs?: Prisma.MktAuditLogUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUpdateOneWithoutCompanyNestedInput
+}
+
+export type MktCompanyUncheckedUpdateWithoutSmsInboxInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managedUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.MktCompanyUpdatetagsInput | string[]
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pmCompanyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstBookingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBookings?: Prisma.IntFieldUpdateOperationsInput | number
+  totalRevenue?: Prisma.FloatFieldUpdateOperationsInput | number
+  leadScore?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contacts?: Prisma.MktContactUncheckedUpdateManyWithoutCompanyNestedInput
+  enrollments?: Prisma.MktEnrollmentUncheckedUpdateManyWithoutCompanyNestedInput
+  conversions?: Prisma.MktConversionUncheckedUpdateManyWithoutCompanyNestedInput
+  revenueAttrs?: Prisma.MktRevenueAttributionUncheckedUpdateManyWithoutCompanyNestedInput
+  clickEvents?: Prisma.MktClickEventUncheckedUpdateManyWithoutCompanyNestedInput
+  websiteEvents?: Prisma.MktWebsiteEventUncheckedUpdateManyWithoutCompanyNestedInput
+  listMembers?: Prisma.MktListMemberUncheckedUpdateManyWithoutCompanyNestedInput
+  auditLogs?: Prisma.MktAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  smsDeliveries?: Prisma.SmsDeliveryUncheckedUpdateManyWithoutCompanyNestedInput
+  smsConsent?: Prisma.SmsConsentUncheckedUpdateOneWithoutCompanyNestedInput
 }
 
 
@@ -2276,6 +2921,8 @@ export type MktCompanyCountOutputType = {
   websiteEvents: number
   listMembers: number
   auditLogs: number
+  smsDeliveries: number
+  smsInbox: number
 }
 
 export type MktCompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2287,6 +2934,8 @@ export type MktCompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   websiteEvents?: boolean | MktCompanyCountOutputTypeCountWebsiteEventsArgs
   listMembers?: boolean | MktCompanyCountOutputTypeCountListMembersArgs
   auditLogs?: boolean | MktCompanyCountOutputTypeCountAuditLogsArgs
+  smsDeliveries?: boolean | MktCompanyCountOutputTypeCountSmsDeliveriesArgs
+  smsInbox?: boolean | MktCompanyCountOutputTypeCountSmsInboxArgs
 }
 
 /**
@@ -2355,6 +3004,20 @@ export type MktCompanyCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.
   where?: Prisma.MktAuditLogWhereInput
 }
 
+/**
+ * MktCompanyCountOutputType without action
+ */
+export type MktCompanyCountOutputTypeCountSmsDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SmsDeliveryWhereInput
+}
+
+/**
+ * MktCompanyCountOutputType without action
+ */
+export type MktCompanyCountOutputTypeCountSmsInboxArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SmsInboxMessageWhereInput
+}
+
 
 export type MktCompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2388,6 +3051,9 @@ export type MktCompanySelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   websiteEvents?: boolean | Prisma.MktCompany$websiteEventsArgs<ExtArgs>
   listMembers?: boolean | Prisma.MktCompany$listMembersArgs<ExtArgs>
   auditLogs?: boolean | Prisma.MktCompany$auditLogsArgs<ExtArgs>
+  smsDeliveries?: boolean | Prisma.MktCompany$smsDeliveriesArgs<ExtArgs>
+  smsInbox?: boolean | Prisma.MktCompany$smsInboxArgs<ExtArgs>
+  smsConsent?: boolean | Prisma.MktCompany$smsConsentArgs<ExtArgs>
   _count?: boolean | Prisma.MktCompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mktCompany"]>
 
@@ -2479,6 +3145,9 @@ export type MktCompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   websiteEvents?: boolean | Prisma.MktCompany$websiteEventsArgs<ExtArgs>
   listMembers?: boolean | Prisma.MktCompany$listMembersArgs<ExtArgs>
   auditLogs?: boolean | Prisma.MktCompany$auditLogsArgs<ExtArgs>
+  smsDeliveries?: boolean | Prisma.MktCompany$smsDeliveriesArgs<ExtArgs>
+  smsInbox?: boolean | Prisma.MktCompany$smsInboxArgs<ExtArgs>
+  smsConsent?: boolean | Prisma.MktCompany$smsConsentArgs<ExtArgs>
   _count?: boolean | Prisma.MktCompanyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MktCompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2500,6 +3169,9 @@ export type $MktCompanyPayload<ExtArgs extends runtime.Types.Extensions.Internal
     websiteEvents: Prisma.$MktWebsiteEventPayload<ExtArgs>[]
     listMembers: Prisma.$MktListMemberPayload<ExtArgs>[]
     auditLogs: Prisma.$MktAuditLogPayload<ExtArgs>[]
+    smsDeliveries: Prisma.$SmsDeliveryPayload<ExtArgs>[]
+    smsInbox: Prisma.$SmsInboxMessagePayload<ExtArgs>[]
+    smsConsent: Prisma.$SmsConsentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2927,6 +3599,9 @@ export interface Prisma__MktCompanyClient<T, Null = never, ExtArgs extends runti
   websiteEvents<T extends Prisma.MktCompany$websiteEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktCompany$websiteEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MktWebsiteEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   listMembers<T extends Prisma.MktCompany$listMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktCompany$listMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MktListMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.MktCompany$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktCompany$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MktAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  smsDeliveries<T extends Prisma.MktCompany$smsDeliveriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktCompany$smsDeliveriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SmsDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  smsInbox<T extends Prisma.MktCompany$smsInboxArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktCompany$smsInboxArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SmsInboxMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  smsConsent<T extends Prisma.MktCompany$smsConsentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MktCompany$smsConsentArgs<ExtArgs>>): Prisma.Prisma__SmsConsentClient<runtime.Types.Result.GetResult<Prisma.$SmsConsentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3587,6 +4262,73 @@ export type MktCompany$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.MktAuditLogScalarFieldEnum | Prisma.MktAuditLogScalarFieldEnum[]
+}
+
+/**
+ * MktCompany.smsDeliveries
+ */
+export type MktCompany$smsDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SmsDelivery
+   */
+  select?: Prisma.SmsDeliverySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SmsDelivery
+   */
+  omit?: Prisma.SmsDeliveryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SmsDeliveryInclude<ExtArgs> | null
+  where?: Prisma.SmsDeliveryWhereInput
+  orderBy?: Prisma.SmsDeliveryOrderByWithRelationInput | Prisma.SmsDeliveryOrderByWithRelationInput[]
+  cursor?: Prisma.SmsDeliveryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SmsDeliveryScalarFieldEnum | Prisma.SmsDeliveryScalarFieldEnum[]
+}
+
+/**
+ * MktCompany.smsInbox
+ */
+export type MktCompany$smsInboxArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SmsInboxMessage
+   */
+  select?: Prisma.SmsInboxMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SmsInboxMessage
+   */
+  omit?: Prisma.SmsInboxMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SmsInboxMessageInclude<ExtArgs> | null
+  where?: Prisma.SmsInboxMessageWhereInput
+  orderBy?: Prisma.SmsInboxMessageOrderByWithRelationInput | Prisma.SmsInboxMessageOrderByWithRelationInput[]
+  cursor?: Prisma.SmsInboxMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SmsInboxMessageScalarFieldEnum | Prisma.SmsInboxMessageScalarFieldEnum[]
+}
+
+/**
+ * MktCompany.smsConsent
+ */
+export type MktCompany$smsConsentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SmsConsent
+   */
+  select?: Prisma.SmsConsentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SmsConsent
+   */
+  omit?: Prisma.SmsConsentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SmsConsentInclude<ExtArgs> | null
+  where?: Prisma.SmsConsentWhereInput
 }
 
 /**

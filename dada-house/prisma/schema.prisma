@@ -3217,6 +3217,9 @@ model MktCompany {
   websiteEvents   MktWebsiteEvent[]
   listMembers     MktListMember[]
   auditLogs       MktAuditLog[]
+  smsDeliveries   SmsDelivery[]
+  smsInbox        SmsInboxMessage[]
+  smsConsent      SmsConsent?
 
   @@index([status])
   @@index([city])
@@ -3268,8 +3271,9 @@ model MktList {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
-  members     MktListMember[]
-  campaigns   MktCampaign[]
+  members      MktListMember[]
+  campaigns    MktCampaign[]
+  smsCampaigns SmsCampaign[]
 }
 
 /// Junction between MktList and MktCompany.
@@ -3326,10 +3330,12 @@ model MktSequenceStep {
   sequenceId   String
   sequence     MktSequence @relation(fields: [sequenceId], references: [id], onDelete: Cascade)
   stepNumber   Int
+  stepType     String    @default("EMAIL") // EMAIL | SMS | WAIT | CONDITION
   templateId   String?
   template     MktTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
   subject      String?
   htmlContent  String?   // override template if set
+  smsContent   String?   // SMS message body (stepType=SMS)
   delayDays    Int       @default(0)
   sendHour     Int       @default(9)  // 0-23
   conditions   Json?     // eligibility conditions
@@ -3337,6 +3343,7 @@ model MktSequenceStep {
   updatedAt    DateTime  @updatedAt
 
   queueItems   MktEmailQueue[]
+  smsQueue     MktSmsQueue[]
 
   @@index([sequenceId, stepNumber])
 }
@@ -3407,6 +3414,7 @@ model MktEnrollment {
   updatedAt    DateTime  @updatedAt
 
   queueItems   MktEmailQueue[]
+  smsQueue     MktSmsQueue[]
 
   @@unique([companyId, sequenceId])
   @@index([companyId])
@@ -3656,4 +3664,162 @@ model MktAuditLog {
 
   @@index([action])
   @@index([adminId])
+}
+
+// ── SMS Marketing ─────────────────────────────────────────────────────────────
+
+/// TCPA consent registry — one record per phone number.
+model SmsConsent {
+  id              String    @id @default(cuid())
+  phone           String    @unique
+  companyId       String?   @unique
+  company         MktCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  status          String    @default("UNKNOWN") // UNKNOWN | GRANTED | REVOKED
+  source          String?   // IMPORT | REGISTRATION | OPT_IN_FORM | VERBAL | WEB
+  consentDate     DateTime?
+  consentText     String?   // exact text shown when consent was given
+  textVersion     String?   // version identifier for the consent text
+  optOutDate      DateTime?
+  optOutKeyword   String?   // STOP | UNSUBSCRIBE | etc.
+  proofUrl        String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([status])
+}
+
+/// One-time SMS campaign blast.
+model SmsCampaign {
+  id              String    @id @default(cuid())
+  name            String
+  body            String    // SMS message body with {{variables}}
+  targetListId    String?
+  targetList      MktList?  @relation(fields: [targetListId], references: [id], onDelete: SetNull)
+  ctaUrl          String?
+  status          String    @default("DRAFT") // DRAFT | SCHEDULED | SENDING | SENT | PAUSED | STOPPED
+  scheduledAt     DateTime?
+  sentAt          DateTime?
+  requireConsent  Boolean   @default(false)
+  totalRecipients Int       @default(0)
+  totalSent       Int       @default(0)
+  totalDelivered  Int       @default(0)
+  totalFailed     Int       @default(0)
+  totalClicked    Int       @default(0)
+  totalReplies    Int       @default(0)
+  totalOptOuts    Int       @default(0)
+  totalConversions Int      @default(0)
+  totalRevenue    Float     @default(0)
+  estimatedCost   Float     @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  deliveries      SmsDelivery[]
+  trackingLinks   SmsTrackingLink[]
+
+  @@index([status])
+}
+
+/// Individual SMS send record.
+model SmsDelivery {
+  id              String    @id @default(cuid())
+  campaignId      String?
+  campaign        SmsCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  companyId       String?
+  company         MktCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  phone           String
+  body            String
+  twilioSid       String?   @unique
+  status          String    @default("QUEUED") // QUEUED | SENT | DELIVERED | FAILED | UNDELIVERED
+  sentAt          DateTime?
+  deliveredAt     DateTime?
+  clickedAt       DateTime?
+  errorCode       String?
+  errorMessage    String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  trackingLink    SmsTrackingLink?
+
+  @@index([campaignId])
+  @@index([companyId])
+  @@index([status])
+  @@index([twilioSid])
+}
+
+/// Per-recipient tracking link for SMS (token → destination URL).
+model SmsTrackingLink {
+  id              String    @id @default(cuid())
+  token           String    @unique @default(cuid())
+  campaignId      String?
+  campaign        SmsCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  deliveryId      String?   @unique
+  delivery        SmsDelivery? @relation(fields: [deliveryId], references: [id], onDelete: SetNull)
+  companyId       String?
+  phone           String?
+  destinationUrl  String
+  totalClicks     Int       @default(0)
+  firstClickedAt  DateTime?
+  createdAt       DateTime  @default(now())
+
+  clicks          SmsClickEvent[]
+
+  @@index([token])
+  @@index([campaignId])
+}
+
+/// Click event on an SMS tracking link.
+model SmsClickEvent {
+  id          String    @id @default(cuid())
+  linkId      String
+  link        SmsTrackingLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  ip          String?
+  userAgent   String?
+  occurredAt  DateTime  @default(now())
+
+  @@index([linkId])
+}
+
+/// Incoming SMS message from a prospect.
+model SmsInboxMessage {
+  id              String    @id @default(cuid())
+  from            String
+  to              String
+  body            String
+  twilioSid       String?   @unique
+  companyId       String?
+  company         MktCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  isOptOut        Boolean   @default(false)
+  isRead          Boolean   @default(false)
+  readAt          DateTime?
+  replyBody       String?
+  replyTwilioSid  String?
+  repliedAt       DateTime?
+  receivedAt      DateTime  @default(now())
+
+  @@index([from])
+  @@index([companyId])
+  @@index([isRead])
+}
+
+/// SMS queue item for sequence-triggered SMS steps.
+model MktSmsQueue {
+  id             String    @id @default(cuid())
+  enrollmentId   String?
+  enrollment     MktEnrollment? @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  stepId         String?
+  step           MktSequenceStep? @relation(fields: [stepId], references: [id], onDelete: SetNull)
+  recipientPhone String
+  companyId      String?
+  body           String
+  scheduledAt    DateTime
+  status         String    @default("PENDING") // PENDING | SENT | FAILED | CANCELLED | SKIPPED
+  sentAt         DateTime?
+  twilioSid      String?
+  errorMessage   String?
+  attempts       Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status, scheduledAt])
+  @@index([enrollmentId])
 }
