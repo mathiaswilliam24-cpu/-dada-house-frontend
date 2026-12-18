@@ -113,23 +113,39 @@ export async function POST(req: NextRequest) {
 
       // Create contact if email provided
       if (rawEmail && emailStatus !== "INVALID") {
-        const existingContact = await db.mktContact.findFirst({
+        const existingWithEmail = await db.mktContact.findFirst({
           where: { companyId: company.id, email: rawEmail },
         });
-        if (!existingContact) {
+        if (!existingWithEmail) {
           const nameParts = (row.contactName ?? "").trim().split(" ");
-          await db.mktContact.create({
-            data: {
-              companyId: company.id,
-              firstName: nameParts[0] || null,
-              lastName: nameParts.slice(1).join(" ") || null,
-              email: rawEmail,
-              phone,
-              emailStatus,
-              importSource: "IMPORT",
-              isPrimary: true,
-            },
+          // If there's a primary contact without an email, update it in place
+          const primaryNoEmail = await db.mktContact.findFirst({
+            where: { companyId: company.id, isPrimary: true, email: null },
           });
+          if (primaryNoEmail) {
+            await db.mktContact.update({
+              where: { id: primaryNoEmail.id },
+              data: {
+                email: rawEmail, phone: phone ?? primaryNoEmail.phone,
+                firstName: nameParts[0] || primaryNoEmail.firstName,
+                lastName: nameParts.slice(1).join(" ") || primaryNoEmail.lastName,
+                emailStatus,
+              },
+            });
+          } else {
+            await db.mktContact.create({
+              data: {
+                companyId: company.id,
+                firstName: nameParts[0] || null,
+                lastName: nameParts.slice(1).join(" ") || null,
+                email: rawEmail,
+                phone,
+                emailStatus,
+                importSource: "IMPORT",
+                isPrimary: true,
+              },
+            });
+          }
         }
       } else if (!rawEmail) {
         // Contact without email — still record if name given
