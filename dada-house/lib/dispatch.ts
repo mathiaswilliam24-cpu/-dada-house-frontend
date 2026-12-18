@@ -287,7 +287,7 @@ export function haversineMiles(a: { lat: number; lng: number }, b: { lat: number
 /** Geocodes and caches the job's service address (Google Geocoding). Returns null when unavailable. */
 export async function ensureJobCoords(job: { id: string; address: string; city: string; zipCode: string; lat: number | null; lng: number | null }) {
   if (job.lat != null && job.lng != null) return { lat: job.lat, lng: job.lng };
-  const key = process.env.GOOGLE_MAPS_API_KEY;
+  const key = process.env.GOOGLE_MAPS_API_KEY || process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   if (!key || !job.address) return null;
   try {
     const q = encodeURIComponent(`${job.address}, ${job.city} ${job.zipCode}`.trim());
@@ -304,7 +304,7 @@ export async function ensureJobCoords(job: { id: string; address: string; city: 
 
 /** Geocodes a free-text address (Google). Null when unavailable. */
 export async function geocodeAddress(address: string) {
-  const key = process.env.GOOGLE_MAPS_API_KEY;
+  const key = process.env.GOOGLE_MAPS_API_KEY || process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   if (!key || !address.trim()) return null;
   try {
     const r = await fetch(`https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${key}`, { signal: AbortSignal.timeout(6000) });
@@ -319,7 +319,7 @@ export async function geocodeAddress(address: string) {
 
 /** Driving minutes via Google Distance Matrix; null if the provider is unavailable. */
 export async function drivingMinutes(origins: { lat: number; lng: number }[], dest: { lat: number; lng: number }): Promise<(number | null)[]> {
-  const key = process.env.GOOGLE_MAPS_API_KEY;
+  const key = process.env.GOOGLE_MAPS_API_KEY || process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   if (!key || !origins.length) return origins.map(() => null);
   try {
     const o = origins.map((p) => `${p.lat},${p.lng}`).join("|");
