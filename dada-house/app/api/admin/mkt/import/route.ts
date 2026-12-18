@@ -55,12 +55,20 @@ export async function POST(req: NextRequest) {
   for (const row of rows) {
     try {
       // Normalize
-      const name = (row.companyName ?? "").trim();
       const rawEmail = (row.email ?? "").trim().toLowerCase();
       const phone = normalizePhone(row.phone);
       const city = (row.city ?? "").trim();
       const state = (row.state ?? "NC").trim().toUpperCase();
 
+      // Company name fallback: contact name → email domain → skip
+      let name = (row.companyName ?? "").trim();
+      if (!name && row.contactName) name = row.contactName.trim();
+      if (!name && rawEmail) {
+        const domain = rawEmail.split("@")[1] ?? "";
+        name = domain.split(".")[0] ?? "";
+        // Capitalize first letter
+        name = name.charAt(0).toUpperCase() + name.slice(1);
+      }
       if (!name) { log.errors++; continue; }
 
       // Email validation

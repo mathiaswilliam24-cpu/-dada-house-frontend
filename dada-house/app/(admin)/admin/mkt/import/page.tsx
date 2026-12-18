@@ -27,17 +27,31 @@ function guessMapping(headers: string[]): Record<FieldKey, string> {
     state: "", zipCode: "", website: "", source: "", notes: "",
   };
   for (const h of headers) {
-    const lh = h.toLowerCase();
-    if (!map.companyName && /company|firm|agency|business|organization|name.*company|company.*name/.test(lh)) map.companyName = h;
-    else if (!map.contactName && /contact|person|first.*name|name/.test(lh) && !/company/.test(lh)) map.contactName = h;
-    if (!map.email && /email|e-mail/.test(lh)) map.email = h;
-    if (!map.phone && /phone|tel|mobile|cell/.test(lh)) map.phone = h;
-    if (!map.city && /city|town/.test(lh)) map.city = h;
-    if (!map.state && /state|province/.test(lh)) map.state = h;
-    if (!map.zipCode && /zip|postal/.test(lh)) map.zipCode = h;
-    if (!map.website && /website|url|web|domain/.test(lh)) map.website = h;
-    if (!map.source && /source|origin|lead.*source/.test(lh)) map.source = h;
-    if (!map.notes && /note|comment|remark/.test(lh)) map.notes = h;
+    const lh = h.toLowerCase()
+      .normalize("NFD").replace(/[̀-ͯ]/g, "") // strip accents
+      .trim();
+    // Company name — EN + FR
+    if (!map.companyName && /company|firm|agency|business|organization|societe|entreprise|agence|cabinet|raison.?sociale|nom.*(soci|entr|agence)|organis/.test(lh)) map.companyName = h;
+    // Contact name — EN + FR (must not be company)
+    else if (!map.contactName && /contact|person|first.?name|prenom|nom.?(du.)?contact|responsable|gerant|interlocuteur|dirigeant/.test(lh) && !/soci|entr|agence/.test(lh)) map.contactName = h;
+    // "Nom" alone (last resort for company)
+    if (!map.companyName && /^nom$/.test(lh)) map.companyName = h;
+    // Email
+    if (!map.email && /email|e-mail|courriel|mail/.test(lh)) map.email = h;
+    // Phone
+    if (!map.phone && /phone|tel|mobile|cell|portable|fixe/.test(lh)) map.phone = h;
+    // City
+    if (!map.city && /city|town|ville|cite/.test(lh)) map.city = h;
+    // State
+    if (!map.state && /state|province|region|etat|departement/.test(lh)) map.state = h;
+    // ZIP
+    if (!map.zipCode && /zip|postal|code.?postal/.test(lh)) map.zipCode = h;
+    // Website
+    if (!map.website && /website|url|web|domain|lien|site/.test(lh)) map.website = h;
+    // Source
+    if (!map.source && /source|origin|provenance|canal/.test(lh)) map.source = h;
+    // Notes
+    if (!map.notes && /note|comment|remark|observation|info/.test(lh)) map.notes = h;
   }
   return map;
 }
