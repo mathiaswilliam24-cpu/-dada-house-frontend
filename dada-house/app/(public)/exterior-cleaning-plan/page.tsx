@@ -88,6 +88,39 @@ export default function ExteriorCleaningPlanPage() {
         </div>
       </section>
 
+      {/* All Services Showcase */}
+      <section className="py-16 px-4">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl font-black text-[#0A1628] text-center mb-2">Explore All Our Services</h2>
+          <p className="text-slate-500 text-center mb-10">One call, one team — everything your home needs.</p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {[
+              { emoji: "❄️", label: "Air Conditioning", sub: "Installation & repair", href: "/services/air-conditioning" },
+              { emoji: "🔥", label: "Heating", sub: "Furnace & heat pump", href: "/services/heating" },
+              { emoji: "🛡️", label: "HVAC Maintenance", sub: "$199 / year", href: "/hvac-maintenance-plan", badge: "Plan" },
+              { emoji: "🏡", label: "Home Maintenance", sub: "$389 / year", href: "/home-maintenance-plan", badge: "Plan" },
+              { emoji: "🏗️", label: "Remodeling", sub: "Kitchen, bath & more", href: "/booking" },
+              { emoji: "🎨", label: "Painting", sub: "Interior & exterior", href: "/booking" },
+              { emoji: "🔨", label: "Handyman", sub: "Repairs & installs", href: "/booking" },
+              { emoji: "💨", label: "Air Duct Cleaning", sub: "Improve air quality", href: "/booking" },
+            ].map(({ emoji, label, sub, href, badge }) => (
+              <Link
+                key={label}
+                href={href}
+                className="group flex flex-col items-center gap-2 rounded-2xl border border-slate-200 hover:border-[#F97316]/60 bg-white hover:bg-orange-50/40 p-5 transition-all text-center"
+              >
+                <span className="text-3xl">{emoji}</span>
+                <div>
+                  <p className="font-bold text-[#0A1628] text-sm leading-tight">{label}</p>
+                  {badge && <span className="inline-block text-[10px] font-black uppercase tracking-wide bg-[#F97316] text-white px-1.5 py-0.5 rounded mt-0.5">{badge}</span>}
+                  <p className="text-slate-400 text-xs mt-0.5">{sub}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Final CTA */}
       <section className="py-16 px-4 bg-[#0A1628] text-white text-center">
         <div className="max-w-xl mx-auto">

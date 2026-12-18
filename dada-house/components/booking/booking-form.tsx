@@ -19,7 +19,6 @@ import {
 import { ALL_SLOTS } from "@/lib/slots";
 
 const services = [
-  { label: "Plumbing", emoji: "🔧", color: "border-blue-500/40 hover:border-blue-400" },
   { label: "Air Conditioning", emoji: "❄️", color: "border-cyan-500/40 hover:border-cyan-400" },
   { label: "Heating", emoji: "🔥", color: "border-orange-500/40 hover:border-orange-400" },
   { label: "Remodeling", emoji: "🏠", color: "border-purple-500/40 hover:border-purple-400" },
