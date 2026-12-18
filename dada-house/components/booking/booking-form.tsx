@@ -99,13 +99,15 @@ function BookingFormInner() {
   const selectedTime = watch("preferredTime");
   const selectedDate = watch("preferredDate");
 
-  // Load available slots whenever date changes
-  const loadSlots = useCallback(async (date: string) => {
+  // Load available slots whenever date changes (passes service so dispatch board uses correct job type)
+  const loadSlots = useCallback(async (date: string, service: string) => {
     if (!date) return;
     setSlotsLoaded(false);
     setAvailableSlots(ALL_SLOTS);
     try {
-      const res = await fetch(`/api/availability?date=${date}`);
+      const params = new URLSearchParams({ date });
+      if (service) params.set("service", service);
+      const res = await fetch(`/api/availability?${params}`);
       const data = await res.json();
       setAvailableSlots(data.availableSlots ?? ALL_SLOTS);
     } catch {
@@ -124,12 +126,12 @@ function BookingFormInner() {
 
   useEffect(() => {
     if (selectedDate) {
-      loadSlots(selectedDate);
+      loadSlots(selectedDate, selectedService);
       // Reset time if date changes
       setValue("preferredTime", "");
       setSlotUnavailable(false);
     }
-  }, [selectedDate, loadSlots, setValue]);
+  }, [selectedDate, selectedService, loadSlots, setValue]);
 
   // Check specific slot when user selects one
   const handleSlotSelect = async (slot: string) => {
@@ -140,7 +142,9 @@ function BookingFormInner() {
     }
     setCheckingAvailability(true);
     try {
-      const res = await fetch(`/api/availability?date=${selectedDate}&slot=${encodeURIComponent(slot)}`);
+      const params = new URLSearchParams({ date: selectedDate, slot });
+      if (selectedService) params.set("service", selectedService);
+      const res = await fetch(`/api/availability?${params}`);
       const data = await res.json();
       if (data.available === false) {
         setSlotUnavailable(true);
