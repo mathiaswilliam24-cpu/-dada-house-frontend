@@ -36,15 +36,18 @@ export async function POST(req: NextRequest) {
 
   if (action === "send_test") {
     if (!testEmail) return NextResponse.json({ error: "Test email required" }, { status: 400 });
+    const testBase = process.env.NEXTAUTH_URL ?? "https://dada-house.com";
     const html = resolveVariables(htmlContent, {
       company_name: "ACME Realty (Test)",
       contact_first_name: "John",
-      city: "Jacksonville",
+      city: "Jacksonville, NC",
       service_name: product ?? "Make-Ready Service",
       service_price: "$879",
-      registration_link: `${process.env.NEXTAUTH_URL ?? "https://dada-house.com"}/property-management`,
-      booking_link: `${process.env.NEXTAUTH_URL ?? "https://dada-house.com"}/booking`,
-      unsubscribe_link: `${process.env.NEXTAUTH_URL ?? "https://dada-house.com"}/mkt/unsubscribe`,
+      tracked_offer_link: `${testBase}/property-management`,
+      registration_link: `${testBase}/property-management`,
+      booking_link: `${testBase}/booking`,
+      unsubscribe_link: `${testBase}/mkt/unsubscribe`,
+      phone_link: `<a href="tel:+18449280875" style="color:#F97316;text-decoration:none">(844) 928-0875</a>`,
     });
     await resend.emails.send({
       from: FROM_EMAIL,
@@ -162,6 +165,7 @@ async function sendCampaign(campaignId: string) {
         booking_link: `${baseUrl}/booking`,
         tracked_offer_link: `${baseUrl}/api/mkt/track/${trackLink.token}`,
         unsubscribe_link: `${baseUrl}/mkt/unsubscribe?email=${encodeURIComponent(r.email)}`,
+        phone_link: `<a href="tel:+18449280875" style="color:#F97316;text-decoration:none">(844) 928-0875</a>`,
       });
 
       const delivery = await db.mktEmailDelivery.create({
@@ -229,7 +233,7 @@ export function wrapEmail(body: string, senderName: string, ctaText?: string | n
 <table width="100%" style="max-width:600px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.10)">
   <tr><td style="background:linear-gradient(135deg,#0A1628 0%,#1B3FA8 60%,#F97316 100%);padding:28px 36px;text-align:center">
     <h1 style="margin:0;color:#fff;font-size:28px;font-weight:900;letter-spacing:-0.5px">DADA HOUSE</h1>
-    <p style="margin:6px 0 0;color:rgba(255,255,255,.65);font-size:12px">Plumbing · AC · Heating · Remodeling · Make-Ready</p>
+    <p style="margin:6px 0 0;color:rgba(255,255,255,.65);font-size:12px">Plumbing · AC · Heating · Make-Ready · Painting · Pressure Washing · Handyman</p>
   </td></tr>
   <tr><td style="padding:32px 36px;color:#374151;font-size:15px;line-height:1.75">${body}</td></tr>
   ${ctaBlock}

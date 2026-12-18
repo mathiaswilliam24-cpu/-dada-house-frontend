@@ -137,6 +137,7 @@ export async function processEmailQueue(): Promise<{ sent: number; failed: numbe
         booking_link: `${baseUrl}/booking`,
         tracked_offer_link: `${baseUrl}/api/mkt/track/${trackLink.token}`,
         unsubscribe_link: `${baseUrl}/mkt/unsubscribe?email=${encodeURIComponent(primary.email)}`,
+        phone_link: `<a href="tel:+18449280875" style="color:#F97316;text-decoration:none">(844) 928-0875</a>`,
       });
 
       await resend.emails.send({
