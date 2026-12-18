@@ -7,9 +7,9 @@ import {
   ChevronRight, ChevronLeft, AlertCircle,
 } from "lucide-react";
 
-type Property = { id: string; address: string; city: string; state: string; type: string };
+type Property = { id: string; address: string; city: string; state: string; type: string; sqft: number | null };
 type PkgItem = { description: string };
-type Pkg = { id: string; name: string; description: string | null; basePrice: number; items: PkgItem[] };
+type Pkg = { id: string; name: string; description: string | null; basePrice: number; maxSqft: number | null; items: PkgItem[] };
 type Addon = { id: string; name: string; description: string | null; basePrice: number };
 
 const STEPS = [
@@ -61,6 +61,11 @@ function BookingWizardInner() {
 
   const selectedProperty = properties.find((p) => p.id === selectedPropertyId);
   const selectedPackage = packages.find((p) => p.id === selectedPackageId);
+
+  function isPkgCompatible(pkg: Pkg) {
+    if (!selectedProperty?.sqft || !pkg.maxSqft) return true;
+    return selectedProperty.sqft <= pkg.maxSqft;
+  }
   const selectedAddonObjects = addons.filter((a) => selectedAddonIds.includes(a.id));
   const addonsTotal = selectedAddonObjects.reduce((s, a) => s + a.basePrice, 0);
   const total = (selectedPackage?.basePrice ?? 0) + addonsTotal;
@@ -153,35 +158,55 @@ function BookingWizardInner() {
               <p className="text-slate-400 text-sm text-center py-8">No packages available. Contact DADA HOUSE to set up packages.</p>
             ) : (
               <ul className="space-y-3">
-                {packages.map((pkg) => (
-                  <li
-                    key={pkg.id}
-                    onClick={() => setSelectedPackageId(pkg.id)}
-                    className={`cursor-pointer border-2 rounded-xl p-4 transition-colors ${selectedPackageId === pkg.id ? "border-[#F97316] bg-orange-50" : "border-slate-200 hover:border-slate-300"}`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2">
-                          <p className="font-black text-slate-800 text-sm">{pkg.name}</p>
-                          {selectedPackageId === pkg.id && <Check size={14} className="text-[#F97316]" />}
+                {packages.map((pkg) => {
+                  const compatible = isPkgCompatible(pkg);
+                  const selected = selectedPackageId === pkg.id;
+                  return (
+                    <li
+                      key={pkg.id}
+                      onClick={() => compatible && setSelectedPackageId(pkg.id)}
+                      className={`border-2 rounded-xl p-4 transition-colors ${
+                        !compatible
+                          ? "opacity-50 cursor-not-allowed border-slate-200 bg-slate-50"
+                          : selected
+                          ? "cursor-pointer border-[#F97316] bg-orange-50"
+                          : "cursor-pointer border-slate-200 hover:border-slate-300"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <p className="font-black text-slate-800 text-sm">{pkg.name}</p>
+                            {pkg.maxSqft && (
+                              <span className="text-xs bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full font-semibold">
+                                Max {pkg.maxSqft.toLocaleString()} sqft
+                              </span>
+                            )}
+                            {selected && <Check size={14} className="text-[#F97316]" />}
+                          </div>
+                          {!compatible && selectedProperty?.sqft && (
+                            <p className="text-xs text-amber-600 font-semibold mt-1">
+                              Your property ({selectedProperty.sqft.toLocaleString()} sqft) exceeds this package&apos;s limit — choose a larger package below.
+                            </p>
+                          )}
+                          {pkg.description && <p className="text-slate-400 text-xs mt-0.5">{pkg.description}</p>}
+                          {pkg.items.length > 0 && (
+                            <ul className="mt-2 space-y-0.5">
+                              {pkg.items.map((item, i) => (
+                                <li key={i} className="text-xs text-slate-500 flex items-center gap-1.5">
+                                  <Check size={10} className="text-[#F97316] shrink-0" /> {item.description}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </div>
-                        {pkg.description && <p className="text-slate-400 text-xs mt-0.5">{pkg.description}</p>}
-                        {pkg.items.length > 0 && (
-                          <ul className="mt-2 space-y-0.5">
-                            {pkg.items.map((item, i) => (
-                              <li key={i} className="text-xs text-slate-500 flex items-center gap-1.5">
-                                <Check size={10} className="text-[#F97316] shrink-0" /> {item.description}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
+                        <div className="text-right shrink-0">
+                          <p className={`font-black text-lg ${compatible ? "text-[#F97316]" : "text-slate-400"}`}>${pkg.basePrice}</p>
+                        </div>
                       </div>
-                      <div className="text-right shrink-0">
-                        <p className="font-black text-[#F97316] text-lg">${pkg.basePrice}</p>
-                      </div>
-                    </div>
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>
