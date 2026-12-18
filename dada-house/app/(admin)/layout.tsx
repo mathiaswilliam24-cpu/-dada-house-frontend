@@ -131,6 +131,7 @@ const navGroups: NavGroup[] = [
       { href: "/admin/mkt/suppression", label: "Suppression List", icon: Receipt },
       { href: "/admin/mkt/reports", label: "Marketing Reports", icon: FileBarChart },
       { href: "/admin/mkt/sms/campaigns", label: "SMS Campaigns", icon: MessageSquare },
+      { href: "/admin/mkt/sms/templates", label: "SMS Templates", icon: FileText },
       { href: "/admin/mkt/sms/inbox", label: "SMS Inbox", icon: MessageCircle },
       { href: "/admin/mkt/sms/consent", label: "SMS Consent", icon: Shield },
       { href: "/admin/mkt/sms/analytics", label: "SMS Analytics", icon: BarChart2 },

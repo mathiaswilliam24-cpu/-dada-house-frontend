@@ -39,7 +39,7 @@ export async function PATCH(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (auth instanceof NextResponse) return auth;
 
-  const { id, name, body, notes } = await req.json();
+  const { id, name, body, notes } = await req.json() as { id: string; name?: string; body?: string; notes?: string };
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
 
   const template = await db.mktTemplate.update({

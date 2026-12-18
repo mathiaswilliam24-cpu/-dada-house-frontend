@@ -63,3 +63,18 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ error: "Unknown action" }, { status: 400 });
 }
+
+export async function PATCH(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (auth instanceof NextResponse) return auth;
+
+  const { ids, action } = await req.json();
+  if (action === "read" && Array.isArray(ids) && ids.length > 0) {
+    await db.smsInboxMessage.updateMany({
+      where: { id: { in: ids } },
+      data: { isRead: true, readAt: new Date() },
+    });
+    return NextResponse.json({ ok: true });
+  }
+  return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+}
