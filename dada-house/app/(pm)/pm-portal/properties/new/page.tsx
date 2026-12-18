@@ -32,9 +32,11 @@ export default function NewPropertyPage() {
   const [loading, setLoading] = useState(false);
   const [lookingUp, setLookingUp] = useState(false);
   const [error, setError] = useState("");
-  const [streetViewUrl, setStreetViewUrl] = useState("");
+  const [hasStreetView, setHasStreetView] = useState(false);
   const addressInputRef = useRef<HTMLInputElement>(null);
+  const streetViewRef = useRef<HTMLDivElement>(null);
   const autocompleteRef = useRef<any>(null);
+  const panoramaRef = useRef<any>(null);
 
   const [form, setForm] = useState({
     propertyType: "SINGLE_FAMILY",
@@ -106,10 +108,28 @@ export default function NewPropertyPage() {
         zipCode: zip,
       }));
 
-      // Street View preview
-      const encoded = encodeURIComponent(fullAddress);
-      setStreetViewUrl(
-        `https://maps.googleapis.com/maps/api/streetview?size=640x240&location=${encoded}&key=${GOOGLE_MAPS_KEY}&return_error_code=true`
+      // Street View via StreetViewService (uses Maps JS API — no extra API to enable)
+      const sv = new window.google.maps.StreetViewService();
+      sv.getPanorama(
+        { location: place.geometry?.location, radius: 50, preference: window.google.maps.StreetViewPreference.NEAREST },
+        (data: any, status: any) => {
+          if (status === "OK" && data?.location?.pano) {
+            setHasStreetView(true);
+            setTimeout(() => {
+              if (!streetViewRef.current) return;
+              panoramaRef.current = new window.google.maps.StreetViewPanorama(streetViewRef.current, {
+                pano: data.location.pano,
+                pov: { heading: 34, pitch: 10 },
+                zoom: 1,
+                disableDefaultUI: true,
+                clickToGo: false,
+                scrollwheel: false,
+              });
+            }, 100);
+          } else {
+            setHasStreetView(false);
+          }
+        }
       );
 
       // Rentcast lookup
@@ -184,7 +204,7 @@ export default function NewPropertyPage() {
                     : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-400"
                 )}
               >
-                <Image src={t.icon} alt={t.label} width={40} height={40} className="object-contain" />
+                <Image src={t.icon} alt={t.label} width={56} height={56} className="object-contain" />
                 <span className="text-xs leading-tight text-center">{t.label}</span>
               </button>
             ))}
@@ -198,14 +218,9 @@ export default function NewPropertyPage() {
           </h2>
 
           {/* Street View preview */}
-          {streetViewUrl && (
+          {hasStreetView && (
             <div className="relative rounded-xl overflow-hidden border border-slate-200 h-44 bg-slate-100">
-              <img
-                src={streetViewUrl}
-                alt="Street view"
-                className="w-full h-full object-cover"
-                onError={() => setStreetViewUrl("")}
-              />
+              <div ref={streetViewRef} className="w-full h-full" />
               {lookingUp && (
                 <div className="absolute inset-0 bg-white/70 flex items-center justify-center gap-2 text-sm font-semibold text-[#F97316]">
                   <Loader2 size={16} className="animate-spin" />
