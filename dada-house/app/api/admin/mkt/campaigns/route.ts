@@ -81,20 +81,25 @@ export async function PATCH(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (auth instanceof NextResponse) return auth;
 
-  const { id, action } = await req.json();
+  const { id, action, targetListId } = await req.json();
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
 
   if (action === "pause") {
     await db.mktCampaign.update({ where: { id }, data: { status: "PAUSED" } });
   } else if (action === "stop") {
     await db.mktCampaign.update({ where: { id }, data: { status: "STOPPED" } });
-    // Cancel pending queue items for this campaign's enrollments
     await db.mktEmailQueue.updateMany({
       where: { enrollment: { sequence: { id } }, status: "PENDING" },
       data: { status: "CANCELLED" },
     });
   } else if (action === "launch") {
     const campaign = await db.mktCampaign.update({ where: { id }, data: { status: "SENDING" } });
+    sendCampaign(campaign.id).catch(console.error);
+  } else if (action === "relaunch") {
+    const campaign = await db.mktCampaign.update({
+      where: { id },
+      data: { status: "SENDING", totalSent: 0, totalRecipients: 0, ...(targetListId ? { targetListId } : {}) },
+    });
     sendCampaign(campaign.id).catch(console.error);
   }
 

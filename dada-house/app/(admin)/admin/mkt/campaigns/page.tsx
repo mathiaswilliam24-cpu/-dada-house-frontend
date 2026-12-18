@@ -44,6 +44,7 @@ export default function CampaignsPage() {
   const [sending, setSending] = useState(false);
   const [testSent, setTestSent] = useState(false);
   const [err, setErr] = useState("");
+  const [relaunchList, setRelaunchList] = useState<Record<string, string>>({});
 
   const [form, setForm] = useState({
     name: "", product: "Make-Ready Package", subject: "",
@@ -100,13 +101,19 @@ export default function CampaignsPage() {
     finally { setSending(false); }
   }
 
-  async function campaignAction(id: string, action: string) {
+  async function campaignAction(id: string, action: string, extra?: Record<string, string>) {
     await fetch("/api/admin/mkt/campaigns", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, action }),
+      body: JSON.stringify({ id, action, ...extra }),
     });
     await load();
+  }
+
+  async function relaunch(id: string) {
+    const listId = relaunchList[id];
+    if (!listId) return alert("Select a list first");
+    await campaignAction(id, "relaunch", { targetListId: listId });
   }
 
   const f = (k: keyof typeof form, v: string) => setForm(p => ({ ...p, [k]: v }));
@@ -175,18 +182,43 @@ export default function CampaignsPage() {
             </div>
           </div>
           {expanded === c.id && (
-            <div className="border-t border-slate-100 p-5 bg-slate-50 grid sm:grid-cols-4 gap-4 text-sm">
-              {[
-                ["Recipients", c.totalRecipients],
-                ["Emails Sent", c.totalSent],
-                ["Clicks", c.totalClicked],
-                ["Conversions", c.totalConversions],
-              ].map(([label, val]) => (
-                <div key={label as string} className="bg-white rounded-xl border border-slate-100 p-4">
-                  <p className="text-xs text-slate-400">{label as string}</p>
-                  <p className="text-2xl font-black text-[#0A1628]">{val as number}</p>
+            <div className="border-t border-slate-100 p-5 bg-slate-50 space-y-4">
+              <div className="grid sm:grid-cols-4 gap-4 text-sm">
+                {[
+                  ["Recipients", c.totalRecipients],
+                  ["Emails Sent", c.totalSent],
+                  ["Clicks", c.totalClicked],
+                  ["Conversions", c.totalConversions],
+                ].map(([label, val]) => (
+                  <div key={label as string} className="bg-white rounded-xl border border-slate-100 p-4">
+                    <p className="text-xs text-slate-400">{label as string}</p>
+                    <p className="text-2xl font-black text-[#0A1628]">{val as number}</p>
+                  </div>
+                ))}
+              </div>
+              {c.totalSent === 0 && (
+                <div className="flex items-center gap-3 bg-amber-50 border border-amber-100 rounded-xl p-4">
+                  <div className="flex-1">
+                    <p className="text-sm font-bold text-amber-700">No emails sent — assign a list and relaunch</p>
+                    <div className="mt-2 flex gap-2">
+                      <select
+                        value={relaunchList[c.id] ?? ""}
+                        onChange={e => setRelaunchList(p => ({ ...p, [c.id]: e.target.value }))}
+                        className="flex-1 text-sm border border-amber-200 rounded-lg px-3 py-1.5 bg-white"
+                      >
+                        <option value="">— Select a list —</option>
+                        {lists.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
+                      </select>
+                      <button
+                        onClick={() => relaunch(c.id)}
+                        className="flex items-center gap-1.5 px-4 py-1.5 bg-[#F97316] text-white text-sm font-black rounded-lg hover:bg-orange-600"
+                      >
+                        <Play size={14} /> Relaunch
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              ))}
+              )}
             </div>
           )}
         </div>
