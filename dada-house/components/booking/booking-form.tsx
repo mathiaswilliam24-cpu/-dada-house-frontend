@@ -99,14 +99,16 @@ function BookingFormInner() {
   const selectedTime = watch("preferredTime");
   const selectedDate = watch("preferredDate");
 
-  // Load available slots whenever date changes (passes service so dispatch board uses correct job type)
-  const loadSlots = useCallback(async (date: string, service: string) => {
+  // Load available slots whenever date changes (passes service + address so dispatch uses correct zone + job type)
+  const loadSlots = useCallback(async (date: string, service: string, address?: string, city?: string) => {
     if (!date) return;
     setSlotsLoaded(false);
     setAvailableSlots(ALL_SLOTS);
     try {
       const params = new URLSearchParams({ date });
       if (service) params.set("service", service);
+      if (address) params.set("address", address);
+      if (city) params.set("city", city);
       const res = await fetch(`/api/availability?${params}`);
       const data = await res.json();
       setAvailableSlots(data.availableSlots ?? ALL_SLOTS);
@@ -126,12 +128,12 @@ function BookingFormInner() {
 
   useEffect(() => {
     if (selectedDate) {
-      loadSlots(selectedDate, selectedService);
+      loadSlots(selectedDate, selectedService, getValues("address"), getValues("city"));
       // Reset time if date changes
       setValue("preferredTime", "");
       setSlotUnavailable(false);
     }
-  }, [selectedDate, selectedService, loadSlots, setValue]);
+  }, [selectedDate, selectedService, loadSlots, setValue, getValues]);
 
   // Check specific slot when user selects one
   const handleSlotSelect = async (slot: string) => {
@@ -144,6 +146,10 @@ function BookingFormInner() {
     try {
       const params = new URLSearchParams({ date: selectedDate, slot });
       if (selectedService) params.set("service", selectedService);
+      const addr = getValues("address");
+      const city = getValues("city");
+      if (addr) params.set("address", addr);
+      if (city) params.set("city", city);
       const res = await fetch(`/api/availability?${params}`);
       const data = await res.json();
       if (data.available === false) {

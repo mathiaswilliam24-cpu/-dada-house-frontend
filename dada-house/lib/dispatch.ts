@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { JOB_TYPES, JOB_TYPE_KEYS, inferJobType, type JobType } from "@/lib/dispatch-catalog";
-import { ctParts, hm, fmtTimeCT, arrivalWindowFor } from "@/lib/dispatch-time";
+import { ctParts, ctInstant, hm, fmtTimeCT, arrivalWindowFor } from "@/lib/dispatch-time";
 
 export * from "@/lib/dispatch-catalog";
 export * from "@/lib/dispatch-time";
@@ -127,6 +127,17 @@ export function techHoursFor(t: BoardTech | null, cfg: DispatchConfig, dayKey: k
   const wh = t?.technicianProfile?.workingHours as Partial<WeekHours> | null | undefined;
   if (wh && dayKey in wh) return wh[dayKey] ?? null;
   return cfg.businessHours[dayKey];
+}
+
+// ─── Zone coverage ─────────────────────────────────────────────────────────
+
+type ServiceZone = { city: string; lat: number; lng: number; radiusMiles: number };
+
+/** Returns true if the technician's service zones cover the given lat/lng (true when no zones are defined). */
+export function techCoversLocation(tech: BoardTech, clientLat: number, clientLng: number): boolean {
+  const zones = (tech.technicianProfile?.serviceZones as ServiceZone[] | null | undefined) ?? [];
+  if (!zones.length) return true;
+  return zones.some((z) => haversineMiles({ lat: z.lat, lng: z.lng }, { lat: clientLat, lng: clientLng }) <= z.radiusMiles);
 }
 
 // ─── Conflicts ─────────────────────────────────────────────────────────────
@@ -333,5 +344,103 @@ export async function drivingMinutes(origins: { lat: number; lng: number }[], de
     });
   } catch {
     return origins.map(() => null);
+  }
+}
+
+// ─── Auto-assignment ────────────────────────────────────────────────────────
+
+/**
+ * After a web/voice booking is created, picks the best available technician
+ * whose service zone covers the client's address and assigns them.
+ * Runs in after() — never delays the booking response.
+ */
+export async function autoAssignFromBooking(opts: {
+  appointmentId: string;
+  address: string;
+  city?: string;
+  service: string;
+  preferredDate?: string | null;
+  preferredTime?: string | null;
+}): Promise<{ technicianId: string; name: string } | null> {
+  try {
+    const cfg = await getDispatchConfig();
+    const jobType = inferJobType(opts.service) ?? "SERVICE";
+    const duration = cfg.defaultMinutes[jobType] ?? 60;
+
+    // Geocode client address for zone matching
+    const fullAddress = [opts.address, opts.city].filter(Boolean).join(", ");
+    const coords = await geocodeAddress(fullAddress);
+
+    // Eligible techs by skill
+    const allTechs = await getBoardTechnicians();
+    const skill = JOB_TYPES[jobType].skill;
+    let candidates = allTechs;
+    if (skill) {
+      const withSkill = allTechs.filter((t) => techSkills(t).some((s) => s.includes(skill) || skill.includes(s)));
+      if (allTechs.some((t) => techSkills(t).length > 0)) candidates = withSkill;
+    }
+    if (!candidates.length) return null;
+
+    // Prefer techs whose zone covers the client; fall back to all if no match
+    if (coords) {
+      const inZone = candidates.filter((t) => techCoversLocation(t, coords.lat, coords.lng));
+      if (inZone.length) candidates = inZone;
+    }
+
+    // Parse preferredDate + preferredTime → scheduledStart
+    if (!opts.preferredDate) return null;
+    const dateStr = opts.preferredDate.slice(0, 10);
+    let startMin = 9 * 60; // default 9 AM
+    if (opts.preferredTime) {
+      const m = opts.preferredTime.match(/(\d+)(?::(\d+))?\s*(AM|PM)/i);
+      if (m) {
+        let h = parseInt(m[1]);
+        const min = m[2] ? parseInt(m[2]) : 0;
+        if (m[3].toUpperCase() === "PM" && h !== 12) h += 12;
+        if (m[3].toUpperCase() === "AM" && h === 12) h = 0;
+        startMin = h * 60 + min;
+      }
+    }
+    const scheduledStart = ctInstant(dateStr, startMin);
+    const scheduledEnd = new Date(scheduledStart.getTime() + duration * 60000);
+    const buf = cfg.travelBufferMinutes * 60000;
+
+    // Pick the first candidate with no overlapping jobs (with travel buffer)
+    for (const tech of candidates) {
+      const conflicts = await overlappingJobs(
+        tech.id,
+        new Date(scheduledStart.getTime() - buf),
+        new Date(scheduledEnd.getTime() + buf),
+      );
+      if (!conflicts.length) {
+        await db.appointment.update({
+          where: { id: opts.appointmentId },
+          data: {
+            technicianId: tech.id,
+            scheduledStart,
+            scheduledEnd,
+            estimatedMinutes: duration,
+            jobType,
+            ...(coords ? { lat: coords.lat, lng: coords.lng } : {}),
+          },
+        });
+        await db.jobAssignment.upsert({
+          where: { appointmentId_technicianId: { appointmentId: opts.appointmentId, technicianId: tech.id } },
+          update: {},
+          create: { appointmentId: opts.appointmentId, technicianId: tech.id, role: "PRIMARY" },
+        });
+        await logJobEvent({
+          appointmentId: opts.appointmentId,
+          type: "ASSIGNED",
+          message: `Auto-assigned to ${tech.name ?? "technician"} (zone match + availability)`,
+          toValue: tech.id,
+        });
+        return { technicianId: tech.id, name: tech.name ?? "Technician" };
+      }
+    }
+    return null;
+  } catch (err) {
+    console.error("[autoAssign]", err);
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBusySlots, ALL_SLOTS } from "@/lib/google-calendar";
 import { findOpenWindows } from "@/lib/dispatch-availability";
-import { inferJobType } from "@/lib/dispatch-catalog";
+import { inferJobType, geocodeAddress } from "@/lib/dispatch";
 
 export const dynamic = "force-dynamic";
 
@@ -33,15 +33,27 @@ export async function GET(req: NextRequest) {
   const date = searchParams.get("date");
   const slot = searchParams.get("slot");
   const service = searchParams.get("service") ?? "";
+  const address = searchParams.get("address") ?? "";
+  const city = searchParams.get("city") ?? "";
 
   if (!date) {
     return NextResponse.json({ error: "date required" }, { status: 400 });
   }
 
+  // Geocode the client's address (provided at step 1 of the form, known by step 2 when slots are loaded)
+  let clientCoords: { lat: number; lng: number } | null = null;
+  if (address) {
+    const fullAddress = city ? `${address}, ${city}` : address;
+    clientCoords = await geocodeAddress(fullAddress).catch(() => null);
+  }
+
   // --- Primary source: dispatch board (same as Sarah) ---
   try {
     const jobType = inferJobType(service) ?? "SERVICE";
-    const result = await findOpenWindows({ jobType, fromYmd: date, days: 1, limit: 20 });
+    const result = await findOpenWindows({
+      jobType, fromYmd: date, days: 1, limit: 20,
+      ...(clientCoords ? { clientLat: clientCoords.lat, clientLng: clientCoords.lng } : {}),
+    });
     if (result.windows.length > 0) {
       const availableSlots = slotsFromWindows(result.windows);
       if (slot) {

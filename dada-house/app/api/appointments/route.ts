@@ -2,7 +2,7 @@ import { NextRequest, NextResponse, after } from "next/server";
 import { requireAuth, getAuthToken } from "@/lib/api-auth";
 import { db } from "@/lib/db";
 import { appointmentSchema } from "@/lib/validations";
-import { nextCallNumber } from "@/lib/dispatch";
+import { nextCallNumber, autoAssignFromBooking } from "@/lib/dispatch";
 import { resend, FROM_EMAIL } from "@/lib/resend";
 import { sendSMS } from "@/lib/twilio";
 import { sendOutboundSms } from "@/lib/messaging";
@@ -85,6 +85,15 @@ export async function POST(req: NextRequest) {
       const timeStr = parsed.data.preferredTime ? ` at ${parsed.data.preferredTime}` : "";
 
       after(async () => {
+        await autoAssignFromBooking({
+          appointmentId: appointment.id,
+          address: parsed.data.address,
+          city: parsed.data.city,
+          service: parsed.data.service,
+          preferredDate: parsed.data.preferredDate,
+          preferredTime: parsed.data.preferredTime,
+        }).catch(console.error);
+
         await Promise.allSettled([
           sendOutboundSms(
             parsed.data.phone,
@@ -134,6 +143,16 @@ export async function POST(req: NextRequest) {
     };
 
     after(async () => {
+      // Auto-assign the best available technician based on zone + schedule
+      await autoAssignFromBooking({
+        appointmentId: appointment.id,
+        address: parsed.data.address,
+        city: parsed.data.city,
+        service: parsed.data.service,
+        preferredDate: parsed.data.preferredDate,
+        preferredTime: parsed.data.preferredTime,
+      }).catch(console.error);
+
       await Promise.allSettled([
         resend.emails
           .send({

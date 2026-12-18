@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import {
-  getDispatchConfig, getBoardTechnicians, techHoursFor, techSkills, ctParts, ctInstant, hm,
-  JOB_TYPES, type JobType, type BoardTech,
+  getDispatchConfig, getBoardTechnicians, techHoursFor, techSkills, techCoversLocation,
+  ctParts, ctInstant, hm, JOB_TYPES, type JobType, type BoardTech,
 } from "@/lib/dispatch";
 
 /**
@@ -30,7 +30,7 @@ function eligible(techs: BoardTech[], type: JobType) {
   return anySkills ? withSkill : techs;
 }
 
-export async function findOpenWindows(opts: { jobType: JobType; fromYmd?: string; days?: number; durationMinutes?: number; limit?: number; excludeAppointmentId?: string }) {
+export async function findOpenWindows(opts: { jobType: JobType; fromYmd?: string; days?: number; durationMinutes?: number; limit?: number; excludeAppointmentId?: string; clientLat?: number; clientLng?: number }) {
   const cfg = await getDispatchConfig();
   const duration = opts.durationMinutes ?? cfg.defaultMinutes[opts.jobType] ?? 60;
   const winMin = Math.round(cfg.arrivalWindowHours * 60);
@@ -42,7 +42,13 @@ export async function findOpenWindows(opts: { jobType: JobType; fromYmd?: string
   const days = Math.min(14, Math.max(1, opts.days ?? 3));
   const dayList = Array.from({ length: days }, (_, i) => ctParts(new Date(ctInstant(from, 720).getTime() + i * 86400000)).ymd);
 
-  const techs = eligible(await getBoardTechnicians(), opts.jobType);
+  const allEligible = eligible(await getBoardTechnicians(), opts.jobType);
+  // Filter by service zone if client coords are provided; fall back gracefully when no tech covers the area
+  let techs = allEligible;
+  if (opts.clientLat !== undefined && opts.clientLng !== undefined) {
+    const inZone = allEligible.filter((t) => techCoversLocation(t, opts.clientLat!, opts.clientLng!));
+    if (inZone.length > 0) techs = inZone;
+  }
   if (!techs.length) return { windows: [] as OpenWindow[], durationMinutes: duration, reason: "No active technicians" };
 
   const rangeStart = ctInstant(dayList[0], 0), rangeEnd = ctInstant(dayList[dayList.length - 1], 1440);
