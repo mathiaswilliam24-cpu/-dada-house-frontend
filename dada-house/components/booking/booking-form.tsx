@@ -115,6 +115,13 @@ function BookingFormInner() {
     }
   }, []);
 
+  // Reset diagnostic flag when service changes to a non-HVAC service
+  useEffect(() => {
+    if (!["Air Conditioning", "Heating"].includes(selectedService)) {
+      setIsDiagnostic(false);
+    }
+  }, [selectedService]);
+
   useEffect(() => {
     if (selectedDate) {
       loadSlots(selectedDate);
@@ -336,7 +343,21 @@ function BookingFormInner() {
             {selectedService && (
               <div className="mt-6">
                 <p className="text-sm font-semibold text-white mb-3">What type of visit?</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                {/* Non-HVAC: free diagnostic/estimate */}
+                {!["Air Conditioning", "Heating"].includes(selectedService) && (
+                  <div className="p-4 rounded-xl border-2 border-green-600/40 bg-green-900/10 flex items-start gap-3">
+                    <CheckCircle size={16} className="text-green-400 mt-0.5 shrink-0" />
+                    <div>
+                      <p className="text-white font-bold">🎉 Free Diagnostic &amp; Estimate</p>
+                      <p className="text-slate-400 text-xs mt-1">No diagnostic fee — your estimate is included at no charge.</p>
+                    </div>
+                  </div>
+                )}
+
+                {/* HVAC only: Standard Job OR Diagnostic $89 */}
+                {["Air Conditioning", "Heating"].includes(selectedService) && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => setIsDiagnostic(false)}
@@ -364,6 +385,7 @@ function BookingFormInner() {
                     {isDiagnostic && <CheckCircle size={14} className="text-[#F7921A] mt-2" />}
                   </button>
                 </div>
+                )}
                 {isDiagnostic && (
                   <div className="mt-3 p-3 bg-amber-900/20 border border-amber-700/30 rounded-xl">
                     <p className="text-amber-300 text-xs leading-snug">
