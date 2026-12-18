@@ -562,6 +562,11 @@ export type PMCompanyMember = Prisma.PMCompanyMemberModel
  */
 export type PMProperty = Prisma.PMPropertyModel
 /**
+ * Model PMTenant
+ * Tenant info for a rental property.
+ */
+export type PMTenant = Prisma.PMTenantModel
+/**
  * Model PMPropertyUnit
  * For multi-unit buildings: individual units under a PMProperty.
  */
@@ -681,3 +686,118 @@ export type PMPartnerProgram = Prisma.PMPartnerProgramModel
  * Global pricing defaults and settings.
  */
 export type PricingSettings = Prisma.PricingSettingsModel
+/**
+ * Model MktCompany
+ * A prospect company (agency, PM company, landlord, investor).
+ */
+export type MktCompany = Prisma.MktCompanyModel
+/**
+ * Model MktContact
+ * An individual contact within a prospect company.
+ */
+export type MktContact = Prisma.MktContactModel
+/**
+ * Model MktList
+ * A contact list (can be static or dynamic).
+ */
+export type MktList = Prisma.MktListModel
+/**
+ * Model MktListMember
+ * Junction between MktList and MktCompany.
+ */
+export type MktListMember = Prisma.MktListMemberModel
+/**
+ * Model MktTemplate
+ * A reusable email template.
+ */
+export type MktTemplate = Prisma.MktTemplateModel
+/**
+ * Model MktSequence
+ * An automated email sequence (drip campaign).
+ */
+export type MktSequence = Prisma.MktSequenceModel
+/**
+ * Model MktSequenceStep
+ * One step (email) within a sequence.
+ */
+export type MktSequenceStep = Prisma.MktSequenceStepModel
+/**
+ * Model MktCampaign
+ * An email marketing campaign (one-time blast).
+ */
+export type MktCampaign = Prisma.MktCampaignModel
+/**
+ * Model MktEnrollment
+ * Enrollment of a company in a sequence.
+ */
+export type MktEnrollment = Prisma.MktEnrollmentModel
+/**
+ * Model MktEmailQueue
+ * Scheduled email waiting to be sent (server-side queue).
+ */
+export type MktEmailQueue = Prisma.MktEmailQueueModel
+/**
+ * Model MktEmailDelivery
+ * One email send attempt record.
+ */
+export type MktEmailDelivery = Prisma.MktEmailDeliveryModel
+/**
+ * Model MktEmailEvent
+ * Individual email lifecycle event (delivery, open, click, bounce…).
+ */
+export type MktEmailEvent = Prisma.MktEmailEventModel
+/**
+ * Model MktTrackingLink
+ * A tracked link embedded in an email (unique per campaign+contact).
+ */
+export type MktTrackingLink = Prisma.MktTrackingLinkModel
+/**
+ * Model MktClickEvent
+ * A click on a tracked link.
+ */
+export type MktClickEvent = Prisma.MktClickEventModel
+/**
+ * Model MktWebsiteEvent
+ * Website visit attributed to a marketing campaign.
+ */
+export type MktWebsiteEvent = Prisma.MktWebsiteEventModel
+/**
+ * Model MktConversion
+ * A conversion event (registration, booking, payment).
+ */
+export type MktConversion = Prisma.MktConversionModel
+/**
+ * Model MktRevenueAttribution
+ * Revenue attribution (links a payment to its source campaign).
+ */
+export type MktRevenueAttribution = Prisma.MktRevenueAttributionModel
+/**
+ * Model MktSuppression
+ * Global suppression list (never send marketing emails to these).
+ */
+export type MktSuppression = Prisma.MktSuppressionModel
+/**
+ * Model MktPreference
+ * Per-contact marketing preferences.
+ */
+export type MktPreference = Prisma.MktPreferenceModel
+/**
+ * Model MktImportLog
+ * Log of an import batch.
+ */
+export type MktImportLog = Prisma.MktImportLogModel
+/**
+ * Model MktCampaignCost
+ * Campaign cost entry (manual or provider invoice).
+ */
+export type MktCampaignCost = Prisma.MktCampaignCostModel
+/**
+ * Model MktAbTest
+ * A/B test on a campaign.
+ */
+export type MktAbTest = Prisma.MktAbTestModel
+/**
+ * Model MktAuditLog
+ * Audit log for marketing admin actions.
+ */
+export type MktAuditLog = Prisma.MktAuditLogModel

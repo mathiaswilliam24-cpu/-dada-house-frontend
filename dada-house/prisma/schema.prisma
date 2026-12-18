@@ -2561,6 +2561,7 @@ model PMCompany {
   notifications PMNotification[]
   auditLogs     PMAuditLog[]
   campaigns     PMMarketingLead[]
+  mktProspect   MktCompany?
 
   @@index([accountNumber])
   @@index([email])
@@ -2609,6 +2610,11 @@ model PMProperty {
   isActive            Boolean        @default(true)
   lat                 Float?
   lng                 Float?
+  // Billing contact (may differ from tenant)
+  billingName         String?
+  billingPhone        String?
+  billingEmail        String?
+  billingAddress      String?
   createdAt           DateTime       @default(now())
   updatedAt           DateTime       @updatedAt
 
@@ -2616,9 +2622,32 @@ model PMProperty {
   units    PMPropertyUnit[]
   bookings PMBooking[]
   access   PMAccessCredential?
+  tenants  PMTenant[]
 
   @@index([companyId])
   @@index([zipCode])
+}
+
+/// Tenant info for a rental property.
+model PMTenant {
+  id          String    @id @default(cuid())
+  propertyId  String
+  firstName   String
+  lastName    String
+  phone       String
+  email       String?
+  leaseStart  DateTime?
+  leaseEnd    DateTime?
+  monthlyRent Float?
+  depositPaid Float?
+  notes       String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  property PMProperty @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
 }
 
 /// For multi-unit buildings: individual units under a PMProperty.
@@ -3147,4 +3176,484 @@ model PricingSettings {
   currency               String   @default("USD")
   salesTaxRate           Float    @default(0)
   updatedAt              DateTime @updatedAt
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PROPERTY MANAGEMENT MARKETING CENTER
+// ═══════════════════════════════════════════════════════════════
+
+/// A prospect company (agency, PM company, landlord, investor).
+model MktCompany {
+  id              String    @id @default(cuid())
+  name            String
+  website         String?
+  address         String?
+  city            String?
+  state           String?
+  zipCode         String?
+  companyType     String?   // PROPERTY_MANAGEMENT | REAL_ESTATE | LANDLORD | INVESTOR | OTHER
+  managedUnits    Int?
+  source          String?   // IMPORT | MANUAL | WEBSITE | REFERRAL
+  tags            String[]
+  status          String    @default("NEW_PROSPECT")
+  // Registration link to PMCompany when they sign up
+  pmCompanyId     String?   @unique
+  pmCompany       PMCompany? @relation(fields: [pmCompanyId], references: [id], onDelete: SetNull)
+  registeredAt    DateTime?
+  firstBookingAt  DateTime?
+  totalBookings   Int       @default(0)
+  totalRevenue    Float     @default(0)
+  leadScore       Int       @default(0)
+  notes           String?
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  contacts        MktContact[]
+  enrollments     MktEnrollment[]
+  conversions     MktConversion[]
+  revenueAttrs    MktRevenueAttribution[]
+  clickEvents     MktClickEvent[]
+  websiteEvents   MktWebsiteEvent[]
+  listMembers     MktListMember[]
+  auditLogs       MktAuditLog[]
+
+  @@index([status])
+  @@index([city])
+  @@index([pmCompanyId])
+  @@index([leadScore])
+}
+
+/// An individual contact within a prospect company.
+model MktContact {
+  id            String    @id @default(cuid())
+  companyId     String
+  company       MktCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  firstName     String?
+  lastName      String?
+  jobTitle      String?
+  email         String?
+  phone         String?
+  isPrimary     Boolean   @default(false)
+  // Email status
+  emailStatus   String    @default("UNKNOWN") // UNKNOWN | VALID | INVALID | BOUNCED | COMPLAINED | UNSUBSCRIBED
+  lastEmailSentAt    DateTime?
+  lastEmailOpenedAt  DateTime?
+  lastLinkClickedAt  DateTime?
+  lastWebsiteVisitAt DateTime?
+  // Suppression
+  suppressedAt  DateTime?
+  suppressReason String?  // UNSUBSCRIBED | BOUNCED | COMPLAINED | ADMIN | INVALID
+  // Import metadata
+  importSource  String?
+  importBatchId String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  deliveries    MktEmailDelivery[]
+  clickEvents   MktClickEvent[]
+
+  @@unique([companyId, email])
+  @@index([email])
+  @@index([companyId])
+  @@index([emailStatus])
+}
+
+/// A contact list (can be static or dynamic).
+model MktList {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  isSystem    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  members     MktListMember[]
+  campaigns   MktCampaign[]
+}
+
+/// Junction between MktList and MktCompany.
+model MktListMember {
+  id        String    @id @default(cuid())
+  listId    String
+  list      MktList   @relation(fields: [listId], references: [id], onDelete: Cascade)
+  companyId String
+  company   MktCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  addedAt   DateTime  @default(now())
+
+  @@unique([listId, companyId])
+  @@index([listId])
+  @@index([companyId])
+}
+
+/// A reusable email template.
+model MktTemplate {
+  id          String    @id @default(cuid())
+  name        String
+  subject     String
+  previewText String?
+  htmlContent String    // Full HTML with {{variables}}
+  textContent String?
+  category    String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  sequenceSteps MktSequenceStep[]
+  campaigns     MktCampaign[]
+}
+
+/// An automated email sequence (drip campaign).
+model MktSequence {
+  id               String    @id @default(cuid())
+  name             String
+  description      String?
+  triggerType      String    @default("MANUAL") // MANUAL | IMPORT | REGISTRATION | BOOKING
+  conversionGoal   String?   // REGISTER | BOOK | PAY | NONE
+  maxEmails        Int?
+  restDaysBefore   Int       @default(90) // cooldown before re-enroll
+  isActive         Boolean   @default(true)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  steps            MktSequenceStep[]
+  enrollments      MktEnrollment[]
+}
+
+/// One step (email) within a sequence.
+model MktSequenceStep {
+  id           String    @id @default(cuid())
+  sequenceId   String
+  sequence     MktSequence @relation(fields: [sequenceId], references: [id], onDelete: Cascade)
+  stepNumber   Int
+  templateId   String?
+  template     MktTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  subject      String?
+  htmlContent  String?   // override template if set
+  delayDays    Int       @default(0)
+  sendHour     Int       @default(9)  // 0-23
+  conditions   Json?     // eligibility conditions
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  queueItems   MktEmailQueue[]
+
+  @@index([sequenceId, stepNumber])
+}
+
+/// An email marketing campaign (one-time blast).
+model MktCampaign {
+  id            String    @id @default(cuid())
+  name          String
+  product       String?
+  senderName    String    @default("DADA HOUSE")
+  senderEmail   String    @default("service@dada-house.com")
+  replyTo       String?
+  templateId    String?
+  template      MktTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  subject       String
+  previewText   String?
+  htmlContent   String?
+  ctaText       String?
+  ctaUrl        String?
+  targetListId  String?
+  targetList    MktList?  @relation(fields: [targetListId], references: [id], onDelete: SetNull)
+  targetFilter  Json?     // segment conditions
+  sequenceId    String?   // follow-up sequence to enroll recipients
+  conversionGoal String?
+  status        String    @default("DRAFT") // DRAFT | SCHEDULED | SENDING | SENT | PAUSED | STOPPED
+  scheduledAt   DateTime?
+  sentAt        DateTime?
+  // Aggregate stats (denormalized for perf)
+  totalRecipients Int     @default(0)
+  totalSent       Int     @default(0)
+  totalDelivered  Int     @default(0)
+  totalOpened     Int     @default(0)
+  totalClicked    Int     @default(0)
+  totalBounced    Int     @default(0)
+  totalComplaints Int     @default(0)
+  totalUnsubscribed Int   @default(0)
+  totalConversions  Int   @default(0)
+  totalRevenue    Float   @default(0)
+  campaignCost    Float   @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  deliveries      MktEmailDelivery[]
+  trackingLinks   MktTrackingLink[]
+  conversions     MktConversion[]
+  revenueAttrs    MktRevenueAttribution[]
+  costs           MktCampaignCost[]
+  abTests         MktAbTest[]
+
+  @@index([status])
+  @@index([sentAt])
+}
+
+/// Enrollment of a company in a sequence.
+model MktEnrollment {
+  id           String    @id @default(cuid())
+  companyId    String
+  company      MktCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  sequenceId   String
+  sequence     MktSequence @relation(fields: [sequenceId], references: [id], onDelete: Cascade)
+  currentStep  Int       @default(0)
+  status       String    @default("ACTIVE") // ACTIVE | COMPLETED | STOPPED | CONVERTED | UNSUBSCRIBED
+  startedAt    DateTime  @default(now())
+  stoppedAt    DateTime?
+  stopReason   String?   // CONVERTED | UNSUBSCRIBED | BOUNCED | ADMIN | COMPLETED
+  conversionAt DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  queueItems   MktEmailQueue[]
+
+  @@unique([companyId, sequenceId])
+  @@index([companyId])
+  @@index([sequenceId])
+  @@index([status])
+}
+
+/// Scheduled email waiting to be sent (server-side queue).
+model MktEmailQueue {
+  id             String    @id @default(cuid())
+  enrollmentId   String?
+  enrollment     MktEnrollment? @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  stepId         String?
+  step           MktSequenceStep? @relation(fields: [stepId], references: [id], onDelete: SetNull)
+  recipientEmail String
+  recipientName  String?
+  companyId      String?
+  subject        String
+  htmlContent    String
+  scheduledAt    DateTime
+  status         String    @default("PENDING") // PENDING | SENT | FAILED | CANCELLED | SKIPPED
+  sentAt         DateTime?
+  errorMessage   String?
+  attempts       Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status, scheduledAt])
+  @@index([enrollmentId])
+}
+
+/// One email send attempt record.
+model MktEmailDelivery {
+  id              String    @id @default(cuid())
+  campaignId      String?
+  campaign        MktCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  contactId       String?
+  contact         MktContact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  recipientEmail  String
+  recipientName   String?
+  subject         String
+  providerEmailId String?   // Resend email id
+  status          String    @default("QUEUED") // QUEUED | SENT | DELIVERED | OPENED | CLICKED | BOUNCED | COMPLAINED | FAILED
+  sentAt          DateTime?
+  deliveredAt     DateTime?
+  openedAt        DateTime?
+  clickedAt       DateTime?
+  bouncedAt       DateTime?
+  complainedAt    DateTime?
+  bounceType      String?   // HARD | SOFT
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  events          MktEmailEvent[]
+
+  @@index([campaignId])
+  @@index([contactId])
+  @@index([status])
+  @@index([providerEmailId])
+}
+
+/// Individual email lifecycle event (delivery, open, click, bounce…).
+model MktEmailEvent {
+  id          String    @id @default(cuid())
+  deliveryId  String
+  delivery    MktEmailDelivery @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+  eventType   String    // SENT | DELIVERED | OPENED | CLICKED | BOUNCED | COMPLAINED | UNSUBSCRIBED
+  occurredAt  DateTime  @default(now())
+  metadata    Json?
+
+  @@index([deliveryId])
+  @@index([eventType])
+}
+
+/// A tracked link embedded in an email (unique per campaign+contact).
+model MktTrackingLink {
+  id           String    @id @default(cuid())
+  token        String    @unique @default(cuid())
+  campaignId   String?
+  campaign     MktCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  companyId    String?
+  contactEmail String?
+  destinationUrl String
+  label        String?   // e.g. "Register Button", "Offer Link"
+  utmSource    String    @default("email")
+  utmMedium    String    @default("marketing")
+  utmCampaign  String?
+  utmContent   String?
+  totalClicks  Int       @default(0)
+  uniqueClicks Int       @default(0)
+  createdAt    DateTime  @default(now())
+
+  clicks       MktClickEvent[]
+
+  @@index([token])
+  @@index([campaignId])
+}
+
+/// A click on a tracked link.
+model MktClickEvent {
+  id              String    @id @default(cuid())
+  trackingLinkId  String
+  trackingLink    MktTrackingLink @relation(fields: [trackingLinkId], references: [id], onDelete: Cascade)
+  companyId       String?
+  company         MktCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  contactId       String?
+  contact         MktContact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  ipHash          String?   // hashed for privacy
+  userAgent       String?
+  isBot           Boolean   @default(false)
+  clickedAt       DateTime  @default(now())
+
+  @@index([trackingLinkId])
+  @@index([companyId])
+  @@index([clickedAt])
+}
+
+/// Website visit attributed to a marketing campaign.
+model MktWebsiteEvent {
+  id          String    @id @default(cuid())
+  companyId   String?
+  company     MktCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  token       String?   // tracking token from URL
+  page        String    // LANDING | PRICING | REGISTER_START | REGISTER_COMPLETE | BOOKING_START | PAYMENT
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  occurredAt  DateTime  @default(now())
+
+  @@index([companyId])
+  @@index([token])
+}
+
+/// A conversion event (registration, booking, payment).
+model MktConversion {
+  id           String    @id @default(cuid())
+  companyId    String?
+  company      MktCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  campaignId   String?
+  campaign     MktCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  conversionType String  // REGISTER | BOOK | PAY
+  referenceId  String?   // pmCompanyId, pmBookingId, pmPaymentId
+  amount       Float?
+  occurredAt   DateTime  @default(now())
+
+  @@index([companyId])
+  @@index([campaignId])
+}
+
+/// Revenue attribution (links a payment to its source campaign).
+model MktRevenueAttribution {
+  id              String    @id @default(cuid())
+  companyId       String?
+  company         MktCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  campaignId      String?
+  campaign        MktCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  pmPaymentId     String?
+  pmBookingId     String?
+  serviceType     String?
+  grossAmount     Float
+  refundAmount    Float     @default(0)
+  netRevenue      Float
+  model           String    @default("LAST_TOUCH") // FIRST_TOUCH | LAST_TOUCH
+  attributedAt    DateTime  @default(now())
+
+  @@index([companyId])
+  @@index([campaignId])
+}
+
+/// Global suppression list (never send marketing emails to these).
+model MktSuppression {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  reason       String    // UNSUBSCRIBED | BOUNCED | COMPLAINED | ADMIN | INVALID
+  source       String?
+  suppressedAt DateTime  @default(now())
+
+  @@index([email])
+}
+
+/// Per-contact marketing preferences.
+model MktPreference {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  marketingOptIn Boolean   @default(true)
+  updatedAt      DateTime  @updatedAt
+}
+
+/// Log of an import batch.
+model MktImportLog {
+  id               String    @id @default(cuid())
+  fileName         String?
+  totalRows        Int       @default(0)
+  imported         Int       @default(0)
+  updated          Int       @default(0)
+  duplicates       Int       @default(0)
+  invalidEmails    Int       @default(0)
+  missingEmails    Int       @default(0)
+  suppressed       Int       @default(0)
+  errors           Int       @default(0)
+  listId           String?
+  status           String    @default("PENDING") // PENDING | PROCESSING | DONE | FAILED
+  errorMessage     String?
+  importedBy       String?
+  createdAt        DateTime  @default(now())
+  completedAt      DateTime?
+}
+
+/// Campaign cost entry (manual or provider invoice).
+model MktCampaignCost {
+  id          String    @id @default(cuid())
+  campaignId  String
+  campaign    MktCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  description String
+  amount      Float
+  currency    String    @default("USD")
+  date        DateTime  @default(now())
+}
+
+/// A/B test on a campaign.
+model MktAbTest {
+  id          String    @id @default(cuid())
+  campaignId  String
+  campaign    MktCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  variantName String    // "A" | "B"
+  subject     String?
+  htmlContent String?
+  ctaText     String?
+  splitPct    Int       @default(50) // % of recipients
+  sentCount   Int       @default(0)
+  openCount   Int       @default(0)
+  clickCount  Int       @default(0)
+  conversionCount Int  @default(0)
+  revenue     Float     @default(0)
+  createdAt   DateTime  @default(now())
+}
+
+/// Audit log for marketing admin actions.
+model MktAuditLog {
+  id          String    @id @default(cuid())
+  adminId     String?
+  companyId   String?
+  company     MktCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  action      String    // CAMPAIGN_LAUNCHED | CAMPAIGN_PAUSED | ENROLLMENT_STOPPED | IMPORT_COMPLETED | etc.
+  details     Json?
+  occurredAt  DateTime  @default(now())
+
+  @@index([action])
+  @@index([adminId])
 }

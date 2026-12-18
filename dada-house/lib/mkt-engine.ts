@@ -1,0 +1,251 @@
+/**
+ * PM Marketing Automation Engine
+ *
+ * - scheduleSequenceEmails: queues all future emails for an enrollment
+ * - processEmailQueue: sends due emails (called by cron)
+ * - stopEnrollment: cancels all pending queue items for an enrollment
+ * - stopAllEnrollmentsByCompany: called when company registers
+ */
+
+import { db } from "@/lib/db";
+import { resend, FROM_EMAIL } from "@/lib/resend";
+import { resolveVariables, wrapEmail } from "@/app/api/admin/mkt/campaigns/route";
+
+type Step = {
+  id: string;
+  stepNumber: number;
+  subject: string | null;
+  htmlContent: string | null;
+  delayDays: number;
+  sendHour: number;
+};
+
+export async function scheduleSequenceEmails(
+  enrollmentId: string,
+  companyId: string,
+  steps: Step[]
+) {
+  const company = await db.mktCompany.findUnique({
+    where: { id: companyId },
+    include: { contacts: { where: { isPrimary: true }, take: 1 } },
+  });
+  if (!company) return;
+
+  const primary = company.contacts[0];
+  if (!primary?.email) return;
+
+  // Cancel any previous pending items for this enrollment
+  await db.mktEmailQueue.updateMany({
+    where: { enrollmentId, status: "PENDING" },
+    data: { status: "CANCELLED" },
+  });
+
+  const now = new Date();
+
+  for (const step of steps) {
+    const scheduledAt = new Date(now);
+    scheduledAt.setDate(scheduledAt.getDate() + step.delayDays);
+    scheduledAt.setHours(step.sendHour, 0, 0, 0);
+
+    await db.mktEmailQueue.create({
+      data: {
+        enrollmentId,
+        stepId: step.id,
+        recipientEmail: primary.email,
+        recipientName: [primary.firstName, primary.lastName].filter(Boolean).join(" ") || undefined,
+        companyId,
+        subject: step.subject ?? "DADA HOUSE — Make-Ready Services",
+        htmlContent: step.htmlContent ?? "",
+        scheduledAt,
+        status: "PENDING",
+      },
+    });
+  }
+}
+
+export async function processEmailQueue(): Promise<{ sent: number; failed: number; skipped: number }> {
+  const now = new Date();
+  const baseUrl = (process.env.NEXTAUTH_URL ?? "https://dada-house.com").replace("localhost:3000", "dada-house.com");
+
+  const dueItems = await db.mktEmailQueue.findMany({
+    where: { status: "PENDING", scheduledAt: { lte: now } },
+    take: 50, // batch limit
+    orderBy: { scheduledAt: "asc" },
+    include: {
+      enrollment: {
+        include: {
+          sequence: true,
+          company: { include: { contacts: { where: { isPrimary: true }, take: 1 } } },
+        },
+      },
+    },
+  });
+
+  let sent = 0, failed = 0, skipped = 0;
+
+  for (const item of dueItems) {
+    try {
+      const enrollment = item.enrollment;
+      if (!enrollment) { await skip(item.id, "No enrollment"); skipped++; continue; }
+
+      const company = enrollment.company;
+      const sequence = enrollment.sequence;
+
+      // ── Stop conditions ──────────────────────────────────────────────────
+      // 1. Enrollment is no longer active
+      if (enrollment.status !== "ACTIVE") { await skip(item.id, "Enrollment not active"); skipped++; continue; }
+
+      // 2. Conversion goal already achieved (e.g. company registered)
+      if (sequence.conversionGoal === "REGISTER" && company.pmCompanyId) {
+        await stopEnrollment(enrollment.id, "CONVERTED");
+        await skip(item.id, "Already registered");
+        skipped++; continue;
+      }
+
+      // 3. Primary contact suppressed or unsubscribed
+      const primary = company.contacts[0];
+      if (!primary?.email) { await skip(item.id, "No email"); skipped++; continue; }
+
+      const suppressed = await db.mktSuppression.findUnique({ where: { email: primary.email } });
+      if (suppressed) {
+        await stopEnrollment(enrollment.id, "UNSUBSCRIBED");
+        await skip(item.id, "Suppressed");
+        skipped++; continue;
+      }
+
+      // ── Send ─────────────────────────────────────────────────────────────
+      // Create tracking link for this step
+      const trackLink = await db.mktTrackingLink.create({
+        data: {
+          companyId: company.id,
+          contactEmail: primary.email,
+          destinationUrl: `${baseUrl}/property-management`,
+          label: `Sequence Step ${item.stepId}`,
+          utmSource: "email",
+          utmMedium: "sequence",
+          utmCampaign: sequence.name.toLowerCase().replace(/\s+/g, "-"),
+        },
+      });
+
+      const html = resolveVariables(item.htmlContent, {
+        company_name: company.name,
+        contact_first_name: primary.firstName ?? company.name,
+        city: company.city ?? "your area",
+        service_name: "Make-Ready Service",
+        service_price: "$879",
+        registration_link: `${baseUrl}/property-management`,
+        booking_link: `${baseUrl}/booking`,
+        tracked_offer_link: `${baseUrl}/api/mkt/track/${trackLink.token}`,
+        unsubscribe_link: `${baseUrl}/mkt/unsubscribe?email=${encodeURIComponent(primary.email)}`,
+      });
+
+      await resend.emails.send({
+        from: FROM_EMAIL,
+        to: primary.email,
+        subject: item.subject,
+        html: wrapEmail(html, "DADA HOUSE", "Get Your Property Move-In Ready", `${baseUrl}/api/mkt/track/${trackLink.token}`),
+      });
+
+      // Mark sent
+      await db.mktEmailQueue.update({
+        where: { id: item.id },
+        data: { status: "SENT", sentAt: new Date() },
+      });
+
+      // Update company status
+      await db.mktCompany.update({
+        where: { id: company.id },
+        data: { status: "EMAIL_SENT", leadScore: { increment: 1 } },
+      }).catch(() => {});
+
+      // Advance enrollment step
+      await db.mktEnrollment.update({
+        where: { id: enrollment.id },
+        data: { currentStep: { increment: 1 }, updatedAt: new Date() },
+      });
+
+      sent++;
+    } catch (err) {
+      await db.mktEmailQueue.update({
+        where: { id: item.id },
+        data: { status: "FAILED", errorMessage: String(err), attempts: { increment: 1 } },
+      }).catch(() => {});
+      failed++;
+    }
+  }
+
+  return { sent, failed, skipped };
+}
+
+async function skip(itemId: string, reason: string) {
+  await db.mktEmailQueue.update({
+    where: { id: itemId },
+    data: { status: "SKIPPED", errorMessage: reason },
+  }).catch(() => {});
+}
+
+export async function stopEnrollment(enrollmentId: string, reason: string) {
+  await db.mktEnrollment.update({
+    where: { id: enrollmentId },
+    data: { status: reason === "CONVERTED" ? "CONVERTED" : "STOPPED", stoppedAt: new Date(), stopReason: reason },
+  });
+  await db.mktEmailQueue.updateMany({
+    where: { enrollmentId, status: "PENDING" },
+    data: { status: "CANCELLED" },
+  });
+}
+
+/**
+ * Called when a PMCompany is created — stops ALL acquisition sequences
+ * for the matching prospect company.
+ */
+export async function stopAcquisitionOnRegistration(pmCompanyId: string, pmCompanyEmail: string) {
+  // Find the MktCompany by email match (most reliable)
+  const mktCompany = await db.mktCompany.findFirst({
+    where: {
+      OR: [
+        { pmCompanyId },
+        { contacts: { some: { email: { equals: pmCompanyEmail, mode: "insensitive" } } } },
+      ],
+    },
+    include: { enrollments: { where: { status: "ACTIVE" }, include: { sequence: true } } },
+  });
+
+  if (!mktCompany) return;
+
+  // Link PMCompany to MktCompany
+  await db.mktCompany.update({
+    where: { id: mktCompany.id },
+    data: {
+      pmCompanyId,
+      status: "REGISTERED",
+      registeredAt: new Date(),
+      leadScore: { increment: 50 },
+    },
+  });
+
+  // Stop all active enrollments whose goal is REGISTER
+  for (const enrollment of mktCompany.enrollments) {
+    if (enrollment.sequence.conversionGoal === "REGISTER") {
+      await stopEnrollment(enrollment.id, "CONVERTED");
+    }
+  }
+
+  // Record conversion event
+  await db.mktConversion.create({
+    data: {
+      companyId: mktCompany.id,
+      conversionType: "REGISTER",
+      referenceId: pmCompanyId,
+    },
+  });
+
+  // Log audit
+  await db.mktAuditLog.create({
+    data: {
+      companyId: mktCompany.id,
+      action: "ACQUISITION_STOPPED_ON_REGISTRATION",
+      details: { pmCompanyId, pmCompanyEmail },
+    },
+  });
+}

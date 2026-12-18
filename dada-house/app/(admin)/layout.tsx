@@ -9,6 +9,7 @@ import {
   FolderOpen, ReceiptText, ClipboardList, Monitor, BookOpen, Megaphone,
   PhoneCall, Phone, MessageSquare, Contact, ClipboardCheck, Wrench, Gauge,
   DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt, Building2 } from "lucide-react";
+
 import { signOut } from "@/auth";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
 
@@ -109,6 +110,26 @@ const navGroups: NavGroup[] = [
     items: [
       { href: "/admin/marketing", label: "Campaigns", icon: Megaphone },
       { href: "/admin/google-ads", label: "Google Ads", icon: TrendingUp },
+    ],
+  },
+  {
+    label: "PM MARKETING CENTER",
+    items: [
+      { href: "/admin/mkt", label: "Marketing Overview", icon: BarChart3 },
+      { href: "/admin/mkt/prospects", label: "Prospect Database", icon: Building2 },
+      { href: "/admin/mkt/import", label: "Import Contacts", icon: FolderOpen },
+      { href: "/admin/mkt/lists", label: "Contact Lists", icon: Layers },
+      { href: "/admin/mkt/segments", label: "Audience Segments", icon: Users2 },
+      { href: "/admin/mkt/campaigns", label: "Email Campaigns", icon: Megaphone },
+      { href: "/admin/mkt/templates", label: "Email Templates", icon: FileText },
+      { href: "/admin/mkt/sequences", label: "Automated Sequences", icon: Clock },
+      { href: "/admin/mkt/tracking", label: "Link Tracking", icon: TrendingUp },
+      { href: "/admin/mkt/leads", label: "Lead Scoring", icon: Gauge },
+      { href: "/admin/mkt/conversions", label: "Conversion Tracking", icon: Target },
+      { href: "/admin/mkt/agencies", label: "Registered Agencies", icon: Shield },
+      { href: "/admin/mkt/revenue", label: "Revenue Attribution", icon: DollarSign },
+      { href: "/admin/mkt/suppression", label: "Suppression List", icon: Receipt },
+      { href: "/admin/mkt/reports", label: "Marketing Reports", icon: FileBarChart },
     ],
   },
   {

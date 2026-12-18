@@ -65,6 +65,10 @@ export type PMPropertyMinAggregateOutputType = {
   isActive: boolean | null
   lat: number | null
   lng: number | null
+  billingName: string | null
+  billingPhone: string | null
+  billingEmail: string | null
+  billingAddress: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -90,6 +94,10 @@ export type PMPropertyMaxAggregateOutputType = {
   isActive: boolean | null
   lat: number | null
   lng: number | null
+  billingName: string | null
+  billingPhone: string | null
+  billingEmail: string | null
+  billingAddress: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -116,6 +124,10 @@ export type PMPropertyCountAggregateOutputType = {
   isActive: number
   lat: number
   lng: number
+  billingName: number
+  billingPhone: number
+  billingEmail: number
+  billingAddress: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -161,6 +173,10 @@ export type PMPropertyMinAggregateInputType = {
   isActive?: true
   lat?: true
   lng?: true
+  billingName?: true
+  billingPhone?: true
+  billingEmail?: true
+  billingAddress?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -186,6 +202,10 @@ export type PMPropertyMaxAggregateInputType = {
   isActive?: true
   lat?: true
   lng?: true
+  billingName?: true
+  billingPhone?: true
+  billingEmail?: true
+  billingAddress?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -212,6 +232,10 @@ export type PMPropertyCountAggregateInputType = {
   isActive?: true
   lat?: true
   lng?: true
+  billingName?: true
+  billingPhone?: true
+  billingEmail?: true
+  billingAddress?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -325,6 +349,10 @@ export type PMPropertyGroupByOutputType = {
   isActive: boolean
   lat: number | null
   lng: number | null
+  billingName: string | null
+  billingPhone: string | null
+  billingEmail: string | null
+  billingAddress: string | null
   createdAt: Date
   updatedAt: Date
   _count: PMPropertyCountAggregateOutputType | null
@@ -374,12 +402,17 @@ export type PMPropertyWhereInput = {
   isActive?: Prisma.BoolFilter<"PMProperty"> | boolean
   lat?: Prisma.FloatNullableFilter<"PMProperty"> | number | null
   lng?: Prisma.FloatNullableFilter<"PMProperty"> | number | null
+  billingName?: Prisma.StringNullableFilter<"PMProperty"> | string | null
+  billingPhone?: Prisma.StringNullableFilter<"PMProperty"> | string | null
+  billingEmail?: Prisma.StringNullableFilter<"PMProperty"> | string | null
+  billingAddress?: Prisma.StringNullableFilter<"PMProperty"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PMProperty"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PMProperty"> | Date | string
   company?: Prisma.XOR<Prisma.PMCompanyScalarRelationFilter, Prisma.PMCompanyWhereInput>
   units?: Prisma.PMPropertyUnitListRelationFilter
   bookings?: Prisma.PMBookingListRelationFilter
   access?: Prisma.XOR<Prisma.PMAccessCredentialNullableScalarRelationFilter, Prisma.PMAccessCredentialWhereInput> | null
+  tenants?: Prisma.PMTenantListRelationFilter
 }
 
 export type PMPropertyOrderByWithRelationInput = {
@@ -404,12 +437,17 @@ export type PMPropertyOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   lat?: Prisma.SortOrderInput | Prisma.SortOrder
   lng?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingName?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   company?: Prisma.PMCompanyOrderByWithRelationInput
   units?: Prisma.PMPropertyUnitOrderByRelationAggregateInput
   bookings?: Prisma.PMBookingOrderByRelationAggregateInput
   access?: Prisma.PMAccessCredentialOrderByWithRelationInput
+  tenants?: Prisma.PMTenantOrderByRelationAggregateInput
 }
 
 export type PMPropertyWhereUniqueInput = Prisma.AtLeast<{
@@ -437,12 +475,17 @@ export type PMPropertyWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"PMProperty"> | boolean
   lat?: Prisma.FloatNullableFilter<"PMProperty"> | number | null
   lng?: Prisma.FloatNullableFilter<"PMProperty"> | number | null
+  billingName?: Prisma.StringNullableFilter<"PMProperty"> | string | null
+  billingPhone?: Prisma.StringNullableFilter<"PMProperty"> | string | null
+  billingEmail?: Prisma.StringNullableFilter<"PMProperty"> | string | null
+  billingAddress?: Prisma.StringNullableFilter<"PMProperty"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PMProperty"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PMProperty"> | Date | string
   company?: Prisma.XOR<Prisma.PMCompanyScalarRelationFilter, Prisma.PMCompanyWhereInput>
   units?: Prisma.PMPropertyUnitListRelationFilter
   bookings?: Prisma.PMBookingListRelationFilter
   access?: Prisma.XOR<Prisma.PMAccessCredentialNullableScalarRelationFilter, Prisma.PMAccessCredentialWhereInput> | null
+  tenants?: Prisma.PMTenantListRelationFilter
 }, "id">
 
 export type PMPropertyOrderByWithAggregationInput = {
@@ -467,6 +510,10 @@ export type PMPropertyOrderByWithAggregationInput = {
   isActive?: Prisma.SortOrder
   lat?: Prisma.SortOrderInput | Prisma.SortOrder
   lng?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingName?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PMPropertyCountOrderByAggregateInput
@@ -501,6 +548,10 @@ export type PMPropertyScalarWhereWithAggregatesInput = {
   isActive?: Prisma.BoolWithAggregatesFilter<"PMProperty"> | boolean
   lat?: Prisma.FloatNullableWithAggregatesFilter<"PMProperty"> | number | null
   lng?: Prisma.FloatNullableWithAggregatesFilter<"PMProperty"> | number | null
+  billingName?: Prisma.StringNullableWithAggregatesFilter<"PMProperty"> | string | null
+  billingPhone?: Prisma.StringNullableWithAggregatesFilter<"PMProperty"> | string | null
+  billingEmail?: Prisma.StringNullableWithAggregatesFilter<"PMProperty"> | string | null
+  billingAddress?: Prisma.StringNullableWithAggregatesFilter<"PMProperty"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PMProperty"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PMProperty"> | Date | string
 }
@@ -526,12 +577,17 @@ export type PMPropertyCreateInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.PMCompanyCreateNestedOneWithoutPropertiesInput
   units?: Prisma.PMPropertyUnitCreateNestedManyWithoutPropertyInput
   bookings?: Prisma.PMBookingCreateNestedManyWithoutPropertyInput
   access?: Prisma.PMAccessCredentialCreateNestedOneWithoutPropertyInput
+  tenants?: Prisma.PMTenantCreateNestedManyWithoutPropertyInput
 }
 
 export type PMPropertyUncheckedCreateInput = {
@@ -556,11 +612,16 @@ export type PMPropertyUncheckedCreateInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   units?: Prisma.PMPropertyUnitUncheckedCreateNestedManyWithoutPropertyInput
   bookings?: Prisma.PMBookingUncheckedCreateNestedManyWithoutPropertyInput
   access?: Prisma.PMAccessCredentialUncheckedCreateNestedOneWithoutPropertyInput
+  tenants?: Prisma.PMTenantUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PMPropertyUpdateInput = {
@@ -584,12 +645,17 @@ export type PMPropertyUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.PMCompanyUpdateOneRequiredWithoutPropertiesNestedInput
   units?: Prisma.PMPropertyUnitUpdateManyWithoutPropertyNestedInput
   bookings?: Prisma.PMBookingUpdateManyWithoutPropertyNestedInput
   access?: Prisma.PMAccessCredentialUpdateOneWithoutPropertyNestedInput
+  tenants?: Prisma.PMTenantUpdateManyWithoutPropertyNestedInput
 }
 
 export type PMPropertyUncheckedUpdateInput = {
@@ -614,11 +680,16 @@ export type PMPropertyUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   units?: Prisma.PMPropertyUnitUncheckedUpdateManyWithoutPropertyNestedInput
   bookings?: Prisma.PMBookingUncheckedUpdateManyWithoutPropertyNestedInput
   access?: Prisma.PMAccessCredentialUncheckedUpdateOneWithoutPropertyNestedInput
+  tenants?: Prisma.PMTenantUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PMPropertyCreateManyInput = {
@@ -643,6 +714,10 @@ export type PMPropertyCreateManyInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -668,6 +743,10 @@ export type PMPropertyUpdateManyMutationInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -694,6 +773,10 @@ export type PMPropertyUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -730,6 +813,10 @@ export type PMPropertyCountOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   lat?: Prisma.SortOrder
   lng?: Prisma.SortOrder
+  billingName?: Prisma.SortOrder
+  billingPhone?: Prisma.SortOrder
+  billingEmail?: Prisma.SortOrder
+  billingAddress?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -764,6 +851,10 @@ export type PMPropertyMaxOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   lat?: Prisma.SortOrder
   lng?: Prisma.SortOrder
+  billingName?: Prisma.SortOrder
+  billingPhone?: Prisma.SortOrder
+  billingEmail?: Prisma.SortOrder
+  billingAddress?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -789,6 +880,10 @@ export type PMPropertyMinOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   lat?: Prisma.SortOrder
   lng?: Prisma.SortOrder
+  billingName?: Prisma.SortOrder
+  billingPhone?: Prisma.SortOrder
+  billingEmail?: Prisma.SortOrder
+  billingAddress?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -862,6 +957,20 @@ export type PMPropertyUpdatephotosInput = {
   push?: string | string[]
 }
 
+export type PMPropertyCreateNestedOneWithoutTenantsInput = {
+  create?: Prisma.XOR<Prisma.PMPropertyCreateWithoutTenantsInput, Prisma.PMPropertyUncheckedCreateWithoutTenantsInput>
+  connectOrCreate?: Prisma.PMPropertyCreateOrConnectWithoutTenantsInput
+  connect?: Prisma.PMPropertyWhereUniqueInput
+}
+
+export type PMPropertyUpdateOneRequiredWithoutTenantsNestedInput = {
+  create?: Prisma.XOR<Prisma.PMPropertyCreateWithoutTenantsInput, Prisma.PMPropertyUncheckedCreateWithoutTenantsInput>
+  connectOrCreate?: Prisma.PMPropertyCreateOrConnectWithoutTenantsInput
+  upsert?: Prisma.PMPropertyUpsertWithoutTenantsInput
+  connect?: Prisma.PMPropertyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PMPropertyUpdateToOneWithWhereWithoutTenantsInput, Prisma.PMPropertyUpdateWithoutTenantsInput>, Prisma.PMPropertyUncheckedUpdateWithoutTenantsInput>
+}
+
 export type PMPropertyCreateNestedOneWithoutUnitsInput = {
   create?: Prisma.XOR<Prisma.PMPropertyCreateWithoutUnitsInput, Prisma.PMPropertyUncheckedCreateWithoutUnitsInput>
   connectOrCreate?: Prisma.PMPropertyCreateOrConnectWithoutUnitsInput
@@ -925,11 +1034,16 @@ export type PMPropertyCreateWithoutCompanyInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   units?: Prisma.PMPropertyUnitCreateNestedManyWithoutPropertyInput
   bookings?: Prisma.PMBookingCreateNestedManyWithoutPropertyInput
   access?: Prisma.PMAccessCredentialCreateNestedOneWithoutPropertyInput
+  tenants?: Prisma.PMTenantCreateNestedManyWithoutPropertyInput
 }
 
 export type PMPropertyUncheckedCreateWithoutCompanyInput = {
@@ -953,11 +1067,16 @@ export type PMPropertyUncheckedCreateWithoutCompanyInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   units?: Prisma.PMPropertyUnitUncheckedCreateNestedManyWithoutPropertyInput
   bookings?: Prisma.PMBookingUncheckedCreateNestedManyWithoutPropertyInput
   access?: Prisma.PMAccessCredentialUncheckedCreateNestedOneWithoutPropertyInput
+  tenants?: Prisma.PMTenantUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PMPropertyCreateOrConnectWithoutCompanyInput = {
@@ -1011,8 +1130,160 @@ export type PMPropertyScalarWhereInput = {
   isActive?: Prisma.BoolFilter<"PMProperty"> | boolean
   lat?: Prisma.FloatNullableFilter<"PMProperty"> | number | null
   lng?: Prisma.FloatNullableFilter<"PMProperty"> | number | null
+  billingName?: Prisma.StringNullableFilter<"PMProperty"> | string | null
+  billingPhone?: Prisma.StringNullableFilter<"PMProperty"> | string | null
+  billingEmail?: Prisma.StringNullableFilter<"PMProperty"> | string | null
+  billingAddress?: Prisma.StringNullableFilter<"PMProperty"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PMProperty"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PMProperty"> | Date | string
+}
+
+export type PMPropertyCreateWithoutTenantsInput = {
+  id?: string
+  propertyName?: string | null
+  internalRef?: string | null
+  propertyType?: $Enums.PMPropertyType
+  address: string
+  unit?: string | null
+  city: string
+  state?: string
+  zipCode: string
+  sqft?: number | null
+  bedrooms?: number | null
+  bathrooms?: number | null
+  floors?: number | null
+  hasGarage?: boolean
+  photos?: Prisma.PMPropertyCreatephotosInput | string[]
+  assignedManagerId?: string | null
+  notes?: string | null
+  isActive?: boolean
+  lat?: number | null
+  lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.PMCompanyCreateNestedOneWithoutPropertiesInput
+  units?: Prisma.PMPropertyUnitCreateNestedManyWithoutPropertyInput
+  bookings?: Prisma.PMBookingCreateNestedManyWithoutPropertyInput
+  access?: Prisma.PMAccessCredentialCreateNestedOneWithoutPropertyInput
+}
+
+export type PMPropertyUncheckedCreateWithoutTenantsInput = {
+  id?: string
+  companyId: string
+  propertyName?: string | null
+  internalRef?: string | null
+  propertyType?: $Enums.PMPropertyType
+  address: string
+  unit?: string | null
+  city: string
+  state?: string
+  zipCode: string
+  sqft?: number | null
+  bedrooms?: number | null
+  bathrooms?: number | null
+  floors?: number | null
+  hasGarage?: boolean
+  photos?: Prisma.PMPropertyCreatephotosInput | string[]
+  assignedManagerId?: string | null
+  notes?: string | null
+  isActive?: boolean
+  lat?: number | null
+  lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  units?: Prisma.PMPropertyUnitUncheckedCreateNestedManyWithoutPropertyInput
+  bookings?: Prisma.PMBookingUncheckedCreateNestedManyWithoutPropertyInput
+  access?: Prisma.PMAccessCredentialUncheckedCreateNestedOneWithoutPropertyInput
+}
+
+export type PMPropertyCreateOrConnectWithoutTenantsInput = {
+  where: Prisma.PMPropertyWhereUniqueInput
+  create: Prisma.XOR<Prisma.PMPropertyCreateWithoutTenantsInput, Prisma.PMPropertyUncheckedCreateWithoutTenantsInput>
+}
+
+export type PMPropertyUpsertWithoutTenantsInput = {
+  update: Prisma.XOR<Prisma.PMPropertyUpdateWithoutTenantsInput, Prisma.PMPropertyUncheckedUpdateWithoutTenantsInput>
+  create: Prisma.XOR<Prisma.PMPropertyCreateWithoutTenantsInput, Prisma.PMPropertyUncheckedCreateWithoutTenantsInput>
+  where?: Prisma.PMPropertyWhereInput
+}
+
+export type PMPropertyUpdateToOneWithWhereWithoutTenantsInput = {
+  where?: Prisma.PMPropertyWhereInput
+  data: Prisma.XOR<Prisma.PMPropertyUpdateWithoutTenantsInput, Prisma.PMPropertyUncheckedUpdateWithoutTenantsInput>
+}
+
+export type PMPropertyUpdateWithoutTenantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propertyType?: Prisma.EnumPMPropertyTypeFieldUpdateOperationsInput | $Enums.PMPropertyType
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  sqft?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  floors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasGarage?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  photos?: Prisma.PMPropertyUpdatephotosInput | string[]
+  assignedManagerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.PMCompanyUpdateOneRequiredWithoutPropertiesNestedInput
+  units?: Prisma.PMPropertyUnitUpdateManyWithoutPropertyNestedInput
+  bookings?: Prisma.PMBookingUpdateManyWithoutPropertyNestedInput
+  access?: Prisma.PMAccessCredentialUpdateOneWithoutPropertyNestedInput
+}
+
+export type PMPropertyUncheckedUpdateWithoutTenantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propertyType?: Prisma.EnumPMPropertyTypeFieldUpdateOperationsInput | $Enums.PMPropertyType
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  sqft?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  floors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasGarage?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  photos?: Prisma.PMPropertyUpdatephotosInput | string[]
+  assignedManagerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  units?: Prisma.PMPropertyUnitUncheckedUpdateManyWithoutPropertyNestedInput
+  bookings?: Prisma.PMBookingUncheckedUpdateManyWithoutPropertyNestedInput
+  access?: Prisma.PMAccessCredentialUncheckedUpdateOneWithoutPropertyNestedInput
 }
 
 export type PMPropertyCreateWithoutUnitsInput = {
@@ -1036,11 +1307,16 @@ export type PMPropertyCreateWithoutUnitsInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.PMCompanyCreateNestedOneWithoutPropertiesInput
   bookings?: Prisma.PMBookingCreateNestedManyWithoutPropertyInput
   access?: Prisma.PMAccessCredentialCreateNestedOneWithoutPropertyInput
+  tenants?: Prisma.PMTenantCreateNestedManyWithoutPropertyInput
 }
 
 export type PMPropertyUncheckedCreateWithoutUnitsInput = {
@@ -1065,10 +1341,15 @@ export type PMPropertyUncheckedCreateWithoutUnitsInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bookings?: Prisma.PMBookingUncheckedCreateNestedManyWithoutPropertyInput
   access?: Prisma.PMAccessCredentialUncheckedCreateNestedOneWithoutPropertyInput
+  tenants?: Prisma.PMTenantUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PMPropertyCreateOrConnectWithoutUnitsInput = {
@@ -1108,11 +1389,16 @@ export type PMPropertyUpdateWithoutUnitsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.PMCompanyUpdateOneRequiredWithoutPropertiesNestedInput
   bookings?: Prisma.PMBookingUpdateManyWithoutPropertyNestedInput
   access?: Prisma.PMAccessCredentialUpdateOneWithoutPropertyNestedInput
+  tenants?: Prisma.PMTenantUpdateManyWithoutPropertyNestedInput
 }
 
 export type PMPropertyUncheckedUpdateWithoutUnitsInput = {
@@ -1137,10 +1423,15 @@ export type PMPropertyUncheckedUpdateWithoutUnitsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.PMBookingUncheckedUpdateManyWithoutPropertyNestedInput
   access?: Prisma.PMAccessCredentialUncheckedUpdateOneWithoutPropertyNestedInput
+  tenants?: Prisma.PMTenantUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PMPropertyCreateWithoutAccessInput = {
@@ -1164,11 +1455,16 @@ export type PMPropertyCreateWithoutAccessInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.PMCompanyCreateNestedOneWithoutPropertiesInput
   units?: Prisma.PMPropertyUnitCreateNestedManyWithoutPropertyInput
   bookings?: Prisma.PMBookingCreateNestedManyWithoutPropertyInput
+  tenants?: Prisma.PMTenantCreateNestedManyWithoutPropertyInput
 }
 
 export type PMPropertyUncheckedCreateWithoutAccessInput = {
@@ -1193,10 +1489,15 @@ export type PMPropertyUncheckedCreateWithoutAccessInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   units?: Prisma.PMPropertyUnitUncheckedCreateNestedManyWithoutPropertyInput
   bookings?: Prisma.PMBookingUncheckedCreateNestedManyWithoutPropertyInput
+  tenants?: Prisma.PMTenantUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PMPropertyCreateOrConnectWithoutAccessInput = {
@@ -1236,11 +1537,16 @@ export type PMPropertyUpdateWithoutAccessInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.PMCompanyUpdateOneRequiredWithoutPropertiesNestedInput
   units?: Prisma.PMPropertyUnitUpdateManyWithoutPropertyNestedInput
   bookings?: Prisma.PMBookingUpdateManyWithoutPropertyNestedInput
+  tenants?: Prisma.PMTenantUpdateManyWithoutPropertyNestedInput
 }
 
 export type PMPropertyUncheckedUpdateWithoutAccessInput = {
@@ -1265,10 +1571,15 @@ export type PMPropertyUncheckedUpdateWithoutAccessInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   units?: Prisma.PMPropertyUnitUncheckedUpdateManyWithoutPropertyNestedInput
   bookings?: Prisma.PMBookingUncheckedUpdateManyWithoutPropertyNestedInput
+  tenants?: Prisma.PMTenantUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PMPropertyCreateWithoutBookingsInput = {
@@ -1292,11 +1603,16 @@ export type PMPropertyCreateWithoutBookingsInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.PMCompanyCreateNestedOneWithoutPropertiesInput
   units?: Prisma.PMPropertyUnitCreateNestedManyWithoutPropertyInput
   access?: Prisma.PMAccessCredentialCreateNestedOneWithoutPropertyInput
+  tenants?: Prisma.PMTenantCreateNestedManyWithoutPropertyInput
 }
 
 export type PMPropertyUncheckedCreateWithoutBookingsInput = {
@@ -1321,10 +1637,15 @@ export type PMPropertyUncheckedCreateWithoutBookingsInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   units?: Prisma.PMPropertyUnitUncheckedCreateNestedManyWithoutPropertyInput
   access?: Prisma.PMAccessCredentialUncheckedCreateNestedOneWithoutPropertyInput
+  tenants?: Prisma.PMTenantUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PMPropertyCreateOrConnectWithoutBookingsInput = {
@@ -1364,11 +1685,16 @@ export type PMPropertyUpdateWithoutBookingsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.PMCompanyUpdateOneRequiredWithoutPropertiesNestedInput
   units?: Prisma.PMPropertyUnitUpdateManyWithoutPropertyNestedInput
   access?: Prisma.PMAccessCredentialUpdateOneWithoutPropertyNestedInput
+  tenants?: Prisma.PMTenantUpdateManyWithoutPropertyNestedInput
 }
 
 export type PMPropertyUncheckedUpdateWithoutBookingsInput = {
@@ -1393,10 +1719,15 @@ export type PMPropertyUncheckedUpdateWithoutBookingsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   units?: Prisma.PMPropertyUnitUncheckedUpdateManyWithoutPropertyNestedInput
   access?: Prisma.PMAccessCredentialUncheckedUpdateOneWithoutPropertyNestedInput
+  tenants?: Prisma.PMTenantUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PMPropertyCreateManyCompanyInput = {
@@ -1420,6 +1751,10 @@ export type PMPropertyCreateManyCompanyInput = {
   isActive?: boolean
   lat?: number | null
   lng?: number | null
+  billingName?: string | null
+  billingPhone?: string | null
+  billingEmail?: string | null
+  billingAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1445,11 +1780,16 @@ export type PMPropertyUpdateWithoutCompanyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   units?: Prisma.PMPropertyUnitUpdateManyWithoutPropertyNestedInput
   bookings?: Prisma.PMBookingUpdateManyWithoutPropertyNestedInput
   access?: Prisma.PMAccessCredentialUpdateOneWithoutPropertyNestedInput
+  tenants?: Prisma.PMTenantUpdateManyWithoutPropertyNestedInput
 }
 
 export type PMPropertyUncheckedUpdateWithoutCompanyInput = {
@@ -1473,11 +1813,16 @@ export type PMPropertyUncheckedUpdateWithoutCompanyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   units?: Prisma.PMPropertyUnitUncheckedUpdateManyWithoutPropertyNestedInput
   bookings?: Prisma.PMBookingUncheckedUpdateManyWithoutPropertyNestedInput
   access?: Prisma.PMAccessCredentialUncheckedUpdateOneWithoutPropertyNestedInput
+  tenants?: Prisma.PMTenantUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PMPropertyUncheckedUpdateManyWithoutCompanyInput = {
@@ -1501,6 +1846,10 @@ export type PMPropertyUncheckedUpdateManyWithoutCompanyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  billingName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1513,11 +1862,13 @@ export type PMPropertyUncheckedUpdateManyWithoutCompanyInput = {
 export type PMPropertyCountOutputType = {
   units: number
   bookings: number
+  tenants: number
 }
 
 export type PMPropertyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   units?: boolean | PMPropertyCountOutputTypeCountUnitsArgs
   bookings?: boolean | PMPropertyCountOutputTypeCountBookingsArgs
+  tenants?: boolean | PMPropertyCountOutputTypeCountTenantsArgs
 }
 
 /**
@@ -1544,6 +1895,13 @@ export type PMPropertyCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.T
   where?: Prisma.PMBookingWhereInput
 }
 
+/**
+ * PMPropertyCountOutputType without action
+ */
+export type PMPropertyCountOutputTypeCountTenantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PMTenantWhereInput
+}
+
 
 export type PMPropertySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1567,12 +1925,17 @@ export type PMPropertySelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   isActive?: boolean
   lat?: boolean
   lng?: boolean
+  billingName?: boolean
+  billingPhone?: boolean
+  billingEmail?: boolean
+  billingAddress?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.PMCompanyDefaultArgs<ExtArgs>
   units?: boolean | Prisma.PMProperty$unitsArgs<ExtArgs>
   bookings?: boolean | Prisma.PMProperty$bookingsArgs<ExtArgs>
   access?: boolean | Prisma.PMProperty$accessArgs<ExtArgs>
+  tenants?: boolean | Prisma.PMProperty$tenantsArgs<ExtArgs>
   _count?: boolean | Prisma.PMPropertyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pMProperty"]>
 
@@ -1598,6 +1961,10 @@ export type PMPropertySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   isActive?: boolean
   lat?: boolean
   lng?: boolean
+  billingName?: boolean
+  billingPhone?: boolean
+  billingEmail?: boolean
+  billingAddress?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.PMCompanyDefaultArgs<ExtArgs>
@@ -1625,6 +1992,10 @@ export type PMPropertySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   isActive?: boolean
   lat?: boolean
   lng?: boolean
+  billingName?: boolean
+  billingPhone?: boolean
+  billingEmail?: boolean
+  billingAddress?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.PMCompanyDefaultArgs<ExtArgs>
@@ -1652,16 +2023,21 @@ export type PMPropertySelectScalar = {
   isActive?: boolean
   lat?: boolean
   lng?: boolean
+  billingName?: boolean
+  billingPhone?: boolean
+  billingEmail?: boolean
+  billingAddress?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PMPropertyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "propertyName" | "internalRef" | "propertyType" | "address" | "unit" | "city" | "state" | "zipCode" | "sqft" | "bedrooms" | "bathrooms" | "floors" | "hasGarage" | "photos" | "assignedManagerId" | "notes" | "isActive" | "lat" | "lng" | "createdAt" | "updatedAt", ExtArgs["result"]["pMProperty"]>
+export type PMPropertyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "propertyName" | "internalRef" | "propertyType" | "address" | "unit" | "city" | "state" | "zipCode" | "sqft" | "bedrooms" | "bathrooms" | "floors" | "hasGarage" | "photos" | "assignedManagerId" | "notes" | "isActive" | "lat" | "lng" | "billingName" | "billingPhone" | "billingEmail" | "billingAddress" | "createdAt" | "updatedAt", ExtArgs["result"]["pMProperty"]>
 export type PMPropertyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.PMCompanyDefaultArgs<ExtArgs>
   units?: boolean | Prisma.PMProperty$unitsArgs<ExtArgs>
   bookings?: boolean | Prisma.PMProperty$bookingsArgs<ExtArgs>
   access?: boolean | Prisma.PMProperty$accessArgs<ExtArgs>
+  tenants?: boolean | Prisma.PMProperty$tenantsArgs<ExtArgs>
   _count?: boolean | Prisma.PMPropertyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PMPropertyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1678,6 +2054,7 @@ export type $PMPropertyPayload<ExtArgs extends runtime.Types.Extensions.Internal
     units: Prisma.$PMPropertyUnitPayload<ExtArgs>[]
     bookings: Prisma.$PMBookingPayload<ExtArgs>[]
     access: Prisma.$PMAccessCredentialPayload<ExtArgs> | null
+    tenants: Prisma.$PMTenantPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1701,6 +2078,10 @@ export type $PMPropertyPayload<ExtArgs extends runtime.Types.Extensions.Internal
     isActive: boolean
     lat: number | null
     lng: number | null
+    billingName: string | null
+    billingPhone: string | null
+    billingEmail: string | null
+    billingAddress: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["pMProperty"]>
@@ -2101,6 +2482,7 @@ export interface Prisma__PMPropertyClient<T, Null = never, ExtArgs extends runti
   units<T extends Prisma.PMProperty$unitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PMProperty$unitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PMPropertyUnitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bookings<T extends Prisma.PMProperty$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PMProperty$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PMBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   access<T extends Prisma.PMProperty$accessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PMProperty$accessArgs<ExtArgs>>): Prisma.Prisma__PMAccessCredentialClient<runtime.Types.Result.GetResult<Prisma.$PMAccessCredentialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  tenants<T extends Prisma.PMProperty$tenantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PMProperty$tenantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PMTenantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2151,6 +2533,10 @@ export interface PMPropertyFieldRefs {
   readonly isActive: Prisma.FieldRef<"PMProperty", 'Boolean'>
   readonly lat: Prisma.FieldRef<"PMProperty", 'Float'>
   readonly lng: Prisma.FieldRef<"PMProperty", 'Float'>
+  readonly billingName: Prisma.FieldRef<"PMProperty", 'String'>
+  readonly billingPhone: Prisma.FieldRef<"PMProperty", 'String'>
+  readonly billingEmail: Prisma.FieldRef<"PMProperty", 'String'>
+  readonly billingAddress: Prisma.FieldRef<"PMProperty", 'String'>
   readonly createdAt: Prisma.FieldRef<"PMProperty", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PMProperty", 'DateTime'>
 }
@@ -2618,6 +3004,30 @@ export type PMProperty$accessArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   include?: Prisma.PMAccessCredentialInclude<ExtArgs> | null
   where?: Prisma.PMAccessCredentialWhereInput
+}
+
+/**
+ * PMProperty.tenants
+ */
+export type PMProperty$tenantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PMTenant
+   */
+  select?: Prisma.PMTenantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PMTenant
+   */
+  omit?: Prisma.PMTenantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PMTenantInclude<ExtArgs> | null
+  where?: Prisma.PMTenantWhereInput
+  orderBy?: Prisma.PMTenantOrderByWithRelationInput | Prisma.PMTenantOrderByWithRelationInput[]
+  cursor?: Prisma.PMTenantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PMTenantScalarFieldEnum | Prisma.PMTenantScalarFieldEnum[]
 }
 
 /**

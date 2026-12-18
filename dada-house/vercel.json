@@ -4,6 +4,7 @@
   "installCommand": "npm install",
   "crons": [
     { "path": "/api/cron/tech-daily-summary", "schedule": "59 3 * * *" },
-    { "path": "/api/cron/tech-daily-summary", "schedule": "59 4 * * *" }
+    { "path": "/api/cron/tech-daily-summary", "schedule": "59 4 * * *" },
+    { "path": "/api/cron/mkt-sequences", "schedule": "0 * * * *" }
   ]
 }

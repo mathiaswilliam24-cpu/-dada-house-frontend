@@ -153,6 +153,7 @@ export const ModelName = {
   PMCompany: 'PMCompany',
   PMCompanyMember: 'PMCompanyMember',
   PMProperty: 'PMProperty',
+  PMTenant: 'PMTenant',
   PMPropertyUnit: 'PMPropertyUnit',
   PMAccessCredential: 'PMAccessCredential',
   PMServicePackage: 'PMServicePackage',
@@ -176,7 +177,30 @@ export const ModelName = {
   PMMarketingLead: 'PMMarketingLead',
   PMPromoCode: 'PMPromoCode',
   PMPartnerProgram: 'PMPartnerProgram',
-  PricingSettings: 'PricingSettings'
+  PricingSettings: 'PricingSettings',
+  MktCompany: 'MktCompany',
+  MktContact: 'MktContact',
+  MktList: 'MktList',
+  MktListMember: 'MktListMember',
+  MktTemplate: 'MktTemplate',
+  MktSequence: 'MktSequence',
+  MktSequenceStep: 'MktSequenceStep',
+  MktCampaign: 'MktCampaign',
+  MktEnrollment: 'MktEnrollment',
+  MktEmailQueue: 'MktEmailQueue',
+  MktEmailDelivery: 'MktEmailDelivery',
+  MktEmailEvent: 'MktEmailEvent',
+  MktTrackingLink: 'MktTrackingLink',
+  MktClickEvent: 'MktClickEvent',
+  MktWebsiteEvent: 'MktWebsiteEvent',
+  MktConversion: 'MktConversion',
+  MktRevenueAttribution: 'MktRevenueAttribution',
+  MktSuppression: 'MktSuppression',
+  MktPreference: 'MktPreference',
+  MktImportLog: 'MktImportLog',
+  MktCampaignCost: 'MktCampaignCost',
+  MktAbTest: 'MktAbTest',
+  MktAuditLog: 'MktAuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2236,11 +2260,35 @@ export const PMPropertyScalarFieldEnum = {
   isActive: 'isActive',
   lat: 'lat',
   lng: 'lng',
+  billingName: 'billingName',
+  billingPhone: 'billingPhone',
+  billingEmail: 'billingEmail',
+  billingAddress: 'billingAddress',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type PMPropertyScalarFieldEnum = (typeof PMPropertyScalarFieldEnum)[keyof typeof PMPropertyScalarFieldEnum]
+
+
+export const PMTenantScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  phone: 'phone',
+  email: 'email',
+  leaseStart: 'leaseStart',
+  leaseEnd: 'leaseEnd',
+  monthlyRent: 'monthlyRent',
+  depositPaid: 'depositPaid',
+  notes: 'notes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMTenantScalarFieldEnum = (typeof PMTenantScalarFieldEnum)[keyof typeof PMTenantScalarFieldEnum]
 
 
 export const PMPropertyUnitScalarFieldEnum = {
@@ -2697,6 +2745,404 @@ export const PricingSettingsScalarFieldEnum = {
 } as const
 
 export type PricingSettingsScalarFieldEnum = (typeof PricingSettingsScalarFieldEnum)[keyof typeof PricingSettingsScalarFieldEnum]
+
+
+export const MktCompanyScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  website: 'website',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  zipCode: 'zipCode',
+  companyType: 'companyType',
+  managedUnits: 'managedUnits',
+  source: 'source',
+  tags: 'tags',
+  status: 'status',
+  pmCompanyId: 'pmCompanyId',
+  registeredAt: 'registeredAt',
+  firstBookingAt: 'firstBookingAt',
+  totalBookings: 'totalBookings',
+  totalRevenue: 'totalRevenue',
+  leadScore: 'leadScore',
+  notes: 'notes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktCompanyScalarFieldEnum = (typeof MktCompanyScalarFieldEnum)[keyof typeof MktCompanyScalarFieldEnum]
+
+
+export const MktContactScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  jobTitle: 'jobTitle',
+  email: 'email',
+  phone: 'phone',
+  isPrimary: 'isPrimary',
+  emailStatus: 'emailStatus',
+  lastEmailSentAt: 'lastEmailSentAt',
+  lastEmailOpenedAt: 'lastEmailOpenedAt',
+  lastLinkClickedAt: 'lastLinkClickedAt',
+  lastWebsiteVisitAt: 'lastWebsiteVisitAt',
+  suppressedAt: 'suppressedAt',
+  suppressReason: 'suppressReason',
+  importSource: 'importSource',
+  importBatchId: 'importBatchId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktContactScalarFieldEnum = (typeof MktContactScalarFieldEnum)[keyof typeof MktContactScalarFieldEnum]
+
+
+export const MktListScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  isSystem: 'isSystem',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktListScalarFieldEnum = (typeof MktListScalarFieldEnum)[keyof typeof MktListScalarFieldEnum]
+
+
+export const MktListMemberScalarFieldEnum = {
+  id: 'id',
+  listId: 'listId',
+  companyId: 'companyId',
+  addedAt: 'addedAt'
+} as const
+
+export type MktListMemberScalarFieldEnum = (typeof MktListMemberScalarFieldEnum)[keyof typeof MktListMemberScalarFieldEnum]
+
+
+export const MktTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  subject: 'subject',
+  previewText: 'previewText',
+  htmlContent: 'htmlContent',
+  textContent: 'textContent',
+  category: 'category',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktTemplateScalarFieldEnum = (typeof MktTemplateScalarFieldEnum)[keyof typeof MktTemplateScalarFieldEnum]
+
+
+export const MktSequenceScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  triggerType: 'triggerType',
+  conversionGoal: 'conversionGoal',
+  maxEmails: 'maxEmails',
+  restDaysBefore: 'restDaysBefore',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktSequenceScalarFieldEnum = (typeof MktSequenceScalarFieldEnum)[keyof typeof MktSequenceScalarFieldEnum]
+
+
+export const MktSequenceStepScalarFieldEnum = {
+  id: 'id',
+  sequenceId: 'sequenceId',
+  stepNumber: 'stepNumber',
+  templateId: 'templateId',
+  subject: 'subject',
+  htmlContent: 'htmlContent',
+  delayDays: 'delayDays',
+  sendHour: 'sendHour',
+  conditions: 'conditions',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktSequenceStepScalarFieldEnum = (typeof MktSequenceStepScalarFieldEnum)[keyof typeof MktSequenceStepScalarFieldEnum]
+
+
+export const MktCampaignScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  product: 'product',
+  senderName: 'senderName',
+  senderEmail: 'senderEmail',
+  replyTo: 'replyTo',
+  templateId: 'templateId',
+  subject: 'subject',
+  previewText: 'previewText',
+  htmlContent: 'htmlContent',
+  ctaText: 'ctaText',
+  ctaUrl: 'ctaUrl',
+  targetListId: 'targetListId',
+  targetFilter: 'targetFilter',
+  sequenceId: 'sequenceId',
+  conversionGoal: 'conversionGoal',
+  status: 'status',
+  scheduledAt: 'scheduledAt',
+  sentAt: 'sentAt',
+  totalRecipients: 'totalRecipients',
+  totalSent: 'totalSent',
+  totalDelivered: 'totalDelivered',
+  totalOpened: 'totalOpened',
+  totalClicked: 'totalClicked',
+  totalBounced: 'totalBounced',
+  totalComplaints: 'totalComplaints',
+  totalUnsubscribed: 'totalUnsubscribed',
+  totalConversions: 'totalConversions',
+  totalRevenue: 'totalRevenue',
+  campaignCost: 'campaignCost',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktCampaignScalarFieldEnum = (typeof MktCampaignScalarFieldEnum)[keyof typeof MktCampaignScalarFieldEnum]
+
+
+export const MktEnrollmentScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  sequenceId: 'sequenceId',
+  currentStep: 'currentStep',
+  status: 'status',
+  startedAt: 'startedAt',
+  stoppedAt: 'stoppedAt',
+  stopReason: 'stopReason',
+  conversionAt: 'conversionAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktEnrollmentScalarFieldEnum = (typeof MktEnrollmentScalarFieldEnum)[keyof typeof MktEnrollmentScalarFieldEnum]
+
+
+export const MktEmailQueueScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  stepId: 'stepId',
+  recipientEmail: 'recipientEmail',
+  recipientName: 'recipientName',
+  companyId: 'companyId',
+  subject: 'subject',
+  htmlContent: 'htmlContent',
+  scheduledAt: 'scheduledAt',
+  status: 'status',
+  sentAt: 'sentAt',
+  errorMessage: 'errorMessage',
+  attempts: 'attempts',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktEmailQueueScalarFieldEnum = (typeof MktEmailQueueScalarFieldEnum)[keyof typeof MktEmailQueueScalarFieldEnum]
+
+
+export const MktEmailDeliveryScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  contactId: 'contactId',
+  recipientEmail: 'recipientEmail',
+  recipientName: 'recipientName',
+  subject: 'subject',
+  providerEmailId: 'providerEmailId',
+  status: 'status',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  openedAt: 'openedAt',
+  clickedAt: 'clickedAt',
+  bouncedAt: 'bouncedAt',
+  complainedAt: 'complainedAt',
+  bounceType: 'bounceType',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktEmailDeliveryScalarFieldEnum = (typeof MktEmailDeliveryScalarFieldEnum)[keyof typeof MktEmailDeliveryScalarFieldEnum]
+
+
+export const MktEmailEventScalarFieldEnum = {
+  id: 'id',
+  deliveryId: 'deliveryId',
+  eventType: 'eventType',
+  occurredAt: 'occurredAt',
+  metadata: 'metadata'
+} as const
+
+export type MktEmailEventScalarFieldEnum = (typeof MktEmailEventScalarFieldEnum)[keyof typeof MktEmailEventScalarFieldEnum]
+
+
+export const MktTrackingLinkScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  campaignId: 'campaignId',
+  companyId: 'companyId',
+  contactEmail: 'contactEmail',
+  destinationUrl: 'destinationUrl',
+  label: 'label',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  utmContent: 'utmContent',
+  totalClicks: 'totalClicks',
+  uniqueClicks: 'uniqueClicks',
+  createdAt: 'createdAt'
+} as const
+
+export type MktTrackingLinkScalarFieldEnum = (typeof MktTrackingLinkScalarFieldEnum)[keyof typeof MktTrackingLinkScalarFieldEnum]
+
+
+export const MktClickEventScalarFieldEnum = {
+  id: 'id',
+  trackingLinkId: 'trackingLinkId',
+  companyId: 'companyId',
+  contactId: 'contactId',
+  ipHash: 'ipHash',
+  userAgent: 'userAgent',
+  isBot: 'isBot',
+  clickedAt: 'clickedAt'
+} as const
+
+export type MktClickEventScalarFieldEnum = (typeof MktClickEventScalarFieldEnum)[keyof typeof MktClickEventScalarFieldEnum]
+
+
+export const MktWebsiteEventScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  token: 'token',
+  page: 'page',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  occurredAt: 'occurredAt'
+} as const
+
+export type MktWebsiteEventScalarFieldEnum = (typeof MktWebsiteEventScalarFieldEnum)[keyof typeof MktWebsiteEventScalarFieldEnum]
+
+
+export const MktConversionScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  campaignId: 'campaignId',
+  conversionType: 'conversionType',
+  referenceId: 'referenceId',
+  amount: 'amount',
+  occurredAt: 'occurredAt'
+} as const
+
+export type MktConversionScalarFieldEnum = (typeof MktConversionScalarFieldEnum)[keyof typeof MktConversionScalarFieldEnum]
+
+
+export const MktRevenueAttributionScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  campaignId: 'campaignId',
+  pmPaymentId: 'pmPaymentId',
+  pmBookingId: 'pmBookingId',
+  serviceType: 'serviceType',
+  grossAmount: 'grossAmount',
+  refundAmount: 'refundAmount',
+  netRevenue: 'netRevenue',
+  model: 'model',
+  attributedAt: 'attributedAt'
+} as const
+
+export type MktRevenueAttributionScalarFieldEnum = (typeof MktRevenueAttributionScalarFieldEnum)[keyof typeof MktRevenueAttributionScalarFieldEnum]
+
+
+export const MktSuppressionScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  reason: 'reason',
+  source: 'source',
+  suppressedAt: 'suppressedAt'
+} as const
+
+export type MktSuppressionScalarFieldEnum = (typeof MktSuppressionScalarFieldEnum)[keyof typeof MktSuppressionScalarFieldEnum]
+
+
+export const MktPreferenceScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  marketingOptIn: 'marketingOptIn',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktPreferenceScalarFieldEnum = (typeof MktPreferenceScalarFieldEnum)[keyof typeof MktPreferenceScalarFieldEnum]
+
+
+export const MktImportLogScalarFieldEnum = {
+  id: 'id',
+  fileName: 'fileName',
+  totalRows: 'totalRows',
+  imported: 'imported',
+  updated: 'updated',
+  duplicates: 'duplicates',
+  invalidEmails: 'invalidEmails',
+  missingEmails: 'missingEmails',
+  suppressed: 'suppressed',
+  errors: 'errors',
+  listId: 'listId',
+  status: 'status',
+  errorMessage: 'errorMessage',
+  importedBy: 'importedBy',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt'
+} as const
+
+export type MktImportLogScalarFieldEnum = (typeof MktImportLogScalarFieldEnum)[keyof typeof MktImportLogScalarFieldEnum]
+
+
+export const MktCampaignCostScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  description: 'description',
+  amount: 'amount',
+  currency: 'currency',
+  date: 'date'
+} as const
+
+export type MktCampaignCostScalarFieldEnum = (typeof MktCampaignCostScalarFieldEnum)[keyof typeof MktCampaignCostScalarFieldEnum]
+
+
+export const MktAbTestScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  variantName: 'variantName',
+  subject: 'subject',
+  htmlContent: 'htmlContent',
+  ctaText: 'ctaText',
+  splitPct: 'splitPct',
+  sentCount: 'sentCount',
+  openCount: 'openCount',
+  clickCount: 'clickCount',
+  conversionCount: 'conversionCount',
+  revenue: 'revenue',
+  createdAt: 'createdAt'
+} as const
+
+export type MktAbTestScalarFieldEnum = (typeof MktAbTestScalarFieldEnum)[keyof typeof MktAbTestScalarFieldEnum]
+
+
+export const MktAuditLogScalarFieldEnum = {
+  id: 'id',
+  adminId: 'adminId',
+  companyId: 'companyId',
+  action: 'action',
+  details: 'details',
+  occurredAt: 'occurredAt'
+} as const
+
+export type MktAuditLogScalarFieldEnum = (typeof MktAuditLogScalarFieldEnum)[keyof typeof MktAuditLogScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -486,6 +486,7 @@ export const ModelName = {
   PMCompany: 'PMCompany',
   PMCompanyMember: 'PMCompanyMember',
   PMProperty: 'PMProperty',
+  PMTenant: 'PMTenant',
   PMPropertyUnit: 'PMPropertyUnit',
   PMAccessCredential: 'PMAccessCredential',
   PMServicePackage: 'PMServicePackage',
@@ -509,7 +510,30 @@ export const ModelName = {
   PMMarketingLead: 'PMMarketingLead',
   PMPromoCode: 'PMPromoCode',
   PMPartnerProgram: 'PMPartnerProgram',
-  PricingSettings: 'PricingSettings'
+  PricingSettings: 'PricingSettings',
+  MktCompany: 'MktCompany',
+  MktContact: 'MktContact',
+  MktList: 'MktList',
+  MktListMember: 'MktListMember',
+  MktTemplate: 'MktTemplate',
+  MktSequence: 'MktSequence',
+  MktSequenceStep: 'MktSequenceStep',
+  MktCampaign: 'MktCampaign',
+  MktEnrollment: 'MktEnrollment',
+  MktEmailQueue: 'MktEmailQueue',
+  MktEmailDelivery: 'MktEmailDelivery',
+  MktEmailEvent: 'MktEmailEvent',
+  MktTrackingLink: 'MktTrackingLink',
+  MktClickEvent: 'MktClickEvent',
+  MktWebsiteEvent: 'MktWebsiteEvent',
+  MktConversion: 'MktConversion',
+  MktRevenueAttribution: 'MktRevenueAttribution',
+  MktSuppression: 'MktSuppression',
+  MktPreference: 'MktPreference',
+  MktImportLog: 'MktImportLog',
+  MktCampaignCost: 'MktCampaignCost',
+  MktAbTest: 'MktAbTest',
+  MktAuditLog: 'MktAuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -525,7 +549,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialAlert" | "financialDailySnapshot" | "expenseRecord" | "yearEndReport" | "pMCompany" | "pMCompanyMember" | "pMProperty" | "pMPropertyUnit" | "pMAccessCredential" | "pMServicePackage" | "pMPackageItem" | "pMAdditionalService" | "pMServiceArea" | "pMBooking" | "pMBookingAddon" | "pMBookingStatusHistory" | "pMWorkOrder" | "pMWorkOrderTask" | "pMWorkOrderPhoto" | "pMAdditionalWorkRequest" | "pMQualityInspection" | "pMCompletionReport" | "pMInvoice" | "pMPayment" | "pMNotification" | "pMAuditLog" | "pMMarketingCampaign" | "pMMarketingLead" | "pMPromoCode" | "pMPartnerProgram" | "pricingSettings"
+    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialAlert" | "financialDailySnapshot" | "expenseRecord" | "yearEndReport" | "pMCompany" | "pMCompanyMember" | "pMProperty" | "pMTenant" | "pMPropertyUnit" | "pMAccessCredential" | "pMServicePackage" | "pMPackageItem" | "pMAdditionalService" | "pMServiceArea" | "pMBooking" | "pMBookingAddon" | "pMBookingStatusHistory" | "pMWorkOrder" | "pMWorkOrderTask" | "pMWorkOrderPhoto" | "pMAdditionalWorkRequest" | "pMQualityInspection" | "pMCompletionReport" | "pMInvoice" | "pMPayment" | "pMNotification" | "pMAuditLog" | "pMMarketingCampaign" | "pMMarketingLead" | "pMPromoCode" | "pMPartnerProgram" | "pricingSettings" | "mktCompany" | "mktContact" | "mktList" | "mktListMember" | "mktTemplate" | "mktSequence" | "mktSequenceStep" | "mktCampaign" | "mktEnrollment" | "mktEmailQueue" | "mktEmailDelivery" | "mktEmailEvent" | "mktTrackingLink" | "mktClickEvent" | "mktWebsiteEvent" | "mktConversion" | "mktRevenueAttribution" | "mktSuppression" | "mktPreference" | "mktImportLog" | "mktCampaignCost" | "mktAbTest" | "mktAuditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -8077,6 +8101,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PMTenant: {
+      payload: Prisma.$PMTenantPayload<ExtArgs>
+      fields: Prisma.PMTenantFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PMTenantFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PMTenantFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload>
+        }
+        findFirst: {
+          args: Prisma.PMTenantFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PMTenantFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload>
+        }
+        findMany: {
+          args: Prisma.PMTenantFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload>[]
+        }
+        create: {
+          args: Prisma.PMTenantCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload>
+        }
+        createMany: {
+          args: Prisma.PMTenantCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PMTenantCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload>[]
+        }
+        delete: {
+          args: Prisma.PMTenantDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload>
+        }
+        update: {
+          args: Prisma.PMTenantUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload>
+        }
+        deleteMany: {
+          args: Prisma.PMTenantDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PMTenantUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PMTenantUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload>[]
+        }
+        upsert: {
+          args: Prisma.PMTenantUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PMTenantPayload>
+        }
+        aggregate: {
+          args: Prisma.PMTenantAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePMTenant>
+        }
+        groupBy: {
+          args: Prisma.PMTenantGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PMTenantGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PMTenantCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PMTenantCountAggregateOutputType> | number
+        }
+      }
+    }
     PMPropertyUnit: {
       payload: Prisma.$PMPropertyUnitPayload<ExtArgs>
       fields: Prisma.PMPropertyUnitFieldRefs
@@ -9850,6 +9948,1708 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PricingSettingsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PricingSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktCompany: {
+      payload: Prisma.$MktCompanyPayload<ExtArgs>
+      fields: Prisma.MktCompanyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktCompanyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktCompanyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload>
+        }
+        findFirst: {
+          args: Prisma.MktCompanyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktCompanyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload>
+        }
+        findMany: {
+          args: Prisma.MktCompanyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload>[]
+        }
+        create: {
+          args: Prisma.MktCompanyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload>
+        }
+        createMany: {
+          args: Prisma.MktCompanyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktCompanyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload>[]
+        }
+        delete: {
+          args: Prisma.MktCompanyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload>
+        }
+        update: {
+          args: Prisma.MktCompanyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktCompanyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktCompanyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktCompanyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktCompanyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCompanyPayload>
+        }
+        aggregate: {
+          args: Prisma.MktCompanyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktCompany>
+        }
+        groupBy: {
+          args: Prisma.MktCompanyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktCompanyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktCompanyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktCompanyCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktContact: {
+      payload: Prisma.$MktContactPayload<ExtArgs>
+      fields: Prisma.MktContactFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktContactFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktContactFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload>
+        }
+        findFirst: {
+          args: Prisma.MktContactFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktContactFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload>
+        }
+        findMany: {
+          args: Prisma.MktContactFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload>[]
+        }
+        create: {
+          args: Prisma.MktContactCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload>
+        }
+        createMany: {
+          args: Prisma.MktContactCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktContactCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload>[]
+        }
+        delete: {
+          args: Prisma.MktContactDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload>
+        }
+        update: {
+          args: Prisma.MktContactUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktContactDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktContactUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktContactUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktContactUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktContactPayload>
+        }
+        aggregate: {
+          args: Prisma.MktContactAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktContact>
+        }
+        groupBy: {
+          args: Prisma.MktContactGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktContactGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktContactCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktContactCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktList: {
+      payload: Prisma.$MktListPayload<ExtArgs>
+      fields: Prisma.MktListFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktListFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktListFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload>
+        }
+        findFirst: {
+          args: Prisma.MktListFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktListFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload>
+        }
+        findMany: {
+          args: Prisma.MktListFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload>[]
+        }
+        create: {
+          args: Prisma.MktListCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload>
+        }
+        createMany: {
+          args: Prisma.MktListCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktListCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload>[]
+        }
+        delete: {
+          args: Prisma.MktListDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload>
+        }
+        update: {
+          args: Prisma.MktListUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktListDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktListUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktListUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktListUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListPayload>
+        }
+        aggregate: {
+          args: Prisma.MktListAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktList>
+        }
+        groupBy: {
+          args: Prisma.MktListGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktListGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktListCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktListCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktListMember: {
+      payload: Prisma.$MktListMemberPayload<ExtArgs>
+      fields: Prisma.MktListMemberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktListMemberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktListMemberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload>
+        }
+        findFirst: {
+          args: Prisma.MktListMemberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktListMemberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload>
+        }
+        findMany: {
+          args: Prisma.MktListMemberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload>[]
+        }
+        create: {
+          args: Prisma.MktListMemberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload>
+        }
+        createMany: {
+          args: Prisma.MktListMemberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktListMemberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload>[]
+        }
+        delete: {
+          args: Prisma.MktListMemberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload>
+        }
+        update: {
+          args: Prisma.MktListMemberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktListMemberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktListMemberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktListMemberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktListMemberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktListMemberPayload>
+        }
+        aggregate: {
+          args: Prisma.MktListMemberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktListMember>
+        }
+        groupBy: {
+          args: Prisma.MktListMemberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktListMemberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktListMemberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktListMemberCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktTemplate: {
+      payload: Prisma.$MktTemplatePayload<ExtArgs>
+      fields: Prisma.MktTemplateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktTemplateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktTemplateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload>
+        }
+        findFirst: {
+          args: Prisma.MktTemplateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktTemplateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload>
+        }
+        findMany: {
+          args: Prisma.MktTemplateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload>[]
+        }
+        create: {
+          args: Prisma.MktTemplateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload>
+        }
+        createMany: {
+          args: Prisma.MktTemplateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktTemplateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload>[]
+        }
+        delete: {
+          args: Prisma.MktTemplateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload>
+        }
+        update: {
+          args: Prisma.MktTemplateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload>
+        }
+        deleteMany: {
+          args: Prisma.MktTemplateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktTemplateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktTemplateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload>[]
+        }
+        upsert: {
+          args: Prisma.MktTemplateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTemplatePayload>
+        }
+        aggregate: {
+          args: Prisma.MktTemplateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktTemplate>
+        }
+        groupBy: {
+          args: Prisma.MktTemplateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktTemplateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktTemplateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktTemplateCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktSequence: {
+      payload: Prisma.$MktSequencePayload<ExtArgs>
+      fields: Prisma.MktSequenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktSequenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktSequenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload>
+        }
+        findFirst: {
+          args: Prisma.MktSequenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktSequenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload>
+        }
+        findMany: {
+          args: Prisma.MktSequenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload>[]
+        }
+        create: {
+          args: Prisma.MktSequenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload>
+        }
+        createMany: {
+          args: Prisma.MktSequenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktSequenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload>[]
+        }
+        delete: {
+          args: Prisma.MktSequenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload>
+        }
+        update: {
+          args: Prisma.MktSequenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload>
+        }
+        deleteMany: {
+          args: Prisma.MktSequenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktSequenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktSequenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload>[]
+        }
+        upsert: {
+          args: Prisma.MktSequenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequencePayload>
+        }
+        aggregate: {
+          args: Prisma.MktSequenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktSequence>
+        }
+        groupBy: {
+          args: Prisma.MktSequenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktSequenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktSequenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktSequenceCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktSequenceStep: {
+      payload: Prisma.$MktSequenceStepPayload<ExtArgs>
+      fields: Prisma.MktSequenceStepFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktSequenceStepFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktSequenceStepFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload>
+        }
+        findFirst: {
+          args: Prisma.MktSequenceStepFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktSequenceStepFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload>
+        }
+        findMany: {
+          args: Prisma.MktSequenceStepFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload>[]
+        }
+        create: {
+          args: Prisma.MktSequenceStepCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload>
+        }
+        createMany: {
+          args: Prisma.MktSequenceStepCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktSequenceStepCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload>[]
+        }
+        delete: {
+          args: Prisma.MktSequenceStepDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload>
+        }
+        update: {
+          args: Prisma.MktSequenceStepUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktSequenceStepDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktSequenceStepUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktSequenceStepUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktSequenceStepUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSequenceStepPayload>
+        }
+        aggregate: {
+          args: Prisma.MktSequenceStepAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktSequenceStep>
+        }
+        groupBy: {
+          args: Prisma.MktSequenceStepGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktSequenceStepGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktSequenceStepCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktSequenceStepCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktCampaign: {
+      payload: Prisma.$MktCampaignPayload<ExtArgs>
+      fields: Prisma.MktCampaignFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktCampaignFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktCampaignFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload>
+        }
+        findFirst: {
+          args: Prisma.MktCampaignFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktCampaignFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload>
+        }
+        findMany: {
+          args: Prisma.MktCampaignFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload>[]
+        }
+        create: {
+          args: Prisma.MktCampaignCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload>
+        }
+        createMany: {
+          args: Prisma.MktCampaignCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktCampaignCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload>[]
+        }
+        delete: {
+          args: Prisma.MktCampaignDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload>
+        }
+        update: {
+          args: Prisma.MktCampaignUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktCampaignDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktCampaignUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktCampaignUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktCampaignUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignPayload>
+        }
+        aggregate: {
+          args: Prisma.MktCampaignAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktCampaign>
+        }
+        groupBy: {
+          args: Prisma.MktCampaignGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktCampaignGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktCampaignCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktCampaignCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktEnrollment: {
+      payload: Prisma.$MktEnrollmentPayload<ExtArgs>
+      fields: Prisma.MktEnrollmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktEnrollmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktEnrollmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload>
+        }
+        findFirst: {
+          args: Prisma.MktEnrollmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktEnrollmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload>
+        }
+        findMany: {
+          args: Prisma.MktEnrollmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload>[]
+        }
+        create: {
+          args: Prisma.MktEnrollmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload>
+        }
+        createMany: {
+          args: Prisma.MktEnrollmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktEnrollmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload>[]
+        }
+        delete: {
+          args: Prisma.MktEnrollmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload>
+        }
+        update: {
+          args: Prisma.MktEnrollmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktEnrollmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktEnrollmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktEnrollmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktEnrollmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEnrollmentPayload>
+        }
+        aggregate: {
+          args: Prisma.MktEnrollmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktEnrollment>
+        }
+        groupBy: {
+          args: Prisma.MktEnrollmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktEnrollmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktEnrollmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktEnrollmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktEmailQueue: {
+      payload: Prisma.$MktEmailQueuePayload<ExtArgs>
+      fields: Prisma.MktEmailQueueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktEmailQueueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktEmailQueueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload>
+        }
+        findFirst: {
+          args: Prisma.MktEmailQueueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktEmailQueueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload>
+        }
+        findMany: {
+          args: Prisma.MktEmailQueueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload>[]
+        }
+        create: {
+          args: Prisma.MktEmailQueueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload>
+        }
+        createMany: {
+          args: Prisma.MktEmailQueueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktEmailQueueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload>[]
+        }
+        delete: {
+          args: Prisma.MktEmailQueueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload>
+        }
+        update: {
+          args: Prisma.MktEmailQueueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload>
+        }
+        deleteMany: {
+          args: Prisma.MktEmailQueueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktEmailQueueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktEmailQueueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload>[]
+        }
+        upsert: {
+          args: Prisma.MktEmailQueueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailQueuePayload>
+        }
+        aggregate: {
+          args: Prisma.MktEmailQueueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktEmailQueue>
+        }
+        groupBy: {
+          args: Prisma.MktEmailQueueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktEmailQueueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktEmailQueueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktEmailQueueCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktEmailDelivery: {
+      payload: Prisma.$MktEmailDeliveryPayload<ExtArgs>
+      fields: Prisma.MktEmailDeliveryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktEmailDeliveryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktEmailDeliveryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload>
+        }
+        findFirst: {
+          args: Prisma.MktEmailDeliveryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktEmailDeliveryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload>
+        }
+        findMany: {
+          args: Prisma.MktEmailDeliveryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload>[]
+        }
+        create: {
+          args: Prisma.MktEmailDeliveryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload>
+        }
+        createMany: {
+          args: Prisma.MktEmailDeliveryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktEmailDeliveryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload>[]
+        }
+        delete: {
+          args: Prisma.MktEmailDeliveryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload>
+        }
+        update: {
+          args: Prisma.MktEmailDeliveryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktEmailDeliveryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktEmailDeliveryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktEmailDeliveryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktEmailDeliveryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailDeliveryPayload>
+        }
+        aggregate: {
+          args: Prisma.MktEmailDeliveryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktEmailDelivery>
+        }
+        groupBy: {
+          args: Prisma.MktEmailDeliveryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktEmailDeliveryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktEmailDeliveryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktEmailDeliveryCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktEmailEvent: {
+      payload: Prisma.$MktEmailEventPayload<ExtArgs>
+      fields: Prisma.MktEmailEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktEmailEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktEmailEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload>
+        }
+        findFirst: {
+          args: Prisma.MktEmailEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktEmailEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload>
+        }
+        findMany: {
+          args: Prisma.MktEmailEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload>[]
+        }
+        create: {
+          args: Prisma.MktEmailEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload>
+        }
+        createMany: {
+          args: Prisma.MktEmailEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktEmailEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload>[]
+        }
+        delete: {
+          args: Prisma.MktEmailEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload>
+        }
+        update: {
+          args: Prisma.MktEmailEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktEmailEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktEmailEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktEmailEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktEmailEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktEmailEventPayload>
+        }
+        aggregate: {
+          args: Prisma.MktEmailEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktEmailEvent>
+        }
+        groupBy: {
+          args: Prisma.MktEmailEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktEmailEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktEmailEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktEmailEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktTrackingLink: {
+      payload: Prisma.$MktTrackingLinkPayload<ExtArgs>
+      fields: Prisma.MktTrackingLinkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktTrackingLinkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktTrackingLinkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload>
+        }
+        findFirst: {
+          args: Prisma.MktTrackingLinkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktTrackingLinkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload>
+        }
+        findMany: {
+          args: Prisma.MktTrackingLinkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload>[]
+        }
+        create: {
+          args: Prisma.MktTrackingLinkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload>
+        }
+        createMany: {
+          args: Prisma.MktTrackingLinkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktTrackingLinkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload>[]
+        }
+        delete: {
+          args: Prisma.MktTrackingLinkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload>
+        }
+        update: {
+          args: Prisma.MktTrackingLinkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktTrackingLinkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktTrackingLinkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktTrackingLinkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktTrackingLinkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktTrackingLinkPayload>
+        }
+        aggregate: {
+          args: Prisma.MktTrackingLinkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktTrackingLink>
+        }
+        groupBy: {
+          args: Prisma.MktTrackingLinkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktTrackingLinkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktTrackingLinkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktTrackingLinkCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktClickEvent: {
+      payload: Prisma.$MktClickEventPayload<ExtArgs>
+      fields: Prisma.MktClickEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktClickEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktClickEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload>
+        }
+        findFirst: {
+          args: Prisma.MktClickEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktClickEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload>
+        }
+        findMany: {
+          args: Prisma.MktClickEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload>[]
+        }
+        create: {
+          args: Prisma.MktClickEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload>
+        }
+        createMany: {
+          args: Prisma.MktClickEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktClickEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload>[]
+        }
+        delete: {
+          args: Prisma.MktClickEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload>
+        }
+        update: {
+          args: Prisma.MktClickEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktClickEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktClickEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktClickEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktClickEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktClickEventPayload>
+        }
+        aggregate: {
+          args: Prisma.MktClickEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktClickEvent>
+        }
+        groupBy: {
+          args: Prisma.MktClickEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktClickEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktClickEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktClickEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktWebsiteEvent: {
+      payload: Prisma.$MktWebsiteEventPayload<ExtArgs>
+      fields: Prisma.MktWebsiteEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktWebsiteEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktWebsiteEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload>
+        }
+        findFirst: {
+          args: Prisma.MktWebsiteEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktWebsiteEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload>
+        }
+        findMany: {
+          args: Prisma.MktWebsiteEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload>[]
+        }
+        create: {
+          args: Prisma.MktWebsiteEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload>
+        }
+        createMany: {
+          args: Prisma.MktWebsiteEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktWebsiteEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload>[]
+        }
+        delete: {
+          args: Prisma.MktWebsiteEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload>
+        }
+        update: {
+          args: Prisma.MktWebsiteEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktWebsiteEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktWebsiteEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktWebsiteEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktWebsiteEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktWebsiteEventPayload>
+        }
+        aggregate: {
+          args: Prisma.MktWebsiteEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktWebsiteEvent>
+        }
+        groupBy: {
+          args: Prisma.MktWebsiteEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktWebsiteEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktWebsiteEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktWebsiteEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktConversion: {
+      payload: Prisma.$MktConversionPayload<ExtArgs>
+      fields: Prisma.MktConversionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktConversionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktConversionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload>
+        }
+        findFirst: {
+          args: Prisma.MktConversionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktConversionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload>
+        }
+        findMany: {
+          args: Prisma.MktConversionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload>[]
+        }
+        create: {
+          args: Prisma.MktConversionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload>
+        }
+        createMany: {
+          args: Prisma.MktConversionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktConversionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload>[]
+        }
+        delete: {
+          args: Prisma.MktConversionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload>
+        }
+        update: {
+          args: Prisma.MktConversionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktConversionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktConversionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktConversionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktConversionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktConversionPayload>
+        }
+        aggregate: {
+          args: Prisma.MktConversionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktConversion>
+        }
+        groupBy: {
+          args: Prisma.MktConversionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktConversionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktConversionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktConversionCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktRevenueAttribution: {
+      payload: Prisma.$MktRevenueAttributionPayload<ExtArgs>
+      fields: Prisma.MktRevenueAttributionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktRevenueAttributionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktRevenueAttributionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload>
+        }
+        findFirst: {
+          args: Prisma.MktRevenueAttributionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktRevenueAttributionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload>
+        }
+        findMany: {
+          args: Prisma.MktRevenueAttributionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload>[]
+        }
+        create: {
+          args: Prisma.MktRevenueAttributionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload>
+        }
+        createMany: {
+          args: Prisma.MktRevenueAttributionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktRevenueAttributionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload>[]
+        }
+        delete: {
+          args: Prisma.MktRevenueAttributionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload>
+        }
+        update: {
+          args: Prisma.MktRevenueAttributionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktRevenueAttributionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktRevenueAttributionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktRevenueAttributionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktRevenueAttributionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktRevenueAttributionPayload>
+        }
+        aggregate: {
+          args: Prisma.MktRevenueAttributionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktRevenueAttribution>
+        }
+        groupBy: {
+          args: Prisma.MktRevenueAttributionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktRevenueAttributionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktRevenueAttributionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktRevenueAttributionCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktSuppression: {
+      payload: Prisma.$MktSuppressionPayload<ExtArgs>
+      fields: Prisma.MktSuppressionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktSuppressionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktSuppressionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload>
+        }
+        findFirst: {
+          args: Prisma.MktSuppressionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktSuppressionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload>
+        }
+        findMany: {
+          args: Prisma.MktSuppressionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload>[]
+        }
+        create: {
+          args: Prisma.MktSuppressionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload>
+        }
+        createMany: {
+          args: Prisma.MktSuppressionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktSuppressionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload>[]
+        }
+        delete: {
+          args: Prisma.MktSuppressionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload>
+        }
+        update: {
+          args: Prisma.MktSuppressionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktSuppressionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktSuppressionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktSuppressionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktSuppressionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktSuppressionPayload>
+        }
+        aggregate: {
+          args: Prisma.MktSuppressionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktSuppression>
+        }
+        groupBy: {
+          args: Prisma.MktSuppressionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktSuppressionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktSuppressionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktSuppressionCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktPreference: {
+      payload: Prisma.$MktPreferencePayload<ExtArgs>
+      fields: Prisma.MktPreferenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktPreferenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktPreferenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload>
+        }
+        findFirst: {
+          args: Prisma.MktPreferenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktPreferenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload>
+        }
+        findMany: {
+          args: Prisma.MktPreferenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload>[]
+        }
+        create: {
+          args: Prisma.MktPreferenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload>
+        }
+        createMany: {
+          args: Prisma.MktPreferenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktPreferenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload>[]
+        }
+        delete: {
+          args: Prisma.MktPreferenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload>
+        }
+        update: {
+          args: Prisma.MktPreferenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload>
+        }
+        deleteMany: {
+          args: Prisma.MktPreferenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktPreferenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktPreferenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload>[]
+        }
+        upsert: {
+          args: Prisma.MktPreferenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktPreferencePayload>
+        }
+        aggregate: {
+          args: Prisma.MktPreferenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktPreference>
+        }
+        groupBy: {
+          args: Prisma.MktPreferenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktPreferenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktPreferenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktPreferenceCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktImportLog: {
+      payload: Prisma.$MktImportLogPayload<ExtArgs>
+      fields: Prisma.MktImportLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktImportLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktImportLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload>
+        }
+        findFirst: {
+          args: Prisma.MktImportLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktImportLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload>
+        }
+        findMany: {
+          args: Prisma.MktImportLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload>[]
+        }
+        create: {
+          args: Prisma.MktImportLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload>
+        }
+        createMany: {
+          args: Prisma.MktImportLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktImportLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload>[]
+        }
+        delete: {
+          args: Prisma.MktImportLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload>
+        }
+        update: {
+          args: Prisma.MktImportLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktImportLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktImportLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktImportLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktImportLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktImportLogPayload>
+        }
+        aggregate: {
+          args: Prisma.MktImportLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktImportLog>
+        }
+        groupBy: {
+          args: Prisma.MktImportLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktImportLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktImportLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktImportLogCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktCampaignCost: {
+      payload: Prisma.$MktCampaignCostPayload<ExtArgs>
+      fields: Prisma.MktCampaignCostFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktCampaignCostFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktCampaignCostFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload>
+        }
+        findFirst: {
+          args: Prisma.MktCampaignCostFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktCampaignCostFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload>
+        }
+        findMany: {
+          args: Prisma.MktCampaignCostFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload>[]
+        }
+        create: {
+          args: Prisma.MktCampaignCostCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload>
+        }
+        createMany: {
+          args: Prisma.MktCampaignCostCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktCampaignCostCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload>[]
+        }
+        delete: {
+          args: Prisma.MktCampaignCostDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload>
+        }
+        update: {
+          args: Prisma.MktCampaignCostUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktCampaignCostDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktCampaignCostUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktCampaignCostUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktCampaignCostUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktCampaignCostPayload>
+        }
+        aggregate: {
+          args: Prisma.MktCampaignCostAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktCampaignCost>
+        }
+        groupBy: {
+          args: Prisma.MktCampaignCostGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktCampaignCostGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktCampaignCostCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktCampaignCostCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktAbTest: {
+      payload: Prisma.$MktAbTestPayload<ExtArgs>
+      fields: Prisma.MktAbTestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktAbTestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktAbTestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload>
+        }
+        findFirst: {
+          args: Prisma.MktAbTestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktAbTestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload>
+        }
+        findMany: {
+          args: Prisma.MktAbTestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload>[]
+        }
+        create: {
+          args: Prisma.MktAbTestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload>
+        }
+        createMany: {
+          args: Prisma.MktAbTestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktAbTestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload>[]
+        }
+        delete: {
+          args: Prisma.MktAbTestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload>
+        }
+        update: {
+          args: Prisma.MktAbTestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktAbTestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktAbTestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktAbTestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktAbTestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAbTestPayload>
+        }
+        aggregate: {
+          args: Prisma.MktAbTestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktAbTest>
+        }
+        groupBy: {
+          args: Prisma.MktAbTestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktAbTestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktAbTestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktAbTestCountAggregateOutputType> | number
+        }
+      }
+    }
+    MktAuditLog: {
+      payload: Prisma.$MktAuditLogPayload<ExtArgs>
+      fields: Prisma.MktAuditLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MktAuditLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MktAuditLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload>
+        }
+        findFirst: {
+          args: Prisma.MktAuditLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MktAuditLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload>
+        }
+        findMany: {
+          args: Prisma.MktAuditLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload>[]
+        }
+        create: {
+          args: Prisma.MktAuditLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload>
+        }
+        createMany: {
+          args: Prisma.MktAuditLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MktAuditLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload>[]
+        }
+        delete: {
+          args: Prisma.MktAuditLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload>
+        }
+        update: {
+          args: Prisma.MktAuditLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.MktAuditLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MktAuditLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MktAuditLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.MktAuditLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MktAuditLogPayload>
+        }
+        aggregate: {
+          args: Prisma.MktAuditLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMktAuditLog>
+        }
+        groupBy: {
+          args: Prisma.MktAuditLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktAuditLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MktAuditLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MktAuditLogCountAggregateOutputType> | number
         }
       }
     }
@@ -11933,11 +13733,35 @@ export const PMPropertyScalarFieldEnum = {
   isActive: 'isActive',
   lat: 'lat',
   lng: 'lng',
+  billingName: 'billingName',
+  billingPhone: 'billingPhone',
+  billingEmail: 'billingEmail',
+  billingAddress: 'billingAddress',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type PMPropertyScalarFieldEnum = (typeof PMPropertyScalarFieldEnum)[keyof typeof PMPropertyScalarFieldEnum]
+
+
+export const PMTenantScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  phone: 'phone',
+  email: 'email',
+  leaseStart: 'leaseStart',
+  leaseEnd: 'leaseEnd',
+  monthlyRent: 'monthlyRent',
+  depositPaid: 'depositPaid',
+  notes: 'notes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PMTenantScalarFieldEnum = (typeof PMTenantScalarFieldEnum)[keyof typeof PMTenantScalarFieldEnum]
 
 
 export const PMPropertyUnitScalarFieldEnum = {
@@ -12394,6 +14218,404 @@ export const PricingSettingsScalarFieldEnum = {
 } as const
 
 export type PricingSettingsScalarFieldEnum = (typeof PricingSettingsScalarFieldEnum)[keyof typeof PricingSettingsScalarFieldEnum]
+
+
+export const MktCompanyScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  website: 'website',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  zipCode: 'zipCode',
+  companyType: 'companyType',
+  managedUnits: 'managedUnits',
+  source: 'source',
+  tags: 'tags',
+  status: 'status',
+  pmCompanyId: 'pmCompanyId',
+  registeredAt: 'registeredAt',
+  firstBookingAt: 'firstBookingAt',
+  totalBookings: 'totalBookings',
+  totalRevenue: 'totalRevenue',
+  leadScore: 'leadScore',
+  notes: 'notes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktCompanyScalarFieldEnum = (typeof MktCompanyScalarFieldEnum)[keyof typeof MktCompanyScalarFieldEnum]
+
+
+export const MktContactScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  jobTitle: 'jobTitle',
+  email: 'email',
+  phone: 'phone',
+  isPrimary: 'isPrimary',
+  emailStatus: 'emailStatus',
+  lastEmailSentAt: 'lastEmailSentAt',
+  lastEmailOpenedAt: 'lastEmailOpenedAt',
+  lastLinkClickedAt: 'lastLinkClickedAt',
+  lastWebsiteVisitAt: 'lastWebsiteVisitAt',
+  suppressedAt: 'suppressedAt',
+  suppressReason: 'suppressReason',
+  importSource: 'importSource',
+  importBatchId: 'importBatchId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktContactScalarFieldEnum = (typeof MktContactScalarFieldEnum)[keyof typeof MktContactScalarFieldEnum]
+
+
+export const MktListScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  isSystem: 'isSystem',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktListScalarFieldEnum = (typeof MktListScalarFieldEnum)[keyof typeof MktListScalarFieldEnum]
+
+
+export const MktListMemberScalarFieldEnum = {
+  id: 'id',
+  listId: 'listId',
+  companyId: 'companyId',
+  addedAt: 'addedAt'
+} as const
+
+export type MktListMemberScalarFieldEnum = (typeof MktListMemberScalarFieldEnum)[keyof typeof MktListMemberScalarFieldEnum]
+
+
+export const MktTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  subject: 'subject',
+  previewText: 'previewText',
+  htmlContent: 'htmlContent',
+  textContent: 'textContent',
+  category: 'category',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktTemplateScalarFieldEnum = (typeof MktTemplateScalarFieldEnum)[keyof typeof MktTemplateScalarFieldEnum]
+
+
+export const MktSequenceScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  triggerType: 'triggerType',
+  conversionGoal: 'conversionGoal',
+  maxEmails: 'maxEmails',
+  restDaysBefore: 'restDaysBefore',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktSequenceScalarFieldEnum = (typeof MktSequenceScalarFieldEnum)[keyof typeof MktSequenceScalarFieldEnum]
+
+
+export const MktSequenceStepScalarFieldEnum = {
+  id: 'id',
+  sequenceId: 'sequenceId',
+  stepNumber: 'stepNumber',
+  templateId: 'templateId',
+  subject: 'subject',
+  htmlContent: 'htmlContent',
+  delayDays: 'delayDays',
+  sendHour: 'sendHour',
+  conditions: 'conditions',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktSequenceStepScalarFieldEnum = (typeof MktSequenceStepScalarFieldEnum)[keyof typeof MktSequenceStepScalarFieldEnum]
+
+
+export const MktCampaignScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  product: 'product',
+  senderName: 'senderName',
+  senderEmail: 'senderEmail',
+  replyTo: 'replyTo',
+  templateId: 'templateId',
+  subject: 'subject',
+  previewText: 'previewText',
+  htmlContent: 'htmlContent',
+  ctaText: 'ctaText',
+  ctaUrl: 'ctaUrl',
+  targetListId: 'targetListId',
+  targetFilter: 'targetFilter',
+  sequenceId: 'sequenceId',
+  conversionGoal: 'conversionGoal',
+  status: 'status',
+  scheduledAt: 'scheduledAt',
+  sentAt: 'sentAt',
+  totalRecipients: 'totalRecipients',
+  totalSent: 'totalSent',
+  totalDelivered: 'totalDelivered',
+  totalOpened: 'totalOpened',
+  totalClicked: 'totalClicked',
+  totalBounced: 'totalBounced',
+  totalComplaints: 'totalComplaints',
+  totalUnsubscribed: 'totalUnsubscribed',
+  totalConversions: 'totalConversions',
+  totalRevenue: 'totalRevenue',
+  campaignCost: 'campaignCost',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktCampaignScalarFieldEnum = (typeof MktCampaignScalarFieldEnum)[keyof typeof MktCampaignScalarFieldEnum]
+
+
+export const MktEnrollmentScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  sequenceId: 'sequenceId',
+  currentStep: 'currentStep',
+  status: 'status',
+  startedAt: 'startedAt',
+  stoppedAt: 'stoppedAt',
+  stopReason: 'stopReason',
+  conversionAt: 'conversionAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktEnrollmentScalarFieldEnum = (typeof MktEnrollmentScalarFieldEnum)[keyof typeof MktEnrollmentScalarFieldEnum]
+
+
+export const MktEmailQueueScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  stepId: 'stepId',
+  recipientEmail: 'recipientEmail',
+  recipientName: 'recipientName',
+  companyId: 'companyId',
+  subject: 'subject',
+  htmlContent: 'htmlContent',
+  scheduledAt: 'scheduledAt',
+  status: 'status',
+  sentAt: 'sentAt',
+  errorMessage: 'errorMessage',
+  attempts: 'attempts',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktEmailQueueScalarFieldEnum = (typeof MktEmailQueueScalarFieldEnum)[keyof typeof MktEmailQueueScalarFieldEnum]
+
+
+export const MktEmailDeliveryScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  contactId: 'contactId',
+  recipientEmail: 'recipientEmail',
+  recipientName: 'recipientName',
+  subject: 'subject',
+  providerEmailId: 'providerEmailId',
+  status: 'status',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  openedAt: 'openedAt',
+  clickedAt: 'clickedAt',
+  bouncedAt: 'bouncedAt',
+  complainedAt: 'complainedAt',
+  bounceType: 'bounceType',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktEmailDeliveryScalarFieldEnum = (typeof MktEmailDeliveryScalarFieldEnum)[keyof typeof MktEmailDeliveryScalarFieldEnum]
+
+
+export const MktEmailEventScalarFieldEnum = {
+  id: 'id',
+  deliveryId: 'deliveryId',
+  eventType: 'eventType',
+  occurredAt: 'occurredAt',
+  metadata: 'metadata'
+} as const
+
+export type MktEmailEventScalarFieldEnum = (typeof MktEmailEventScalarFieldEnum)[keyof typeof MktEmailEventScalarFieldEnum]
+
+
+export const MktTrackingLinkScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  campaignId: 'campaignId',
+  companyId: 'companyId',
+  contactEmail: 'contactEmail',
+  destinationUrl: 'destinationUrl',
+  label: 'label',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  utmContent: 'utmContent',
+  totalClicks: 'totalClicks',
+  uniqueClicks: 'uniqueClicks',
+  createdAt: 'createdAt'
+} as const
+
+export type MktTrackingLinkScalarFieldEnum = (typeof MktTrackingLinkScalarFieldEnum)[keyof typeof MktTrackingLinkScalarFieldEnum]
+
+
+export const MktClickEventScalarFieldEnum = {
+  id: 'id',
+  trackingLinkId: 'trackingLinkId',
+  companyId: 'companyId',
+  contactId: 'contactId',
+  ipHash: 'ipHash',
+  userAgent: 'userAgent',
+  isBot: 'isBot',
+  clickedAt: 'clickedAt'
+} as const
+
+export type MktClickEventScalarFieldEnum = (typeof MktClickEventScalarFieldEnum)[keyof typeof MktClickEventScalarFieldEnum]
+
+
+export const MktWebsiteEventScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  token: 'token',
+  page: 'page',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  occurredAt: 'occurredAt'
+} as const
+
+export type MktWebsiteEventScalarFieldEnum = (typeof MktWebsiteEventScalarFieldEnum)[keyof typeof MktWebsiteEventScalarFieldEnum]
+
+
+export const MktConversionScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  campaignId: 'campaignId',
+  conversionType: 'conversionType',
+  referenceId: 'referenceId',
+  amount: 'amount',
+  occurredAt: 'occurredAt'
+} as const
+
+export type MktConversionScalarFieldEnum = (typeof MktConversionScalarFieldEnum)[keyof typeof MktConversionScalarFieldEnum]
+
+
+export const MktRevenueAttributionScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  campaignId: 'campaignId',
+  pmPaymentId: 'pmPaymentId',
+  pmBookingId: 'pmBookingId',
+  serviceType: 'serviceType',
+  grossAmount: 'grossAmount',
+  refundAmount: 'refundAmount',
+  netRevenue: 'netRevenue',
+  model: 'model',
+  attributedAt: 'attributedAt'
+} as const
+
+export type MktRevenueAttributionScalarFieldEnum = (typeof MktRevenueAttributionScalarFieldEnum)[keyof typeof MktRevenueAttributionScalarFieldEnum]
+
+
+export const MktSuppressionScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  reason: 'reason',
+  source: 'source',
+  suppressedAt: 'suppressedAt'
+} as const
+
+export type MktSuppressionScalarFieldEnum = (typeof MktSuppressionScalarFieldEnum)[keyof typeof MktSuppressionScalarFieldEnum]
+
+
+export const MktPreferenceScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  marketingOptIn: 'marketingOptIn',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MktPreferenceScalarFieldEnum = (typeof MktPreferenceScalarFieldEnum)[keyof typeof MktPreferenceScalarFieldEnum]
+
+
+export const MktImportLogScalarFieldEnum = {
+  id: 'id',
+  fileName: 'fileName',
+  totalRows: 'totalRows',
+  imported: 'imported',
+  updated: 'updated',
+  duplicates: 'duplicates',
+  invalidEmails: 'invalidEmails',
+  missingEmails: 'missingEmails',
+  suppressed: 'suppressed',
+  errors: 'errors',
+  listId: 'listId',
+  status: 'status',
+  errorMessage: 'errorMessage',
+  importedBy: 'importedBy',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt'
+} as const
+
+export type MktImportLogScalarFieldEnum = (typeof MktImportLogScalarFieldEnum)[keyof typeof MktImportLogScalarFieldEnum]
+
+
+export const MktCampaignCostScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  description: 'description',
+  amount: 'amount',
+  currency: 'currency',
+  date: 'date'
+} as const
+
+export type MktCampaignCostScalarFieldEnum = (typeof MktCampaignCostScalarFieldEnum)[keyof typeof MktCampaignCostScalarFieldEnum]
+
+
+export const MktAbTestScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  variantName: 'variantName',
+  subject: 'subject',
+  htmlContent: 'htmlContent',
+  ctaText: 'ctaText',
+  splitPct: 'splitPct',
+  sentCount: 'sentCount',
+  openCount: 'openCount',
+  clickCount: 'clickCount',
+  conversionCount: 'conversionCount',
+  revenue: 'revenue',
+  createdAt: 'createdAt'
+} as const
+
+export type MktAbTestScalarFieldEnum = (typeof MktAbTestScalarFieldEnum)[keyof typeof MktAbTestScalarFieldEnum]
+
+
+export const MktAuditLogScalarFieldEnum = {
+  id: 'id',
+  adminId: 'adminId',
+  companyId: 'companyId',
+  action: 'action',
+  details: 'details',
+  occurredAt: 'occurredAt'
+} as const
+
+export type MktAuditLogScalarFieldEnum = (typeof MktAuditLogScalarFieldEnum)[keyof typeof MktAuditLogScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -13102,6 +15324,7 @@ export type GlobalOmitConfig = {
   pMCompany?: Prisma.PMCompanyOmit
   pMCompanyMember?: Prisma.PMCompanyMemberOmit
   pMProperty?: Prisma.PMPropertyOmit
+  pMTenant?: Prisma.PMTenantOmit
   pMPropertyUnit?: Prisma.PMPropertyUnitOmit
   pMAccessCredential?: Prisma.PMAccessCredentialOmit
   pMServicePackage?: Prisma.PMServicePackageOmit
@@ -13126,6 +15349,29 @@ export type GlobalOmitConfig = {
   pMPromoCode?: Prisma.PMPromoCodeOmit
   pMPartnerProgram?: Prisma.PMPartnerProgramOmit
   pricingSettings?: Prisma.PricingSettingsOmit
+  mktCompany?: Prisma.MktCompanyOmit
+  mktContact?: Prisma.MktContactOmit
+  mktList?: Prisma.MktListOmit
+  mktListMember?: Prisma.MktListMemberOmit
+  mktTemplate?: Prisma.MktTemplateOmit
+  mktSequence?: Prisma.MktSequenceOmit
+  mktSequenceStep?: Prisma.MktSequenceStepOmit
+  mktCampaign?: Prisma.MktCampaignOmit
+  mktEnrollment?: Prisma.MktEnrollmentOmit
+  mktEmailQueue?: Prisma.MktEmailQueueOmit
+  mktEmailDelivery?: Prisma.MktEmailDeliveryOmit
+  mktEmailEvent?: Prisma.MktEmailEventOmit
+  mktTrackingLink?: Prisma.MktTrackingLinkOmit
+  mktClickEvent?: Prisma.MktClickEventOmit
+  mktWebsiteEvent?: Prisma.MktWebsiteEventOmit
+  mktConversion?: Prisma.MktConversionOmit
+  mktRevenueAttribution?: Prisma.MktRevenueAttributionOmit
+  mktSuppression?: Prisma.MktSuppressionOmit
+  mktPreference?: Prisma.MktPreferenceOmit
+  mktImportLog?: Prisma.MktImportLogOmit
+  mktCampaignCost?: Prisma.MktCampaignCostOmit
+  mktAbTest?: Prisma.MktAbTestOmit
+  mktAuditLog?: Prisma.MktAuditLogOmit
 }
 
 /* Types for Logging */

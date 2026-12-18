@@ -320,6 +320,7 @@ export type PMCompanyWhereInput = {
   notifications?: Prisma.PMNotificationListRelationFilter
   auditLogs?: Prisma.PMAuditLogListRelationFilter
   campaigns?: Prisma.PMMarketingLeadListRelationFilter
+  mktProspect?: Prisma.XOR<Prisma.MktCompanyNullableScalarRelationFilter, Prisma.MktCompanyWhereInput> | null
 }
 
 export type PMCompanyOrderByWithRelationInput = {
@@ -348,6 +349,7 @@ export type PMCompanyOrderByWithRelationInput = {
   notifications?: Prisma.PMNotificationOrderByRelationAggregateInput
   auditLogs?: Prisma.PMAuditLogOrderByRelationAggregateInput
   campaigns?: Prisma.PMMarketingLeadOrderByRelationAggregateInput
+  mktProspect?: Prisma.MktCompanyOrderByWithRelationInput
 }
 
 export type PMCompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -379,6 +381,7 @@ export type PMCompanyWhereUniqueInput = Prisma.AtLeast<{
   notifications?: Prisma.PMNotificationListRelationFilter
   auditLogs?: Prisma.PMAuditLogListRelationFilter
   campaigns?: Prisma.PMMarketingLeadListRelationFilter
+  mktProspect?: Prisma.XOR<Prisma.MktCompanyNullableScalarRelationFilter, Prisma.MktCompanyWhereInput> | null
 }, "id" | "accountNumber" | "email">
 
 export type PMCompanyOrderByWithAggregationInput = {
@@ -455,6 +458,7 @@ export type PMCompanyCreateInput = {
   notifications?: Prisma.PMNotificationCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyUncheckedCreateInput = {
@@ -483,6 +487,7 @@ export type PMCompanyUncheckedCreateInput = {
   notifications?: Prisma.PMNotificationUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogUncheckedCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadUncheckedCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyUncheckedCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyUpdateInput = {
@@ -511,6 +516,7 @@ export type PMCompanyUpdateInput = {
   notifications?: Prisma.PMNotificationUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyUncheckedUpdateInput = {
@@ -539,6 +545,7 @@ export type PMCompanyUncheckedUpdateInput = {
   notifications?: Prisma.PMNotificationUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUncheckedUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUncheckedUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyCreateManyInput = {
@@ -803,6 +810,22 @@ export type PMCompanyUpdateOneWithoutCampaignsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PMCompanyUpdateToOneWithWhereWithoutCampaignsInput, Prisma.PMCompanyUpdateWithoutCampaignsInput>, Prisma.PMCompanyUncheckedUpdateWithoutCampaignsInput>
 }
 
+export type PMCompanyCreateNestedOneWithoutMktProspectInput = {
+  create?: Prisma.XOR<Prisma.PMCompanyCreateWithoutMktProspectInput, Prisma.PMCompanyUncheckedCreateWithoutMktProspectInput>
+  connectOrCreate?: Prisma.PMCompanyCreateOrConnectWithoutMktProspectInput
+  connect?: Prisma.PMCompanyWhereUniqueInput
+}
+
+export type PMCompanyUpdateOneWithoutMktProspectNestedInput = {
+  create?: Prisma.XOR<Prisma.PMCompanyCreateWithoutMktProspectInput, Prisma.PMCompanyUncheckedCreateWithoutMktProspectInput>
+  connectOrCreate?: Prisma.PMCompanyCreateOrConnectWithoutMktProspectInput
+  upsert?: Prisma.PMCompanyUpsertWithoutMktProspectInput
+  disconnect?: Prisma.PMCompanyWhereInput | boolean
+  delete?: Prisma.PMCompanyWhereInput | boolean
+  connect?: Prisma.PMCompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PMCompanyUpdateToOneWithWhereWithoutMktProspectInput, Prisma.PMCompanyUpdateWithoutMktProspectInput>, Prisma.PMCompanyUncheckedUpdateWithoutMktProspectInput>
+}
+
 export type PMCompanyCreateWithoutMembersInput = {
   id?: string
   accountNumber: string
@@ -828,6 +851,7 @@ export type PMCompanyCreateWithoutMembersInput = {
   notifications?: Prisma.PMNotificationCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyUncheckedCreateWithoutMembersInput = {
@@ -855,6 +879,7 @@ export type PMCompanyUncheckedCreateWithoutMembersInput = {
   notifications?: Prisma.PMNotificationUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogUncheckedCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadUncheckedCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyUncheckedCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyCreateOrConnectWithoutMembersInput = {
@@ -898,6 +923,7 @@ export type PMCompanyUpdateWithoutMembersInput = {
   notifications?: Prisma.PMNotificationUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyUncheckedUpdateWithoutMembersInput = {
@@ -925,6 +951,7 @@ export type PMCompanyUncheckedUpdateWithoutMembersInput = {
   notifications?: Prisma.PMNotificationUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUncheckedUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUncheckedUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyCreateWithoutPropertiesInput = {
@@ -952,6 +979,7 @@ export type PMCompanyCreateWithoutPropertiesInput = {
   notifications?: Prisma.PMNotificationCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyUncheckedCreateWithoutPropertiesInput = {
@@ -979,6 +1007,7 @@ export type PMCompanyUncheckedCreateWithoutPropertiesInput = {
   notifications?: Prisma.PMNotificationUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogUncheckedCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadUncheckedCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyUncheckedCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyCreateOrConnectWithoutPropertiesInput = {
@@ -1022,6 +1051,7 @@ export type PMCompanyUpdateWithoutPropertiesInput = {
   notifications?: Prisma.PMNotificationUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyUncheckedUpdateWithoutPropertiesInput = {
@@ -1049,6 +1079,7 @@ export type PMCompanyUncheckedUpdateWithoutPropertiesInput = {
   notifications?: Prisma.PMNotificationUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUncheckedUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUncheckedUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyCreateWithoutBookingsInput = {
@@ -1076,6 +1107,7 @@ export type PMCompanyCreateWithoutBookingsInput = {
   notifications?: Prisma.PMNotificationCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyUncheckedCreateWithoutBookingsInput = {
@@ -1103,6 +1135,7 @@ export type PMCompanyUncheckedCreateWithoutBookingsInput = {
   notifications?: Prisma.PMNotificationUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogUncheckedCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadUncheckedCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyUncheckedCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyCreateOrConnectWithoutBookingsInput = {
@@ -1146,6 +1179,7 @@ export type PMCompanyUpdateWithoutBookingsInput = {
   notifications?: Prisma.PMNotificationUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyUncheckedUpdateWithoutBookingsInput = {
@@ -1173,6 +1207,7 @@ export type PMCompanyUncheckedUpdateWithoutBookingsInput = {
   notifications?: Prisma.PMNotificationUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUncheckedUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUncheckedUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyCreateWithoutPmInvoicesInput = {
@@ -1200,6 +1235,7 @@ export type PMCompanyCreateWithoutPmInvoicesInput = {
   notifications?: Prisma.PMNotificationCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyUncheckedCreateWithoutPmInvoicesInput = {
@@ -1227,6 +1263,7 @@ export type PMCompanyUncheckedCreateWithoutPmInvoicesInput = {
   notifications?: Prisma.PMNotificationUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogUncheckedCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadUncheckedCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyUncheckedCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyCreateOrConnectWithoutPmInvoicesInput = {
@@ -1270,6 +1307,7 @@ export type PMCompanyUpdateWithoutPmInvoicesInput = {
   notifications?: Prisma.PMNotificationUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyUncheckedUpdateWithoutPmInvoicesInput = {
@@ -1297,6 +1335,7 @@ export type PMCompanyUncheckedUpdateWithoutPmInvoicesInput = {
   notifications?: Prisma.PMNotificationUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUncheckedUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUncheckedUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyCreateWithoutPmPaymentsInput = {
@@ -1324,6 +1363,7 @@ export type PMCompanyCreateWithoutPmPaymentsInput = {
   notifications?: Prisma.PMNotificationCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyUncheckedCreateWithoutPmPaymentsInput = {
@@ -1351,6 +1391,7 @@ export type PMCompanyUncheckedCreateWithoutPmPaymentsInput = {
   notifications?: Prisma.PMNotificationUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogUncheckedCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadUncheckedCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyUncheckedCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyCreateOrConnectWithoutPmPaymentsInput = {
@@ -1394,6 +1435,7 @@ export type PMCompanyUpdateWithoutPmPaymentsInput = {
   notifications?: Prisma.PMNotificationUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyUncheckedUpdateWithoutPmPaymentsInput = {
@@ -1421,6 +1463,7 @@ export type PMCompanyUncheckedUpdateWithoutPmPaymentsInput = {
   notifications?: Prisma.PMNotificationUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUncheckedUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUncheckedUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyCreateWithoutNotificationsInput = {
@@ -1448,6 +1491,7 @@ export type PMCompanyCreateWithoutNotificationsInput = {
   pmPayments?: Prisma.PMPaymentCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyUncheckedCreateWithoutNotificationsInput = {
@@ -1475,6 +1519,7 @@ export type PMCompanyUncheckedCreateWithoutNotificationsInput = {
   pmPayments?: Prisma.PMPaymentUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogUncheckedCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadUncheckedCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyUncheckedCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyCreateOrConnectWithoutNotificationsInput = {
@@ -1518,6 +1563,7 @@ export type PMCompanyUpdateWithoutNotificationsInput = {
   pmPayments?: Prisma.PMPaymentUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyUncheckedUpdateWithoutNotificationsInput = {
@@ -1545,6 +1591,7 @@ export type PMCompanyUncheckedUpdateWithoutNotificationsInput = {
   pmPayments?: Prisma.PMPaymentUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUncheckedUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUncheckedUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyCreateWithoutAuditLogsInput = {
@@ -1572,6 +1619,7 @@ export type PMCompanyCreateWithoutAuditLogsInput = {
   pmPayments?: Prisma.PMPaymentCreateNestedManyWithoutCompanyInput
   notifications?: Prisma.PMNotificationCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyUncheckedCreateWithoutAuditLogsInput = {
@@ -1599,6 +1647,7 @@ export type PMCompanyUncheckedCreateWithoutAuditLogsInput = {
   pmPayments?: Prisma.PMPaymentUncheckedCreateNestedManyWithoutCompanyInput
   notifications?: Prisma.PMNotificationUncheckedCreateNestedManyWithoutCompanyInput
   campaigns?: Prisma.PMMarketingLeadUncheckedCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyUncheckedCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyCreateOrConnectWithoutAuditLogsInput = {
@@ -1642,6 +1691,7 @@ export type PMCompanyUpdateWithoutAuditLogsInput = {
   pmPayments?: Prisma.PMPaymentUpdateManyWithoutCompanyNestedInput
   notifications?: Prisma.PMNotificationUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyUncheckedUpdateWithoutAuditLogsInput = {
@@ -1669,6 +1719,7 @@ export type PMCompanyUncheckedUpdateWithoutAuditLogsInput = {
   pmPayments?: Prisma.PMPaymentUncheckedUpdateManyWithoutCompanyNestedInput
   notifications?: Prisma.PMNotificationUncheckedUpdateManyWithoutCompanyNestedInput
   campaigns?: Prisma.PMMarketingLeadUncheckedUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUncheckedUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyCreateWithoutCampaignsInput = {
@@ -1696,6 +1747,7 @@ export type PMCompanyCreateWithoutCampaignsInput = {
   pmPayments?: Prisma.PMPaymentCreateNestedManyWithoutCompanyInput
   notifications?: Prisma.PMNotificationCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyUncheckedCreateWithoutCampaignsInput = {
@@ -1723,6 +1775,7 @@ export type PMCompanyUncheckedCreateWithoutCampaignsInput = {
   pmPayments?: Prisma.PMPaymentUncheckedCreateNestedManyWithoutCompanyInput
   notifications?: Prisma.PMNotificationUncheckedCreateNestedManyWithoutCompanyInput
   auditLogs?: Prisma.PMAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  mktProspect?: Prisma.MktCompanyUncheckedCreateNestedOneWithoutPmCompanyInput
 }
 
 export type PMCompanyCreateOrConnectWithoutCampaignsInput = {
@@ -1766,6 +1819,7 @@ export type PMCompanyUpdateWithoutCampaignsInput = {
   pmPayments?: Prisma.PMPaymentUpdateManyWithoutCompanyNestedInput
   notifications?: Prisma.PMNotificationUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUpdateOneWithoutPmCompanyNestedInput
 }
 
 export type PMCompanyUncheckedUpdateWithoutCampaignsInput = {
@@ -1793,6 +1847,135 @@ export type PMCompanyUncheckedUpdateWithoutCampaignsInput = {
   pmPayments?: Prisma.PMPaymentUncheckedUpdateManyWithoutCompanyNestedInput
   notifications?: Prisma.PMNotificationUncheckedUpdateManyWithoutCompanyNestedInput
   auditLogs?: Prisma.PMAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  mktProspect?: Prisma.MktCompanyUncheckedUpdateOneWithoutPmCompanyNestedInput
+}
+
+export type PMCompanyCreateWithoutMktProspectInput = {
+  id?: string
+  accountNumber: string
+  companyName: string
+  businessType: $Enums.PMCompanyType
+  address: string
+  city: string
+  state?: string
+  zipCode: string
+  phone: string
+  email: string
+  website?: string | null
+  propertyCount?: number | null
+  isActive?: boolean
+  isVerified?: boolean
+  partnerLevel?: $Enums.PMPartnerLevel
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.PMCompanyMemberCreateNestedManyWithoutCompanyInput
+  properties?: Prisma.PMPropertyCreateNestedManyWithoutCompanyInput
+  bookings?: Prisma.PMBookingCreateNestedManyWithoutCompanyInput
+  pmInvoices?: Prisma.PMInvoiceCreateNestedManyWithoutCompanyInput
+  pmPayments?: Prisma.PMPaymentCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.PMNotificationCreateNestedManyWithoutCompanyInput
+  auditLogs?: Prisma.PMAuditLogCreateNestedManyWithoutCompanyInput
+  campaigns?: Prisma.PMMarketingLeadCreateNestedManyWithoutCompanyInput
+}
+
+export type PMCompanyUncheckedCreateWithoutMktProspectInput = {
+  id?: string
+  accountNumber: string
+  companyName: string
+  businessType: $Enums.PMCompanyType
+  address: string
+  city: string
+  state?: string
+  zipCode: string
+  phone: string
+  email: string
+  website?: string | null
+  propertyCount?: number | null
+  isActive?: boolean
+  isVerified?: boolean
+  partnerLevel?: $Enums.PMPartnerLevel
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.PMCompanyMemberUncheckedCreateNestedManyWithoutCompanyInput
+  properties?: Prisma.PMPropertyUncheckedCreateNestedManyWithoutCompanyInput
+  bookings?: Prisma.PMBookingUncheckedCreateNestedManyWithoutCompanyInput
+  pmInvoices?: Prisma.PMInvoiceUncheckedCreateNestedManyWithoutCompanyInput
+  pmPayments?: Prisma.PMPaymentUncheckedCreateNestedManyWithoutCompanyInput
+  notifications?: Prisma.PMNotificationUncheckedCreateNestedManyWithoutCompanyInput
+  auditLogs?: Prisma.PMAuditLogUncheckedCreateNestedManyWithoutCompanyInput
+  campaigns?: Prisma.PMMarketingLeadUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type PMCompanyCreateOrConnectWithoutMktProspectInput = {
+  where: Prisma.PMCompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.PMCompanyCreateWithoutMktProspectInput, Prisma.PMCompanyUncheckedCreateWithoutMktProspectInput>
+}
+
+export type PMCompanyUpsertWithoutMktProspectInput = {
+  update: Prisma.XOR<Prisma.PMCompanyUpdateWithoutMktProspectInput, Prisma.PMCompanyUncheckedUpdateWithoutMktProspectInput>
+  create: Prisma.XOR<Prisma.PMCompanyCreateWithoutMktProspectInput, Prisma.PMCompanyUncheckedCreateWithoutMktProspectInput>
+  where?: Prisma.PMCompanyWhereInput
+}
+
+export type PMCompanyUpdateToOneWithWhereWithoutMktProspectInput = {
+  where?: Prisma.PMCompanyWhereInput
+  data: Prisma.XOR<Prisma.PMCompanyUpdateWithoutMktProspectInput, Prisma.PMCompanyUncheckedUpdateWithoutMktProspectInput>
+}
+
+export type PMCompanyUpdateWithoutMktProspectInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.EnumPMCompanyTypeFieldUpdateOperationsInput | $Enums.PMCompanyType
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propertyCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerLevel?: Prisma.EnumPMPartnerLevelFieldUpdateOperationsInput | $Enums.PMPartnerLevel
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.PMCompanyMemberUpdateManyWithoutCompanyNestedInput
+  properties?: Prisma.PMPropertyUpdateManyWithoutCompanyNestedInput
+  bookings?: Prisma.PMBookingUpdateManyWithoutCompanyNestedInput
+  pmInvoices?: Prisma.PMInvoiceUpdateManyWithoutCompanyNestedInput
+  pmPayments?: Prisma.PMPaymentUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.PMNotificationUpdateManyWithoutCompanyNestedInput
+  auditLogs?: Prisma.PMAuditLogUpdateManyWithoutCompanyNestedInput
+  campaigns?: Prisma.PMMarketingLeadUpdateManyWithoutCompanyNestedInput
+}
+
+export type PMCompanyUncheckedUpdateWithoutMktProspectInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.EnumPMCompanyTypeFieldUpdateOperationsInput | $Enums.PMCompanyType
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propertyCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  partnerLevel?: Prisma.EnumPMPartnerLevelFieldUpdateOperationsInput | $Enums.PMPartnerLevel
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.PMCompanyMemberUncheckedUpdateManyWithoutCompanyNestedInput
+  properties?: Prisma.PMPropertyUncheckedUpdateManyWithoutCompanyNestedInput
+  bookings?: Prisma.PMBookingUncheckedUpdateManyWithoutCompanyNestedInput
+  pmInvoices?: Prisma.PMInvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+  pmPayments?: Prisma.PMPaymentUncheckedUpdateManyWithoutCompanyNestedInput
+  notifications?: Prisma.PMNotificationUncheckedUpdateManyWithoutCompanyNestedInput
+  auditLogs?: Prisma.PMAuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+  campaigns?: Prisma.PMMarketingLeadUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 
@@ -1915,6 +2098,7 @@ export type PMCompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   notifications?: boolean | Prisma.PMCompany$notificationsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.PMCompany$auditLogsArgs<ExtArgs>
   campaigns?: boolean | Prisma.PMCompany$campaignsArgs<ExtArgs>
+  mktProspect?: boolean | Prisma.PMCompany$mktProspectArgs<ExtArgs>
   _count?: boolean | Prisma.PMCompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pMCompany"]>
 
@@ -1988,6 +2172,7 @@ export type PMCompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   notifications?: boolean | Prisma.PMCompany$notificationsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.PMCompany$auditLogsArgs<ExtArgs>
   campaigns?: boolean | Prisma.PMCompany$campaignsArgs<ExtArgs>
+  mktProspect?: boolean | Prisma.PMCompany$mktProspectArgs<ExtArgs>
   _count?: boolean | Prisma.PMCompanyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PMCompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2004,6 +2189,7 @@ export type $PMCompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     notifications: Prisma.$PMNotificationPayload<ExtArgs>[]
     auditLogs: Prisma.$PMAuditLogPayload<ExtArgs>[]
     campaigns: Prisma.$PMMarketingLeadPayload<ExtArgs>[]
+    mktProspect: Prisma.$MktCompanyPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2425,6 +2611,7 @@ export interface Prisma__PMCompanyClient<T, Null = never, ExtArgs extends runtim
   notifications<T extends Prisma.PMCompany$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PMCompany$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PMNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.PMCompany$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PMCompany$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PMAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   campaigns<T extends Prisma.PMCompany$campaignsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PMCompany$campaignsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PMMarketingLeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mktProspect<T extends Prisma.PMCompany$mktProspectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PMCompany$mktProspectArgs<ExtArgs>>): Prisma.Prisma__MktCompanyClient<runtime.Types.Result.GetResult<Prisma.$MktCompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3053,6 +3240,25 @@ export type PMCompany$campaignsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.PMMarketingLeadScalarFieldEnum | Prisma.PMMarketingLeadScalarFieldEnum[]
+}
+
+/**
+ * PMCompany.mktProspect
+ */
+export type PMCompany$mktProspectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MktCompany
+   */
+  select?: Prisma.MktCompanySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MktCompany
+   */
+  omit?: Prisma.MktCompanyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MktCompanyInclude<ExtArgs> | null
+  where?: Prisma.MktCompanyWhereInput
 }
 
 /**

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
+import { stopAcquisitionOnRegistration } from "@/lib/mkt-engine";
 
 const schema = z.object({
   businessType: z.enum(["REAL_ESTATE_AGENCY","PROPERTY_MANAGEMENT_COMPANY","INDEPENDENT_PROPERTY_MANAGER","LANDLORD","REAL_ESTATE_INVESTOR"]),
@@ -96,6 +97,13 @@ export async function POST(req: NextRequest) {
         },
       });
     });
+
+    // ── Stop all acquisition marketing sequences for this prospect ───────
+    // Fire and forget — don't block registration response
+    const pmCompany = await db.pMCompany.findUnique({ where: { accountNumber } });
+    if (pmCompany) {
+      stopAcquisitionOnRegistration(pmCompany.id, data.email).catch(() => {});
+    }
 
     return NextResponse.json({ success: true, accountNumber });
   } catch (err) {
