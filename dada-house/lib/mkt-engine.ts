@@ -135,7 +135,7 @@ export async function processEmailQueue(): Promise<{ sent: number; failed: numbe
         service_price: "$879",
         registration_link: `${baseUrl}/property-management`,
         booking_link: `${baseUrl}/booking`,
-        tracked_offer_link: `${baseUrl}/api/mkt/track/${trackLink.token}`,
+        tracked_offer_link: `<a href="${baseUrl}/api/mkt/track/${trackLink.token}" style="color:#F97316;font-weight:700;text-decoration:none">dada-house.com/property-management</a>`,
         unsubscribe_link: `${baseUrl}/mkt/unsubscribe?email=${encodeURIComponent(primary.email)}`,
         phone_link: `<a href="tel:+18449280875" style="color:#F97316;text-decoration:none">(844) 928-0875</a>`,
       });

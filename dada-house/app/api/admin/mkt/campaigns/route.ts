@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
       city: "Jacksonville, NC",
       service_name: product ?? "Make-Ready Service",
       service_price: "$879",
-      tracked_offer_link: `${testBase}/property-management`,
+      tracked_offer_link: `<a href="${testBase}/property-management" style="color:#F97316;font-weight:700;text-decoration:none">dada-house.com/property-management</a>`,
       registration_link: `${testBase}/property-management`,
       booking_link: `${testBase}/booking`,
       unsubscribe_link: `${testBase}/mkt/unsubscribe`,
@@ -163,7 +163,7 @@ async function sendCampaign(campaignId: string) {
         service_price: "$879",
         registration_link: `${baseUrl}/property-management`,
         booking_link: `${baseUrl}/booking`,
-        tracked_offer_link: `${baseUrl}/api/mkt/track/${trackLink.token}`,
+        tracked_offer_link: `<a href="${baseUrl}/api/mkt/track/${trackLink.token}" style="color:#F97316;font-weight:700;text-decoration:none">dada-house.com/property-management</a>`,
         unsubscribe_link: `${baseUrl}/mkt/unsubscribe?email=${encodeURIComponent(r.email)}`,
         phone_link: `<a href="tel:+18449280875" style="color:#F97316;text-decoration:none">(844) 928-0875</a>`,
       });
@@ -213,15 +213,13 @@ async function sendCampaign(campaignId: string) {
 }
 
 export function resolveVariables(html: string, vars: Record<string, string>): string {
-  const resolved = html.replace(/\{\{(\w+)\}\}/g, (_, key) => vars[key] ?? `{{${key}}}`);
-  // If content is plain text (no HTML tags), convert newlines to paragraphs
-  if (!/<[a-z][\s\S]*>/i.test(resolved)) {
-    return resolved
-      .split(/\n{2,}/)
-      .map(para => `<p style="margin:0 0 16px">${para.replace(/\n/g, "<br>")}</p>`)
-      .join("");
-  }
-  return resolved;
+  // Convert newlines to paragraphs BEFORE resolving variables (avoids <a> tags from vars fooling the detector)
+  const isHtml = /<(p|div|br|table|h[1-6]|ul|ol|li)\b/i.test(html);
+  const body = isHtml ? html : html
+    .split(/\n{2,}/)
+    .map(para => `<p style="margin:0 0 16px">${para.replace(/\n/g, "<br>")}</p>`)
+    .join("");
+  return body.replace(/\{\{(\w+)\}\}/g, (_, key) => vars[key] ?? `{{${key}}}`);
 }
 
 export function wrapEmail(body: string, senderName: string, ctaText?: string | null, ctaUrl?: string | null): string {
