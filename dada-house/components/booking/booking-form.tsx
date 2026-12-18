@@ -26,6 +26,7 @@ const services = [
   { label: "HVAC Maintenance Plan", emoji: "🛡️", color: "border-cyan-500/40 hover:border-cyan-400", badge: "$199/yr" },
   { label: "Home Maintenance Plan", emoji: "🏡", color: "border-green-500/40 hover:border-green-400", badge: "$389/yr" },
   { label: "Exterior Cleaning Plan", emoji: "🚿", color: "border-orange-500/40 hover:border-orange-400", badge: "$199 flat" },
+  { label: "Rental Make-Ready", emoji: "🏠", color: "border-teal-500/40 hover:border-teal-400", badge: "$879 flat" },
   { label: "Handyman", emoji: "🔨", color: "border-yellow-500/40 hover:border-yellow-400" },
   { label: "Air Duct Cleaning", emoji: "💨", color: "border-slate-500/40 hover:border-slate-400" },
 ];

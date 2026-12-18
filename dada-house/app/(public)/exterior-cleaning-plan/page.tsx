@@ -103,6 +103,7 @@ export default function ExteriorCleaningPlanPage() {
               { emoji: "🎨", label: "Painting", sub: "Interior & exterior", href: "/booking" },
               { emoji: "🔨", label: "Handyman", sub: "Repairs & installs", href: "/booking" },
               { emoji: "💨", label: "Air Duct Cleaning", sub: "Improve air quality", href: "/booking" },
+              { emoji: "🏠", label: "Rental Make-Ready", sub: "$879 flat rate", href: "/booking", badge: "Plan" },
             ].map(({ emoji, label, sub, href, badge }) => (
               <Link
                 key={label}
