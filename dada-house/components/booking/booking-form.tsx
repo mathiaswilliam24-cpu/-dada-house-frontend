@@ -191,7 +191,7 @@ function BookingFormInner() {
       const res = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, smsConsent, ...(isDiagnostic ? { diagnosticFee: 35 } : {}) }),
+        body: JSON.stringify({ ...data, smsConsent, ...(isDiagnostic ? { diagnosticFee: 89 } : {}) }),
       });
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || "Failed to submit");
@@ -222,14 +222,14 @@ function BookingFormInner() {
           <h2 className="text-3xl font-black text-white mb-3">One More Step!</h2>
           <p className="text-slate-400 mb-1 text-sm">Appointment #{success.number}</p>
           <p className="text-slate-300 text-sm mb-6 leading-relaxed">
-            Pay the <span className="text-[#F7921A] font-black">$35 diagnostic fee</span> to confirm your appointment.
+            Pay the <span className="text-[#F7921A] font-black">$89 diagnostic fee</span> to confirm your appointment.
             <br />A technician will be dispatched once payment is received.
           </p>
           <a
             href={success.diagnosticPaymentUrl}
             className="flex items-center justify-center gap-2 w-full bg-[#F7921A] hover:bg-[#E07F10] text-white font-black py-4 rounded-xl text-lg mb-3 transition-all"
           >
-            Pay $35 Now →
+            Pay $89 Now →
           </a>
           <p className="text-slate-500 text-xs mb-6">Payment must be received at least 8 hours before your appointment.</p>
           <div className="grid grid-cols-2 gap-3">
@@ -321,6 +321,17 @@ function BookingFormInner() {
               <p className="text-red-400 text-xs mt-3">{errors.service.message}</p>
             )}
 
+            {/* HVAC partnership notice */}
+            {["Air Conditioning", "Heating", "HVAC Maintenance Plan"].includes(selectedService) && (
+              <div className="mt-5 p-4 bg-blue-900/30 border border-blue-700/40 rounded-xl flex items-start gap-3">
+                <span className="text-blue-400 mt-0.5 shrink-0 text-base">ℹ️</span>
+                <p className="text-blue-200 text-xs leading-relaxed">
+                  For AC and heating specifically, we work in partnership with a licensed HVAC contractor who handles the contract and the work.{" "}
+                  <strong className="text-white">DADA HOUSE coordinates everything for you, so your experience is seamless.</strong>
+                </p>
+              </div>
+            )}
+
             {/* Visit type — shown once a service is selected */}
             {selectedService && (
               <div className="mt-6">
@@ -348,7 +359,7 @@ function BookingFormInner() {
                         : "border-[#1A3490] bg-[#1B3FA8] hover:border-[#F7921A]/40"
                     }`}
                   >
-                    <p className="text-white font-bold">🔍 Diagnostic <span className="text-[#F7921A] font-black text-sm">$35</span></p>
+                    <p className="text-white font-bold">🔍 Diagnostic <span className="text-[#F7921A] font-black text-sm">$89</span></p>
                     <p className="text-slate-400 text-xs mt-1">Not sure what&apos;s wrong? We&apos;ll diagnose first.</p>
                     {isDiagnostic && <CheckCircle size={14} className="text-[#F7921A] mt-2" />}
                   </button>
@@ -356,7 +367,7 @@ function BookingFormInner() {
                 {isDiagnostic && (
                   <div className="mt-3 p-3 bg-amber-900/20 border border-amber-700/30 rounded-xl">
                     <p className="text-amber-300 text-xs leading-snug">
-                      ⚠️ A $35 diagnostic fee is required to confirm your appointment. You&apos;ll receive a secure payment link after booking. Your appointment is only confirmed once payment is received — at least 8 hours before the scheduled time.
+                      ⚠️ A $89 diagnostic fee is required to confirm your appointment. You&apos;ll receive a secure payment link after booking. Your appointment is only confirmed once payment is received — at least 8 hours before the scheduled time.
                     </p>
                   </div>
                 )}
@@ -580,7 +591,7 @@ function BookingFormInner() {
             <div className="bg-[#1B3FA8] border border-[#1A3490] rounded-xl overflow-hidden mb-6">
               {[
                 { label: "Service", value: getValues("service") },
-                { label: "Visit Type", value: isDiagnostic ? "🔍 Diagnostic ($35 fee required)" : "🔧 Standard Job" },
+                { label: "Visit Type", value: isDiagnostic ? "🔍 Diagnostic ($89 fee required)" : "🔧 Standard Job" },
                 { label: "Name", value: getValues("name") },
                 { label: "Phone", value: getValues("phone") },
                 { label: "Email", value: getValues("email") },
