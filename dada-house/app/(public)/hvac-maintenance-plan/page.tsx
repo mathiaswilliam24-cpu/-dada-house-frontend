@@ -197,6 +197,17 @@ export default async function HvacMaintenancePlanPage() {
         </div>
       </section>
 
+      {/* HVAC partnership notice */}
+      <div className="bg-blue-50 border-y border-blue-100">
+        <div className="max-w-6xl mx-auto px-5 md:px-10 py-4 flex items-start gap-3">
+          <span className="text-blue-500 mt-0.5 shrink-0">ℹ️</span>
+          <p className="text-blue-800 text-sm leading-relaxed">
+            For AC and heating specifically, we work in partnership with a licensed HVAC contractor who handles the contract and the work.{" "}
+            <strong>DADA HOUSE coordinates everything for you, so your experience is seamless.</strong>
+          </p>
+        </div>
+      </div>
+
       {/* ── PLAN BENEFITS ── */}
       <section id="benefits" className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-5 md:px-10">
