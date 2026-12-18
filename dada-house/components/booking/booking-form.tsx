@@ -60,9 +60,6 @@ function StepIndicator({ current, total }: { current: number; total: number }) {
 }
 
 function BookingFormInner() {
-  const searchParams = useSearchParams();
-  const preService = searchParams.get("service") ?? "";
-
   const [step, setStep] = useState(0);
   const [isDiagnostic, setIsDiagnostic] = useState(false);
   const [success, setSuccess] = useState<{ number: string; diagnosticPaymentUrl?: string } | null>(null);
@@ -90,7 +87,7 @@ function BookingFormInner() {
   } = useForm<AppointmentInput>({
     resolver: zodResolver(appointmentSchema),
     defaultValues: {
-      service: preService,
+      service: "",
       city: "Houston",
       zipCode: "",
       photos: [],
