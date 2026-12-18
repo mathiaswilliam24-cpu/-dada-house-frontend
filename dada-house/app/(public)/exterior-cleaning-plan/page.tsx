@@ -95,14 +95,14 @@ export default function ExteriorCleaningPlanPage() {
           <p className="text-slate-500 text-center mb-10">One call, one team — everything your home needs.</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {[
-              { emoji: "❄️", label: "Air Conditioning", sub: "Installation & repair", href: "/booking?service=Air+Conditioning" },
-              { emoji: "🔥", label: "Heating", sub: "Furnace & heat pump", href: "/booking?service=Heating" },
-              { emoji: "🛡️", label: "HVAC Maintenance", sub: "$199 / year", href: "/hvac-maintenance-plan", badge: "Plan" },
-              { emoji: "🏡", label: "Home Maintenance", sub: "$389 / year", href: "/home-maintenance-plan", badge: "Plan" },
-              { emoji: "🏗️", label: "Remodeling", sub: "Kitchen, bath & more", href: "/booking?service=Remodeling" },
-              { emoji: "🎨", label: "Painting", sub: "Interior & exterior", href: "/booking?service=Painting" },
-              { emoji: "🔨", label: "Handyman", sub: "Repairs & installs", href: "/booking?service=Handyman" },
-              { emoji: "💨", label: "Air Duct Cleaning", sub: "Improve air quality", href: "/booking?service=Air+Duct+Cleaning" },
+              { emoji: "❄️", label: "Air Conditioning", sub: "Installation & repair", href: "/booking" },
+              { emoji: "🔥", label: "Heating", sub: "Furnace & heat pump", href: "/booking" },
+              { emoji: "🛡️", label: "HVAC Maintenance", sub: "$199 / year", href: "/booking", badge: "Plan" },
+              { emoji: "🏡", label: "Home Maintenance", sub: "$389 / year", href: "/booking", badge: "Plan" },
+              { emoji: "🏗️", label: "Remodeling", sub: "Kitchen, bath & more", href: "/booking" },
+              { emoji: "🎨", label: "Painting", sub: "Interior & exterior", href: "/booking" },
+              { emoji: "🔨", label: "Handyman", sub: "Repairs & installs", href: "/booking" },
+              { emoji: "💨", label: "Air Duct Cleaning", sub: "Improve air quality", href: "/booking" },
             ].map(({ emoji, label, sub, href, badge }) => (
               <Link
                 key={label}

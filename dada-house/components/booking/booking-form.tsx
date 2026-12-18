@@ -63,7 +63,7 @@ function BookingFormInner() {
   const searchParams = useSearchParams();
   const preService = searchParams.get("service") ?? "";
 
-  const [step, setStep] = useState(preService ? 1 : 0);
+  const [step, setStep] = useState(0);
   const [isDiagnostic, setIsDiagnostic] = useState(false);
   const [success, setSuccess] = useState<{ number: string; diagnosticPaymentUrl?: string } | null>(null);
   const [submitError, setSubmitError] = useState("");
