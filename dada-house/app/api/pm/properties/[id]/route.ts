@@ -9,21 +9,25 @@ async function getPMCompany(userId: string) {
 }
 
 const updateSchema = z.object({
-  propertyName:  z.string().optional(),
-  internalRef:   z.string().optional(),
-  propertyType:  z.enum(["SINGLE_FAMILY","APARTMENT","TOWNHOUSE","CONDO","DUPLEX","MULTI_FAMILY","OTHER"]).optional(),
-  address:       z.string().min(3).optional(),
-  unit:          z.string().optional(),
-  city:          z.string().min(2).optional(),
-  state:         z.string().length(2).optional(),
-  zipCode:       z.string().min(5).optional(),
-  sqft:          z.number().int().positive().optional(),
-  bedrooms:      z.number().int().min(0).optional(),
-  bathrooms:     z.number().min(0).optional(),
-  floors:        z.number().int().positive().optional(),
-  hasGarage:     z.boolean().optional(),
-  notes:         z.string().optional(),
-  isActive:      z.boolean().optional(),
+  propertyName:   z.string().optional(),
+  internalRef:    z.string().optional(),
+  propertyType:   z.enum(["SINGLE_FAMILY","APARTMENT","TOWNHOUSE","CONDO","DUPLEX","MULTI_FAMILY","OTHER"]).optional(),
+  address:        z.string().min(3).optional(),
+  unit:           z.string().optional(),
+  city:           z.string().min(2).optional(),
+  state:          z.string().length(2).optional(),
+  zipCode:        z.string().min(5).optional(),
+  sqft:           z.number().int().positive().optional(),
+  bedrooms:       z.number().int().min(0).optional(),
+  bathrooms:      z.number().min(0).optional(),
+  floors:         z.number().int().positive().optional(),
+  hasGarage:      z.boolean().optional(),
+  notes:          z.string().optional(),
+  isActive:       z.boolean().optional(),
+  billingName:    z.string().optional(),
+  billingPhone:   z.string().optional(),
+  billingEmail:   z.string().optional(),
+  billingAddress: z.string().optional(),
 }).partial();
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -38,10 +42,11 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     where: { id, companyId },
     include: {
       units: true,
+      access: true,
+      tenants: { where: { isActive: true }, orderBy: { createdAt: "desc" } },
       bookings: {
         orderBy: { createdAt: "desc" },
-        take: 10,
-        include: { package: true },
+        include: { invoice: true },
       },
     },
   });

@@ -3,6 +3,7 @@ import { inferJobType, JOB_TYPE_KEYS, type JobType } from "@/lib/dispatch-catalo
 import { findOpenWindows } from "@/lib/dispatch-availability";
 import { maintenanceWindows } from "@/lib/voice-agent";
 import { sendSMS } from "@/lib/twilio";
+import { geocodeAddress } from "@/lib/dispatch";
 
 export const dynamic = "force-dynamic";
 
@@ -47,12 +48,12 @@ const SCHEDULE_DOWN = {
   message: "The schedule can't be checked right now. Do NOT offer or promise any date or time. Take the client's details, book with their preferred date, and tell them our team will text to confirm the exact arrival window.",
 };
 
-async function getSlots(service: string, jobTypeHint: string, date: string | undefined, days: number, limit: number): Promise<Slot[]> {
+async function getSlots(service: string, jobTypeHint: string, date: string | undefined, days: number, limit: number, clientLat?: number, clientLng?: number): Promise<Slot[]> {
   const rawType = jobTypeHint.toUpperCase();
   const jobType: JobType = (JOB_TYPE_KEYS as string[]).includes(rawType) ? rawType as JobType : inferJobType(service);
   const r = jobType === "MAINTENANCE"
     ? await maintenanceWindows({ fromYmd: date, days, limit })
-    : await findOpenWindows({ jobType, fromYmd: date, days, limit });
+    : await findOpenWindows({ jobType, fromYmd: date, days, limit, clientLat, clientLng });
   return r.windows.map(toSlot);
 }
 
@@ -74,7 +75,9 @@ async function handleTool(name: string, args: Record<string, unknown>): Promise<
       const time = String(args.time ?? "");
       const service = String(args.service_type ?? args.service ?? "");
       try {
-        const slots = await getSlots(service, String(args.jobType ?? ""), date || undefined, 1, 12);
+        let clientLat: number | undefined; let clientLng: number | undefined;
+        if (args.address) { try { const g = await geocodeAddress(`${args.address}, ${args.city || "Houston"}`); if (g) { clientLat = g.lat; clientLng = g.lng; } } catch { /* ignore */ } }
+        const slots = await getSlots(service, String(args.jobType ?? ""), date || undefined, 1, 12, clientLat, clientLng);
         const toMin = (hm: string) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
         const slot = time ? slots.find((s) => s.date === date && toMin(time) >= toMin(s.time) && toMin(time) < toMin(s.time) + s.minutes) : null;
         if (slot) return { available: true, date: slot.date, time: slot.time, arrival_window: slot.window, message: `Available. Tell the client the technician will arrive sometime from ${slot.window} on ${slot.day}. When booking, use appointment_date ${slot.date} and appointment_time ${slot.time}.` };
@@ -87,7 +90,9 @@ async function handleTool(name: string, args: Record<string, unknown>): Promise<
       const date = String(args.date ?? "");
       const service = String(args.service_type ?? args.service ?? "");
       try {
-        const slots = await getSlots(service, String(args.jobType ?? ""), date || undefined, 4, 10);
+        let clientLat: number | undefined; let clientLng: number | undefined;
+        if (args.address) { try { const g = await geocodeAddress(`${args.address}, ${args.city || "Houston"}`); if (g) { clientLat = g.lat; clientLng = g.lng; } } catch { /* ignore */ } }
+        const slots = await getSlots(service, String(args.jobType ?? ""), date || undefined, 4, 10, clientLat, clientLng);
         const sameDay = slots.filter((s) => s.date === date);
         const list = sameDay.length ? sameDay : slots;
         return { date, slots: list, message: sameDay.length ? `Open arrival windows on ${sameDay[0].day}: ${sameDay.map((x) => x.window).join("; ")}. Offer only these.` : list.length ? `No open windows that day. Next open arrival windows: ${list.map((x) => `${x.day}, ${x.window}`).join("; ")}. Offer only these.` : "No open arrival windows in the next few days. Do not offer any time. Still collect the details and call createAppointment with their preferred date — tell the client a dispatcher will call them back to set the arrival window." };

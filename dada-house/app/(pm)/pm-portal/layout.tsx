@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 const nav = [
   { href: "/pm-portal",             label: "Overview",           icon: LayoutDashboard },
   { href: "/pm-portal/properties",  label: "My Properties",      icon: Building2 },
-  { href: "/pm-portal/book",        label: "Book a Service",      icon: CalendarPlus },
+  { href: "/pm-portal/properties",   label: "Book a Service",      icon: CalendarPlus },
   { href: "/pm-portal/jobs",        label: "My Jobs",             icon: Wrench },
   { href: "/pm-portal/invoices",    label: "Invoices & Receipts", icon: Receipt },
   { href: "/pm-portal/team",        label: "Team Members",        icon: Users },
@@ -50,7 +50,7 @@ export default function PMPortalLayout({ children }: { children: React.ReactNode
         {/* Book CTA */}
         <div className="px-4 py-4">
           <Link
-            href="/pm-portal/book"
+            href="/pm-portal/properties"
             onClick={() => setOpen(false)}
             className="flex items-center justify-center gap-2 w-full bg-[#F97316] hover:bg-[#ea6a0a] text-white font-black text-sm py-3 rounded-xl transition-colors"
           >
@@ -101,7 +101,7 @@ export default function PMPortalLayout({ children }: { children: React.ReactNode
             <Menu size={20} />
           </button>
           <div className="flex-1" />
-          <Link href="/pm-portal/book" className="hidden sm:flex items-center gap-1.5 bg-[#F97316] hover:bg-[#ea6a0a] text-white font-bold text-xs px-4 py-2 rounded-lg transition-colors">
+          <Link href="/pm-portal/properties" className="hidden sm:flex items-center gap-1.5 bg-[#F97316] hover:bg-[#ea6a0a] text-white font-bold text-xs px-4 py-2 rounded-lg transition-colors">
             <Plus size={13} /> Book a Service
           </Link>
           <Link href="/pm-portal/notifications" className="relative text-slate-400 hover:text-slate-700">

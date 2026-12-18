@@ -11,6 +11,8 @@ const BookSchema = z.object({
   preferredTime: z.string().optional(),
   conditionNotes: z.string().optional(),
   notes: z.string().optional(),
+  promoId: z.string().optional(),
+  discountAmount: z.number().nonnegative().optional(),
 });
 
 async function generateBookingNumber(companyId: string): Promise<string> {
@@ -34,7 +36,7 @@ export async function POST(req: Request) {
   const parsed = BookSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "Validation failed", issues: parsed.error.issues }, { status: 400 });
 
-  const { propertyId, packageId, addonIds, preferredDate, preferredTime, conditionNotes, notes } = parsed.data;
+  const { propertyId, packageId, addonIds, preferredDate, preferredTime, conditionNotes, notes, promoId, discountAmount: rawDiscount } = parsed.data;
 
   const property = await db.pMProperty.findFirst({
     where: { id: propertyId, companyId: member.companyId, isActive: true },
@@ -53,6 +55,20 @@ export async function POST(req: Request) {
   const addonsTotal = addons.reduce((sum, a) => sum + a.basePrice, 0);
   const subtotal = pkg.basePrice + addonsTotal;
 
+  // Validate promo if provided (server-side re-check)
+  let verifiedDiscount = 0;
+  let promoCodeStr: string | null = null;
+  if (promoId) {
+    const promo = await db.pMPromoCode.findUnique({ where: { id: promoId } });
+    if (promo && promo.isActive && (!promo.expiresAt || promo.expiresAt > new Date()) && (!promo.maxUses || promo.usedCount < promo.maxUses)) {
+      verifiedDiscount = promo.discountType === "PERCENT"
+        ? (subtotal * promo.discountValue) / 100
+        : promo.discountValue;
+      verifiedDiscount = Math.min(verifiedDiscount, subtotal);
+      promoCodeStr = promo.code;
+    }
+  }
+
   const bookingNumber = await generateBookingNumber(member.companyId);
 
   const booking = await db.pMBooking.create({
@@ -67,7 +83,9 @@ export async function POST(req: Request) {
       conditionNotes: conditionNotes ?? null,
       subtotal,
       addonsTotal,
-      total: subtotal,
+      discountAmount: verifiedDiscount,
+      promoCode: promoCodeStr,
+      total: Math.max(0, subtotal - verifiedDiscount),
       addons: {
         create: addons.map((a) => ({
           serviceId: a.id,
@@ -85,6 +103,11 @@ export async function POST(req: Request) {
       },
     },
   });
+
+  // Increment promo usage
+  if (promoId && verifiedDiscount > 0) {
+    await db.pMPromoCode.update({ where: { id: promoId }, data: { usedCount: { increment: 1 } } });
+  }
 
   await db.pMAuditLog.create({
     data: {

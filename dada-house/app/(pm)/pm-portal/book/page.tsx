@@ -4,7 +4,7 @@ import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   Home, Package, ClipboardList, Key, Calendar, Plus, Check,
-  ChevronRight, ChevronLeft, AlertCircle,
+  ChevronRight, ChevronLeft, AlertCircle, Sparkles, Loader2,
 } from "lucide-react";
 
 type Property = { id: string; address: string; city: string; state: string; type: string; sqft: number | null };
@@ -45,6 +45,37 @@ function BookingWizardInner() {
   const [preferredDate, setPreferredDate] = useState("");
   const [preferredTime, setPreferredTime] = useState("09:00");
 
+  // AI assessment state
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiRec, setAiRec] = useState<{ recommendedPackage: string; reasoning: string; keyNotes: string[] } | null>(null);
+
+  async function runAiAssess() {
+    if (!selectedProperty) return;
+    setAiLoading(true); setAiRec(null);
+    try {
+      const res = await fetch("/api/pm/ai-assess", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          propertyType: selectedProperty.type,
+          squareFootage: selectedProperty.sqft,
+          notes: conditionNotes || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (data.recommendedPackage) setAiRec(data);
+    } catch { /* ignore */ }
+    finally { setAiLoading(false); }
+  }
+
+  // Promo code state
+  const [promoInput, setPromoInput] = useState("");
+  const [promoId, setPromoId] = useState<string | null>(null);
+  const [promoLabel, setPromoLabel] = useState<string | null>(null);
+  const [discountAmount, setDiscountAmount] = useState(0);
+  const [promoError, setPromoError] = useState<string | null>(null);
+  const [promoChecking, setPromoChecking] = useState(false);
+
   useEffect(() => {
     setLoading(true);
     Promise.all([
@@ -68,7 +99,38 @@ function BookingWizardInner() {
   }
   const selectedAddonObjects = addons.filter((a) => selectedAddonIds.includes(a.id));
   const addonsTotal = selectedAddonObjects.reduce((s, a) => s + a.basePrice, 0);
-  const total = (selectedPackage?.basePrice ?? 0) + addonsTotal;
+  const subtotalBeforeDiscount = (selectedPackage?.basePrice ?? 0) + addonsTotal;
+  const total = Math.max(0, subtotalBeforeDiscount - discountAmount);
+
+  async function applyPromo() {
+    if (!promoInput.trim()) return;
+    setPromoChecking(true);
+    setPromoError(null);
+    try {
+      const res = await fetch("/api/pm/promo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: promoInput.trim(), orderAmount: subtotalBeforeDiscount }),
+      });
+      const data = await res.json();
+      if (data.valid) {
+        setPromoId(data.promoId);
+        setDiscountAmount(data.discountAmount);
+        setPromoLabel(`${promoInput.toUpperCase()} (−$${data.discountAmount.toFixed(2)})`);
+      } else {
+        setPromoError(data.error ?? "Invalid code");
+        setPromoId(null); setDiscountAmount(0); setPromoLabel(null);
+      }
+    } catch {
+      setPromoError("Could not validate code. Try again.");
+    } finally {
+      setPromoChecking(false);
+    }
+  }
+
+  function clearPromo() {
+    setPromoInput(""); setPromoId(null); setDiscountAmount(0); setPromoLabel(null); setPromoError(null);
+  }
 
   function canProceed() {
     if (step === 0) return !!selectedPropertyId;
@@ -91,6 +153,8 @@ function BookingWizardInner() {
           preferredDate,
           preferredTime,
           conditionNotes: conditionNotes || undefined,
+          promoId: promoId ?? undefined,
+          discountAmount: discountAmount > 0 ? discountAmount : undefined,
         }),
       });
       const data = await res.json();
@@ -153,7 +217,27 @@ function BookingWizardInner() {
 
         {step === 1 && (
           <div className="space-y-4">
-            <h2 className="font-black text-[#0A1628] flex items-center gap-2"><Package size={16} className="text-[#F97316]" /> Select a Service Package</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="font-black text-[#0A1628] flex items-center gap-2"><Package size={16} className="text-[#F97316]" /> Select a Service Package</h2>
+              {selectedProperty && (
+                <button onClick={runAiAssess} disabled={aiLoading}
+                  className="flex items-center gap-1.5 text-xs bg-purple-50 border border-purple-200 text-purple-700 px-3 py-1.5 rounded-xl font-bold hover:bg-purple-100 disabled:opacity-50">
+                  {aiLoading ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
+                  AI Recommend
+                </button>
+              )}
+            </div>
+            {aiRec && (
+              <div className="bg-purple-50 border border-purple-200 rounded-xl p-4 text-sm">
+                <p className="font-bold text-purple-800 flex items-center gap-1.5"><Sparkles size={13} /> AI Recommendation: <span className="text-[#F97316]">{aiRec.recommendedPackage}</span></p>
+                <p className="text-purple-700 text-xs mt-1">{aiRec.reasoning}</p>
+                {aiRec.keyNotes.length > 0 && (
+                  <ul className="mt-2 space-y-0.5">
+                    {aiRec.keyNotes.map((n, i) => <li key={i} className="text-xs text-purple-600 flex items-start gap-1"><span className="mt-0.5">•</span>{n}</li>)}
+                  </ul>
+                )}
+              </div>
+            )}
             {packages.length === 0 ? (
               <p className="text-slate-400 text-sm text-center py-8">No packages available. Contact DADA HOUSE to set up packages.</p>
             ) : (
@@ -330,6 +414,43 @@ function BookingWizardInner() {
                 <div className="flex justify-between py-2 border-b border-slate-100">
                   <span className="text-slate-500">Add-ons total</span>
                   <span className="font-bold text-slate-800">+${addonsTotal.toFixed(2)}</span>
+                </div>
+              )}
+
+              {/* Promo code */}
+              <div className="py-2 border-b border-slate-100">
+                {promoLabel ? (
+                  <div className="flex items-center justify-between">
+                    <span className="text-green-600 text-xs font-bold">🎟 {promoLabel}</span>
+                    <button onClick={clearPromo} className="text-xs text-slate-400 hover:text-red-500 underline">Remove</button>
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-bold text-slate-500">Promo Code (optional)</label>
+                    <div className="flex gap-2">
+                      <input
+                        value={promoInput}
+                        onChange={e => { setPromoInput(e.target.value.toUpperCase()); setPromoError(null); }}
+                        placeholder="ENTER CODE"
+                        className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-sm font-mono focus:outline-none focus:border-[#F97316] uppercase"
+                      />
+                      <button
+                        onClick={applyPromo}
+                        disabled={promoChecking || !promoInput.trim()}
+                        className="bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white font-bold px-4 py-2 rounded-xl text-xs"
+                      >
+                        {promoChecking ? "…" : "Apply"}
+                      </button>
+                    </div>
+                    {promoError && <p className="text-xs text-red-500">{promoError}</p>}
+                  </div>
+                )}
+              </div>
+
+              {discountAmount > 0 && (
+                <div className="flex justify-between py-2 border-b border-slate-100">
+                  <span className="text-green-600 text-sm font-semibold">Discount</span>
+                  <span className="font-bold text-green-600">−${discountAmount.toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between py-2">
