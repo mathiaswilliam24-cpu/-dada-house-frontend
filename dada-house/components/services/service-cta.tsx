@@ -14,7 +14,7 @@ export default function ServiceCta({ serviceName }: { serviceName: string }) {
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
-            href={`/booking?service=${encodeURIComponent(serviceName)}`}
+            href="/booking"
             className="flex items-center gap-2 px-8 py-4 bg-[#F7921A] hover:bg-[#E07F10] text-white font-black text-base rounded-xl transition-all shadow-xl shadow-orange-900/30"
           >
             <Calendar size={18} />

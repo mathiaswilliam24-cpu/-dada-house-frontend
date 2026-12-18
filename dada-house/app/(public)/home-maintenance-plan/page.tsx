@@ -370,7 +370,7 @@ export default function HomeMaintenancePlanPage() {
           <p className="text-slate-500 text-sm mb-4">Also available from DADA HOUSE</p>
           <div className="flex flex-wrap justify-center gap-3">
             {["Painting", "Renovation", "Handyman Services", "Air Duct Cleaning", "Plumbing", "Remodeling"].map(s => (
-              <Link key={s} href={`/booking?service=${encodeURIComponent(s)}`}
+              <Link key={s} href="/booking"
                 className="px-4 py-2 bg-slate-100 hover:bg-[#F7921A]/10 hover:text-[#F7921A] text-slate-600 text-sm font-semibold rounded-full border border-slate-200 hover:border-[#F7921A]/30 transition-all">
                 {s}
               </Link>

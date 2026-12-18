@@ -49,7 +49,7 @@ export default function ServiceHero({
 
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
-              href={`/booking?service=${encodeURIComponent(title)}`}
+              href="/booking"
               className={cn(buttonVariants({ size: "lg" }), "text-base font-black")}
             >
               <Calendar size={18} />

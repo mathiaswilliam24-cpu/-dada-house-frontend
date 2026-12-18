@@ -95,7 +95,7 @@ export default function MaintenancePlanPage() {
             <span className="text-2xl text-slate-400 font-semibold">/year</span>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/booking?service=HVAC+Maintenance+Plan" className={cn(buttonVariants({ size: "lg" }), "gap-2 font-bold text-base shadow-lg shadow-orange-900/30")}>
+            <Link href="/booking" className={cn(buttonVariants({ size: "lg" }), "gap-2 font-bold text-base shadow-lg shadow-orange-900/30")}>
               <Calendar size={18} />
               Subscribe Now — $199/Year
             </Link>
@@ -219,7 +219,7 @@ export default function MaintenancePlanPage() {
                 </li>
               ))}
             </ul>
-            <Link href="/booking?service=HVAC+Maintenance+Plan"
+            <Link href="/booking"
               className={cn(buttonVariants({ size: "lg" }), "w-full gap-2 font-bold text-base")}>
               <Calendar size={18} />
               Subscribe Now — $199/Year
