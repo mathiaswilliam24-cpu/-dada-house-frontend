@@ -12,10 +12,12 @@ const DAYS: { key: keyof Week; label: string }[] = [
 const COLORS = ["#1B3FA8", "#F7921A", "#059669", "#7c3aed", "#dc2626", "#0891b2", "#be185d", "#ca8a04", "#475569", "#16a34a", "#9333ea", "#ea580c"];
 const ROLE_LABEL: Record<string, string> = { PRIMARY: "Technician", LEAD_INSTALLER: "Lead installer", HELPER: "Helper", SUPERVISOR: "Supervisor" };
 
+type ServiceZone = { city: string; lat: number; lng: number; radiusMiles: number };
+
 type Tech = {
   id: string; name: string | null; email: string | null; phone: string | null; image: string | null;
   hasProfile: boolean; isActive: boolean; employeeId: string | null; employmentType: string | null; techRole: string | null;
-  skills: string[]; specialties: string[]; serviceAreas: string[]; workingHours: Week | null; emergencyAvailable: boolean;
+  skills: string[]; specialties: string[]; serviceAreas: string[]; serviceZones: ServiceZone[] | null; workingHours: Week | null; emergencyAvailable: boolean;
   boardColor: string | null; homeAddress: string | null; homeLat: number | null; homeLng: number | null;
   vehicle: string | null; licenseNumber: string | null; hourlyRate?: number | null; commissionRate?: number | null;
 };
@@ -112,6 +114,7 @@ function Editor({ tech, canEditPay, businessHours, onClose, onSaved }: {
     employeeId: tech.employeeId ?? "",
     skills: [...new Set(tech.skills.map((s) => s.toLowerCase()))],
     serviceAreas: tech.serviceAreas,
+    serviceZones: (tech.serviceZones ?? []) as ServiceZone[],
     customHours: !!tech.workingHours,
     hours: (tech.workingHours ?? businessHours) as Week,
     homeAddress: tech.homeAddress ?? "",
@@ -122,6 +125,8 @@ function Editor({ tech, canEditPay, businessHours, onClose, onSaved }: {
   }));
   const [skillInput, setSkillInput] = useState("");
   const [areaInput, setAreaInput] = useState("");
+  const [areaRadius, setAreaRadius] = useState("30");
+  const [addingZone, setAddingZone] = useState(false);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ text: string; error?: boolean } | null>(null);
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((p) => ({ ...p, [k]: v }));
@@ -130,6 +135,26 @@ function Editor({ tech, canEditPay, businessHours, onClose, onSaved }: {
   const addTag = (k: "skills" | "serviceAreas", raw: string) => {
     const v = k === "skills" ? raw.trim().toLowerCase() : raw.trim();
     if (v && !f[k].includes(v)) set(k, [...f[k], v]);
+  };
+
+  const addZone = async () => {
+    const city = areaInput.trim();
+    const miles = Math.max(1, Math.min(500, parseInt(areaRadius) || 30));
+    if (!city) return;
+    setAddingZone(true);
+    try {
+      const res = await fetch(`/api/dispatch/geocode?address=${encodeURIComponent(city)}`);
+      const geo = res.ok ? await res.json() : null;
+      const lat = geo?.lat ?? 0;
+      const lng = geo?.lng ?? 0;
+      const label = geo?.formatted ?? city;
+      if (!f.serviceZones.some((z) => z.city.toLowerCase() === label.toLowerCase())) {
+        set("serviceZones", [...f.serviceZones, { city: label, lat, lng, radiusMiles: miles }]);
+      }
+      setAreaInput(""); setAreaRadius("30");
+    } finally {
+      setAddingZone(false);
+    }
   };
   const setDay = (d: keyof Week, v: Day) => set("hours", { ...f.hours, [d]: v });
 
@@ -140,6 +165,7 @@ function Editor({ tech, canEditPay, businessHours, onClose, onSaved }: {
       isActive: f.isActive, emergencyAvailable: f.emergencyAvailable,
       boardColor: f.boardColor || null, techRole: f.techRole || null, employmentType: f.employmentType || null, employeeId: f.employeeId || null,
       skills: f.skills, serviceAreas: f.serviceAreas,
+      serviceZones: f.serviceZones.length ? f.serviceZones : null,
       workingHours: f.customHours ? f.hours : null,
       homeAddress: f.homeAddress.trim() || null, vehicle: f.vehicle || null, licenseNumber: f.licenseNumber || null,
     };
@@ -278,22 +304,40 @@ function Editor({ tech, canEditPay, businessHours, onClose, onSaved }: {
             </p>
           </section>
 
-          {/* Service areas */}
+          {/* Service zones */}
           <section>
-            <label className={label}>Service areas <span className="font-normal text-gray-400">— cities or ZIP codes</span></label>
-            <div className="flex flex-wrap gap-1.5 mb-2">
-              {f.serviceAreas.map((a) => (
-                <span key={a} className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-100 text-xs font-semibold text-gray-700">
-                  {a}<button type="button" onClick={() => set("serviceAreas", f.serviceAreas.filter((x) => x !== a))}><X size={11} /></button>
-                </span>
+            <label className={label}>Service zones <span className="font-normal text-gray-400">— city + coverage radius</span></label>
+            <div className="space-y-2 mb-3">
+              {f.serviceZones.map((z, i) => (
+                <div key={i} className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-blue-50 border border-blue-100 text-sm">
+                  <span className="flex items-center gap-1.5 text-blue-800 font-semibold min-w-0">
+                    <MapPin size={13} className="text-blue-500 shrink-0" />
+                    <span className="truncate">{z.city}</span>
+                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <input
+                      type="number" min={1} max={500} value={z.radiusMiles}
+                      onChange={(e) => { const zones = [...f.serviceZones]; zones[i] = { ...z, radiusMiles: Math.max(1, parseInt(e.target.value) || 1) }; set("serviceZones", zones); }}
+                      className="w-16 px-2 py-1 rounded border border-blue-200 text-center text-xs font-bold text-blue-800 focus:outline-none focus:ring-1 focus:ring-blue-400"
+                    />
+                    <span className="text-blue-500 text-xs">mi</span>
+                    <button type="button" onClick={() => set("serviceZones", f.serviceZones.filter((_, j) => j !== i))} className="text-gray-400 hover:text-red-500"><X size={13} /></button>
+                  </div>
+                </div>
               ))}
-              {!f.serviceAreas.length && <span className="text-xs text-gray-400">None — covers all areas</span>}
+              {!f.serviceZones.length && <p className="text-xs text-gray-400">No zones — covers all areas.</p>}
             </div>
             <div className="flex gap-2">
-              <input className={input} placeholder="e.g. Houston or 77084" value={areaInput} onChange={(e) => setAreaInput(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addTag("serviceAreas", areaInput); setAreaInput(""); } }} />
-              <button type="button" onClick={() => { addTag("serviceAreas", areaInput); setAreaInput(""); }} className="px-3 rounded-lg bg-gray-100 hover:bg-gray-200"><Plus size={16} /></button>
+              <input className={input} placeholder="e.g. Jacksonville, NC" value={areaInput} onChange={(e) => setAreaInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void addZone(); } }} />
+              <input type="number" min={1} max={500} value={areaRadius} onChange={(e) => setAreaRadius(e.target.value)}
+                className="w-20 px-2 py-2 rounded-lg border border-gray-200 text-sm text-center focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30" placeholder="mi" />
+              <button type="button" onClick={() => void addZone()} disabled={addingZone || !areaInput.trim()}
+                className="px-3 rounded-lg bg-[#1B3FA8] text-white hover:bg-[#152f7a] disabled:opacity-40">
+                {addingZone ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
+              </button>
             </div>
+            <p className="text-[11px] text-gray-400 mt-1">Enter city name + radius in miles. The system geocodes the city automatically.</p>
           </section>
 
           {/* Vehicle */}

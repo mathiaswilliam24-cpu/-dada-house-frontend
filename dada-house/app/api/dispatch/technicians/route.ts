@@ -35,6 +35,7 @@ export async function GET(req: NextRequest) {
         skills: p?.skills ?? [],
         specialties: p?.specialties ?? [],
         serviceAreas: p?.serviceAreas ?? [],
+        serviceZones: p?.serviceZones ?? null,
         workingHours: p?.workingHours ?? null,
         emergencyAvailable: p?.emergencyAvailable ?? false,
         boardColor: p?.boardColor ?? null,

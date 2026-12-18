@@ -423,6 +423,7 @@ model TechnicianProfile {
   homeLat            Float? // start-of-day location for travel estimates
   homeLng            Float?
   homeAddress        String? // start-of-day address (geocoded into homeLat/homeLng)
+  serviceZones       Json?   // [{city, lat, lng, radiusMiles}] — per-area coverage radius
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

@@ -111,6 +111,7 @@ export type TechnicianProfileCountAggregateOutputType = {
   homeLat: number
   homeLng: number
   homeAddress: number
+  serviceZones: number
   _all: number
 }
 
@@ -200,6 +201,7 @@ export type TechnicianProfileCountAggregateInputType = {
   homeLat?: true
   homeLng?: true
   homeAddress?: true
+  serviceZones?: true
   _all?: true
 }
 
@@ -316,6 +318,7 @@ export type TechnicianProfileGroupByOutputType = {
   homeLat: number | null
   homeLng: number | null
   homeAddress: string | null
+  serviceZones: runtime.JsonValue | null
   _count: TechnicianProfileCountAggregateOutputType | null
   _avg: TechnicianProfileAvgAggregateOutputType | null
   _sum: TechnicianProfileSumAggregateOutputType | null
@@ -368,6 +371,7 @@ export type TechnicianProfileWhereInput = {
   homeLat?: Prisma.FloatNullableFilter<"TechnicianProfile"> | number | null
   homeLng?: Prisma.FloatNullableFilter<"TechnicianProfile"> | number | null
   homeAddress?: Prisma.StringNullableFilter<"TechnicianProfile"> | string | null
+  serviceZones?: Prisma.JsonNullableFilter<"TechnicianProfile">
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -398,6 +402,7 @@ export type TechnicianProfileOrderByWithRelationInput = {
   homeLat?: Prisma.SortOrderInput | Prisma.SortOrder
   homeLng?: Prisma.SortOrderInput | Prisma.SortOrder
   homeAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceZones?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -431,6 +436,7 @@ export type TechnicianProfileWhereUniqueInput = Prisma.AtLeast<{
   homeLat?: Prisma.FloatNullableFilter<"TechnicianProfile"> | number | null
   homeLng?: Prisma.FloatNullableFilter<"TechnicianProfile"> | number | null
   homeAddress?: Prisma.StringNullableFilter<"TechnicianProfile"> | string | null
+  serviceZones?: Prisma.JsonNullableFilter<"TechnicianProfile">
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "userId">
 
@@ -461,6 +467,7 @@ export type TechnicianProfileOrderByWithAggregationInput = {
   homeLat?: Prisma.SortOrderInput | Prisma.SortOrder
   homeLng?: Prisma.SortOrderInput | Prisma.SortOrder
   homeAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceZones?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TechnicianProfileCountOrderByAggregateInput
   _avg?: Prisma.TechnicianProfileAvgOrderByAggregateInput
   _max?: Prisma.TechnicianProfileMaxOrderByAggregateInput
@@ -498,6 +505,7 @@ export type TechnicianProfileScalarWhereWithAggregatesInput = {
   homeLat?: Prisma.FloatNullableWithAggregatesFilter<"TechnicianProfile"> | number | null
   homeLng?: Prisma.FloatNullableWithAggregatesFilter<"TechnicianProfile"> | number | null
   homeAddress?: Prisma.StringNullableWithAggregatesFilter<"TechnicianProfile"> | string | null
+  serviceZones?: Prisma.JsonNullableWithAggregatesFilter<"TechnicianProfile">
 }
 
 export type TechnicianProfileCreateInput = {
@@ -526,6 +534,7 @@ export type TechnicianProfileCreateInput = {
   homeLat?: number | null
   homeLng?: number | null
   homeAddress?: string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   user: Prisma.UserCreateNestedOneWithoutTechnicianProfileInput
 }
 
@@ -556,6 +565,7 @@ export type TechnicianProfileUncheckedCreateInput = {
   homeLat?: number | null
   homeLng?: number | null
   homeAddress?: string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type TechnicianProfileUpdateInput = {
@@ -584,6 +594,7 @@ export type TechnicianProfileUpdateInput = {
   homeLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   user?: Prisma.UserUpdateOneRequiredWithoutTechnicianProfileNestedInput
 }
 
@@ -614,6 +625,7 @@ export type TechnicianProfileUncheckedUpdateInput = {
   homeLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type TechnicianProfileCreateManyInput = {
@@ -643,6 +655,7 @@ export type TechnicianProfileCreateManyInput = {
   homeLat?: number | null
   homeLng?: number | null
   homeAddress?: string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type TechnicianProfileUpdateManyMutationInput = {
@@ -671,6 +684,7 @@ export type TechnicianProfileUpdateManyMutationInput = {
   homeLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type TechnicianProfileUncheckedUpdateManyInput = {
@@ -700,6 +714,7 @@ export type TechnicianProfileUncheckedUpdateManyInput = {
   homeLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type TechnicianProfileNullableScalarRelationFilter = {
@@ -734,6 +749,7 @@ export type TechnicianProfileCountOrderByAggregateInput = {
   homeLat?: Prisma.SortOrder
   homeLng?: Prisma.SortOrder
   homeAddress?: Prisma.SortOrder
+  serviceZones?: Prisma.SortOrder
 }
 
 export type TechnicianProfileAvgOrderByAggregateInput = {
@@ -879,6 +895,7 @@ export type TechnicianProfileCreateWithoutUserInput = {
   homeLat?: number | null
   homeLng?: number | null
   homeAddress?: string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type TechnicianProfileUncheckedCreateWithoutUserInput = {
@@ -907,6 +924,7 @@ export type TechnicianProfileUncheckedCreateWithoutUserInput = {
   homeLat?: number | null
   homeLng?: number | null
   homeAddress?: string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type TechnicianProfileCreateOrConnectWithoutUserInput = {
@@ -951,6 +969,7 @@ export type TechnicianProfileUpdateWithoutUserInput = {
   homeLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type TechnicianProfileUncheckedUpdateWithoutUserInput = {
@@ -979,6 +998,7 @@ export type TechnicianProfileUncheckedUpdateWithoutUserInput = {
   homeLat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeLng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   homeAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceZones?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 
@@ -1010,6 +1030,7 @@ export type TechnicianProfileSelect<ExtArgs extends runtime.Types.Extensions.Int
   homeLat?: boolean
   homeLng?: boolean
   homeAddress?: boolean
+  serviceZones?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["technicianProfile"]>
 
@@ -1040,6 +1061,7 @@ export type TechnicianProfileSelectCreateManyAndReturn<ExtArgs extends runtime.T
   homeLat?: boolean
   homeLng?: boolean
   homeAddress?: boolean
+  serviceZones?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["technicianProfile"]>
 
@@ -1070,6 +1092,7 @@ export type TechnicianProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   homeLat?: boolean
   homeLng?: boolean
   homeAddress?: boolean
+  serviceZones?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["technicianProfile"]>
 
@@ -1100,9 +1123,10 @@ export type TechnicianProfileSelectScalar = {
   homeLat?: boolean
   homeLng?: boolean
   homeAddress?: boolean
+  serviceZones?: boolean
 }
 
-export type TechnicianProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "vehicle" | "licenseNumber" | "specialties" | "availability" | "isActive" | "createdAt" | "updatedAt" | "skills" | "serviceAreas" | "vehicleInfo" | "certifications" | "photo" | "bio" | "employeeId" | "employmentType" | "techRole" | "workingHours" | "emergencyAvailable" | "hourlyRate" | "commissionRate" | "boardColor" | "homeLat" | "homeLng" | "homeAddress", ExtArgs["result"]["technicianProfile"]>
+export type TechnicianProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "vehicle" | "licenseNumber" | "specialties" | "availability" | "isActive" | "createdAt" | "updatedAt" | "skills" | "serviceAreas" | "vehicleInfo" | "certifications" | "photo" | "bio" | "employeeId" | "employmentType" | "techRole" | "workingHours" | "emergencyAvailable" | "hourlyRate" | "commissionRate" | "boardColor" | "homeLat" | "homeLng" | "homeAddress" | "serviceZones", ExtArgs["result"]["technicianProfile"]>
 export type TechnicianProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -1145,6 +1169,7 @@ export type $TechnicianProfilePayload<ExtArgs extends runtime.Types.Extensions.I
     homeLat: number | null
     homeLng: number | null
     homeAddress: string | null
+    serviceZones: runtime.JsonValue | null
   }, ExtArgs["result"]["technicianProfile"]>
   composites: {}
 }
@@ -1595,6 +1620,7 @@ export interface TechnicianProfileFieldRefs {
   readonly homeLat: Prisma.FieldRef<"TechnicianProfile", 'Float'>
   readonly homeLng: Prisma.FieldRef<"TechnicianProfile", 'Float'>
   readonly homeAddress: Prisma.FieldRef<"TechnicianProfile", 'String'>
+  readonly serviceZones: Prisma.FieldRef<"TechnicianProfile", 'Json'>
 }
     
 

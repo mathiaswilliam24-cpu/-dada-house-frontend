@@ -10153,7 +10153,8 @@ export const TechnicianProfileScalarFieldEnum = {
   boardColor: 'boardColor',
   homeLat: 'homeLat',
   homeLng: 'homeLng',
-  homeAddress: 'homeAddress'
+  homeAddress: 'homeAddress',
+  serviceZones: 'serviceZones'
 } as const
 
 export type TechnicianProfileScalarFieldEnum = (typeof TechnicianProfileScalarFieldEnum)[keyof typeof TechnicianProfileScalarFieldEnum]

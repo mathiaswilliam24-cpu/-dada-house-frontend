@@ -12,6 +12,13 @@ const day = z.object({ start: time, end: time }).refine((d) => d.end > d.start, 
 const DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 const tags = z.array(z.string().trim().min(1).max(60)).max(40);
 
+const serviceZoneSchema = z.array(z.object({
+  city: z.string().trim().min(1).max(100),
+  lat: z.number(),
+  lng: z.number(),
+  radiusMiles: z.number().min(1).max(500),
+})).max(20);
+
 const schema = z.object({
   isActive: z.boolean().optional(),
   employeeId: z.string().trim().max(40).nullable().optional(),
@@ -19,6 +26,7 @@ const schema = z.object({
   techRole: z.enum(TECH_ROLES).nullable().optional(),
   skills: tags.optional(),
   serviceAreas: tags.optional(),
+  serviceZones: serviceZoneSchema.nullable().optional(),
   workingHours: z.object(Object.fromEntries(DAYS.map((d) => [d, day])) as Record<(typeof DAYS)[number], typeof day>).nullable().optional(),
   emergencyAvailable: z.boolean().optional(),
   boardColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).nullable().optional(),
@@ -46,9 +54,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const user = await db.user.findUnique({ where: { id }, select: { role: true, technicianProfile: { select: { homeAddress: true } } } });
   if (!user || user.role !== "TECHNICIAN") return NextResponse.json({ error: "Technician not found" }, { status: 404 });
 
-  const { workingHours, ...rest } = input;
+  const { workingHours, serviceZones, ...rest } = input;
   const data: Prisma.TechnicianProfileUncheckedUpdateInput = { ...rest };
   if (workingHours !== undefined) data.workingHours = workingHours === null ? Prisma.DbNull : workingHours;
+  if (serviceZones !== undefined) data.serviceZones = serviceZones === null ? Prisma.DbNull : serviceZones;
 
   // Home base → coordinates for travel-time estimates.
   let geocodeWarning: string | null = null;
