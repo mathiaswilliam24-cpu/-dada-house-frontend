@@ -213,7 +213,15 @@ async function sendCampaign(campaignId: string) {
 }
 
 export function resolveVariables(html: string, vars: Record<string, string>): string {
-  return html.replace(/\{\{(\w+)\}\}/g, (_, key) => vars[key] ?? `{{${key}}}`);
+  const resolved = html.replace(/\{\{(\w+)\}\}/g, (_, key) => vars[key] ?? `{{${key}}}`);
+  // If content is plain text (no HTML tags), convert newlines to paragraphs
+  if (!/<[a-z][\s\S]*>/i.test(resolved)) {
+    return resolved
+      .split(/\n{2,}/)
+      .map(para => `<p style="margin:0 0 16px">${para.replace(/\n/g, "<br>")}</p>`)
+      .join("");
+  }
+  return resolved;
 }
 
 export function wrapEmail(body: string, senderName: string, ctaText?: string | null, ctaUrl?: string | null): string {
