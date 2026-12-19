@@ -28,7 +28,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!invoice) return NextResponse.json({ error: "Invoice not found or already paid" }, { status: 404 });
 
   const stripe = getStripe();
-  const baseUrl = process.env.NEXTAUTH_URL ?? "https://dada-house.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? process.env.NEXTAUTH_URL ?? "https://dada-house.com";
 
   const checkoutSession = await stripe.checkout.sessions.create({
     payment_method_types: ["card"],
