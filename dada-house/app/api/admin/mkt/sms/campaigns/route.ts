@@ -12,6 +12,11 @@ function resolveSmsVars(body: string, vars: Record<string, string>): string {
   return body.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? `{{${k}}}`);
 }
 
+function normalizePhone(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  return digits.length === 10 ? `+1${digits}` : `+${digits}`;
+}
+
 export async function GET(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (auth instanceof NextResponse) return auth;
@@ -35,14 +40,19 @@ export async function POST(req: NextRequest) {
 
   if (action === "send_test") {
     if (!testPhone) return NextResponse.json({ error: "testPhone required" }, { status: 400 });
+    const phone = normalizePhone(testPhone);
     const trackUrl = `${baseUrl}/property-management`;
     const resolved = resolveSmsVars(smsBody ?? "", {
       company_name: "ACME Realty (Test)",
       city: "Jacksonville, NC",
       track_link: trackUrl,
     });
-    await sendSMS(testPhone, resolved);
-    return NextResponse.json({ ok: true, message: `Test SMS sent to ${testPhone}` });
+    try {
+      await sendSMS(phone, resolved);
+      return NextResponse.json({ ok: true, message: `Test SMS sent to ${phone}` });
+    } catch (err) {
+      return NextResponse.json({ error: `SMS failed: ${(err as Error).message}` }, { status: 500 });
+    }
   }
 
   const campaign = await db.smsCampaign.create({
@@ -151,6 +161,7 @@ async function sendSmsCampaign(campaignId: string) {
   let sent = 0;
   for (const r of recipients) {
     try {
+      const phone = normalizePhone(r.phone);
       const token = crypto.randomBytes(8).toString("hex");
       const trackUrl = `${baseUrl}/api/mkt/sms-track/${token}`;
 
@@ -165,7 +176,7 @@ async function sendSmsCampaign(campaignId: string) {
         data: {
           campaignId,
           companyId: r.companyId,
-          phone: r.phone,
+          phone,
           body: resolved,
           status: "QUEUED",
         },
@@ -183,7 +194,7 @@ async function sendSmsCampaign(campaignId: string) {
         },
       });
 
-      const result = await sendSMS(r.phone, resolved, {
+      const result = await sendSMS(phone, resolved, {
         statusCallback: `${baseUrl}/api/webhooks/twilio-sms?deliveryId=${delivery.id}`,
       });
 
