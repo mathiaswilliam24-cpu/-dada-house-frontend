@@ -63,6 +63,11 @@ export async function PATCH(
   if (!existing) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   const d = parsed.data;
+  const technicianChanging =
+    "technicianId" in d &&
+    d.technicianId &&
+    d.technicianId !== existing.technicianId;
+
   const updated = await db.appointment.update({
     where: { id },
     data: {
@@ -85,6 +90,48 @@ export async function PATCH(
     },
     include: { invoice: true },
   });
+
+  if (technicianChanging && d.technicianId) {
+    const techId = d.technicianId;
+    after(async () => {
+      const appt = updated;
+      const dateStr = appt.preferredDate
+        ? new Date(appt.preferredDate).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })
+        : "TBD";
+      const timeStr = appt.preferredTime ?? "TBD";
+
+      const [tech] = await Promise.all([
+        db.user.findUnique({ where: { id: techId }, select: { phone: true, name: true } }),
+      ]);
+
+      await Promise.allSettled([
+        // SMS → technician
+        tech?.phone
+          ? sendSMS(
+              tech.phone,
+              `DADA HOUSE — You have been scheduled for a job:\n` +
+              `Job #${appt.appointmentNumber}\n` +
+              `Service: ${appt.service}${appt.subservice ? ` — ${appt.subservice}` : ""}\n` +
+              `Customer: ${appt.name}\n` +
+              `Address: ${appt.address}, ${appt.city}\n` +
+              `Date: ${dateStr} at ${timeStr}` +
+              (appt.notes ? `\nNotes: ${appt.notes}` : "")
+            )
+          : Promise.resolve(),
+
+        // SMS → client
+        appt.phone
+          ? sendSMS(
+              appt.phone,
+              `DADA HOUSE: Great news! A technician has been assigned to your appointment #${appt.appointmentNumber}.\n` +
+              `Service: ${appt.service}\n` +
+              `Date: ${dateStr} at ${timeStr}\n` +
+              `Questions? Call us: (910) 212-5903`
+            )
+          : Promise.resolve(),
+      ]);
+    });
+  }
 
   if (d.status === "CANCELLED" && existing.status !== "CANCELLED") {
     const techIds = [existing.technicianId, ...existing.assignments.map((a) => a.technicianId)].filter((x): x is string => !!x);
