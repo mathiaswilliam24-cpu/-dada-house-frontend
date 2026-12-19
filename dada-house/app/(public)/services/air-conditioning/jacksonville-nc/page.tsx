@@ -5,6 +5,7 @@ import ServiceFaq from "@/components/services/service-faq";
 import ServiceAreaLinks from "@/components/services/area-links";
 import ServiceCta from "@/components/services/service-cta";
 import { SERVICE_CATALOG } from "@/components/services/catalog";
+import StickyCallBar from "@/components/services/sticky-call-bar";
 
 const service = SERVICE_CATALOG["air-conditioning"];
 
@@ -57,6 +58,7 @@ export default function AirConditioningJacksonvilleNcPage() {
       <ServiceFaq faqs={faqs} />
       <ServiceAreaLinks serviceSlug="air-conditioning" current="jacksonville-nc" />
       <ServiceCta serviceName="Air Conditioning" />
+      <StickyCallBar serviceName="Air Conditioning" />
     </>
   );
 }

@@ -4,6 +4,7 @@ import { ArrowRight, Phone, CheckCircle, MapPin, Wrench, Tv, Package, Scissors }
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import CTASection from "@/components/home/cta-section";
+import StickyCallBar from "@/components/services/sticky-call-bar";
 
 export const metadata: Metadata = {
   title: "Handyman Services Jacksonville NC — DADA HOUSE",
@@ -214,6 +215,7 @@ export default function HandymanJacksonvilleNcPage() {
       </section>
 
       <CTASection />
+      <StickyCallBar serviceName="Handyman" />
     </>
   );
 }

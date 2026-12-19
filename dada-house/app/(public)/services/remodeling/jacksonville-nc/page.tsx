@@ -4,6 +4,7 @@ import ServiceFeatures from "@/components/services/service-features";
 import ServiceFaq from "@/components/services/service-faq";
 import ServiceAreaLinks from "@/components/services/area-links";
 import ServiceCta from "@/components/services/service-cta";
+import StickyCallBar from "@/components/services/sticky-call-bar";
 import { SERVICE_CATALOG } from "@/components/services/catalog";
 
 const service = SERVICE_CATALOG.remodeling;
@@ -56,6 +57,7 @@ export default function RemodelingJacksonvilleNcPage() {
       <ServiceFaq faqs={faqs} />
       <ServiceAreaLinks serviceSlug="remodeling" current="jacksonville-nc" />
       <ServiceCta serviceName="Remodeling" />
+      <StickyCallBar serviceName="Remodeling" />
     </>
   );
 }
