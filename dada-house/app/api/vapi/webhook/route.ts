@@ -165,6 +165,51 @@ async function handleTool(name: string, args: Record<string, unknown>): Promise<
       }
     }
 
+    case "getAirQualityProductInfo": {
+      return {
+        products: {
+          uv_light: {
+            name: "UV Light Air Purifier",
+            price_installed: 399,
+            how_it_works: "Uses UV-C ultraviolet light — the same technology used in hospitals — to destroy the DNA of bacteria, viruses, and mold spores. Installed inside your HVAC system; every cubic foot of air that passes through is disinfected.",
+            health_benefits: [
+              "Kills up to 99.9% of airborne bacteria and viruses — flu, cold, COVID-type pathogens",
+              "Destroys mold spores before they circulate through the home",
+              "Reduces respiratory infections — studies show up to 40% fewer sick days",
+              "Recommended by the EPA and CDC for airborne pathogen control",
+              "Ideal for families with children, elderly, or immunocompromised members",
+            ],
+            best_for: "Families worried about germs, viruses, and mold. Best if someone at home gets sick often.",
+            no_diagnostic_fee: true,
+          },
+          air_scrubber: {
+            name: "Air Scrubber — Whole-Home Air Purifier",
+            price_installed: 889,
+            how_it_works: "Uses advanced photocatalytic technology — originally developed for NASA space missions. Unlike passive filters, it actively sends purifying agents OUT into every room to attack pollutants at their source, not just air passing through the HVAC.",
+            health_benefits: [
+              "Eliminates allergens — pollen, dust mites, pet dander — by up to 90%",
+              "Removes VOCs from paint, cleaning products, new furniture, and carpets",
+              "Eliminates pet odors, cooking smells, and musty odors at the molecular level",
+              "Kills 99.9% of airborne and surface contaminants including bacteria, viruses, mold",
+              "Treats the ENTIRE home simultaneously — not just air passing through the HVAC",
+              "Peer-reviewed and certified — used in hospitals and commercial buildings",
+            ],
+            best_for: "Allergy and asthma sufferers, pet owners, anyone who wants complete indoor air quality. The EPA says indoor air is 2 to 5 times more polluted than outdoor air — the Air Scrubber solves this comprehensively.",
+            no_diagnostic_fee: true,
+          },
+        },
+        comparison: {
+          key_difference: "The UV Light waits for air to come to it through the HVAC and kills germs passively. The Air Scrubber actively sends purifying agents OUT into every room to attack ALL pollutants — germs, allergens, odors, and chemicals — right where they live.",
+          uv_light_best_when: "The main concern is killing viruses, bacteria, and mold at the most affordable price.",
+          air_scrubber_best_when: "The concern includes allergens, pet odors, chemical pollutants, and total comprehensive air quality in every room.",
+          combined: "Many families choose both — UV Light ($399) for germicidal defense + Air Scrubber ($889) for comprehensive air quality. Together they create a hospital-grade air environment at home.",
+          health_fact: "The EPA reports indoor air is typically 2 to 5 times more polluted than outdoor air. Americans spend 90% of their time indoors.",
+        },
+        sales_tip: "Ask: 'Do you have anyone at home with allergies, asthma, or who gets sick often?' Then match the product to their answer.",
+        booking_note: "No diagnostic fee for these products. Use createAppointment with service_type 'UV Light Installation' ($399) or 'Air Scrubber Installation' ($889) or 'UV Light + Air Scrubber Installation' ($1,288).",
+      };
+    }
+
     case "endCall":
       return { action: "end", message: "Thank you for calling DADA HOUSE. Have a great day!" };
 
