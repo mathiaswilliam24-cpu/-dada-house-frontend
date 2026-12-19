@@ -31,8 +31,10 @@ export async function POST(req: NextRequest) {
     restDaysBefore?: number;
     steps: Array<{
       stepNumber: number;
+      stepType?: string;
       subject: string;
       htmlContent: string;
+      smsContent?: string;
       delayDays: number;
       sendHour?: number;
     }>;
@@ -52,8 +54,10 @@ export async function POST(req: NextRequest) {
       steps: {
         create: steps.map(s => ({
           stepNumber: s.stepNumber,
+          stepType: s.stepType ?? "EMAIL",
           subject: s.subject,
           htmlContent: s.htmlContent,
+          smsContent: s.smsContent ?? null,
           delayDays: s.delayDays,
           sendHour: s.sendHour ?? 9,
         })),

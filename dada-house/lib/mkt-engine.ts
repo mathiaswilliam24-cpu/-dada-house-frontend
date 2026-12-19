@@ -190,10 +190,16 @@ export async function stopEnrollment(enrollmentId: string, reason: string) {
     where: { id: enrollmentId },
     data: { status: reason === "CONVERTED" ? "CONVERTED" : "STOPPED", stoppedAt: new Date(), stopReason: reason },
   });
-  await db.mktEmailQueue.updateMany({
-    where: { enrollmentId, status: "PENDING" },
-    data: { status: "CANCELLED" },
-  });
+  await Promise.all([
+    db.mktEmailQueue.updateMany({
+      where: { enrollmentId, status: "PENDING" },
+      data: { status: "CANCELLED" },
+    }),
+    db.mktSmsQueue.updateMany({
+      where: { enrollmentId, status: "PENDING" },
+      data: { status: "CANCELLED" },
+    }),
+  ]);
 }
 
 /**

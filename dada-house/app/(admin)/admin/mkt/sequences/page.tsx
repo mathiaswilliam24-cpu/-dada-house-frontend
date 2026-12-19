@@ -2,10 +2,22 @@
 import { useEffect, useState, useCallback } from "react";
 import {
   Clock, Plus, X, Loader2, AlertCircle, ChevronDown, ChevronUp,
-  Play, Trash2, GripVertical, Users2,
+  Play, Users2, Mail, MessageSquare, Timer,
 } from "lucide-react";
 
-type Step = { id?: string; stepNumber: number; subject: string; htmlContent: string; delayDays: number; sendHour: number };
+type StepType = "EMAIL" | "SMS" | "WAIT";
+
+type Step = {
+  id?: string;
+  stepNumber: number;
+  stepType: StepType;
+  subject: string;
+  htmlContent: string;
+  smsContent: string;
+  delayDays: number;
+  sendHour: number;
+};
+
 type Sequence = {
   id: string; name: string; description?: string; conversionGoal: string;
   isActive: boolean; createdAt: string;
@@ -14,12 +26,36 @@ type Sequence = {
 };
 type List = { id: string; name: string };
 
-const DEFAULT_SEQUENCE_STEPS: Step[] = [
-  { stepNumber: 1, delayDays: 0,  sendHour: 9,  subject: "Get Your Rental Property Move-In Ready for Only $879", htmlContent: `Hello {{company_name}},\n\nWe help property managers in {{city}} get rental units ready between tenants — fast, professional, and at a flat rate.\n\nOur Make-Ready Package includes deep cleaning, touch-up painting, minor repairs, and an inspection-ready photo report — all for $879.\n\nNo monthly fees. No coordination. One invoice.\n\n👉 {{tracked_offer_link}}\n\nBest,\nDADA HOUSE Property Services` },
-  { stepNumber: 2, delayDays: 5,  sendHour: 9,  subject: "Still Coordinating Multiple Contractors for Your Turnovers?", htmlContent: `Hi {{contact_first_name}},\n\nI wanted to follow up on our previous message.\n\nIf you're still managing multiple contractors for each rental turnover, there's a better way.\n\nDADA HOUSE handles everything in one visit — cleaning, painting, repairs, and documentation — for a flat $879.\n\nSee how it works: {{tracked_offer_link}}\n\nTalk soon,\nDADA HOUSE` },
-  { stepNumber: 3, delayDays: 12, sendHour: 10, subject: "Before & After: Your Rental, Move-In Ready in 24 Hours", htmlContent: `Hello {{company_name}},\n\nProperty managers across North Carolina trust DADA HOUSE to transform vacant units between tenants.\n\n✅ Deep cleaning — every room, every surface\n✅ Touch-up painting — up to 2 gallons included\n✅ Minor repairs — drywall, doors, cabinets\n✅ Photo report — inspection-ready documentation\n\nAll for $879 flat. Book online anytime.\n\n{{tracked_offer_link}}\n\nDADA HOUSE` },
-  { stepNumber: 4, delayDays: 21, sendHour: 9,  subject: "Manage All Your Properties in One Dashboard", htmlContent: `Hi {{contact_first_name}},\n\nBeyond our Make-Ready Package, DADA HOUSE offers a free Property Management Portal where you can:\n\n• Book services online for each of your properties\n• Track jobs in real time\n• Access completion reports and photos\n• Pay invoices online\n\nCreate your free account: {{registration_link}}\n\nSee you there,\nDADA HOUSE` },
-  { stepNumber: 5, delayDays: 35, sendHour: 9,  subject: "Last Chance — Your Free DADA HOUSE Account", htmlContent: `Hello {{company_name}},\n\nThis is our last message in this series.\n\nIf you manage rental properties in {{city}} and need a reliable partner for turnovers, we'd love to work with you.\n\nCreate your free professional account and book your first Make-Ready for $879:\n\n{{registration_link}}\n\nNo fees. No commitment.\n\nThank you for your time,\nDADA HOUSE Property Services` },
+const STEP_TYPE_ICON: Record<StepType, React.ReactNode> = {
+  EMAIL: <Mail size={13} />,
+  SMS: <MessageSquare size={13} />,
+  WAIT: <Timer size={13} />,
+};
+
+const STEP_TYPE_COLOR: Record<StepType, string> = {
+  EMAIL: "bg-blue-100 text-blue-700",
+  SMS: "bg-orange-100 text-orange-700",
+  WAIT: "bg-slate-100 text-slate-500",
+};
+
+function newStep(stepNumber: number, type: StepType): Step {
+  return { stepNumber, stepType: type, subject: "", htmlContent: "", smsContent: "", delayDays: stepNumber === 1 ? 0 : 3, sendHour: 9 };
+}
+
+const DEFAULT_STEPS: Step[] = [
+  { stepNumber: 1, stepType: "EMAIL", delayDays: 0, sendHour: 9, smsContent: "",
+    subject: "Get Your Rental Property Move-In Ready for Only $879",
+    htmlContent: `Hello {{company_name}},\n\nWe help property managers in {{city}} get rental units ready between tenants — fast, professional, and at a flat rate.\n\nOur Make-Ready Package includes deep cleaning, touch-up painting, minor repairs, and an inspection-ready photo report — all for $879.\n\nNo monthly fees. No coordination. One invoice.\n\n👉 {{tracked_offer_link}}\n\nBest,\nDADA HOUSE Property Services` },
+  { stepNumber: 2, stepType: "SMS", delayDays: 3, sendHour: 9, subject: "", htmlContent: "",
+    smsContent: `Hi {{company_name}}, DADA HOUSE here. We help PMs in {{city}} turn over units fast — cleaning, painting, repairs in one visit for $879 flat. Book online: {{track_link}} Reply STOP to unsubscribe.` },
+  { stepNumber: 3, stepType: "EMAIL", delayDays: 7, sendHour: 9, smsContent: "",
+    subject: "Still Coordinating Multiple Contractors for Your Turnovers?",
+    htmlContent: `Hi {{contact_first_name}},\n\nIf you're still managing multiple contractors for each rental turnover, there's a better way.\n\nDADA HOUSE handles everything in one visit — cleaning, painting, repairs, and documentation — for a flat $879.\n\nSee how it works: {{tracked_offer_link}}\n\nTalk soon,\nDADA HOUSE` },
+  { stepNumber: 4, stepType: "SMS", delayDays: 12, sendHour: 10, subject: "", htmlContent: "",
+    smsContent: `{{company_name}}, just following up! Ready to get your next unit move-in ready? DADA HOUSE — $879 flat, one visit. {{track_link}} Reply STOP to opt out.` },
+  { stepNumber: 5, stepType: "EMAIL", delayDays: 21, sendHour: 9, smsContent: "",
+    subject: "Last Chance — Your Free DADA HOUSE Account",
+    htmlContent: `Hello {{company_name}},\n\nThis is our last message in this series.\n\nIf you manage rental properties in {{city}} and need a reliable partner for turnovers, we'd love to work with you.\n\nCreate your free professional account: {{registration_link}}\n\nNo fees. No commitment.\n\nThank you for your time,\nDADA HOUSE Property Services` },
 ];
 
 export default function SequencesPage() {
@@ -31,7 +67,6 @@ export default function SequencesPage() {
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState("");
 
-  // Enroll modal
   const [enrollSeqId, setEnrollSeqId] = useState<string | null>(null);
   const [enrollListId, setEnrollListId] = useState("");
   const [enrolling, setEnrolling] = useState(false);
@@ -39,10 +74,10 @@ export default function SequencesPage() {
 
   const [form, setForm] = useState({
     name: "Make-Ready Acquisition Sequence",
-    description: "5-email drip for property management prospects",
+    description: "Multichannel drip — email + SMS until registration",
     conversionGoal: "REGISTER",
     restDaysBefore: 90,
-    steps: DEFAULT_SEQUENCE_STEPS,
+    steps: DEFAULT_STEPS,
   });
 
   const load = useCallback(async () => {
@@ -91,8 +126,22 @@ export default function SequencesPage() {
     } finally { setEnrolling(false); }
   }
 
-  function updateStep(i: number, k: keyof Step, v: string | number) {
+  function updateStep(i: number, k: keyof Step, v: string | number | StepType) {
     setForm(f => ({ ...f, steps: f.steps.map((s, idx) => idx === i ? { ...s, [k]: v } : s) }));
+  }
+
+  function addStep(type: StepType) {
+    setForm(f => {
+      const next = f.steps.length + 1;
+      return { ...f, steps: [...f.steps, newStep(next, type)] };
+    });
+  }
+
+  function removeStep(i: number) {
+    setForm(f => ({
+      ...f,
+      steps: f.steps.filter((_, idx) => idx !== i).map((s, idx) => ({ ...s, stepNumber: idx + 1 })),
+    }));
   }
 
   return (
@@ -100,7 +149,7 @@ export default function SequencesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-black text-[#0A1628]">Automated Sequences</h1>
-          <p className="text-slate-400 text-sm mt-0.5">Multi-email drip campaigns — stop automatically on conversion</p>
+          <p className="text-slate-400 text-sm mt-0.5">Email + SMS drip — stops automatically when prospect registers</p>
         </div>
         <button onClick={() => setShowNew(true)}
           className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F97316] text-white text-sm font-black rounded-xl hover:bg-orange-600">
@@ -120,14 +169,17 @@ export default function SequencesPage() {
         <div key={seq.id} className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
           <div className="p-5 flex items-center gap-4">
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <p className="font-black text-[#0A1628]">{seq.name}</p>
                 <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${seq.isActive ? "bg-green-100 text-green-700" : "bg-slate-100 text-slate-500"}`}>
                   {seq.isActive ? "Active" : "Inactive"}
                 </span>
                 <span className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">Goal: {seq.conversionGoal}</span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">{seq.steps.length} emails · {seq._count.enrollments} enrolled</p>
+              <p className="text-xs text-slate-400 mt-0.5">
+                {seq.steps.length} steps ({seq.steps.filter(s => s.stepType === "SMS").length} SMS · {seq.steps.filter(s => s.stepType === "EMAIL").length} Email)
+                · {seq._count.enrollments} enrolled
+              </p>
             </div>
             <div className="flex items-center gap-2">
               <button onClick={() => { setEnrollSeqId(seq.id); setEnrollResult(null); setEnrollListId(""); }}
@@ -141,17 +193,23 @@ export default function SequencesPage() {
             </div>
           </div>
           {expanded === seq.id && (
-            <div className="border-t border-slate-100 p-5 bg-slate-50 space-y-3">
+            <div className="border-t border-slate-100 p-5 bg-slate-50 space-y-2">
               {seq.steps.map(step => (
-                <div key={step.stepNumber} className="bg-white rounded-xl border border-slate-100 p-4">
-                  <div className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#F97316] text-white text-xs font-black flex items-center justify-center shrink-0">
-                      {step.stepNumber}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-semibold text-sm text-[#0A1628] truncate">{step.subject}</p>
-                      <p className="text-xs text-slate-400">Day {step.delayDays} · {step.sendHour}:00</p>
+                <div key={step.stepNumber} className="bg-white rounded-xl border border-slate-100 p-4 flex items-start gap-3">
+                  <span className="w-7 h-7 rounded-full bg-[#F97316] text-white text-xs font-black flex items-center justify-center shrink-0">
+                    {step.stepNumber}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full ${STEP_TYPE_COLOR[step.stepType as StepType ?? "EMAIL"]}`}>
+                        {STEP_TYPE_ICON[step.stepType as StepType ?? "EMAIL"]}
+                        {step.stepType ?? "EMAIL"}
+                      </span>
+                      <p className="font-semibold text-sm text-[#0A1628] truncate">
+                        {step.stepType === "SMS" ? (step.smsContent?.slice(0, 60) + "…") : step.subject || `Day ${step.delayDays}`}
+                      </p>
                     </div>
+                    <p className="text-xs text-slate-400 mt-0.5">Day {step.delayDays} · {step.sendHour}:00</p>
                   </div>
                 </div>
               ))}
@@ -174,7 +232,7 @@ export default function SequencesPage() {
               <div className="bg-green-50 border border-green-200 rounded-xl p-4 space-y-2">
                 <p className="font-black text-green-800">Enrollment Complete</p>
                 <p className="text-sm text-green-700">✅ {enrollResult.enrolled} companies enrolled</p>
-                <p className="text-sm text-slate-500">⏭ {enrollResult.skipped} skipped (already enrolled, suppressed, or already converted)</p>
+                <p className="text-sm text-slate-500">⏭ {enrollResult.skipped} skipped (already enrolled or converted)</p>
                 <button onClick={() => setEnrollSeqId(null)} className="mt-2 px-4 py-2 bg-green-600 text-white rounded-xl text-sm font-bold">Done</button>
               </div>
             ) : (
@@ -189,10 +247,10 @@ export default function SequencesPage() {
                 </div>
                 <div className="bg-orange-50 border border-orange-100 rounded-xl p-3 text-xs text-orange-700 space-y-1">
                   <p className="font-bold">What happens:</p>
-                  <p>• Emails are scheduled but NOT sent immediately</p>
+                  <p>• Emails and SMS are scheduled, NOT sent immediately</p>
                   <p>• Companies already registered are automatically skipped</p>
-                  <p>• Suppressed contacts are skipped</p>
-                  <p>• Emails are sent by the hourly cron job</p>
+                  <p>• The hourly cron sends pending steps</p>
+                  <p>• Sequence stops when prospect registers</p>
                 </div>
                 <div className="flex gap-3">
                   <button onClick={() => setEnrollSeqId(null)} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">
@@ -238,38 +296,86 @@ export default function SequencesPage() {
                 </div>
               </div>
 
-              <h3 className="font-black text-[#0A1628]">Email Steps</h3>
+              <div className="flex items-center justify-between">
+                <h3 className="font-black text-[#0A1628]">Steps ({form.steps.length})</h3>
+                <div className="flex gap-2">
+                  <button onClick={() => addStep("EMAIL")}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-blue-700 bg-blue-50 rounded-lg hover:bg-blue-100">
+                    <Mail size={13} /> + Email
+                  </button>
+                  <button onClick={() => addStep("SMS")}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-orange-700 bg-orange-50 rounded-lg hover:bg-orange-100">
+                    <MessageSquare size={13} /> + SMS
+                  </button>
+                  <button onClick={() => addStep("WAIT")}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200">
+                    <Timer size={13} /> + Wait
+                  </button>
+                </div>
+              </div>
+
               {form.steps.map((step, i) => (
                 <div key={i} className="border border-slate-200 rounded-xl p-4 space-y-3">
                   <div className="flex items-center gap-3">
                     <span className="w-7 h-7 rounded-full bg-[#F97316] text-white text-xs font-black flex items-center justify-center shrink-0">
                       {step.stepNumber}
                     </span>
-                    <div className="flex gap-3 flex-1">
-                      <div className="w-24">
-                        <label className="text-xs text-slate-400 mb-1 block">Day</label>
-                        <input type="number" min={0} value={step.delayDays}
-                          onChange={e => updateStep(i, "delayDays", parseInt(e.target.value) || 0)}
-                          className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#F97316]" />
-                      </div>
-                      <div className="w-24">
-                        <label className="text-xs text-slate-400 mb-1 block">Hour (0–23)</label>
-                        <input type="number" min={0} max={23} value={step.sendHour}
-                          onChange={e => updateStep(i, "sendHour", parseInt(e.target.value) || 9)}
-                          className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#F97316]" />
+                    <div className="flex gap-2 flex-1 flex-wrap">
+                      <select value={step.stepType} onChange={e => updateStep(i, "stepType", e.target.value as StepType)}
+                        className="border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none focus:border-[#F97316]">
+                        <option value="EMAIL">📧 Email</option>
+                        <option value="SMS">💬 SMS</option>
+                        <option value="WAIT">⏱ Wait only</option>
+                      </select>
+                      <div className="flex gap-2">
+                        <div>
+                          <label className="text-xs text-slate-400 mb-0.5 block">Day</label>
+                          <input type="number" min={0} value={step.delayDays}
+                            onChange={e => updateStep(i, "delayDays", parseInt(e.target.value) || 0)}
+                            className="w-16 border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:border-[#F97316]" />
+                        </div>
+                        {step.stepType !== "WAIT" && (
+                          <div>
+                            <label className="text-xs text-slate-400 mb-0.5 block">Hour</label>
+                            <input type="number" min={0} max={23} value={step.sendHour}
+                              onChange={e => updateStep(i, "sendHour", parseInt(e.target.value) || 9)}
+                              className="w-16 border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:border-[#F97316]" />
+                          </div>
+                        )}
                       </div>
                     </div>
+                    <button onClick={() => removeStep(i)} className="p-1.5 text-slate-300 hover:text-red-400 hover:bg-red-50 rounded-lg">
+                      <X size={14} />
+                    </button>
                   </div>
-                  <div>
-                    <label className="text-xs text-slate-400 mb-1 block">Subject</label>
-                    <input value={step.subject} onChange={e => updateStep(i, "subject", e.target.value)}
-                      className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#F97316]" />
-                  </div>
-                  <div>
-                    <label className="text-xs text-slate-400 mb-1 block">Email Body</label>
-                    <textarea value={step.htmlContent} onChange={e => updateStep(i, "htmlContent", e.target.value)} rows={5}
-                      className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm font-mono focus:outline-none focus:border-[#F97316] resize-y" />
-                  </div>
+
+                  {step.stepType === "EMAIL" && (
+                    <>
+                      <div>
+                        <label className="text-xs text-slate-400 mb-1 block">Subject</label>
+                        <input value={step.subject} onChange={e => updateStep(i, "subject", e.target.value)}
+                          className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#F97316]" />
+                      </div>
+                      <div>
+                        <label className="text-xs text-slate-400 mb-1 block">Email Body — variables: {"{{"} company_name {"}}"} {"{{"} city {"}}"} {"{{"} tracked_offer_link {"}}"}</label>
+                        <textarea value={step.htmlContent} onChange={e => updateStep(i, "htmlContent", e.target.value)} rows={5}
+                          className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm font-mono focus:outline-none focus:border-[#F97316] resize-y" />
+                      </div>
+                    </>
+                  )}
+
+                  {step.stepType === "SMS" && (
+                    <div>
+                      <label className="text-xs text-slate-400 mb-1 block">SMS Body (160 chars = 1 segment) — variables: {"{{"} company_name {"}}"} {"{{"} city {"}}"} {"{{"} track_link {"}}"}</label>
+                      <textarea value={step.smsContent} onChange={e => updateStep(i, "smsContent", e.target.value)} rows={3}
+                        className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm font-mono focus:outline-none focus:border-[#F97316] resize-y" />
+                      <p className="text-xs text-slate-400 mt-1">{step.smsContent.length} chars · {Math.ceil((step.smsContent.length || 1) / 160)} segment(s)</p>
+                    </div>
+                  )}
+
+                  {step.stepType === "WAIT" && (
+                    <p className="text-xs text-slate-400">Pause for {step.delayDays} day(s) before the next step.</p>
+                  )}
                 </div>
               ))}
             </div>
