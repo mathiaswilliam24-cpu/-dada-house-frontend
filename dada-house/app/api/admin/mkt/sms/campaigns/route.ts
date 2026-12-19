@@ -34,9 +34,10 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json();
   const {
-    action, name, smsBody, ctaUrl, targetListId, requireConsent,
+    action, name, ctaUrl, targetListId, requireConsent,
     testPhone, scheduledAt,
   } = body;
+  const smsBody: string = body.smsBody ?? body.body ?? "";
 
   if (action === "send_test") {
     if (!testPhone) return NextResponse.json({ error: "testPhone required" }, { status: 400 });
