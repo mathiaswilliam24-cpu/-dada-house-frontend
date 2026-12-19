@@ -126,7 +126,7 @@ export async function PATCH(
               `DADA HOUSE: Great news! A technician has been assigned to your appointment #${appt.appointmentNumber}.\n` +
               `Service: ${appt.service}\n` +
               `Date: ${dateStr} at ${timeStr}\n` +
-              `Questions? Call us: (910) 212-5903`
+              `Questions? Call us: (844) 928-0875`
             )
           : Promise.resolve(),
       ]);
