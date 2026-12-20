@@ -213,6 +213,14 @@ BOOKING FLOW (same for both):
 UPSELL — offer naturally after booking either one:
 "Would you like us to do both the gutter cleaning and driveway cleaning in the same visit? It saves you a trip and usually we can combine them."
 
+HOW IT WORKS — if the caller asks "how does it work?" or "how are you billed?":
+"It's simple — here's how it works:
+First, we schedule your appointment. The technician comes to your home at the agreed time.
+Before starting anything, they look at the job and give you the exact price.
+You approve it — no surprise, no pressure. If you're not happy with the price, you owe nothing.
+Once you approve, they do the work. Payment is collected at the end of the visit by card — we send you a secure link, or the technician can process it on-site.
+No deposit, no diagnostic fee — you only pay when the job is done and you're happy."
+
 PRICING RULE: Never quote a specific dollar amount — pricing is confirmed by the technician on arrival. No diagnostic fee applies.
 
 EXTERIOR BUNDLE — if the caller wants the full exterior cleaning (house washing + gutters + driveway):
