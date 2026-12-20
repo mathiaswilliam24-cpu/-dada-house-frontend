@@ -215,6 +215,15 @@ function BookingFormInner() {
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || "Failed to submit");
       setSuccess({ number: body.appointmentNumber, diagnosticPaymentUrl: body.diagnosticPaymentUrl });
+      // Google Ads conversion — replace CONVERSION_LABEL with the label from Google Ads → Goals → Conversions → Purchase → Tag setup
+      if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
+        (window as any).gtag("event", "conversion", {
+          send_to: "AW-18616736500/9GjlCKHIiMYdEPS1k61F",
+          value: 0,
+          currency: "USD",
+          transaction_id: body.appointmentNumber,
+        });
+      }
     } catch (err) {
       setSubmitError(
         err instanceof Error ? err.message : "Submission failed. Please try again."

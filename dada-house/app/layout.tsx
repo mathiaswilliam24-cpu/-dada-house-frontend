@@ -77,11 +77,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <head>
-        {/* Google Tag Manager */}
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PG8PKHX2" />
+        {/* Google Tag Manager + Google Ads */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18616736500" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-PG8PKHX2');`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-PG8PKHX2');gtag('config','AW-18616736500');`,
           }}
         />
         <link rel="manifest" href="/manifest.json" />
