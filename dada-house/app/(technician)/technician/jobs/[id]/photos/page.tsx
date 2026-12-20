@@ -3,7 +3,8 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Camera, Loader2, Trash2, ImagePlus } from "lucide-react";
-import { UploadButton, useUploadThing } from "@uploadthing/react";
+import { UploadButton } from "@uploadthing/react";
+import { useUploadThing } from "@/lib/uploadthing-components";
 import type { OurFileRouter } from "@/lib/uploadthing";
 
 type Photo = { id: string; url: string; category: string; caption: string | null };
@@ -26,7 +27,7 @@ export default function JobPhotosPage() {
   const cameraInputRef = useRef<HTMLInputElement>(null);
 
   const { startUpload } = useUploadThing("jobPhotos", {
-    onClientUploadComplete: (res) => { if (res) onUploadComplete(res); },
+    onClientUploadComplete: (res) => { if (res) onUploadComplete(res); setUploading(false); },
     onUploadBegin: () => setUploading(true),
     onUploadError: (err) => { setUploading(false); alert(err.message); },
   });
@@ -128,7 +129,7 @@ export default function JobPhotosPage() {
             onUploadBegin={() => setUploading(true)}
             onUploadError={(err) => { setUploading(false); alert(err.message); }}
             appearance={{
-              button: "bg-gray-100 text-gray-700 font-semibold rounded-xl px-4 py-2.5 text-sm w-full",
+              button: "bg-white border border-gray-200 text-gray-600 font-semibold rounded-xl px-4 py-2.5 text-sm w-full",
               allowedContent: "text-xs text-gray-400",
             }}
           />
