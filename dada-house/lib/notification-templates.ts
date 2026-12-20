@@ -64,13 +64,13 @@ export const TEMPLATE_DEFS = {
     },
   },
   TECH_EN_ROUTE: {
-    label: "Technician on the way",
-    when: "The technician taps “On the way” in the app.",
-    vars: ["name", "tech", "link"],
+    label: “Technician on the way”,
+    when: “The technician taps “On the way” in the app.”,
+    vars: [“name”, “tech”, “service”, “link”],
     text: {
-      en: "DADA HOUSE: Hi {name}! {tech} is on the way. Track live: {link}. Questions? Call {phone}.",
-      fr: "DADA HOUSE : Bonjour {name} ! {tech} est en route. Suivez-le en direct : {link}. Questions ? Appelez le {phone}.",
-      es: "DADA HOUSE: ¡Hola {name}! {tech} va en camino. Sígalo en vivo: {link}. ¿Preguntas? Llame al {phone}.",
+      en: “DADA HOUSE: Hi {name}! {tech} is on the way for your {service} appointment. Track live: {link}. Questions? Call {phone}.”,
+      fr: “DADA HOUSE : Bonjour {name} ! {tech} est en route pour votre intervention {service}. Suivez-le en direct : {link}. Questions ? Appelez le {phone}.”,
+      es: “DADA HOUSE: ¡Hola {name}! {tech} va en camino para su servicio de {service}. Sígalo en vivo: {link}. ¿Preguntas? Llame al {phone}.”,
     },
   },
   TECH_ARRIVED: {
