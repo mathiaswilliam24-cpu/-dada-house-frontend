@@ -29,6 +29,8 @@ const services = [
   { label: "Rental Make-Ready", emoji: "🏠", color: "border-teal-500/40 hover:border-teal-400", badge: "$879 flat" },
   { label: "Handyman", emoji: "🔨", color: "border-yellow-500/40 hover:border-yellow-400" },
   { label: "Air Duct Cleaning", emoji: "💨", color: "border-slate-500/40 hover:border-slate-400" },
+  { label: "Gutter Cleaning", emoji: "🍂", color: "border-green-500/40 hover:border-green-400" },
+  { label: "Driveway Cleaning", emoji: "🚗", color: "border-gray-500/40 hover:border-gray-400" },
 ];
 
 function StepIndicator({ current, total }: { current: number; total: number }) {
