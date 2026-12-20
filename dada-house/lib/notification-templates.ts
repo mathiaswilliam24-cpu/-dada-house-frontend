@@ -65,7 +65,7 @@ export const TEMPLATE_DEFS = {
   },
   TECH_EN_ROUTE: {
     label: “Technician on the way”,
-    when: “The technician taps “On the way” in the app.”,
+    when: “The technician taps 'On the way' in the app.”,
     vars: [“name”, “tech”, “service”, “link”],
     text: {
       en: “DADA HOUSE: Hi {name}! {tech} is on the way for your {service} appointment. Track live: {link}. Questions? Call {phone}.”,
@@ -75,7 +75,7 @@ export const TEMPLATE_DEFS = {
   },
   TECH_ARRIVED: {
     label: "Technician arrived",
-    when: "The technician taps “Arrived”.",
+    when: “The technician taps 'Arrived'.”,
     vars: ["name", "tech"],
     text: {
       en: "DADA HOUSE: {tech} has arrived at your location. Thank you!",
@@ -95,7 +95,7 @@ export const TEMPLATE_DEFS = {
   },
   NO_ONE_HOME: {
     label: "Technician came, no one was home",
-    when: "The technician taps “No one on site” and sends photos as proof of the visit.",
+    when: “The technician taps 'No one on site' and sends photos as proof of the visit.”,
     vars: ["name", "number", "tech", "link"],
     text: {
       en: "DADA HOUSE: Hi {name}, {tech} came for your appointment #{number} but no one was there. Photos of the visit: {link}. Please call {phone} to reschedule.",
