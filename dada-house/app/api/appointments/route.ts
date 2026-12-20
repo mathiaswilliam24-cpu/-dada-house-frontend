@@ -48,12 +48,21 @@ export async function POST(req: NextRequest) {
     const appointmentNumber = await nextCallNumber();
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.mydadahouse.com";
 
+    // Upsert client record so the booking appears in the customer list
+    const clientUser = token?.id
+      ? { id: token.id }
+      : await db.user.upsert({
+          where: { email: parsed.data.email },
+          update: { name: parsed.data.name, phone: parsed.data.phone ?? undefined },
+          create: { email: parsed.data.email, name: parsed.data.name, phone: parsed.data.phone ?? undefined, role: "CLIENT" },
+        });
+
     if (diagnosticFee) {
       // Diagnostic flow: create appointment + invoice, send payment link, skip confirmation
       const appointment = await db.appointment.create({
         data: {
           appointmentNumber,
-          userId: token?.id ?? null,
+          userId: clientUser.id,
           ...parsed.data,
           preferredDate: parsed.data.preferredDate ? new Date(parsed.data.preferredDate) : null,
           status: "PENDING",
@@ -123,7 +132,7 @@ export async function POST(req: NextRequest) {
     const appointment = await db.appointment.create({
       data: {
         appointmentNumber,
-        userId: token?.id ?? null,
+        userId: clientUser.id,
         ...parsed.data,
         preferredDate: parsed.data.preferredDate ? new Date(parsed.data.preferredDate) : null,
       },
