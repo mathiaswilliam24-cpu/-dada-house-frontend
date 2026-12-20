@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   Phone, Navigation, MapPin, AlertTriangle, ChevronRight, ChevronDown,
   FileText, Camera, CheckSquare, Package, CreditCard, Shield, Timer,
-  StickyNote, MessageSquare, Star, Loader2, Send, Play, Pause, Hash, CalendarClock, Gauge } from "lucide-react";
+  StickyNote, MessageSquare, Star, Loader2, Send, Play, Pause, Hash, CalendarClock, Gauge, CheckCircle2 } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 import { CallButton, MessageButton } from "@/components/technician/call-sms-actions";
 import NoShowButton from "@/components/technician/no-show-button";
@@ -60,6 +60,7 @@ const QUICK_ACTIONS = [
   { href: "payment", label: "Payment", icon: CreditCard, color: "bg-emerald-50 text-emerald-700 border-emerald-200" },
   { href: "warranty", label: "Warranty", icon: Shield, color: "bg-indigo-50 text-indigo-700 border-indigo-200" },
   { href: "time", label: "Time Log", icon: Timer, color: "bg-yellow-50 text-yellow-700 border-yellow-200" },
+  { href: "closeout", label: "Close Job", icon: CheckCircle2, color: "bg-green-600 text-white border-green-700" },
 ];
 
 export default function TechJobDetailPage() {
