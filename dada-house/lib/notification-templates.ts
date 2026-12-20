@@ -85,7 +85,7 @@ export const TEMPLATE_DEFS = {
   },
   NEED_RESCHEDULE: {
     label: "Visit needs a new time",
-    when: "The technician marks the job "Need reschedule".",
+    when: "The technician marks the job 'Need reschedule'.",
     vars: ["name", "number"],
     text: {
       en: "DADA HOUSE: Hi {name}, your appointment #{number} needs to be rescheduled. We'll contact you shortly to set a new time.",
