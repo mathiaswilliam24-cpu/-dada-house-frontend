@@ -1,9 +1,9 @@
 "use client";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Camera, Loader2, Trash2, ImagePlus } from "lucide-react";
-import { UploadButton } from "@uploadthing/react";
+import { UploadButton, useUploadThing } from "@uploadthing/react";
 import type { OurFileRouter } from "@/lib/uploadthing";
 
 type Photo = { id: string; url: string; category: string; caption: string | null };
@@ -23,6 +23,21 @@ export default function JobPhotosPage() {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("before");
   const [uploading, setUploading] = useState(false);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+
+  const { startUpload } = useUploadThing("jobPhotos", {
+    onClientUploadComplete: (res) => { if (res) onUploadComplete(res); },
+    onUploadBegin: () => setUploading(true),
+    onUploadError: (err) => { setUploading(false); alert(err.message); },
+  });
+
+  async function handleCameraCapture(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    await startUpload([file]);
+    e.target.value = "";
+  }
 
   const load = useCallback(() => {
     fetch(`/api/technician/jobs/${id}/photos`)
@@ -88,14 +103,32 @@ export default function JobPhotosPage() {
             </button>
           ))}
         </div>
-        <div className="pt-2">
+        <div className="pt-2 flex flex-col gap-2">
+          {/* Direct camera button for mobile */}
+          <input
+            ref={cameraInputRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="hidden"
+            onChange={handleCameraCapture}
+          />
+          <button
+            onClick={() => cameraInputRef.current?.click()}
+            disabled={uploading}
+            className="flex items-center justify-center gap-2 w-full bg-[#F7921A] text-white font-bold rounded-xl px-4 py-3 text-sm disabled:opacity-50"
+          >
+            {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
+            {uploading ? "Uploading..." : "Take Photo with Camera"}
+          </button>
+          {/* Fallback: pick from gallery */}
           <UploadButton<OurFileRouter, "jobPhotos">
             endpoint="jobPhotos"
             onClientUploadComplete={onUploadComplete}
             onUploadBegin={() => setUploading(true)}
             onUploadError={(err) => { setUploading(false); alert(err.message); }}
             appearance={{
-              button: "bg-[#1B3FA8] text-white font-semibold rounded-xl px-4 py-2.5 text-sm w-full after:bg-[#1A3490]",
+              button: "bg-gray-100 text-gray-700 font-semibold rounded-xl px-4 py-2.5 text-sm w-full",
               allowedContent: "text-xs text-gray-400",
             }}
           />
