@@ -9,7 +9,7 @@ export interface ServiceCatalogEntry {
 }
 
 export const SERVICE_CATALOG: Record<
-  "plumbing" | "air-conditioning" | "heating" | "remodeling" | "handyman",
+  "plumbing" | "air-conditioning" | "heating" | "remodeling" | "handyman" | "gutter-cleaning" | "driveway-cleaning",
   ServiceCatalogEntry
 > = {
   plumbing: {
@@ -116,6 +116,41 @@ export const SERVICE_CATALOG: Record<
       { title: "Ceiling Fan Installation", description: "Install or replace ceiling fans, light fixtures, and smart home devices. Safe electrical work, clean finish every time." },
       { title: "Drywall Patching", description: "Patch holes, cracks, and water damage in drywall. We match the texture and leave walls ready to paint." },
       { title: "Pressure Washing", description: "Driveway, deck, siding, and fence pressure washing. Remove years of dirt, mold, and grime in one visit." },
+    ],
+  },
+  "gutter-cleaning": {
+    name: "Gutter Cleaning",
+    badge: "Licensed & Insured",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-8 h-8">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+      </svg>
+    ),
+    features: [
+      { title: "Full Gutter Flush", description: "Remove all leaves, debris, and blockages from gutters and downspouts. Restore proper water flow away from your home's foundation." },
+      { title: "Downspout Clearing", description: "Unclog downspouts that are backing up water. We flush them from top to bottom and confirm full drainage." },
+      { title: "Gutter Inspection", description: "Visual inspection for cracks, sagging sections, loose hangers, and improper slope. We flag issues before they become costly repairs." },
+      { title: "Minor Gutter Repairs", description: "Re-secure loose gutters, reseal leaking joints, and patch small cracks on the spot during the same visit." },
+      { title: "Roof Edge Check", description: "We inspect the fascia boards and roof edge around your gutters for signs of water damage or rot." },
+      { title: "Before & After Photos", description: "We document the job with photos so you can see exactly what was removed and confirm the work is complete." },
+    ],
+  },
+  "driveway-cleaning": {
+    name: "Driveway Cleaning",
+    badge: "Professional Pressure Washing",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-8 h-8">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4" />
+      </svg>
+    ),
+    features: [
+      { title: "High-Pressure Washing", description: "Commercial-grade pressure washers remove oil stains, tire marks, mold, mildew, and years of built-up grime from concrete and asphalt." },
+      { title: "Oil & Grease Stain Treatment", description: "Pre-treat tough oil stains with professional degreasers before pressure washing for maximum stain removal." },
+      { title: "Mold & Mildew Removal", description: "Eliminate mold, algae, and mildew that make driveways slippery and unsightly. Safe for all driveway surfaces." },
+      { title: "Concrete & Asphalt Safe", description: "We use the right pressure settings for your specific surface — no cracking, pitting, or surface damage." },
+      { title: "Edging & Borders", description: "Clean along the edges, curbs, and borders of your driveway for a complete, finished look." },
+      { title: "Same-Day Service", description: "Most driveway cleaning jobs are completed in one visit. We show up on time with all equipment ready." },
     ],
   },
 };

@@ -118,6 +118,40 @@ const services = [
     ],
   },
   {
+    slug: "services/gutter-cleaning",
+    label: "Gutter Cleaning",
+    emoji: "🍂",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=640&q=80&fit=crop",
+    imageAlt: "Technician cleaning gutters on a residential home",
+    description:
+      "Clogged gutters cause water damage, roof rot, and foundation problems. Our technicians clean, flush, and inspect your gutters — removing all debris and confirming full drainage.",
+    features: [
+      "Full Gutter Flush",
+      "Downspout Clearing",
+      "Gutter Inspection",
+      "Minor Repairs On-Site",
+      "Roof Edge Check",
+      "Before & After Photos",
+    ],
+  },
+  {
+    slug: "services/driveway-cleaning",
+    label: "Driveway Cleaning",
+    emoji: "🚗",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=640&q=80&fit=crop",
+    imageAlt: "Professional pressure washing a concrete driveway",
+    description:
+      "Commercial-grade pressure washing removes oil stains, mold, mildew, and tire marks. We restore your driveway to like-new condition in a single visit.",
+    features: [
+      "High-Pressure Washing",
+      "Oil & Grease Treatment",
+      "Mold & Mildew Removal",
+      "Concrete & Asphalt Safe",
+      "Edging & Borders",
+      "Same-Day Service",
+    ],
+  },
+  {
     slug: "home-maintenance-plan",
     label: "Home Maintenance Plan",
     emoji: "🏡",
