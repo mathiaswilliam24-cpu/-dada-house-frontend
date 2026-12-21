@@ -190,11 +190,17 @@ export async function PATCH(
         appt.phone
           ? sendSMS(
               appt.phone,
-              `DADA HOUSE: Your ${appt.service} appointment #${appt.appointmentNumber} is confirmed!\n` +
-              `📅 ${dateStr}\n` +
-              `🕐 Arrival: ${window}\n` +
-              `📍 ${appt.address}, ${appt.city}\n` +
-              `Questions? (844) 928-0875`
+              `Hi ${appt.name.split(" ")[0]}! 👋\n\n` +
+              `DADA HOUSE has confirmed your appointment:\n\n` +
+              `🔧 Service: ${appt.service}${appt.subservice ? ` — ${appt.subservice}` : ""}\n` +
+              `📋 Job #${appt.appointmentNumber}\n` +
+              `📅 Date: ${dateStr}\n` +
+              `🕐 Arrival window: ${window}\n` +
+              `📍 Address: ${appt.address}, ${appt.city}\n\n` +
+              `Our technician will arrive within the window above. You'll receive another message when they're on their way.\n\n` +
+              `Questions or concerns? Call or text us anytime:\n` +
+              `📞 (844) 928-0875\n\n` +
+              `Thank you for choosing DADA HOUSE! 🏠`
             ).catch(console.error)
           : Promise.resolve(),
       ]);
