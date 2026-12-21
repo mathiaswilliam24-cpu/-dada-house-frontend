@@ -16,6 +16,9 @@ const updateSchema = z.object({
   photos: z.array(z.string()).optional(),
   technicianId: z.string().nullable().optional(),
   eta: z.string().nullable().optional(),
+  arrivalWindow: z.string().nullable().optional(),
+  scheduledDate: z.string().nullable().optional(),
+  sendSchedulingNotification: z.boolean().optional(),
   // Editable fields
   service:       z.string().optional(),
   subservice:    z.string().nullable().optional(),
@@ -77,6 +80,8 @@ export async function PATCH(
       ...(d.photos          !== undefined && { photos: d.photos }),
       ...("technicianId" in d && { technicianId: d.technicianId }),
       ...(d.eta             && { eta: new Date(d.eta) }),
+      ...("arrivalWindow" in d && { arrivalWindow: d.arrivalWindow }),
+      ...(d.scheduledDate   && { scheduledStart: new Date(d.scheduledDate) }),
       ...(d.service         && { service: d.service }),
       ...("subservice"  in d && { subservice: d.subservice }),
       ...("preferredDate" in d && { preferredDate: d.preferredDate ? new Date(d.preferredDate) : null }),
@@ -128,6 +133,69 @@ export async function PATCH(
               `Date: ${dateStr} at ${timeStr}\n` +
               `Questions? Call us: (844) 928-0875`
             )
+          : Promise.resolve(),
+      ]);
+    });
+  }
+
+  // Scheduling notification — triggered by "Confirm & Notify Client" button
+  if (d.sendSchedulingNotification && d.scheduledDate && d.arrivalWindow) {
+    const appt = updated;
+    const dateStr = new Date(d.scheduledDate).toLocaleDateString("en-US", {
+      weekday: "long", month: "long", day: "numeric", year: "numeric",
+    });
+    const window = d.arrivalWindow;
+
+    after(async () => {
+      const emailHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
+<body style="margin:0;padding:0;background:#f0f2f5;font-family:'Helvetica Neue',Arial,sans-serif">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f0f2f5;padding:32px 16px">
+<tr><td align="center">
+<table width="100%" style="max-width:600px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.10)">
+  <tr><td style="background:linear-gradient(135deg,#0A1628 0%,#1B3FA8 60%,#F97316 100%);padding:28px 36px;text-align:center">
+    <h1 style="margin:0;color:#fff;font-size:28px;font-weight:900">DADA HOUSE</h1>
+    <p style="margin:6px 0 0;color:rgba(255,255,255,.65);font-size:12px">Your appointment is confirmed</p>
+  </td></tr>
+  <tr><td style="padding:32px 36px;color:#374151;font-size:15px;line-height:1.75">
+    <p style="margin:0 0 16px">Hi <strong>${appt.name}</strong>,</p>
+    <p style="margin:0 0 24px">Great news! Your appointment has been scheduled. Here are your details:</p>
+    <table width="100%" style="background:#F9FAFB;border-radius:12px;padding:20px;border:1px solid #E5E7EB;margin-bottom:24px">
+      <tr><td style="padding:6px 0;color:#6B7280;font-size:13px;width:40%">Service</td><td style="padding:6px 0;font-weight:600;font-size:13px">${appt.service}${appt.subservice ? ` — ${appt.subservice}` : ""}</td></tr>
+      <tr><td style="padding:6px 0;color:#6B7280;font-size:13px">Job #</td><td style="padding:6px 0;font-weight:600;font-size:13px">${appt.appointmentNumber}</td></tr>
+      <tr><td style="padding:6px 0;color:#6B7280;font-size:13px">Date</td><td style="padding:6px 0;font-weight:700;font-size:13px;color:#1B3FA8">${dateStr}</td></tr>
+      <tr><td style="padding:6px 0;color:#6B7280;font-size:13px">Arrival Window</td><td style="padding:6px 0;font-weight:700;font-size:13px;color:#F97316">${window}</td></tr>
+      <tr><td style="padding:6px 0;color:#6B7280;font-size:13px">Address</td><td style="padding:6px 0;font-weight:600;font-size:13px">${appt.address}, ${appt.city}</td></tr>
+    </table>
+    <p style="margin:0 0 16px;color:#6B7280;font-size:13px">Our technician will arrive within the window above. You will receive an SMS when they are on their way.</p>
+    <p style="margin:0 0 8px">Questions? We're here 24/7:</p>
+    <p style="margin:0"><a href="tel:+18449280875" style="color:#F97316;font-weight:700;text-decoration:none">(844) 928-0875</a></p>
+  </td></tr>
+  <tr><td style="background:#0A1628;padding:20px 36px;text-align:center">
+    <p style="margin:0;color:rgba(255,255,255,.5);font-size:11px">© 2026 DADA HOUSE · TX · NC · MD</p>
+  </td></tr>
+</table>
+</td></tr></table></body></html>`;
+
+      await Promise.allSettled([
+        appt.email
+          ? resend.emails.send({
+              from: `DADA HOUSE <${FROM_EMAIL}>`,
+              to: appt.email,
+              replyTo: process.env.GMAIL_IMAP_USER || "sarah.dadahouse2026@gmail.com",
+              subject: `✅ Appointment Confirmed — ${dateStr} (${window})`,
+              html: emailHtml,
+            }).catch(console.error)
+          : Promise.resolve(),
+
+        appt.phone
+          ? sendSMS(
+              appt.phone,
+              `DADA HOUSE: Your ${appt.service} appointment #${appt.appointmentNumber} is confirmed!\n` +
+              `📅 ${dateStr}\n` +
+              `🕐 Arrival: ${window}\n` +
+              `📍 ${appt.address}, ${appt.city}\n` +
+              `Questions? (844) 928-0875`
+            ).catch(console.error)
           : Promise.resolve(),
       ]);
     });

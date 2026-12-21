@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { Save, Upload, ChevronDown, UserCheck, X } from "lucide-react";
+import { Save, Upload, ChevronDown, UserCheck, X, Bell } from "lucide-react";
 
 const STATUSES = [
   "PENDING",
@@ -13,6 +13,19 @@ const STATUSES = [
   "CANCELLED",
 ];
 
+const ARRIVAL_WINDOWS = [
+  "",
+  "Morning: 8 AM – 12 PM",
+  "Afternoon: 12 PM – 4 PM",
+  "Late Afternoon: 4 PM – 6 PM",
+  "9 AM – 11 AM",
+  "10 AM – 12 PM",
+  "11 AM – 1 PM",
+  "1 PM – 3 PM",
+  "2 PM – 4 PM",
+  "3 PM – 5 PM",
+];
+
 interface Technician { id: string; name: string | null; }
 
 interface Props {
@@ -20,6 +33,8 @@ interface Props {
   currentStatus: string;
   currentNotes: string | null;
   currentTechnicianId?: string | null;
+  currentArrivalWindow?: string | null;
+  currentScheduledDate?: string | null;
   invoiceAmount?: number | null;
   onUpdated?: () => void;
 }
@@ -29,6 +44,8 @@ export function AppointmentActions({
   currentStatus,
   currentNotes,
   currentTechnicianId,
+  currentArrivalWindow,
+  currentScheduledDate,
   invoiceAmount,
   onUpdated,
 }: Props) {
@@ -40,12 +57,18 @@ export function AppointmentActions({
   const [status, setStatus] = useState(currentStatus);
   const [notes, setNotes] = useState(currentNotes ?? "");
   const [technicianId, setTechnicianId] = useState(currentTechnicianId ?? "");
+  const [arrivalWindow, setArrivalWindow] = useState(currentArrivalWindow ?? "");
+  const [scheduledDate, setScheduledDate] = useState(
+    currentScheduledDate ? new Date(currentScheduledDate).toISOString().split("T")[0] : ""
+  );
   const [technicians, setTechnicians] = useState<Technician[]>([]);
   const [amount, setAmount] = useState(invoiceAmount?.toString() ?? "");
   const [pdfUrl, setPdfUrl] = useState("");
   const [saving, setSaving] = useState(false);
+  const [notifying, setNotifying] = useState(false);
   const [savingInvoice, setSavingInvoice] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [notified, setNotified] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -79,6 +102,8 @@ export function AppointmentActions({
           status,
           notes,
           technicianId: technicianId || null,
+          arrivalWindow: arrivalWindow || null,
+          scheduledDate: scheduledDate || null,
         }),
       });
       setSaved(true);
@@ -87,6 +112,30 @@ export function AppointmentActions({
       router.refresh();
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleNotifyClient = async () => {
+    if (!scheduledDate || !arrivalWindow) return;
+    setNotifying(true);
+    try {
+      await fetch(`/api/admin/appointments/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          status: status === "PENDING" ? "CONFIRMED" : status,
+          technicianId: technicianId || null,
+          arrivalWindow: arrivalWindow || null,
+          scheduledDate: scheduledDate || null,
+          sendSchedulingNotification: true,
+        }),
+      });
+      setNotified(true);
+      setTimeout(() => setNotified(false), 3000);
+      onUpdated?.();
+      router.refresh();
+    } finally {
+      setNotifying(false);
     }
   };
 
@@ -181,6 +230,43 @@ export function AppointmentActions({
                 <option key={t.id} value={t.id}>{t.name ?? t.id}</option>
               ))}
             </select>
+          </div>
+
+          {/* Scheduling */}
+          <div className="bg-blue-50 border border-blue-100 rounded-lg p-3 space-y-2">
+            <p className="text-xs font-semibold text-blue-700 uppercase tracking-wide flex items-center gap-1">
+              <Bell className="w-3 h-3" /> Schedule & Notify Client
+            </p>
+            <div>
+              <label className="block text-xs font-medium text-gray-600 mb-1">Date</label>
+              <input
+                type="date"
+                value={scheduledDate}
+                onChange={(e) => setScheduledDate(e.target.value)}
+                className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 bg-white"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gray-600 mb-1">Arrival Window</label>
+              <select
+                value={arrivalWindow}
+                onChange={(e) => setArrivalWindow(e.target.value)}
+                className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 bg-white"
+              >
+                <option value="">— Select window —</option>
+                {ARRIVAL_WINDOWS.filter(Boolean).map((w) => (
+                  <option key={w} value={w}>{w}</option>
+                ))}
+              </select>
+            </div>
+            <button
+              onClick={handleNotifyClient}
+              disabled={notifying || !scheduledDate || !arrivalWindow}
+              className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50"
+            >
+              <Bell className="w-3.5 h-3.5" />
+              {notifying ? "Sending..." : notified ? "✓ Client Notified!" : "Confirm & Notify Client"}
+            </button>
           </div>
 
           {/* Notes */}
