@@ -156,10 +156,12 @@ export async function processEmailQueue(): Promise<{ sent: number; failed: numbe
         city: company.city ?? "your area",
       });
 
+      const replyTo = process.env.MAILGUN_REPLY_TO ?? undefined;
       await resend.emails.send({
         from: FROM_EMAIL,
         to: primary.email,
         subject,
+        ...(replyTo && { replyTo }),
         html: wrapEmail(html, "DADA HOUSE", "Get Your Property Move-In Ready", `${baseUrl}/api/mkt/track/${trackLink.token}`),
       });
 
