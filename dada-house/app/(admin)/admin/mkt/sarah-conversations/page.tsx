@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Mail, Bot, Loader2, Building2, MessageSquare, ExternalLink } from "lucide-react";
+import { Mail, Bot, Loader2, Building2, MessageSquare, ExternalLink, Smartphone } from "lucide-react";
 import Link from "next/link";
 
 type Conversation = {
   id: string;
   occurredAt: string;
+  action: string;
   company: { id: string; name: string; city?: string; leadScore: number } | null;
   details: { from?: string; subject?: string; replyLength?: number } | null;
 };
@@ -103,9 +104,15 @@ export default function SarahConversationsPage() {
                 </div>
 
                 <div className="mt-1.5 flex items-center gap-2 flex-wrap">
-                  <span className="inline-flex items-center gap-1 text-xs bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full font-medium">
-                    <Mail size={10} /> {c.details?.subject ?? "No subject"}
-                  </span>
+                  {c.action === "AI_SMS_REPLY_SENT" ? (
+                    <span className="inline-flex items-center gap-1 text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-medium">
+                      <Smartphone size={10} /> SMS
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-xs bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full font-medium">
+                      <Mail size={10} /> {c.details?.subject ?? "Email"}
+                    </span>
+                  )}
                   {c.company && (
                     <span className="text-xs text-slate-400">
                       Lead score: <span className="font-semibold text-[#0A1628]">{c.company.leadScore}</span>

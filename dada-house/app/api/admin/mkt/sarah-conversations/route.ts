@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
   if (auth instanceof NextResponse) return auth;
 
   const logs = await db.mktAuditLog.findMany({
-    where: { action: "AI_EMAIL_REPLY_SENT" },
+    where: { action: { in: ["AI_EMAIL_REPLY_SENT", "AI_SMS_REPLY_SENT"] } },
     orderBy: { occurredAt: "desc" },
     take: 200,
     include: {
@@ -20,6 +20,7 @@ export async function GET(req: NextRequest) {
   const conversations = logs.map(l => ({
     id: l.id,
     occurredAt: l.occurredAt,
+    action: l.action,
     company: l.company,
     details: l.details as { from?: string; subject?: string; replyLength?: number } | null,
   }));
