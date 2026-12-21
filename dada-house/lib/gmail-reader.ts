@@ -43,7 +43,7 @@ export async function fetchUnseenEmails(): Promise<InboundEmail[]> {
 
     // Only look at emails from the last 7 days to avoid downloading the entire inbox
     const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    const uids = await client.search({ seen: false, since }, { uid: true });
+    const uids = (await client.search({ seen: false, since }, { uid: true })) ?? [];
     console.log(`[Sarah IMAP] Found ${uids.length} unseen email(s) in last 7 days.`);
 
     if (uids.length === 0) {
