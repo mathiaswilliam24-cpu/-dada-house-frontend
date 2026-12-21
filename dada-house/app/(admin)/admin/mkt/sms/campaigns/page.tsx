@@ -34,6 +34,11 @@ export default function SmsCampaignsPage() {
     ctaUrl: "https://dada-house.com/property-management",
     requireConsent: false, testPhone: "",
   });
+  const [targetMode, setTargetMode] = useState<"list" | "all" | "individual">("list");
+  const [prospectSearch, setProspectSearch] = useState("");
+  const [prospectResults, setProspectResults] = useState<{ id: string; name: string; phone?: string }[]>([]);
+  const [selectedProspects, setSelectedProspects] = useState<{ id: string; name: string }[]>([]);
+  const [searchingProspects, setSearchingProspects] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -51,6 +56,24 @@ export default function SmsCampaignsPage() {
 
   const f = (k: keyof typeof form, v: string | boolean) => setForm(p => ({ ...p, [k]: v }));
   const segments = Math.ceil((form.body.length || 1) / 160);
+
+  async function searchProspects(q: string) {
+    if (!q.trim()) { setProspectResults([]); return; }
+    setSearchingProspects(true);
+    try {
+      const res = await fetch(`/api/admin/mkt/companies?q=${encodeURIComponent(q)}&limit=10`);
+      const d = await res.json();
+      setProspectResults((d.companies ?? []).map((c: { id: string; name: string; contacts?: { phone?: string }[] }) => ({
+        id: c.id, name: c.name, phone: c.contacts?.[0]?.phone,
+      })));
+    } finally { setSearchingProspects(false); }
+  }
+
+  function toggleProspect(p: { id: string; name: string }) {
+    setSelectedProspects(prev =>
+      prev.find(x => x.id === p.id) ? prev.filter(x => x.id !== p.id) : [...prev, p]
+    );
+  }
 
   async function sendTest() {
     if (!form.testPhone) return;
@@ -72,7 +95,12 @@ export default function SmsCampaignsPage() {
     try {
       const res = await fetch("/api/admin/mkt/sms/campaigns", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, action }),
+        body: JSON.stringify({
+          ...form,
+          action,
+          targetMode,
+          targetCompanyIds: targetMode === "individual" ? selectedProspects.map(p => p.id) : [],
+        }),
       });
       const d = await res.json();
       if (!res.ok) throw new Error(d.error);
@@ -190,18 +218,64 @@ export default function SmsCampaignsPage() {
                   placeholder="Hi {{company_name}}, DADA HOUSE helps property managers in {{city}} get rental units move-in ready for $879 flat. Book now: {{track_link}}"
                   className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm resize-none focus:outline-none focus:border-[#F97316]" />
               </div>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1 block">Target List</label>
+              <div>
+                <label className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2 block">Target Recipients</label>
+                <div className="flex gap-1 mb-3">
+                  {(["list", "all", "individual"] as const).map(mode => (
+                    <button key={mode} type="button" onClick={() => setTargetMode(mode)}
+                      className={`flex-1 py-2 text-xs font-bold rounded-lg border transition-colors ${targetMode === mode ? "bg-[#F97316] text-white border-[#F97316]" : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50"}`}>
+                      {mode === "list" ? "Contact List" : mode === "all" ? "All Prospects" : "Individual"}
+                    </button>
+                  ))}
+                </div>
+                {targetMode === "list" && (
                   <select value={form.targetListId} onChange={e => f("targetListId", e.target.value)} className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm">
                     <option value="">— Select a list —</option>
                     {lists.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
                   </select>
-                </div>
-                <div>
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1 block">CTA URL (for tracking link)</label>
-                  <input value={form.ctaUrl} onChange={e => f("ctaUrl", e.target.value)} className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
-                </div>
+                )}
+                {targetMode === "all" && (
+                  <div className="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 text-sm text-blue-700 font-medium">
+                    Will send to all prospects with a phone number in the database.
+                  </div>
+                )}
+                {targetMode === "individual" && (
+                  <div className="space-y-2">
+                    <div className="relative">
+                      <input value={prospectSearch}
+                        onChange={e => { setProspectSearch(e.target.value); searchProspects(e.target.value); }}
+                        placeholder="Search prospect by name…"
+                        className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#F97316]" />
+                      {searchingProspects && <Loader2 size={14} className="absolute right-3 top-2.5 animate-spin text-slate-400" />}
+                    </div>
+                    {prospectResults.length > 0 && (
+                      <div className="border border-slate-200 rounded-xl overflow-hidden max-h-40 overflow-y-auto">
+                        {prospectResults.map(p => (
+                          <button key={p.id} type="button" onClick={() => { toggleProspect(p); setProspectSearch(""); setProspectResults([]); }}
+                            className="w-full text-left px-3 py-2 text-sm hover:bg-slate-50 flex items-center justify-between border-b border-slate-100 last:border-0">
+                            <span>{p.name}</span>
+                            <span className="text-xs text-slate-400">{p.phone ?? "No phone"}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    {selectedProspects.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedProspects.map(p => (
+                          <span key={p.id} className="inline-flex items-center gap-1 bg-orange-50 text-orange-700 text-xs px-2 py-1 rounded-full font-medium">
+                            {p.name}
+                            <button type="button" onClick={() => toggleProspect(p)} className="hover:text-red-500"><X size={10} /></button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {selectedProspects.length === 0 && <p className="text-xs text-slate-400">Search and select prospects above.</p>}
+                  </div>
+                )}
+              </div>
+              <div>
+                <label className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1 block">CTA URL (for tracking link)</label>
+                <input value={form.ctaUrl} onChange={e => f("ctaUrl", e.target.value)} className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
               </div>
               <label className="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
                 <input type="checkbox" checked={form.requireConsent} onChange={e => f("requireConsent", e.target.checked)} className="rounded" />

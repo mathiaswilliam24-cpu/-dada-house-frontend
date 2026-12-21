@@ -69,7 +69,9 @@ export async function POST(req: NextRequest) {
   });
 
   if (action === "launch") {
-    sendSmsCampaign(campaign.id).catch(console.error);
+    const targetMode: string = body.targetMode ?? "list";
+    const targetCompanyIds: string[] = body.targetCompanyIds ?? [];
+    sendSmsCampaign(campaign.id, targetMode, targetCompanyIds).catch(console.error);
   }
 
   return NextResponse.json({ campaign }, { status: 201 });
@@ -105,7 +107,7 @@ export async function PATCH(req: NextRequest) {
   return NextResponse.json({ ok: true });
 }
 
-async function sendSmsCampaign(campaignId: string) {
+async function sendSmsCampaign(campaignId: string, targetMode = "list", targetCompanyIds: string[] = []) {
   const campaign = await db.smsCampaign.findUnique({
     where: { id: campaignId },
     include: {
@@ -128,29 +130,33 @@ async function sendSmsCampaign(campaignId: string) {
     companyId: string; companyName: string; phone: string; city?: string;
   }> = [];
 
-  if (campaign.targetList) {
+  async function addCompany(company: { id: string; name: string; city?: string | null; contacts: { phone?: string | null }[] }) {
+    const contact = company.contacts[0];
+    if (!contact?.phone) return;
+    if (campaign!.requireConsent) {
+      const consent = await db.smsConsent.findUnique({ where: { phone: contact.phone } });
+      if (!consent || consent.status !== "GRANTED") return;
+    }
+    const optedOut = await db.smsInboxMessage.findFirst({ where: { from: contact.phone, isOptOut: true } });
+    if (optedOut) return;
+    recipients.push({ companyId: company.id, companyName: company.name, phone: contact.phone, city: company.city ?? undefined });
+  }
+
+  if (targetMode === "all") {
+    const companies = await db.mktCompany.findMany({
+      where: { contacts: { some: { phone: { not: null }, suppressedAt: null } } },
+      include: { contacts: { where: { isPrimary: true, phone: { not: null } }, take: 1 } },
+    });
+    for (const c of companies) await addCompany(c);
+  } else if (targetMode === "individual" && targetCompanyIds.length > 0) {
+    const companies = await db.mktCompany.findMany({
+      where: { id: { in: targetCompanyIds } },
+      include: { contacts: { where: { isPrimary: true }, take: 1 } },
+    });
+    for (const c of companies) await addCompany(c);
+  } else if (campaign.targetList) {
     for (const member of campaign.targetList.members) {
-      const contact = member.company.contacts[0];
-      if (!contact?.phone) continue;
-
-      // Consent check
-      if (campaign.requireConsent) {
-        const consent = await db.smsConsent.findUnique({ where: { phone: contact.phone } });
-        if (!consent || consent.status !== "GRANTED") continue;
-      }
-
-      // Opt-out check
-      const optedOut = await db.smsInboxMessage.findFirst({
-        where: { from: contact.phone, isOptOut: true },
-      });
-      if (optedOut) continue;
-
-      recipients.push({
-        companyId: member.company.id,
-        companyName: member.company.name,
-        phone: contact.phone,
-        city: member.company.city ?? undefined,
-      });
+      await addCompany(member.company);
     }
   }
 
