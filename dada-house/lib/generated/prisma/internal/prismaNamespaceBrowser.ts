@@ -204,6 +204,7 @@ export const ModelName = {
   SmsConsent: 'SmsConsent',
   SmsCampaign: 'SmsCampaign',
   SmsDelivery: 'SmsDelivery',
+  CallbackRequest: 'CallbackRequest',
   SmsTrackingLink: 'SmsTrackingLink',
   SmsClickEvent: 'SmsClickEvent',
   SmsInboxMessage: 'SmsInboxMessage',
@@ -3218,6 +3219,24 @@ export const SmsDeliveryScalarFieldEnum = {
 } as const
 
 export type SmsDeliveryScalarFieldEnum = (typeof SmsDeliveryScalarFieldEnum)[keyof typeof SmsDeliveryScalarFieldEnum]
+
+
+export const CallbackRequestScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  clientName: 'clientName',
+  clientPhone: 'clientPhone',
+  clientEmail: 'clientEmail',
+  concern: 'concern',
+  preferredTime: 'preferredTime',
+  channel: 'channel',
+  status: 'status',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CallbackRequestScalarFieldEnum = (typeof CallbackRequestScalarFieldEnum)[keyof typeof CallbackRequestScalarFieldEnum]
 
 
 export const SmsTrackingLinkScalarFieldEnum = {

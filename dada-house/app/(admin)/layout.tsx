@@ -124,6 +124,7 @@ const navGroups: NavGroup[] = [
       { href: "/admin/mkt/templates", label: "Email Templates", icon: FileText },
       { href: "/admin/mkt/sequences", label: "Automated Sequences", icon: Clock },
       { href: "/admin/mkt/sarah-conversations", label: "Sarah Conversations", icon: Bot },
+      { href: "/admin/mkt/callbacks", label: "RDV Réservés", icon: Phone },
       { href: "/admin/mkt/tracking", label: "Link Tracking", icon: TrendingUp },
       { href: "/admin/mkt/leads", label: "Lead Scoring", icon: Gauge },
       { href: "/admin/mkt/conversions", label: "Conversion Tracking", icon: Target },

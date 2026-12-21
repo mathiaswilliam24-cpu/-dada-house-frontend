@@ -3220,6 +3220,7 @@ model MktCompany {
   smsDeliveries   SmsDelivery[]
   smsInbox        SmsInboxMessage[]
   smsConsent      SmsConsent?
+  callbackRequests CallbackRequest[]
 
   @@index([status])
   @@index([city])
@@ -3744,6 +3745,27 @@ model SmsDelivery {
   @@index([companyId])
   @@index([status])
   @@index([twilioSid])
+}
+
+/// Callback appointment requested by Sarah when she can't answer (SMS or email).
+model CallbackRequest {
+  id            String    @id @default(cuid())
+  companyId     String?
+  company       MktCompany? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  clientName    String
+  clientPhone   String
+  clientEmail   String?
+  concern       String
+  preferredTime String
+  channel       String    @default("SMS") // SMS | EMAIL
+  status        String    @default("PENDING") // PENDING | CALLED | DONE | CANCELLED
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([status])
+  @@index([companyId])
+  @@index([createdAt])
 }
 
 /// Per-recipient tracking link for SMS (token → destination URL).

@@ -793,6 +793,11 @@ export type SmsCampaign = Prisma.SmsCampaignModel
  */
 export type SmsDelivery = Prisma.SmsDeliveryModel
 /**
+ * Model CallbackRequest
+ * Callback appointment requested by Sarah when she can't answer (SMS or email).
+ */
+export type CallbackRequest = Prisma.CallbackRequestModel
+/**
  * Model SmsTrackingLink
  * Per-recipient tracking link for SMS (token → destination URL).
  */

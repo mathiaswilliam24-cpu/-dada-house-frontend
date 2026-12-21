@@ -2,45 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { fetchUnseenEmails } from "@/lib/gmail-reader";
 import { db } from "@/lib/db";
 import { resend, FROM_EMAIL } from "@/lib/resend";
-import { sendSMS } from "@/lib/twilio";
 import OpenAI from "openai";
-
-const CALLBACK_TAG_RE = /\[CALLBACK_READY:\s*name="([^"]*)",\s*phone="([^"]*)",\s*concern="([^"]*)",\s*time="([^"]*)"\]/;
-
-async function notifyAdminOfCallbackEmail(data: {
-  clientName: string; clientPhone: string; concern: string; preferredTime: string;
-  companyName: string; companyId: string | null; clientEmail: string;
-}) {
-  const msg = `📞 CALLBACK REQUEST\nClient: ${data.clientName}\nPhone: ${data.clientPhone}\nEmail: ${data.clientEmail}\nConcern: ${data.concern}\nPreferred: ${data.preferredTime}\nCompany: ${data.companyName}`;
-
-  const adminPhone = process.env.ADMIN_PHONE;
-  if (adminPhone) await sendSMS(adminPhone, msg).catch(() => {});
-
-  const adminEmail = process.env.ADMIN_EMAIL ?? process.env.GMAIL_IMAP_USER;
-  if (adminEmail) {
-    await resend.emails.send({
-      from: FROM_EMAIL,
-      to: adminEmail,
-      subject: `📞 Callback Request — ${data.clientName} (${data.companyName})`,
-      text: msg,
-      html: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.8;color:#1a1a1a;max-width:500px;padding:20px;border:2px solid #f97316;border-radius:8px"><h2 style="color:#f97316;margin-top:0">📞 Callback Request</h2><table style="width:100%;border-collapse:collapse"><tr><td style="padding:6px 0;font-weight:bold;color:#555;width:130px">Client</td><td style="padding:6px 0">${data.clientName}</td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Phone</td><td style="padding:6px 0"><a href="tel:${data.clientPhone}">${data.clientPhone}</a></td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Email</td><td style="padding:6px 0"><a href="mailto:${data.clientEmail}">${data.clientEmail}</a></td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Company</td><td style="padding:6px 0">${data.companyName}</td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Concern</td><td style="padding:6px 0">${data.concern}</td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Preferred time</td><td style="padding:6px 0">${data.preferredTime}</td></tr></table></div>`,
-    }).catch(() => {});
-  }
-
-  if (data.companyId) {
-    await db.mktAuditLog.create({
-      data: {
-        companyId: data.companyId,
-        action: "CALLBACK_REQUESTED",
-        details: {
-          clientName: data.clientName, clientPhone: data.clientPhone,
-          clientEmail: data.clientEmail, concern: data.concern,
-          preferredTime: data.preferredTime, channel: "EMAIL",
-        },
-      },
-    }).catch(() => {});
-  }
-}
+import { CALLBACK_TAG_RE, handleCallbackRequest } from "@/lib/sarah-callback";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -278,16 +241,17 @@ export async function GET(req: NextRequest) {
         html: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#1a1a1a;max-width:600px">${aiReply.replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>")}</div>`,
       });
 
-      // If callback info collected, notify admin
+      // If callback info collected, create dashboard record + notify dispatcher
       if (callbackMatch) {
-        await notifyAdminOfCallbackEmail({
+        await handleCallbackRequest({
           clientName: callbackMatch[1],
           clientPhone: callbackMatch[2],
+          clientEmail: email.from,
           concern: callbackMatch[3],
           preferredTime: callbackMatch[4],
-          companyName: companyName,
+          companyName,
           companyId,
-          clientEmail: email.from,
+          channel: "EMAIL",
         });
       }
 
