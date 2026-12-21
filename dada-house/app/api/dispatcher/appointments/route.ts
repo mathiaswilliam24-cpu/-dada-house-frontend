@@ -62,8 +62,9 @@ export async function POST(req: NextRequest) {
   }
 
   const { technicianId, diagnosticFee, ...data } = parsed.data;
-  // Board slot when a technician, date and time are all chosen: scheduled with conflict checks after creation.
-  const startMin = slotMinutes(data.preferredTime);
+  // Board slot: schedule immediately when technician + date + specific time are all given.
+  // When time is "Any time" / empty, fall back to 9 AM NC so the job still lands on the board.
+  const startMin = slotMinutes(data.preferredTime) ?? (technicianId && data.preferredDate ? 9 * 60 : null);
   const scheduleNow = !!technicianId && !!data.preferredDate && startMin != null;
   const isDiagnostic = typeof diagnosticFee === "number" && diagnosticFee > 0;
   const appointmentNumber = await nextCallNumber();
@@ -96,7 +97,7 @@ export async function POST(req: NextRequest) {
       // carry that link onto the appointment too — otherwise it's invisible on the older
       // User-based /admin/customers view, which reads appointments via userId, not customerId.
       ...(customer?.userId ? { userId: customer.userId } : {}),
-      preferredDate: data.preferredDate ? new Date(data.preferredDate) : null,
+      preferredDate: data.preferredDate ? ctInstant(data.preferredDate.slice(0, 10), 720) : null,
       arrivalWindow: data.arrivalWindow ?? null,
       ...(technicianId && !scheduleNow ? { technicianId } : {}),
       createdById: auth.id,
