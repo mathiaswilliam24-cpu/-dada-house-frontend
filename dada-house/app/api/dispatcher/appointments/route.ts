@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdminOrDispatcher } from "@/lib/api-auth";
 import { db } from "@/lib/db";
 import { nextCallNumber, logJobEvent, scheduleJob, ConflictError, ctInstant, getDispatchConfig, JOB_TYPE_KEYS, type JobType, type Conflict } from "@/lib/dispatch";
-import { sendAppointmentConfirmationEmail, sendAppointmentConfirmationSms, sendTechnicianAssignmentNotification } from "@/lib/appointment-notifications";
+import { sendAppointmentConfirmationEmail, sendDispatcherBookingConfirmationSms, sendTechnicianAssignmentNotification } from "@/lib/appointment-notifications";
 import { resend, FROM_EMAIL } from "@/lib/resend";
 import { sendOutboundSms } from "@/lib/messaging";
 import { findOrCreateCustomerByPhone, splitName, normalizePhone } from "@/lib/customers";
@@ -174,7 +174,7 @@ export async function POST(req: NextRequest) {
   // Standard flow — no diagnostic fee
   const [emailResult, smsResult] = await Promise.allSettled([
     sendAppointmentConfirmationEmail(appointment.id),
-    sendAppointmentConfirmationSms(appointment.id),
+    sendDispatcherBookingConfirmationSms(appointment.id),
     ...(assigned ? [sendTechnicianAssignmentNotification(appointment.id)] : []),
   ]);
   if (emailResult.status === "rejected") console.error("Appointment confirmation email failed", emailResult.reason);

@@ -103,9 +103,28 @@ export async function sendAppointmentConfirmationSms(appointmentId: string) {
     },
   });
   if (!appointment?.phone) return null;
-  // Customer's language (EN/FR/ES); manager-editable text in Dispatch → Customer Messages.
   const lang = await customerLang({ customerId: appointment.customerId });
   const sent = await sendCustomerTemplate({ key: "BOOKING_CONFIRMED", phone: appointment.phone, lang, vars: jobVars(appointment, lang) });
+  return sent || null;
+}
+
+/**
+ * Sends the dispatcher-confirmed booking SMS.
+ * Used when a dispatcher creates a job after a phone call — the appointment is
+ * already confirmed, so the message says "CONFIRMED" and promises a tracking link
+ * when the technician departs.
+ */
+export async function sendDispatcherBookingConfirmationSms(appointmentId: string) {
+  const appointment = await db.appointment.findUnique({
+    where: { id: appointmentId },
+    select: {
+      phone: true, name: true, appointmentNumber: true, service: true, jobCategory: true, customerId: true,
+      preferredDate: true, scheduledStart: true, arrivalWindow: true, address: true, city: true,
+    },
+  });
+  if (!appointment?.phone) return null;
+  const lang = await customerLang({ customerId: appointment.customerId });
+  const sent = await sendCustomerTemplate({ key: "DISPATCHER_BOOKING", phone: appointment.phone, lang, vars: jobVars(appointment, lang) });
   return sent || null;
 }
 

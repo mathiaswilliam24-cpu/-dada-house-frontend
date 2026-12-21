@@ -7,7 +7,17 @@ import { AddressAutocomplete } from "@/components/ui/address-autocomplete";
 import { JOB_TYPES, JOB_TYPE_KEYS, type JobType } from "@/lib/dispatch-catalog";
 
 const TIMES = [...Array.from({ length: 26 }, (_, i) => { const m = 7 * 60 + i * 30; const h = Math.floor(m / 60); return `${h % 12 || 12}:${m % 60 ? "30" : "00"} ${h < 12 ? "AM" : "PM"}`; }), "Emergency"];
-const ARRIVAL_WINDOWS = ["Morning: 8 AM – 12 PM", "Afternoon: 12 PM – 4 PM", "Late Afternoon: 4 PM – 6 PM", "9 AM – 11 AM", "10 AM – 12 PM", "11 AM – 1 PM", "1 PM – 3 PM", "2 PM – 4 PM", "3 PM – 5 PM"];
+const ARRIVAL_WINDOWS: { label: string; value: string }[] = [
+  { label: "Morning (8 AM – 12 PM)", value: "8 AM – 12 PM" },
+  { label: "Afternoon (12 PM – 4 PM)", value: "12 PM – 4 PM" },
+  { label: "Late Afternoon (4 PM – 6 PM)", value: "4 PM – 6 PM" },
+  { label: "9 AM – 11 AM", value: "9 AM – 11 AM" },
+  { label: "10 AM – 12 PM", value: "10 AM – 12 PM" },
+  { label: "11 AM – 1 PM", value: "11 AM – 1 PM" },
+  { label: "1 PM – 3 PM", value: "1 PM – 3 PM" },
+  { label: "2 PM – 4 PM", value: "2 PM – 4 PM" },
+  { label: "3 PM – 5 PM", value: "3 PM – 5 PM" },
+];
 const LEAD_SOURCES = ["Phone call", "Website", "Google", "Facebook / Instagram", "Referral", "Repeat customer", "Maintenance member", "Yard sign / Truck", "Home warranty", "Other"];
 const DURATIONS = [30, 45, 60, 90, 120, 180, 240, 360, 480];
 
@@ -472,7 +482,7 @@ export default function NewDispatcherAppointment() {
             <select value={arrivalWindow} onChange={e => setArrivalWindow(e.target.value)}
               className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#1B3FA8] bg-white">
               <option value="">— Select arrival window —</option>
-              {ARRIVAL_WINDOWS.map(w => <option key={w} value={w}>{w}</option>)}
+              {ARRIVAL_WINDOWS.map(w => <option key={w.value} value={w.value}>{w.label}</option>)}
             </select>
           </div>
         </div>

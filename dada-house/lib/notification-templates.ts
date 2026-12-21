@@ -15,6 +15,7 @@ export const TEMPLATE_VARS: Record<string, string> = {
   service: "Service",
   date: "Visit date",
   window: "Arrival window",
+  address: "Service address",
   tech: "Technician first name",
   link: "Tracking link",
   phone: "Business phone",
@@ -31,6 +32,16 @@ export const TEMPLATE_DEFS = {
       en: "DADA HOUSE: Hi {name}, we received your {service} appointment #{number} for {date}{window}. We'll text you when it's confirmed. Questions? Call {phone}.",
       fr: "DADA HOUSE : Bonjour {name}, nous avons bien reçu votre rendez-vous {service} n°{number} pour le {date}{window}. Nous vous enverrons un SMS de confirmation. Questions ? Appelez le {phone}.",
       es: "DADA HOUSE: Hola {name}, recibimos su cita de {service} #{number} para el {date}{window}. Le enviaremos un mensaje cuando esté confirmada. ¿Preguntas? Llame al {phone}.",
+    },
+  },
+  DISPATCHER_BOOKING: {
+    label: "Booking confirmed by dispatcher",
+    when: "A dispatcher creates a job after a phone confirmation — the appointment is already confirmed.",
+    vars: ["name", "number", "service", "date", "window", "address"],
+    text: {
+      en: "DADA HOUSE: ✅ Hi {name}, your {service} appointment #{number} is CONFIRMED for {date}{window}. Address: {address}. When our technician is on the way, you'll receive a tracking link. Questions? Call {phone}.",
+      fr: "DADA HOUSE : ✅ Bonjour {name}, votre rendez-vous {service} n°{number} est CONFIRMÉ pour le {date}{window}. Adresse : {address}. Quand notre technicien sera en route, vous recevrez un lien de suivi. Questions ? Appelez le {phone}.",
+      es: "DADA HOUSE: ✅ Hola {name}, su cita de {service} #{number} está CONFIRMADA para el {date}{window}. Dirección: {address}. Cuando nuestro técnico esté en camino, recibirá un enlace de seguimiento. ¿Preguntas? Llame al {phone}.",
     },
   },
   JOB_SCHEDULED: {

@@ -35,17 +35,19 @@ export async function renderCustomerText(key: TemplateKey, lang: Lang, vars: Rec
 
 /** Template variables for a job, localized. */
 export function jobVars(
-  job: { name: string; appointmentNumber: string; service: string; scheduledStart?: Date | null; preferredDate?: Date | null; arrivalWindow?: string | null; jobCategory?: string | null },
+  job: { name: string; appointmentNumber: string; service: string; scheduledStart?: Date | null; preferredDate?: Date | null; arrivalWindow?: string | null; jobCategory?: string | null; address?: string | null; city?: string | null },
   lang: Lang,
   extra: Record<string, string | null | undefined> = {}
 ) {
   const d = job.scheduledStart ?? job.preferredDate ?? null;
+  const addr = [job.address, job.city].filter(Boolean).join(", ");
   return {
     name: job.name.trim().split(/\s+/)[0] ?? job.name,
     number: job.appointmentNumber,
     service: job.jobCategory || job.service,
     date: d ? localDate(d, lang) : lang === "fr" ? "date à confirmer" : lang === "es" ? "fecha por confirmar" : "a date to be confirmed",
     window: d ? localWindow(job.arrivalWindow, lang) : "",
+    address: addr || null,
     ...extra,
   };
 }
