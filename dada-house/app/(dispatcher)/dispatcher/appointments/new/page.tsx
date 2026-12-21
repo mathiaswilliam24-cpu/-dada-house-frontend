@@ -7,6 +7,7 @@ import { AddressAutocomplete } from "@/components/ui/address-autocomplete";
 import { JOB_TYPES, JOB_TYPE_KEYS, type JobType } from "@/lib/dispatch-catalog";
 
 const TIMES = [...Array.from({ length: 26 }, (_, i) => { const m = 7 * 60 + i * 30; const h = Math.floor(m / 60); return `${h % 12 || 12}:${m % 60 ? "30" : "00"} ${h < 12 ? "AM" : "PM"}`; }), "Emergency"];
+const ARRIVAL_WINDOWS = ["Morning: 8 AM – 12 PM", "Afternoon: 12 PM – 4 PM", "Late Afternoon: 4 PM – 6 PM", "9 AM – 11 AM", "10 AM – 12 PM", "11 AM – 1 PM", "1 PM – 3 PM", "2 PM – 4 PM", "3 PM – 5 PM"];
 const LEAD_SOURCES = ["Phone call", "Website", "Google", "Facebook / Instagram", "Referral", "Repeat customer", "Maintenance member", "Yard sign / Truck", "Home warranty", "Other"];
 const DURATIONS = [30, 45, 60, 90, 120, 180, 240, 360, 480];
 
@@ -46,6 +47,7 @@ export default function NewDispatcherAppointment() {
   const [description, setDescription] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
   const [preferredTime, setPreferredTime] = useState("");
+  const [arrivalWindow, setArrivalWindow] = useState("");
   const [technicianId, setTechnicianId] = useState("");
   const [customerId, setCustomerId] = useState("");
   const [isDiagnostic, setIsDiagnostic] = useState(false);
@@ -132,7 +134,7 @@ export default function NewDispatcherAppointment() {
       const res = await fetch("/api/dispatcher/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ service: jobCategory || JOB_TYPES[jobType].label, subservice, jobType, jobCategory: jobCategory || undefined, customerType, priority: isEmergency ? "EMERGENCY" : priority, isEmergency, estimatedMinutes, leadSource, billingAddress: billingAddress || undefined, adminNotes: adminNotes || undefined, name, phone, email, address, city, zipCode, description, preferredDate: preferredDate || undefined, preferredTime: preferredTime || undefined, technicianId: technicianId || undefined, customerId: customerId || undefined, photos: [], ...(isDiagnostic && diagnosticFee ? { diagnosticFee } : {}) }),
+        body: JSON.stringify({ service: jobCategory || JOB_TYPES[jobType].label, subservice, jobType, jobCategory: jobCategory || undefined, customerType, priority: isEmergency ? "EMERGENCY" : priority, isEmergency, estimatedMinutes, leadSource, billingAddress: billingAddress || undefined, adminNotes: adminNotes || undefined, name, phone, email, address, city, zipCode, description, preferredDate: preferredDate || undefined, preferredTime: preferredTime || undefined, arrivalWindow: arrivalWindow || undefined, technicianId: technicianId || undefined, customerId: customerId || undefined, photos: [], ...(isDiagnostic && diagnosticFee ? { diagnosticFee } : {}) }),
       });
       if (!res.ok) {
         const d = await res.json();
@@ -464,6 +466,14 @@ export default function NewDispatcherAppointment() {
                 {TIMES.map(t => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
+          </div>
+          <div>
+            <label className="text-xs text-gray-500 font-medium mb-1 block flex items-center gap-1"><Clock className="w-3 h-3" /> Arrival Window (sent to client)</label>
+            <select value={arrivalWindow} onChange={e => setArrivalWindow(e.target.value)}
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#1B3FA8] bg-white">
+              <option value="">— Select arrival window —</option>
+              {ARRIVAL_WINDOWS.map(w => <option key={w} value={w}>{w}</option>)}
+            </select>
           </div>
         </div>
 

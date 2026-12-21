@@ -23,6 +23,7 @@ const schema = z.object({
   description: z.string().optional(),
   preferredDate: z.string().optional(),
   preferredTime: z.string().optional(),
+  arrivalWindow: z.string().optional(),
   technicianId: z.string().optional(),
   customerId: z.string().optional(),
   photos: z.array(z.string()).default([]),
@@ -96,6 +97,7 @@ export async function POST(req: NextRequest) {
       // User-based /admin/customers view, which reads appointments via userId, not customerId.
       ...(customer?.userId ? { userId: customer.userId } : {}),
       preferredDate: data.preferredDate ? new Date(data.preferredDate) : null,
+      arrivalWindow: data.arrivalWindow ?? null,
       ...(technicianId && !scheduleNow ? { technicianId } : {}),
       createdById: auth.id,
       ...(isDiagnostic ? { diagnosticFee, diagnosticFeeStatus: "PENDING" } : {}),
