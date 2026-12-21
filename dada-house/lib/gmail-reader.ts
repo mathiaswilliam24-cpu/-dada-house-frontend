@@ -26,7 +26,7 @@ function getImapClient() {
     logger: false,
     connectionTimeout: 15000,
     greetingTimeout: 10000,
-    socketTimeout: 20000,
+    socketTimeout: 30000,
   });
 }
 
@@ -39,13 +39,23 @@ export async function fetchUnseenEmails(): Promise<InboundEmail[]> {
     await client.connect();
     console.log("[Sarah IMAP] Connected. Opening INBOX...");
     await client.mailboxOpen("INBOX");
-    console.log("[Sarah IMAP] INBOX open. Fetching unseen emails...");
+    console.log("[Sarah IMAP] INBOX open. Searching for recent unseen emails...");
 
-    // Fetch unseen messages
-    for await (const msg of client.fetch({ seen: false }, {
+    // Only look at emails from the last 7 days to avoid downloading the entire inbox
+    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const uids = await client.search({ seen: false, since }, { uid: true });
+    console.log(`[Sarah IMAP] Found ${uids.length} unseen email(s) in last 7 days.`);
+
+    if (uids.length === 0) {
+      return [];
+    }
+
+    // Process the 10 most recent at most
+    const limited = uids.slice(-10);
+
+    for await (const msg of client.fetch(limited, {
       uid: true,
       envelope: true,
-      bodyStructure: true,
       source: true,
     })) {
       try {
@@ -69,9 +79,9 @@ export async function fetchUnseenEmails(): Promise<InboundEmail[]> {
         // skip malformed messages
       }
     }
-    console.log(`[Sarah IMAP] Done. ${emails.length} email(s) fetched.`);
+    console.log(`[Sarah IMAP] Done. ${emails.length} email(s) processed.`);
   } catch (err) {
-    console.error("[Sarah IMAP] Connection error:", err);
+    console.error("[Sarah IMAP] Error:", err);
     throw err;
   } finally {
     await client.logout().catch(() => {});
