@@ -23,11 +23,27 @@ export const JOB_TYPES = {
   },
   REMODELING: {
     label: "Remodeling", color: "#be185d", minutes: 480, skill: "remodeling",
-    categories: ["Kitchen", "Bathroom", "Flooring", "Painting", "General Remodeling"],
+    categories: ["Kitchen", "Bathroom", "Flooring", "Painting", "Drywall", "Storm Damage Repair", "General Remodeling"],
+  },
+  HANDYMAN: {
+    label: "Handyman", color: "#d97706", minutes: 90, skill: "handyman",
+    categories: ["TV Mounting", "Furniture Assembly", "Door & Lock Repair", "Ceiling Fan Installation", "Drywall Patching", "Minor Repairs", "Other Handyman"],
+  },
+  GUTTER_CLEANING: {
+    label: "Gutter Cleaning", color: "#0d9488", minutes: 120, skill: "gutter cleaning",
+    categories: ["Full Gutter Flush", "Downspout Clearing", "Gutter Inspection", "Minor Gutter Repairs"],
+  },
+  DRIVEWAY_CLEANING: {
+    label: "Driveway Cleaning", color: "#7c3aed", minutes: 90, skill: "pressure washing",
+    categories: ["High-Pressure Washing", "Oil & Grease Treatment", "Mold & Mildew Removal", "Full Driveway Clean"],
+  },
+  HOME_MAINTENANCE: {
+    label: "Home Maintenance Plan", color: "#059669", minutes: 180, skill: "maintenance",
+    categories: ["One-Time Exterior Clean ($199)", "Annual Plan Visit — Visit 1 ($389/yr)", "Annual Plan Visit — Visit 2 ($389/yr)"],
   },
   OTHER: {
     label: "Other", color: "#475569", minutes: 60, skill: "",
-    categories: ["Plumbing", "Electrical", "Cleaning", "Pressure Washing", "Estimate Visit", "Other"],
+    categories: ["Plumbing", "Electrical", "Pressure Washing", "Estimate Visit", "Other"],
   },
 } as const;
 
@@ -48,7 +64,11 @@ export function inferJobType(service: string | null | undefined): JobType {
   if (/mainten|tune/.test(s)) return "MAINTENANCE";
   if (/install|replace(ment)? system|new system/.test(s)) return "INSTALLATION";
   if (/duct|vent clean|dryer/.test(s)) return "DUCT_CLEANING";
-  if (/remodel|kitchen|bath|floor|paint/.test(s)) return "REMODELING";
+  if (/remodel|kitchen|bath|floor|paint|drywall/.test(s)) return "REMODELING";
+  if (/handyman|tv mount|furniture|ceiling fan/.test(s)) return "HANDYMAN";
+  if (/gutter/.test(s)) return "GUTTER_CLEANING";
+  if (/driveway|pressure wash/.test(s)) return "DRIVEWAY_CLEANING";
+  if (/home maintenance|exterior clean/.test(s)) return "HOME_MAINTENANCE";
   if (/repair/.test(s)) return "REPAIR";
   if (/hvac|ac|air|heat|cool|furnace|diagnos|thermostat/.test(s)) return "SERVICE";
   return "OTHER";

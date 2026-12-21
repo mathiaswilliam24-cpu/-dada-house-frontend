@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { Save, Upload, ChevronDown, UserCheck, X, Bell } from "lucide-react";
+import { Save, Upload, ChevronDown, UserCheck, X, Bell, FileCheck, CheckSquare, Square } from "lucide-react";
 
 const STATUSES = [
   "PENDING",
@@ -35,6 +35,7 @@ interface Props {
   currentTechnicianId?: string | null;
   currentArrivalWindow?: string | null;
   currentScheduledDate?: string | null;
+  photos?: string[];
   invoiceAmount?: number | null;
   onUpdated?: () => void;
 }
@@ -46,6 +47,7 @@ export function AppointmentActions({
   currentTechnicianId,
   currentArrivalWindow,
   currentScheduledDate,
+  photos = [],
   invoiceAmount,
   onUpdated,
 }: Props) {
@@ -70,6 +72,14 @@ export function AppointmentActions({
   const [saved, setSaved] = useState(false);
   const [notified, setNotified] = useState(false);
   const [open, setOpen] = useState(false);
+
+  // Completion report state
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportMessage, setReportMessage] = useState("");
+  const [selectedPhotos, setSelectedPhotos] = useState<string[]>([]);
+  const [loadingDraft, setLoadingDraft] = useState(false);
+  const [sendingReport, setSendingReport] = useState(false);
+  const [reportSent, setReportSent] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -156,6 +166,44 @@ export function AppointmentActions({
       router.refresh();
     } finally {
       setSavingInvoice(false);
+    }
+  };
+
+  const openReport = async () => {
+    setReportOpen(true);
+    if (reportMessage) return;
+    setLoadingDraft(true);
+    try {
+      const res = await fetch(`/api/admin/appointments/${id}/completion-report`);
+      const d = await res.json();
+      if (d.message) setReportMessage(d.message);
+    } finally {
+      setLoadingDraft(false);
+    }
+  };
+
+  const togglePhoto = (url: string) => {
+    setSelectedPhotos(prev =>
+      prev.includes(url) ? prev.filter(p => p !== url) : [...prev, url]
+    );
+  };
+
+  const handleSendReport = async () => {
+    setSendingReport(true);
+    try {
+      const res = await fetch(`/api/admin/appointments/${id}/completion-report`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: reportMessage, selectedPhotos }),
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error ?? "Send failed");
+      setReportSent(true);
+      setReportOpen(false);
+      onUpdated?.();
+      router.refresh();
+    } finally {
+      setSendingReport(false);
     }
   };
 
@@ -291,6 +339,66 @@ export function AppointmentActions({
             <Save className="w-3.5 h-3.5" />
             {saving ? "Saving..." : saved ? "Saved!" : "Save Changes"}
           </button>
+
+          {/* Completion Report */}
+          <div className="pt-3 border-t border-gray-100">
+            <p className="text-xs font-medium text-gray-600 mb-2 flex items-center gap-1">
+              <FileCheck className="w-3 h-3" /> Completion Report
+            </p>
+            {!reportOpen ? (
+              <button
+                onClick={openReport}
+                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-green-600 text-white rounded-lg text-xs font-semibold hover:bg-green-700 transition-colors"
+              >
+                <FileCheck className="w-3.5 h-3.5" />
+                {reportSent ? "✓ Report Sent!" : "Send Completion Report"}
+              </button>
+            ) : (
+              <div className="space-y-2">
+                {loadingDraft ? (
+                  <p className="text-xs text-gray-400 italic">Generating message...</p>
+                ) : (
+                  <textarea
+                    value={reportMessage}
+                    onChange={e => setReportMessage(e.target.value)}
+                    rows={4}
+                    className="w-full text-xs border border-gray-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-green-200 focus:border-green-400"
+                    placeholder="Completion message..."
+                  />
+                )}
+                {photos.length > 0 && (
+                  <div>
+                    <p className="text-xs font-medium text-gray-500 mb-1.5">Select photos to include:</p>
+                    <div className="grid grid-cols-3 gap-1">
+                      {photos.map((url, i) => {
+                        const selected = selectedPhotos.includes(url);
+                        return (
+                          <button key={i} onClick={() => togglePhoto(url)}
+                            className={`relative rounded-lg overflow-hidden border-2 transition-all ${selected ? "border-green-500" : "border-transparent"}`}
+                          >
+                            <img src={url} alt={`Photo ${i + 1}`} className="w-full aspect-square object-cover" />
+                            <div className={`absolute top-1 right-1 ${selected ? "text-green-500" : "text-gray-300"}`}>
+                              {selected ? <CheckSquare className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+                <div className="flex gap-2">
+                  <button onClick={() => setReportOpen(false)}
+                    className="flex-1 px-3 py-1.5 border border-gray-200 text-gray-600 rounded-lg text-xs hover:bg-gray-50">
+                    Cancel
+                  </button>
+                  <button onClick={handleSendReport} disabled={sendingReport || !reportMessage}
+                    className="flex-1 px-3 py-1.5 bg-green-600 text-white rounded-lg text-xs font-semibold hover:bg-green-700 disabled:opacity-50">
+                    {sendingReport ? "Sending..." : "Send to Client"}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Invoice section */}
           <div className="pt-3 border-t border-gray-100">

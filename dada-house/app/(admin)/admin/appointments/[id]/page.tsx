@@ -112,6 +112,7 @@ export default async function AdminAppointmentDetailPage({
             currentTechnicianId={appt.technicianId}
             currentArrivalWindow={appt.arrivalWindow}
             currentScheduledDate={appt.scheduledStart?.toISOString() ?? null}
+            photos={appt.photos ?? []}
             invoiceAmount={appt.invoice?.amount}
           />
         </div>
