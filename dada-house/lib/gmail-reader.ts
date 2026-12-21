@@ -20,7 +20,7 @@ function getImapClient() {
     port: 993,
     secure: true,
     auth: {
-      user: process.env.GMAIL_REPLY_ADDRESS!,
+      user: process.env.GMAIL_IMAP_USER!,
       pass: process.env.GMAIL_APP_PASSWORD!,
     },
     logger: false,

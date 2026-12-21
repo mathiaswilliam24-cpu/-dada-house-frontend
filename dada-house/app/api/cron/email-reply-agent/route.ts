@@ -61,7 +61,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  if (!process.env.GMAIL_REPLY_ADDRESS || !process.env.GMAIL_APP_PASSWORD) {
+  if (!process.env.GMAIL_IMAP_USER || !process.env.GMAIL_APP_PASSWORD) {
     return NextResponse.json({ skipped: "Gmail credentials not configured" });
   }
 
@@ -104,7 +104,7 @@ export async function GET(req: NextRequest) {
       await resend.emails.send({
         from: FROM_EMAIL,
         to: email.from,
-        replyTo: process.env.GMAIL_REPLY_ADDRESS,
+        replyTo: process.env.EMAIL_REPLY_TO ?? process.env.GMAIL_IMAP_USER,
         subject: replySubject,
         text: aiReply,
         html: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#1a1a1a;max-width:600px">${aiReply.replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>")}</div>`,

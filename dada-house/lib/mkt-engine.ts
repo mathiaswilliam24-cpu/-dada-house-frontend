@@ -156,7 +156,7 @@ export async function processEmailQueue(): Promise<{ sent: number; failed: numbe
         city: company.city ?? "your area",
       });
 
-      const replyTo = process.env.MAILGUN_REPLY_TO ?? undefined;
+      const replyTo = process.env.EMAIL_REPLY_TO ?? undefined;
       await resend.emails.send({
         from: FROM_EMAIL,
         to: primary.email,
