@@ -54,7 +54,7 @@ export async function fetchUnseenEmails(): Promise<InboundEmail[]> {
         const body = extractPlainText(raw);
 
         if (fromEmail && body.trim()) {
-          emails.push({ uid: msg.uid, from: fromEmail, fromName, subject, body, date });
+          emails.push({ uid: msg.uid, from: fromEmail, fromName, subject, body, date: new Date(date) });
         }
 
         // Mark as seen
