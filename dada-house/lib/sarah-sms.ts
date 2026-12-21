@@ -48,12 +48,16 @@ export async function sarahSmsReply(from: string, body: string): Promise<boolean
   if (CONTROL_WORDS.test(body.trim())) return false;
 
   const normalised = from.replace(/\D/g, "");
+  const last10 = normalised.slice(-10);
   const contact = await db.mktContact.findFirst({
     where: {
       OR: [
         { phone: from },
         { phone: `+${normalised}` },
         { phone: normalised },
+        { phone: last10 },
+        { phone: `+1${last10}` },
+        { phone: `1${last10}` },
       ],
       suppressedAt: null,
     },

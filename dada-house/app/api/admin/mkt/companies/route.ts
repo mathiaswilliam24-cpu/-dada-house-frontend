@@ -59,16 +59,16 @@ export async function POST(req: NextRequest) {
     },
   });
 
-  if (body.email) {
+  if (body.email || body.phone) {
     await db.mktContact.create({
       data: {
         companyId: company.id,
         firstName: body.firstName,
         lastName: body.lastName,
-        email: body.email.toLowerCase().trim(),
-        phone: body.phone,
+        email: body.email ? body.email.toLowerCase().trim() : null,
+        phone: body.phone ? body.phone.trim() : null,
         isPrimary: true,
-        emailStatus: "VALID",
+        emailStatus: body.email ? "VALID" : "UNKNOWN",
       },
     });
   }
