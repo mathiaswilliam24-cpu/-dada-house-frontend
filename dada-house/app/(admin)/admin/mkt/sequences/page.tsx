@@ -20,7 +20,7 @@ type Step = {
 
 type Sequence = {
   id: string; name: string; description?: string; conversionGoal: string;
-  isActive: boolean; createdAt: string;
+  triggerType?: string; isActive: boolean; createdAt: string;
   steps: Step[];
   _count: { enrollments: number };
 };
@@ -66,6 +66,8 @@ export default function SequencesPage() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState("");
+  const [seedingFollowUp, setSeedingFollowUp] = useState(false);
+  const [seedMsg, setSeedMsg] = useState("");
 
   const [enrollSeqId, setEnrollSeqId] = useState<string | null>(null);
   const [enrollListId, setEnrollListId] = useState("");
@@ -110,6 +112,17 @@ export default function SequencesPage() {
     finally { setSaving(false); }
   }
 
+  async function seedFollowUp() {
+    setSeedingFollowUp(true); setSeedMsg("");
+    try {
+      const res = await fetch("/api/admin/mkt/sequences/seed-link-clicked", { method: "POST" });
+      const d = await res.json();
+      setSeedMsg(d.message === "Already exists" ? "Already created." : "Follow-up sequence created!");
+      await load();
+    } catch { setSeedMsg("Error creating sequence."); }
+    finally { setSeedingFollowUp(false); }
+  }
+
   async function doEnroll() {
     if (!enrollSeqId || !enrollListId) return;
     setEnrolling(true); setEnrollResult(null);
@@ -151,10 +164,20 @@ export default function SequencesPage() {
           <h1 className="text-2xl font-black text-[#0A1628]">Automated Sequences</h1>
           <p className="text-slate-400 text-sm mt-0.5">Email + SMS drip — stops automatically when prospect registers</p>
         </div>
-        <button onClick={() => setShowNew(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F97316] text-white text-sm font-black rounded-xl hover:bg-orange-600">
-          <Plus size={16} /> New Sequence
-        </button>
+        <div className="flex items-center gap-2">
+          {!sequences.some(s => s.name.includes("Link Clicked")) && (
+            <button onClick={seedFollowUp} disabled={seedingFollowUp}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white text-sm font-bold rounded-xl hover:bg-blue-700 disabled:opacity-60">
+              {seedingFollowUp ? <Loader2 size={14} className="animate-spin" /> : <Play size={14} />}
+              Setup Auto Follow-up
+            </button>
+          )}
+          {seedMsg && <span className="text-xs text-green-600 font-semibold">{seedMsg}</span>}
+          <button onClick={() => setShowNew(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F97316] text-white text-sm font-black rounded-xl hover:bg-orange-600">
+            <Plus size={16} /> New Sequence
+          </button>
+        </div>
       </div>
 
       {loading ? (
@@ -175,6 +198,9 @@ export default function SequencesPage() {
                   {seq.isActive ? "Active" : "Inactive"}
                 </span>
                 <span className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">Goal: {seq.conversionGoal}</span>
+                {seq.triggerType === "LINK_CLICKED" && (
+                  <span className="text-xs bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full">Auto: Link Click</span>
+                )}
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
                 {seq.steps.length} steps ({seq.steps.filter(s => s.stepType === "SMS").length} SMS · {seq.steps.filter(s => s.stepType === "EMAIL").length} Email)

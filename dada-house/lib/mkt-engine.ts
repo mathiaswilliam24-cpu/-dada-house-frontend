@@ -203,6 +203,56 @@ export async function stopEnrollment(enrollmentId: string, reason: string) {
 }
 
 /**
+ * Auto-enroll a prospect in sequences triggered by a link click.
+ * Called from the tracking redirect route. Enrolls only if:
+ *   - The sequence is active and has triggerType === "LINK_CLICKED"
+ *   - The company isn't already converted (pmCompanyId set)
+ *   - The company isn't already actively enrolled
+ */
+export async function autoEnrollOnLinkClick(companyId: string): Promise<void> {
+  const company = await db.mktCompany.findUnique({
+    where: { id: companyId },
+    include: {
+      contacts: { where: { isPrimary: true, suppressedAt: null }, take: 1 },
+      enrollments: { where: { status: "ACTIVE" } },
+    },
+  });
+  if (!company || company.pmCompanyId) return; // already converted
+  if (!company.contacts[0]?.email) return; // no reachable contact
+
+  const activeEnrollmentSequenceIds = new Set(company.enrollments.map(e => e.sequenceId));
+
+  const sequences = await db.mktSequence.findMany({
+    where: { isActive: true, triggerType: "LINK_CLICKED" },
+    include: { steps: { orderBy: { stepNumber: "asc" } } },
+  });
+
+  for (const sequence of sequences) {
+    if (activeEnrollmentSequenceIds.has(sequence.id)) continue; // already enrolled
+
+    // Check cooldown from a previous stopped enrollment
+    const previous = await db.mktEnrollment.findUnique({
+      where: { companyId_sequenceId: { companyId, sequenceId: sequence.id } },
+    });
+    if (previous?.stoppedAt) {
+      const daysSince = (Date.now() - previous.stoppedAt.getTime()) / 86400000;
+      if (daysSince < (sequence.restDaysBefore ?? 90)) continue;
+    }
+
+    const enrollment = previous
+      ? await db.mktEnrollment.update({
+          where: { id: previous.id },
+          data: { status: "ACTIVE", currentStep: 0, startedAt: new Date(), stoppedAt: null },
+        })
+      : await db.mktEnrollment.create({
+          data: { companyId, sequenceId: sequence.id, status: "ACTIVE" },
+        });
+
+    await scheduleSequenceEmails(enrollment.id, companyId, sequence.steps);
+  }
+}
+
+/**
  * Called when a PMCompany is created — stops ALL acquisition sequences
  * for the matching prospect company.
  */

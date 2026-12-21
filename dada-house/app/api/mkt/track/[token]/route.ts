@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { autoEnrollOnLinkClick } from "@/lib/mkt-engine";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +54,9 @@ export async function GET(
           data: { lastLinkClickedAt: new Date() },
         });
       }
+
+      // Auto-enroll in LINK_CLICKED sequences (fire-and-forget)
+      autoEnrollOnLinkClick(link.companyId).catch(() => {});
     }
   }
 
