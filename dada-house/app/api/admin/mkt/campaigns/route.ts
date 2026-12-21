@@ -49,12 +49,16 @@ export async function POST(req: NextRequest) {
       unsubscribe_link: `${testBase}/mkt/unsubscribe`,
       phone_link: `<a href="tel:+18449280875" style="color:#F97316;text-decoration:none">(844) 928-0875</a>`,
     });
-    await resend.emails.send({
+    const { error: sendError } = await resend.emails.send({
       from: FROM_EMAIL,
       to: testEmail,
       subject: `[TEST] ${subject}`,
       html: wrapEmail(html, senderName ?? "DADA HOUSE", ctaText, ctaUrl),
     });
+    if (sendError) {
+      console.error("[send_test] Resend error:", sendError);
+      return NextResponse.json({ error: sendError.message ?? "Email send failed" }, { status: 502 });
+    }
     return NextResponse.json({ ok: true, message: `Test email sent to ${testEmail}` });
   }
 
