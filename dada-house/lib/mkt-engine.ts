@@ -150,10 +150,16 @@ export async function processEmailQueue(): Promise<{ sent: number; failed: numbe
         phone_link: `<a href="tel:+18449280875" style="color:#F97316;text-decoration:none">(844) 928-0875</a>`,
       });
 
+      const subject = resolveVariables(item.subject, {
+        company_name: company.name,
+        contact_first_name: primary.firstName ?? company.name,
+        city: company.city ?? "your area",
+      });
+
       await resend.emails.send({
         from: FROM_EMAIL,
         to: primary.email,
-        subject: item.subject,
+        subject,
         html: wrapEmail(html, "DADA HOUSE", "Get Your Property Move-In Ready", `${baseUrl}/api/mkt/track/${trackLink.token}`),
       });
 

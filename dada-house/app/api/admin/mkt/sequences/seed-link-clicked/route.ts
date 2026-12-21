@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
             sendHour: 10,
             subject: "Quick question about your property in {{city}}",
             htmlContent: `<p>Hi {{contact_first_name}},</p>
-<p>I wanted to follow up one more time. Many property managers in Jacksonville NC use our Make-Ready service between tenants to cut vacancy time in half.</p>
+<p>I wanted to follow up one more time. Many property managers in {{city}} use our Make-Ready service between tenants to cut vacancy time in half.</p>
 <p>If pricing or timing is an issue, we're flexible — let's talk.</p>
 <p>{{tracked_offer_link}}</p>
 <p>Call or text us anytime: {{phone_link}}</p>
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
             stepType: "EMAIL",
             delayDays: 10,
             sendHour: 9,
-            subject: "Last note from DADA HOUSE — Jacksonville NC",
+            subject: "Last note from DADA HOUSE — {{city}}",
             htmlContent: `<p>Hi {{contact_first_name}},</p>
 <p>This is my last follow-up. If the timing isn't right, no problem — keep us in mind for your next turn.</p>
 <p>When you're ready, our Make-Ready teams are booking fast in {{city}}. Reserve your slot: {{tracked_offer_link}}</p>
