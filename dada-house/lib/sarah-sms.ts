@@ -69,8 +69,28 @@ export async function sarahSmsReply(from: string, body: string): Promise<boolean
   // Only reply if this is a known marketing prospect
   if (!contact) return false;
 
+  // Fetch the last campaign message sent to this prospect (last 30 days)
+  // so Sarah can respond in context rather than generically
+  let lastCampaignMessage: string | null = null;
+  if (contact.company?.id) {
+    const lastDelivery = await db.smsDelivery.findFirst({
+      where: {
+        companyId: contact.company.id,
+        status: { in: ["SENT", "DELIVERED"] },
+        sentAt: { gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) },
+      },
+      orderBy: { sentAt: "desc" },
+      select: { body: true },
+    });
+    if (lastDelivery) lastCampaignMessage = lastDelivery.body;
+  }
+
   const prospectContext = contact.company
     ? `The prospect is ${contact.company.name}${contact.company.city ? ` from ${contact.company.city}` : ""}.`
+    : "";
+
+  const campaignContext = lastCampaignMessage
+    ? `\n\nThe last SMS message DADA HOUSE sent to this prospect was:\n"${lastCampaignMessage}"\n\nIf they are replying about this message, respond specifically about its offer. Do not say you don't know what they're referring to.`
     : "";
 
   const ai = getOpenAI();
@@ -80,7 +100,7 @@ export async function sarahSmsReply(from: string, body: string): Promise<boolean
     messages: [
       {
         role: "system",
-        content: SARAH_SYSTEM_PROMPT + (prospectContext ? `\n\n${prospectContext}` : ""),
+        content: SARAH_SYSTEM_PROMPT + (prospectContext ? `\n\n${prospectContext}` : "") + campaignContext,
       },
       { role: "user", content: body },
     ],
