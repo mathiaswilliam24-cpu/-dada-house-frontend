@@ -8,7 +8,7 @@ import {
   Package, Layers, TrendingUp, MessageCircle, Bell, Shield,
   FolderOpen, ReceiptText, ClipboardList, Monitor, BookOpen, Megaphone,
   PhoneCall, Phone, MessageSquare, Contact, ClipboardCheck, Wrench, Gauge,
-  DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt, Building2 } from "lucide-react";
+  DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt, Building2, Bot } from "lucide-react";
 
 import { signOut } from "@/auth";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
@@ -123,6 +123,7 @@ const navGroups: NavGroup[] = [
       { href: "/admin/mkt/campaigns", label: "Email Campaigns", icon: Megaphone },
       { href: "/admin/mkt/templates", label: "Email Templates", icon: FileText },
       { href: "/admin/mkt/sequences", label: "Automated Sequences", icon: Clock },
+      { href: "/admin/mkt/sarah-conversations", label: "Sarah Conversations", icon: Bot },
       { href: "/admin/mkt/tracking", label: "Link Tracking", icon: TrendingUp },
       { href: "/admin/mkt/leads", label: "Lead Scoring", icon: Gauge },
       { href: "/admin/mkt/conversions", label: "Conversion Tracking", icon: Target },
