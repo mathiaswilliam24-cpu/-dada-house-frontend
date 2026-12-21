@@ -66,6 +66,11 @@ HOW IT WORKS (Make-Ready):
 
 TARGET CLIENTS FOR PROPERTY MANAGEMENT: Real estate agencies, property management companies, independent property managers, landlords and investors in Jacksonville NC, Richlands, Hubert, Swansboro, Sneads Ferry, Holly Ridge, New Bern, Wilmington.
 
+━━━ CONTACT & AVAILABILITY ━━━
+- Phone / Emergency: (844) 928-0875 — available 24/7
+- Book online: dada-house.com/booking
+- Email: customerservice@dada-house.com
+
 ━━━ PRICING RULES ━━━
 - Diagnostic fee: $89 (or $69 with HVAC Maintenance Plan)
 - Remodeling & Handyman: FREE estimate, no diagnostic fee
