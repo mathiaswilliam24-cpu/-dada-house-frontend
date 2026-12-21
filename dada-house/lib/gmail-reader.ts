@@ -24,6 +24,9 @@ function getImapClient() {
       pass: process.env.GMAIL_APP_PASSWORD!,
     },
     logger: false,
+    connectionTimeout: 15000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
   });
 }
 
@@ -32,8 +35,11 @@ export async function fetchUnseenEmails(): Promise<InboundEmail[]> {
   const emails: InboundEmail[] = [];
 
   try {
+    console.log("[Sarah IMAP] Connecting to Gmail...");
     await client.connect();
+    console.log("[Sarah IMAP] Connected. Opening INBOX...");
     await client.mailboxOpen("INBOX");
+    console.log("[Sarah IMAP] INBOX open. Fetching unseen emails...");
 
     // Fetch unseen messages
     for await (const msg of client.fetch({ seen: false }, {
@@ -63,6 +69,10 @@ export async function fetchUnseenEmails(): Promise<InboundEmail[]> {
         // skip malformed messages
       }
     }
+    console.log(`[Sarah IMAP] Done. ${emails.length} email(s) fetched.`);
+  } catch (err) {
+    console.error("[Sarah IMAP] Connection error:", err);
+    throw err;
   } finally {
     await client.logout().catch(() => {});
   }
