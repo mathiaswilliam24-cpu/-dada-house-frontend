@@ -114,12 +114,16 @@ export default function SequencesPage() {
 
   async function seedFollowUp() {
     setSeedingFollowUp(true); setSeedMsg("");
+    const hasExisting = sequences.some(s => s.triggerType === "LINK_CLICKED");
+    const url = hasExisting
+      ? "/api/admin/mkt/sequences/seed-link-clicked?update=1"
+      : "/api/admin/mkt/sequences/seed-link-clicked";
     try {
-      const res = await fetch("/api/admin/mkt/sequences/seed-link-clicked", { method: "POST" });
+      const res = await fetch(url, { method: "POST" });
       const d = await res.json();
-      setSeedMsg(d.message === "Already exists" ? "Already created." : "Follow-up sequence created!");
+      setSeedMsg(d.message === "Already exists" ? "Already up to date." : hasExisting ? "Sequence updated!" : "Follow-up sequence created!");
       await load();
-    } catch { setSeedMsg("Error creating sequence."); }
+    } catch { setSeedMsg("Error."); }
     finally { setSeedingFollowUp(false); }
   }
 
@@ -165,13 +169,11 @@ export default function SequencesPage() {
           <p className="text-slate-400 text-sm mt-0.5">Email + SMS drip — stops automatically when prospect registers</p>
         </div>
         <div className="flex items-center gap-2">
-          {!sequences.some(s => s.name.includes("Link Clicked")) && (
-            <button onClick={seedFollowUp} disabled={seedingFollowUp}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white text-sm font-bold rounded-xl hover:bg-blue-700 disabled:opacity-60">
-              {seedingFollowUp ? <Loader2 size={14} className="animate-spin" /> : <Play size={14} />}
-              Setup Auto Follow-up
-            </button>
-          )}
+          <button onClick={seedFollowUp} disabled={seedingFollowUp}
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white text-sm font-bold rounded-xl hover:bg-blue-700 disabled:opacity-60">
+            {seedingFollowUp ? <Loader2 size={14} className="animate-spin" /> : <Play size={14} />}
+            {sequences.some(s => s.triggerType === "LINK_CLICKED") ? "Update Follow-up" : "Setup Auto Follow-up"}
+          </button>
           {seedMsg && <span className="text-xs text-green-600 font-semibold">{seedMsg}</span>}
           <button onClick={() => setShowNew(true)}
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F97316] text-white text-sm font-black rounded-xl hover:bg-orange-600">

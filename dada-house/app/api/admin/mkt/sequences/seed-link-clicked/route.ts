@@ -10,25 +10,26 @@ export async function POST(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (auth instanceof NextResponse) return auth;
 
+  const { searchParams } = new URL(req.url);
+  const forceUpdate = searchParams.get("update") === "1";
+
   const existing = await db.mktSequence.findFirst({
     where: { triggerType: "LINK_CLICKED" },
+    include: { steps: true },
   });
-  if (existing) {
+
+  if (existing && !forceUpdate) {
     return NextResponse.json({ message: "Already exists", sequence: existing });
+  }
+
+  // If updating: delete existing steps and recreate
+  if (existing) {
+    await db.mktSequenceStep.deleteMany({ where: { sequenceId: existing.id } });
   }
 
   const baseUrl = (process.env.NEXTAUTH_URL ?? "https://dada-house.com").replace("localhost:3000", "dada-house.com");
 
-  const sequence = await db.mktSequence.create({
-    data: {
-      name: "Link Clicked — Follow-up",
-      description: "Auto-sent to prospects who clicked a tracked link but haven't registered yet.",
-      triggerType: "LINK_CLICKED",
-      conversionGoal: "REGISTER",
-      restDaysBefore: 60,
-      isActive: true,
-      steps: {
-        create: [
+  const stepsData = [
           {
             stepNumber: 1,
             stepType: "EMAIL",
@@ -45,8 +46,17 @@ export async function POST(req: NextRequest) {
           },
           {
             stepNumber: 2,
+            stepType: "SMS",
+            delayDays: 4,
+            sendHour: 10,
+            subject: "",
+            htmlContent: "",
+            smsContent: `Hi {{contact_first_name}}, DADA HOUSE here! You checked out our Make-Ready package. Any questions? We cover {{city}} — cleaning, painting & repairs in one visit for $879 flat. Call (844) 928-0875 or visit dada-house.com. Reply STOP to opt out.`,
+          },
+          {
+            stepNumber: 3,
             stepType: "EMAIL",
-            delayDays: 5,
+            delayDays: 6,
             sendHour: 10,
             subject: "Quick question about your property in {{city}}",
             htmlContent: `<p>Hi {{contact_first_name}},</p>
@@ -58,9 +68,9 @@ export async function POST(req: NextRequest) {
 <p style="font-size:12px;color:#94a3b8"><a href="{{unsubscribe_link}}">Unsubscribe</a></p>`,
           },
           {
-            stepNumber: 3,
+            stepNumber: 4,
             stepType: "EMAIL",
-            delayDays: 9,
+            delayDays: 10,
             sendHour: 9,
             subject: "Last note from DADA HOUSE — Jacksonville NC",
             htmlContent: `<p>Hi {{contact_first_name}},</p>
@@ -70,11 +80,26 @@ export async function POST(req: NextRequest) {
 <p>— DADA HOUSE<br>{{phone_link}}</p>
 <p style="font-size:12px;color:#94a3b8"><a href="{{unsubscribe_link}}">Unsubscribe</a></p>`,
           },
-        ],
-      },
-    },
-    include: { steps: true },
-  });
+  ];
+
+  const sequence = existing
+    ? await db.mktSequence.update({
+        where: { id: existing.id },
+        data: { steps: { create: stepsData } },
+        include: { steps: true },
+      })
+    : await db.mktSequence.create({
+        data: {
+          name: "Link Clicked — Follow-up",
+          description: "Auto-sent to prospects who clicked a tracked link but haven't registered yet.",
+          triggerType: "LINK_CLICKED",
+          conversionGoal: "REGISTER",
+          restDaysBefore: 60,
+          isActive: true,
+          steps: { create: stepsData },
+        },
+        include: { steps: true },
+      });
 
   return NextResponse.json({ created: true, sequence }, { status: 201 });
 }

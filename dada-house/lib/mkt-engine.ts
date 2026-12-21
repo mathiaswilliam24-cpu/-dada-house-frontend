@@ -1,21 +1,25 @@
 /**
  * PM Marketing Automation Engine
  *
- * - scheduleSequenceEmails: queues all future emails for an enrollment
+ * - scheduleSequenceEmails: queues all future emails + SMS for an enrollment
  * - processEmailQueue: sends due emails (called by cron)
+ * - processSmsQueue: sends due SMS (called by cron)
  * - stopEnrollment: cancels all pending queue items for an enrollment
  * - stopAllEnrollmentsByCompany: called when company registers
  */
 
 import { db } from "@/lib/db";
 import { resend, FROM_EMAIL } from "@/lib/resend";
+import { sendSMS } from "@/lib/twilio";
 import { resolveVariables, wrapEmail } from "@/app/api/admin/mkt/campaigns/route";
 
 type Step = {
   id: string;
   stepNumber: number;
+  stepType?: string | null;
   subject: string | null;
   htmlContent: string | null;
+  smsContent?: string | null;
   delayDays: number;
   sendHour: number;
 };
@@ -32,13 +36,12 @@ export async function scheduleSequenceEmails(
   if (!company) return;
 
   const primary = company.contacts[0];
-  if (!primary?.email) return;
 
   // Cancel any previous pending items for this enrollment
-  await db.mktEmailQueue.updateMany({
-    where: { enrollmentId, status: "PENDING" },
-    data: { status: "CANCELLED" },
-  });
+  await Promise.all([
+    db.mktEmailQueue.updateMany({ where: { enrollmentId, status: "PENDING" }, data: { status: "CANCELLED" } }),
+    db.mktSmsQueue.updateMany({ where: { enrollmentId, status: "PENDING" }, data: { status: "CANCELLED" } }),
+  ]);
 
   const now = new Date();
 
@@ -47,19 +50,26 @@ export async function scheduleSequenceEmails(
     scheduledAt.setDate(scheduledAt.getDate() + step.delayDays);
     scheduledAt.setHours(step.sendHour, 0, 0, 0);
 
-    await db.mktEmailQueue.create({
-      data: {
-        enrollmentId,
-        stepId: step.id,
-        recipientEmail: primary.email,
-        recipientName: [primary.firstName, primary.lastName].filter(Boolean).join(" ") || undefined,
-        companyId,
-        subject: step.subject ?? "DADA HOUSE — Make-Ready Services",
-        htmlContent: step.htmlContent ?? "",
-        scheduledAt,
-        status: "PENDING",
-      },
-    });
+    if (step.stepType === "SMS") {
+      if (!primary?.phone) continue; // no phone — skip SMS step
+      const body = step.smsContent ?? `DADA HOUSE: We'd love to help with your property. Call (844) 928-0875. Reply STOP to opt out.`;
+      await db.mktSmsQueue.create({
+        data: { enrollmentId, stepId: step.id, recipientPhone: primary.phone, companyId, body, scheduledAt, status: "PENDING" },
+      });
+    } else {
+      if (!primary?.email) continue;
+      await db.mktEmailQueue.create({
+        data: {
+          enrollmentId, stepId: step.id,
+          recipientEmail: primary.email,
+          recipientName: [primary.firstName, primary.lastName].filter(Boolean).join(" ") || undefined,
+          companyId,
+          subject: step.subject ?? "DADA HOUSE — Make-Ready Services",
+          htmlContent: step.htmlContent ?? "",
+          scheduledAt, status: "PENDING",
+        },
+      });
+    }
   }
 }
 
@@ -183,6 +193,85 @@ async function skip(itemId: string, reason: string) {
     where: { id: itemId },
     data: { status: "SKIPPED", errorMessage: reason },
   }).catch(() => {});
+}
+
+export async function processSmsQueue(): Promise<{ sent: number; failed: number; skipped: number }> {
+  const now = new Date();
+  const dueItems = await db.mktSmsQueue.findMany({
+    where: { status: "PENDING", scheduledAt: { lte: now } },
+    take: 50,
+    orderBy: { scheduledAt: "asc" },
+    include: {
+      enrollment: {
+        include: {
+          sequence: true,
+          company: { include: { contacts: { where: { isPrimary: true }, take: 1 } } },
+        },
+      },
+    },
+  });
+
+  let sent = 0, failed = 0, skipped = 0;
+
+  for (const item of dueItems) {
+    try {
+      const enrollment = item.enrollment;
+      if (!enrollment || enrollment.status !== "ACTIVE") {
+        await db.mktSmsQueue.update({ where: { id: item.id }, data: { status: "SKIPPED", errorMessage: "Enrollment not active" } }).catch(() => {});
+        skipped++; continue;
+      }
+
+      const company = enrollment.company;
+      const sequence = enrollment.sequence;
+
+      if (sequence.conversionGoal === "REGISTER" && company.pmCompanyId) {
+        await stopEnrollment(enrollment.id, "CONVERTED");
+        await db.mktSmsQueue.update({ where: { id: item.id }, data: { status: "SKIPPED", errorMessage: "Already registered" } }).catch(() => {});
+        skipped++; continue;
+      }
+
+      const primary = company.contacts[0];
+      if (!primary?.phone) {
+        await db.mktSmsQueue.update({ where: { id: item.id }, data: { status: "SKIPPED", errorMessage: "No phone" } }).catch(() => {});
+        skipped++; continue;
+      }
+
+      const suppressed = await db.mktSuppression.findUnique({ where: { email: primary.email ?? "" } });
+      if (suppressed) {
+        await stopEnrollment(enrollment.id, "UNSUBSCRIBED");
+        await db.mktSmsQueue.update({ where: { id: item.id }, data: { status: "SKIPPED", errorMessage: "Suppressed" } }).catch(() => {});
+        skipped++; continue;
+      }
+
+      // Replace basic variables in SMS body
+      const body = item.body
+        .replace(/\{\{contact_first_name\}\}/g, primary.firstName ?? company.name)
+        .replace(/\{\{company_name\}\}/g, company.name)
+        .replace(/\{\{city\}\}/g, company.city ?? "your area");
+
+      const result = await sendSMS(primary.phone, body);
+
+      await db.mktSmsQueue.update({
+        where: { id: item.id },
+        data: { status: "SENT", sentAt: new Date(), twilioSid: result?.sid ?? null },
+      });
+
+      await db.mktEnrollment.update({
+        where: { id: enrollment.id },
+        data: { currentStep: { increment: 1 }, updatedAt: new Date() },
+      });
+
+      sent++;
+    } catch (err) {
+      await db.mktSmsQueue.update({
+        where: { id: item.id },
+        data: { status: "FAILED", errorMessage: String(err), attempts: { increment: 1 } },
+      }).catch(() => {});
+      failed++;
+    }
+  }
+
+  return { sent, failed, skipped };
 }
 
 export async function stopEnrollment(enrollmentId: string, reason: string) {

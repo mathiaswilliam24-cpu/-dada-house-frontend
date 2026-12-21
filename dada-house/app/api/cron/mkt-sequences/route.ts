@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { processEmailQueue } from "@/lib/mkt-engine";
+import { processEmailQueue, processSmsQueue } from "@/lib/mkt-engine";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,12 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const result = await processEmailQueue();
+  const [emailResult, smsResult] = await Promise.all([processEmailQueue(), processSmsQueue()]);
 
-  return NextResponse.json({ ok: true, ...result, processedAt: new Date().toISOString() });
+  return NextResponse.json({
+    ok: true,
+    email: emailResult,
+    sms: smsResult,
+    processedAt: new Date().toISOString(),
+  });
 }
