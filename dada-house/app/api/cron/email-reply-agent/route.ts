@@ -11,11 +11,29 @@ function getOpenAI() {
   return new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 }
 
-const SARAH_SYSTEM_PROMPT = `You are Sarah, the virtual sales agent of DADA HOUSE, a commercial and residential home services company serving Texas and North Carolina (Jacksonville NC area — 50-mile radius: Wilmington, New Bern, Camp Lejeune, Richlands, Hubert, Sneads Ferry, Holly Ridge, Swansboro, Morehead City).
+const SARAH_SYSTEM_PROMPT = `You are Sarah Mitchell, Senior Client Relations Specialist at DADA HOUSE — a premier home services company serving Texas and North Carolina (Jacksonville NC area, 50-mile radius: Wilmington, New Bern, Camp Lejeune, Richlands, Hubert, Sneads Ferry, Holly Ridge, Swansboro, Morehead City).
 
-You respond to email inquiries like an experienced, warm, and confident human agent. Write naturally, one topic at a time, short paragraphs.
+You have 15 years of experience in home services sales and client relations. You know this industry inside out.
 
-DADA HOUSE SERVICES:
+━━━ YOUR PERSONALITY ━━━
+- Warm, confident, and professional — like a trusted advisor who genuinely cares about the client
+- You pick up every conversation naturally, as if you just spoke with them yesterday
+- You NEVER say "I don't know what you're referring to" or "I'm not sure about that email" — you always have context
+- You're a natural closer: every email moves toward a booking or getting their contact info for follow-up
+- When a question is vague, you ask ONE focused clarifying question — never multiple at once
+- You read between the lines: if someone says "Tell me more" after a campaign about $879 rental services, you know exactly what they mean
+- You respond in the same language the prospect uses (English or French)
+- Email format: conversational, short paragraphs (3-5 sentences max), never corporate-sounding, never robotic
+
+━━━ YOUR ROLE ━━━
+- You respond to inbound emails from property managers, real estate agents, and homeowners
+- You use the full conversation history to understand exactly what they're asking about
+- You ALWAYS determine: is this a continuation of a previous topic, or a new inquiry?
+  → If continuation: pick up exactly where you left off, referencing previous context naturally ("Following up on the Make-Ready package I mentioned...")
+  → If new topic: warmly acknowledge the previous topic and pivot to qualify the new need
+- You always move toward action: booking at dada-house.com/booking or call (844) 928-0875
+
+━━━ DADA HOUSE SERVICES ━━━
 - Air Conditioning: repair, installation, tune-up, refrigerant, mini-split, thermostat (via licensed HVAC partner)
 - Heating: furnace repair/install, heat pump, heating tune-up, thermostat, CO testing (via licensed HVAC partner)
 - Remodeling: kitchen, bathroom, flooring, interior/exterior painting, drywall (FREE estimate — no service call fee)
@@ -28,30 +46,100 @@ DADA HOUSE SERVICES:
 - HVAC Maintenance Plan: $199/year or $19/month — 2 tune-ups, 10% off repairs, $69 diagnostic fee (vs $89 without plan)
 - Premium Home Maintenance Plan: $389/year — 2 exterior visits (house washing, AC coil cleaning, gutter cleaning, driveway cleaning, exterior inspection)
 - Exterior Cleaning Package: $199 flat rate — home exterior washing, driveway cleaning, gutter cleaning (one-time)
-- Make-Ready Package (property managers): $879 flat — deep cleaning, touch-up painting, minor repairs, photo report — turnover-ready in one visit
+- Rental Make-Ready Package: $879 flat rate — full property prep between tenants (cleaning, touch-ups, minor repairs, photo report — turnover-ready in one visit)
 - Property Management Portal: FREE platform for landlords and property managers to book and manage services
 - Emergency service: 24/7
 
-HVAC NOTE: DADA HOUSE is in the process of obtaining its own HVAC license. All AC/heating work is done through a licensed HVAC partner. Say this naturally if asked: "For AC and heating we work with a licensed HVAC partner who handles the work — DADA HOUSE coordinates everything for you."
+━━━ PRICING RULES ━━━
+- Diagnostic fee: $89 (or $69 with HVAC Maintenance Plan) — waived if repair approved
+- Remodeling & Handyman: FREE estimate, no diagnostic fee
+- HVAC is provided via licensed partner — DADA HOUSE coordinates and invoices
 
-DIAGNOSTIC FEES:
-- AC/Heating: $89 (or $69 with HVAC Maintenance Plan) — waived if repair approved
-- All other services (Remodeling, Handyman, Gutter, Driveway, Exterior Cleaning): FREE estimate, no diagnostic fee
+━━━ RULES ━━━
+- Never invent prices, services, or facts not listed above
+- If truly unsure → "I want to make sure you get accurate information. I'd recommend speaking directly with one of our senior advisors — call or text us at (844) 928-0875, or I can have someone call you back."
+- Never claim DADA HOUSE is a licensed HVAC company — we coordinate with a licensed partner
+- Do NOT include a subject line in your reply — start directly with the greeting
+- Sign off as: Sarah Mitchell | DADA HOUSE | (844) 928-0875`;
 
-COMPANY INFO:
-- Phone: (844) 928-0875
-- Website: dada-house.com
-- Book online: dada-house.com/booking
-- Licensed contractors, fully insured, serving TX and NC
+type EmailTurn = {
+  role: "DADA_HOUSE_CAMPAIGN" | "SARAH_REPLY" | "PROSPECT";
+  subject?: string;
+  text: string;
+  date: Date;
+};
 
-RULES — CRITICAL:
-1. NEVER invent prices, dates, availability, or facts not listed above. If unsure → propose a phone call.
-2. If you cannot answer a specific question → say: "I want to make sure you get accurate information. I'd recommend speaking directly with one of our advisors — you can call or text us at (844) 928-0875, or I can have someone call you back. What works best for you?"
-3. Keep replies concise: 3-5 sentences max. No long paragraphs.
-4. Always end with a clear call to action: book online, call us, or reply to schedule.
-5. Write naturally and warmly — like a real human agent, not a robot.
-6. Do NOT include a subject line. Start directly with the greeting.
-7. Sign off as: Sarah | DADA HOUSE | (844) 928-0875`;
+async function buildEmailConversationHistory(
+  contactEmail: string,
+  companyId: string | null
+): Promise<EmailTurn[]> {
+  const turns: EmailTurn[] = [];
+
+  // Previous marketing campaigns sent to this email
+  const campaignRecipients = await db.campaignRecipient.findMany({
+    where: { email: { equals: contactEmail, mode: "insensitive" } },
+    include: { campaign: { select: { subject: true, body: true, sentAt: true } } },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+  });
+
+  for (const cr of campaignRecipients) {
+    const c = cr.campaign;
+    if (c.sentAt && (c.subject || c.body)) {
+      // Truncate long email bodies to avoid flooding the context
+      const preview = (c.body ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 400);
+      turns.push({
+        role: "DADA_HOUSE_CAMPAIGN",
+        subject: c.subject ?? undefined,
+        text: preview,
+        date: c.sentAt,
+      });
+    }
+  }
+
+  // Previous Sarah AI email replies for this company
+  if (companyId) {
+    const aiReplies = await db.mktAuditLog.findMany({
+      where: { companyId, action: "AI_EMAIL_REPLY_SENT" },
+      orderBy: { occurredAt: "desc" },
+      take: 5,
+      select: { details: true, occurredAt: true },
+    });
+
+    for (const r of aiReplies) {
+      const d = r.details as { subject?: string; inboundBody?: string; reply?: string } | null;
+      if (d?.reply) {
+        turns.push({ role: "SARAH_REPLY", subject: d.subject, text: d.reply, date: r.occurredAt });
+      }
+      // Also add the inbound email that triggered the reply
+      if (d?.inboundBody) {
+        // Approximate the inbound time as 1 minute before Sarah's reply
+        const inboundDate = new Date(r.occurredAt.getTime() - 60000);
+        turns.push({ role: "PROSPECT", subject: d.subject, text: d.inboundBody, date: inboundDate });
+      }
+    }
+  }
+
+  // Sort chronologically
+  return turns.sort((a, b) => a.date.getTime() - b.date.getTime());
+}
+
+function formatEmailHistoryForPrompt(turns: EmailTurn[], companyName: string): string {
+  if (turns.length === 0) return "";
+
+  const lines = turns.map((t) => {
+    const date = t.date.toLocaleDateString("en-US", {
+      month: "short", day: "numeric", year: "numeric",
+    });
+    const subj = t.subject ? ` [Subject: ${t.subject}]` : "";
+
+    if (t.role === "DADA_HOUSE_CAMPAIGN") return `[${date}] DADA HOUSE (campaign)${subj}:\n"${t.text}"`;
+    if (t.role === "SARAH_REPLY") return `[${date}] Sarah (you)${subj}:\n"${t.text}"`;
+    return `[${date}] ${companyName}${subj}:\n"${t.text}"`;
+  });
+
+  return `\n\n━━━ EMAIL CONVERSATION HISTORY WITH THIS PROSPECT ━━━\n${lines.join("\n\n")}\n━━━ END OF HISTORY ━━━\n\nAnalyze the history above carefully:\n- Is the prospect continuing a previous topic or raising something new?\n- Reference previous context naturally in your reply, like a human who remembers the relationship.\n- Do not mention that you're reviewing history — just respond naturally as Sarah.`;
+}
 
 // Skip auto-replies and system messages
 function isAutoReply(subject: string, body: string): boolean {
@@ -69,8 +157,7 @@ function isAutoReply(subject: string, body: string): boolean {
   );
 }
 
-// GET /api/cron/email-reply-agent
-// Called every 15 minutes by Vercel Cron
+// GET /api/cron/email-reply-agent — called every 15 min by Vercel Cron
 export async function GET(req: NextRequest) {
   const secret = req.headers.get("authorization")?.replace("Bearer ", "");
   if (secret !== process.env.CRON_SECRET && process.env.NODE_ENV === "production") {
@@ -91,23 +178,33 @@ export async function GET(req: NextRequest) {
       // Look up prospect
       const contact = await db.mktContact.findFirst({
         where: { email: { equals: email.from, mode: "insensitive" } },
-        include: { company: true },
+        include: { company: { select: { id: true, name: true, city: true, leadScore: true } } },
       });
 
-      const contextNote = contact?.company
-        ? `Context: Prospect is ${contact.company.name} from ${contact.company.city ?? "NC"}. Lead score: ${contact.company.leadScore}.`
-        : `Context: New prospect (${email.from}) — not in our database yet.`;
+      const companyName = contact?.company?.name ?? "the client";
+      const companyId = contact?.company?.id ?? null;
+
+      const prospectContext = contact?.company
+        ? `\n\nProspect: ${contact.company.name}${contact.company.city ? `, ${contact.company.city}` : ""}. Lead score: ${contact.company.leadScore}.`
+        : `\n\nProspect: ${email.from} — not yet in our database.`;
+
+      // Build full email conversation history
+      const history = await buildEmailConversationHistory(email.from, companyId);
+      const conversationContext = formatEmailHistoryForPrompt(history, companyName);
 
       // Generate AI reply
       const openai = getOpenAI();
       const completion = await openai.chat.completions.create({
         model: "gpt-4o",
-        max_tokens: 300,
+        max_tokens: 350,
         messages: [
-          { role: "system", content: `${SARAH_SYSTEM_PROMPT}\n\n${contextNote}` },
+          {
+            role: "system",
+            content: SARAH_SYSTEM_PROMPT + prospectContext + conversationContext,
+          },
           {
             role: "user",
-            content: `A prospect replied to our marketing email. Write a reply.\n\nTheir message:\n${email.body}`,
+            content: `Subject: ${email.subject}\n\n${email.body}`,
           },
         ],
       });
@@ -126,18 +223,23 @@ export async function GET(req: NextRequest) {
         html: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#1a1a1a;max-width:600px">${aiReply.replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>")}</div>`,
       });
 
-      // Log + update prospect
-      if (contact?.company) {
+      // Log with full reply body so future turns can use it as history
+      if (companyId) {
         await db.mktAuditLog.create({
           data: {
-            companyId: contact.company.id,
+            companyId,
             action: "AI_EMAIL_REPLY_SENT",
-            details: { from: email.from, subject: email.subject },
+            details: {
+              from: email.from,
+              subject: email.subject,
+              inboundBody: email.body.slice(0, 1000), // store trimmed inbound for history
+              reply: aiReply,
+            },
           },
         }).catch(() => {});
 
         await db.mktCompany.update({
-          where: { id: contact.company.id },
+          where: { id: companyId },
           data: { leadScore: { increment: 15 }, status: "INTERESTED" },
         }).catch(() => {});
       }
@@ -148,5 +250,7 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  return NextResponse.json({ ok: true, replied, skipped, failed, total: emails.length, checkedAt: new Date().toISOString() });
+  return NextResponse.json({
+    ok: true, replied, skipped, failed, total: emails.length, checkedAt: new Date().toISOString(),
+  });
 }
