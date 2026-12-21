@@ -69,28 +69,34 @@ export async function sarahSmsReply(from: string, body: string): Promise<boolean
   // Only reply if this is a known marketing prospect
   if (!contact) return false;
 
-  // Fetch the last campaign message sent to this prospect (last 30 days)
-  // so Sarah can respond in context rather than generically
-  let lastCampaignMessage: string | null = null;
+  // Fetch the last 5 campaign messages sent to this prospect (no time limit)
+  // so Sarah can respond in context even if the prospect comes back months later
+  let pastMessages: { body: string; sentAt: Date | null }[] = [];
   if (contact.company?.id) {
-    const lastDelivery = await db.smsDelivery.findFirst({
+    pastMessages = await db.smsDelivery.findMany({
       where: {
         companyId: contact.company.id,
         status: { in: ["SENT", "DELIVERED"] },
-        sentAt: { gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) },
       },
       orderBy: { sentAt: "desc" },
-      select: { body: true },
+      take: 5,
+      select: { body: true, sentAt: true },
     });
-    if (lastDelivery) lastCampaignMessage = lastDelivery.body;
+    // Reverse to chronological order for the prompt
+    pastMessages = pastMessages.reverse();
   }
 
   const prospectContext = contact.company
     ? `The prospect is ${contact.company.name}${contact.company.city ? ` from ${contact.company.city}` : ""}.`
     : "";
 
-  const campaignContext = lastCampaignMessage
-    ? `\n\nThe last SMS message DADA HOUSE sent to this prospect was:\n"${lastCampaignMessage}"\n\nIf they are replying about this message, respond specifically about its offer. Do not say you don't know what they're referring to.`
+  const campaignContext = pastMessages.length > 0
+    ? `\n\nPrevious SMS messages DADA HOUSE sent to this prospect (oldest to newest):\n${pastMessages
+        .map((m, i) => {
+          const date = m.sentAt ? m.sentAt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "unknown date";
+          return `${i + 1}. [${date}] "${m.body}"`;
+        })
+        .join("\n")}\n\nThe prospect is replying to one of these messages. Respond specifically to what they're asking about. Do not say you don't know what they're referring to.`
     : "";
 
   const ai = getOpenAI();
