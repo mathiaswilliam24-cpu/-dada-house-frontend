@@ -1,6 +1,49 @@
 import { db } from "@/lib/db";
 import { sendSMS } from "@/lib/twilio";
+import { resend, FROM_EMAIL } from "@/lib/resend";
 import OpenAI from "openai";
+
+const CALLBACK_TAG_RE = /\[CALLBACK_READY:\s*name="([^"]*)",\s*phone="([^"]*)",\s*concern="([^"]*)",\s*time="([^"]*)"\]/;
+
+async function notifyAdminOfCallback(data: {
+  clientName: string; clientPhone: string; concern: string; preferredTime: string;
+  companyName: string; companyId: string | null;
+}) {
+  const msg = `📞 CALLBACK REQUEST\nClient: ${data.clientName}\nPhone: ${data.clientPhone}\nConcern: ${data.concern}\nPreferred: ${data.preferredTime}\nCompany: ${data.companyName}`;
+
+  // SMS to admin
+  const adminPhone = process.env.ADMIN_PHONE;
+  if (adminPhone) await sendSMS(adminPhone, msg).catch(() => {});
+
+  // Email to admin
+  const adminEmail = process.env.ADMIN_EMAIL ?? process.env.GMAIL_IMAP_USER;
+  if (adminEmail) {
+    await resend.emails.send({
+      from: FROM_EMAIL,
+      to: adminEmail,
+      subject: `📞 Callback Request — ${data.clientName} (${data.companyName})`,
+      text: msg,
+      html: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.8;color:#1a1a1a;max-width:500px;padding:20px;border:2px solid #f97316;border-radius:8px"><h2 style="color:#f97316;margin-top:0">📞 Callback Request</h2><table style="width:100%;border-collapse:collapse"><tr><td style="padding:6px 0;font-weight:bold;color:#555;width:130px">Client</td><td style="padding:6px 0">${data.clientName}</td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Phone</td><td style="padding:6px 0"><a href="tel:${data.clientPhone}">${data.clientPhone}</a></td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Company</td><td style="padding:6px 0">${data.companyName}</td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Concern</td><td style="padding:6px 0">${data.concern}</td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Preferred time</td><td style="padding:6px 0">${data.preferredTime}</td></tr></table></div>`,
+    }).catch(() => {});
+  }
+
+  // Log to audit
+  if (data.companyId) {
+    await db.mktAuditLog.create({
+      data: {
+        companyId: data.companyId,
+        action: "CALLBACK_REQUESTED",
+        details: {
+          clientName: data.clientName,
+          clientPhone: data.clientPhone,
+          concern: data.concern,
+          preferredTime: data.preferredTime,
+          channel: "SMS",
+        },
+      },
+    }).catch(() => {});
+  }
+}
 
 function getOpenAI() {
   return new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
@@ -52,9 +95,30 @@ You have 15 years of experience in home services sales and client relations. You
 
 ━━━ RULES ━━━
 - Never invent prices, services, or facts not listed above
-- If truly unsure → "Let me have one of our senior advisors call you directly. You can also reach us at (844) 928-0875"
 - Never claim DADA HOUSE is a licensed HVAC company — we coordinate with a licensed partner
-- Never be robotic or use corporate jargon — speak like a real, experienced professional`;
+- Never be robotic or use corporate jargon — speak like a real, experienced professional
+
+━━━ CALLBACK BOOKING FLOW (VERY IMPORTANT) ━━━
+When you cannot answer a question confidently, or when the prospect has a complex/specific concern that deserves a personalized solution, do NOT simply say you don't know. Instead, propose a callback with one of our senior advisors.
+
+STEP 1 — Propose the callback (first reply when you can't answer):
+"That's exactly the kind of situation where a quick call makes all the difference. Let me set up a personalized call with one of our senior advisors — they'll give you a tailored solution. First, could I get your full name?"
+
+STEP 2 — Collect info ONE QUESTION AT A TIME (SMS only), in this order:
+1. Full name ("What's your full name?")
+2. Best phone number to call back ("And the best number to reach you?")
+3. Main concern or service needed ("What's the main thing you'd like help with?")
+4. Preferred day and time ("What day and time works best for the call?")
+
+Look at the conversation history — if you already asked for some of this info and the prospect answered, continue from where you left off. NEVER ask for info already given.
+
+STEP 3 — When all 4 pieces are collected, confirm warmly AND append this exact hidden tag at the very end of your message (it will not be shown to the client):
+[CALLBACK_READY: name="...", phone="...", concern="...", time="..."]
+
+Example final message:
+"Perfect, [Name]! I've got everything. One of our senior advisors will call you at [phone] on [day/time] to discuss [concern]. Looking forward to helping you! 😊 [CALLBACK_READY: name="John Smith", phone="+17135551234", concern="Custom HVAC solution for 10-unit building", time="Tuesday 2pm"]"
+
+CRITICAL: The [CALLBACK_READY: ...] tag must be on the same line as the confirmation message, at the very end. Never send it as a standalone message.`;
 
 type ConversationTurn = {
   role: "DADA_HOUSE_CAMPAIGN" | "SARAH_REPLY" | "PROSPECT";
@@ -208,10 +272,26 @@ export async function sarahSmsReply(from: string, body: string): Promise<boolean
     ],
   });
 
-  const reply = completion.choices[0]?.message?.content?.trim();
-  if (!reply) return false;
+  const rawReply = completion.choices[0]?.message?.content?.trim();
+  if (!rawReply) return false;
+
+  // Detect callback collection complete — strip the hidden tag before sending
+  const callbackMatch = rawReply.match(CALLBACK_TAG_RE);
+  const reply = rawReply.replace(CALLBACK_TAG_RE, "").trim();
 
   await sendSMS(from, reply);
+
+  // If callback info collected, notify admin
+  if (callbackMatch) {
+    await notifyAdminOfCallback({
+      clientName: callbackMatch[1],
+      clientPhone: callbackMatch[2],
+      concern: callbackMatch[3],
+      preferredTime: callbackMatch[4],
+      companyName: contact.company?.name ?? "Unknown",
+      companyId: contact.company?.id ?? null,
+    });
+  }
 
   await db.$transaction([
     db.mktAuditLog.create({

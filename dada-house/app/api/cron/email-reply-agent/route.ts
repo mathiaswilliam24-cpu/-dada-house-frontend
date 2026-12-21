@@ -2,7 +2,45 @@ import { NextRequest, NextResponse } from "next/server";
 import { fetchUnseenEmails } from "@/lib/gmail-reader";
 import { db } from "@/lib/db";
 import { resend, FROM_EMAIL } from "@/lib/resend";
+import { sendSMS } from "@/lib/twilio";
 import OpenAI from "openai";
+
+const CALLBACK_TAG_RE = /\[CALLBACK_READY:\s*name="([^"]*)",\s*phone="([^"]*)",\s*concern="([^"]*)",\s*time="([^"]*)"\]/;
+
+async function notifyAdminOfCallbackEmail(data: {
+  clientName: string; clientPhone: string; concern: string; preferredTime: string;
+  companyName: string; companyId: string | null; clientEmail: string;
+}) {
+  const msg = `📞 CALLBACK REQUEST\nClient: ${data.clientName}\nPhone: ${data.clientPhone}\nEmail: ${data.clientEmail}\nConcern: ${data.concern}\nPreferred: ${data.preferredTime}\nCompany: ${data.companyName}`;
+
+  const adminPhone = process.env.ADMIN_PHONE;
+  if (adminPhone) await sendSMS(adminPhone, msg).catch(() => {});
+
+  const adminEmail = process.env.ADMIN_EMAIL ?? process.env.GMAIL_IMAP_USER;
+  if (adminEmail) {
+    await resend.emails.send({
+      from: FROM_EMAIL,
+      to: adminEmail,
+      subject: `📞 Callback Request — ${data.clientName} (${data.companyName})`,
+      text: msg,
+      html: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.8;color:#1a1a1a;max-width:500px;padding:20px;border:2px solid #f97316;border-radius:8px"><h2 style="color:#f97316;margin-top:0">📞 Callback Request</h2><table style="width:100%;border-collapse:collapse"><tr><td style="padding:6px 0;font-weight:bold;color:#555;width:130px">Client</td><td style="padding:6px 0">${data.clientName}</td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Phone</td><td style="padding:6px 0"><a href="tel:${data.clientPhone}">${data.clientPhone}</a></td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Email</td><td style="padding:6px 0"><a href="mailto:${data.clientEmail}">${data.clientEmail}</a></td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Company</td><td style="padding:6px 0">${data.companyName}</td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Concern</td><td style="padding:6px 0">${data.concern}</td></tr><tr><td style="padding:6px 0;font-weight:bold;color:#555">Preferred time</td><td style="padding:6px 0">${data.preferredTime}</td></tr></table></div>`,
+    }).catch(() => {});
+  }
+
+  if (data.companyId) {
+    await db.mktAuditLog.create({
+      data: {
+        companyId: data.companyId,
+        action: "CALLBACK_REQUESTED",
+        details: {
+          clientName: data.clientName, clientPhone: data.clientPhone,
+          clientEmail: data.clientEmail, concern: data.concern,
+          preferredTime: data.preferredTime, channel: "EMAIL",
+        },
+      },
+    }).catch(() => {});
+  }
+}
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -57,10 +95,23 @@ You have 15 years of experience in home services sales and client relations. You
 
 ━━━ RULES ━━━
 - Never invent prices, services, or facts not listed above
-- If truly unsure → "I want to make sure you get accurate information. I'd recommend speaking directly with one of our senior advisors — call or text us at (844) 928-0875, or I can have someone call you back."
 - Never claim DADA HOUSE is a licensed HVAC company — we coordinate with a licensed partner
 - Do NOT include a subject line in your reply — start directly with the greeting
-- Sign off as: Sarah Mitchell | DADA HOUSE | (844) 928-0875`;
+- Sign off as: Sarah Mitchell | DADA HOUSE | (844) 928-0875
+
+━━━ CALLBACK BOOKING FLOW (VERY IMPORTANT) ━━━
+When you cannot answer a question confidently, or when the prospect has a complex/specific concern that deserves a personalized solution, do NOT simply say you don't know. Propose a callback with one of our senior advisors.
+
+For EMAIL, ask for all 4 pieces at once in a single natural paragraph:
+"That's exactly the kind of situation where a quick call makes all the difference. I'd love to have one of our senior advisors call you personally for a tailored solution. Could you share: your full name, the best number to reach you, what you'd like help with, and your preferred day and time for the call?"
+
+When the prospect replies with the information, extract it and confirm warmly. Then append this exact hidden tag at the very end of your reply (it will NOT be shown to the client):
+[CALLBACK_READY: name="...", phone="...", concern="...", time="..."]
+
+Example:
+"Perfect, John! I've noted everything. Our senior advisor will call you at +1 (713) 555-1234 on Tuesday at 2pm to discuss your HVAC upgrade for the 10-unit building. Looking forward to helping! 😊 [CALLBACK_READY: name="John Smith", phone="+17135551234", concern="HVAC upgrade 10-unit building", time="Tuesday 2pm"]"
+
+CRITICAL: The [CALLBACK_READY: ...] tag must be at the very end of the message, same line. Never show it to the client.`;
 
 type EmailTurn = {
   role: "DADA_HOUSE_CAMPAIGN" | "SARAH_REPLY" | "PROSPECT";
@@ -209,8 +260,12 @@ export async function GET(req: NextRequest) {
         ],
       });
 
-      const aiReply = completion.choices[0]?.message?.content?.trim();
-      if (!aiReply) { skipped++; continue; }
+      const rawReply = completion.choices[0]?.message?.content?.trim();
+      if (!rawReply) { skipped++; continue; }
+
+      // Detect callback info collected — strip hidden tag before sending
+      const callbackMatch = rawReply.match(CALLBACK_TAG_RE);
+      const aiReply = rawReply.replace(CALLBACK_TAG_RE, "").trim();
 
       const replySubject = email.subject.startsWith("Re:") ? email.subject : `Re: ${email.subject}`;
 
@@ -222,6 +277,19 @@ export async function GET(req: NextRequest) {
         text: aiReply,
         html: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#1a1a1a;max-width:600px">${aiReply.replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>")}</div>`,
       });
+
+      // If callback info collected, notify admin
+      if (callbackMatch) {
+        await notifyAdminOfCallbackEmail({
+          clientName: callbackMatch[1],
+          clientPhone: callbackMatch[2],
+          concern: callbackMatch[3],
+          preferredTime: callbackMatch[4],
+          companyName: companyName,
+          companyId,
+          clientEmail: email.from,
+        });
+      }
 
       // Log with full reply body so future turns can use it as history
       if (companyId) {
