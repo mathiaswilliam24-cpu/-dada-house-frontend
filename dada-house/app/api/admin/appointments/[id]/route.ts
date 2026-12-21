@@ -7,6 +7,7 @@ import { sendSMS } from "@/lib/twilio";
 import { statusUpdateHtml } from "@/lib/email-templates";
 import { notifyCanceled } from "@/lib/dispatch-notify";
 import { logJobEvent } from "@/lib/dispatch";
+import { ctInstant } from "@/lib/dispatch-time";
 
 const updateSchema = z.object({
   status: z
@@ -81,10 +82,10 @@ export async function PATCH(
       ...("technicianId" in d && { technicianId: d.technicianId }),
       ...(d.eta             && { eta: new Date(d.eta) }),
       ...("arrivalWindow" in d && { arrivalWindow: d.arrivalWindow }),
-      ...(d.scheduledDate   && { scheduledStart: new Date(d.scheduledDate) }),
+      ...(d.scheduledDate   && { scheduledStart: ctInstant(d.scheduledDate.slice(0, 10), 9 * 60) }),
       ...(d.service         && { service: d.service }),
       ...("subservice"  in d && { subservice: d.subservice }),
-      ...("preferredDate" in d && { preferredDate: d.preferredDate ? new Date(d.preferredDate) : null }),
+      ...("preferredDate" in d && { preferredDate: d.preferredDate ? ctInstant(d.preferredDate.slice(0, 10), 720) : null }),
       ...("preferredTime" in d && { preferredTime: d.preferredTime }),
       ...(d.address         && { address: d.address }),
       ...(d.city            && { city: d.city }),
@@ -141,8 +142,8 @@ export async function PATCH(
   // Scheduling notification — triggered by "Confirm & Notify Client" button
   if (d.sendSchedulingNotification && d.scheduledDate && d.arrivalWindow) {
     const appt = updated;
-    const dateStr = new Date(d.scheduledDate).toLocaleDateString("en-US", {
-      weekday: "long", month: "long", day: "numeric", year: "numeric",
+    const dateStr = ctInstant(d.scheduledDate.slice(0, 10), 9 * 60).toLocaleDateString("en-US", {
+      timeZone: "America/New_York", weekday: "long", month: "long", day: "numeric", year: "numeric",
     });
     const window = d.arrivalWindow;
 
