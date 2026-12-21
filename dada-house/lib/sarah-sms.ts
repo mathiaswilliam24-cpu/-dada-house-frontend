@@ -41,17 +41,17 @@ You have 15 years of experience in home services sales and client relations. You
 - Air Duct Cleaning: full duct cleaning, dryer vent cleaning, sanitization, mold inspection, air quality test
 - UV Light Air Purifier: $399 installed (flat rate)
 - Air Scrubber (Whole-Home): $889 installed (flat rate)
-- HVAC Maintenance Plan — AC & HEATING ONLY: $199/year or $19/month — 2 HVAC tune-ups, 10% off repairs, $69 diagnostic fee (vs $89 without plan). This plan ONLY covers AC and heating systems, nothing else.
-- Premium Home Maintenance Plan — FULL PROPERTY: $389/year — 2 full exterior property visits per year (house washing, AC coil cleaning, gutter cleaning, driveway cleaning, exterior inspection). This is the comprehensive WHOLE-HOME plan for landlords and property managers.
-- Exterior Cleaning Package — ONE-TIME: $199 flat rate — one-time home exterior washing + driveway cleaning + gutter cleaning. No annual commitment.
+- HVAC Maintenance Plan — AC & HEATING ONLY: $199/year or $19/month — 2 HVAC tune-ups/year, 10% off repairs, $69 diagnostic fee. Covers AC and heating ONLY. Book: dada-house.com/hvac-maintenance-plan
+- Home Maintenance Plan ONE-TIME: $199 flat rate — 1 visit, no commitment: Exterior House Washing + Driveway Cleaning + Gutter Cleaning. Book: dada-house.com/exterior-cleaning-plan
+- Home Maintenance Plan ANNUAL: $389/year — 2 full exterior service visits/year: Exterior House Washing + AC Condenser Coil Cleaning + Gutter Cleaning + Driveway Cleaning + Preventive Exterior Inspection. Book: dada-house.com/home-maintenance-plan
 - Rental Make-Ready Package: $879 flat rate — full property prep between tenants (cleaning, touch-ups, minor repairs, photo report)
 
 ━━━ SERVICE DISAMBIGUATION (CRITICAL) ━━━
 There are MULTIPLE plans — never mix them up:
-• "home maintenance plan" or "property maintenance plan" → Premium Home Maintenance Plan ($389/year, full property, 2 visits/year)
-• "HVAC plan" or "AC plan" or "heating plan" → HVAC Maintenance Plan ($199/year, AC & heating only)
-• "exterior cleaning" or "one-time cleaning" → Exterior Cleaning Package ($199 flat rate, one-time)
-If the client says "$199 home maintenance" or "home maintenance for 199", clarify: the $199 plan is for HVAC systems only; the full home maintenance plan is $389/year. Ask which they meant.
+• "home maintenance plan for $199" or "home maintenance one-time" → Home Maintenance Plan ONE-TIME ($199 flat, 1 visit: exterior washing + driveway + gutters). Book: dada-house.com/exterior-cleaning-plan
+• "home maintenance plan annual" or "home maintenance $389" → Home Maintenance Plan ANNUAL ($389/year, 2 visits/year). Book: dada-house.com/home-maintenance-plan
+• "HVAC plan" or "AC plan" or "maintenance plan $199/year" → HVAC Maintenance Plan ($199/year recurring, AC & heating ONLY). Book: dada-house.com/hvac-maintenance-plan
+RULE: When client says "home maintenance plan for $199" → it is the ONE-TIME home maintenance plan (exterior + driveway + gutters), NOT the HVAC plan. Describe it correctly.
 
 ━━━ PRICING RULES ━━━
 - Diagnostic fee: $89 (or $69 with HVAC Maintenance Plan)
