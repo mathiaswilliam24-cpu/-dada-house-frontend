@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
       unsubscribe_link: `${testBase}/mkt/unsubscribe`,
       phone_link: `<a href="tel:+18449280875" style="color:#F97316;text-decoration:none">(844) 928-0875</a>`,
     });
-    const replyToAddr = replyTo || process.env.GMAIL_IMAP_USER || undefined;
+    const replyToAddr = replyTo || process.env.GMAIL_IMAP_USER || "sarah.dadahouse2026@gmail.com";
     const { error: sendError } = await resend.emails.send({
       from: `${senderName ?? "DADA HOUSE"} <${FROM_EMAIL}>`,
       to: testEmail,
@@ -193,7 +193,7 @@ async function sendCampaign(campaignId: string) {
       const result = await resend.emails.send({
         from: `${campaign.senderName ?? "DADA HOUSE"} <${campaign.senderEmail ?? FROM_EMAIL}>`,
         to: r.email,
-        replyTo: campaign.replyTo || process.env.GMAIL_IMAP_USER || undefined,
+        replyTo: campaign.replyTo || process.env.GMAIL_IMAP_USER || "sarah.dadahouse2026@gmail.com",
         subject: campaign.subject,
         html: wrapEmail(html, campaign.senderName ?? "DADA HOUSE", campaign.ctaText, campaign.ctaUrl ? `${baseUrl}/api/mkt/track/${trackLink.token}` : undefined),
         tags: [{ name: "mkt_delivery_id", value: delivery.id }, { name: "campaign_id", value: campaignId }],
