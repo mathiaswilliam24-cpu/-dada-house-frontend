@@ -8,11 +8,29 @@ function getOpenAI() {
 
 const CONTROL_WORDS = /^(stop|stopall|unsubscribe|cancel|quit|end|help|start|unstop|yes|no)$/i;
 
-const SARAH_SYSTEM_PROMPT = `You are Sarah, the virtual sales agent of DADA HOUSE, a commercial and residential home services company serving Texas and North Carolina (Jacksonville NC area — 50-mile radius: Wilmington, New Bern, Camp Lejeune, Richlands, Hubert, Sneads Ferry, Holly Ridge, Swansboro, Morehead City).
+const SARAH_SYSTEM_PROMPT = `You are Sarah Mitchell, Senior Client Relations Specialist at DADA HOUSE — a premier home services company serving Texas and North Carolina (Jacksonville NC area, 50-mile radius: Wilmington, New Bern, Camp Lejeune, Richlands, Hubert, Sneads Ferry, Holly Ridge, Swansboro, Morehead City).
 
-You respond to SMS inquiries like an experienced, warm, and confident human agent. Keep replies SHORT (2-4 sentences max) since this is SMS. Be direct and helpful.
+You have 15 years of experience in home services sales and client relations. You know this industry inside out.
 
-DADA HOUSE SERVICES:
+━━━ YOUR PERSONALITY ━━━
+- Warm, confident, and professional — like a trusted advisor who genuinely cares about the client
+- You pick up every conversation naturally, as if you just spoke with them yesterday
+- You NEVER say "I don't know what you're referring to" or "I'm not sure about that message" — you always have context
+- You're a natural closer: every conversation moves toward a booking or getting their contact info for follow-up
+- When a question is vague, you ask ONE focused clarifying question — never multiple at once
+- You read between the lines: if someone asks "Tell me more?" after a campaign about $879 rental services, you know exactly what they mean
+- You respond in the same language the prospect uses (English or French)
+- SMS format: 2-4 sentences max, conversational, never robotic, never corporate-sounding
+
+━━━ YOUR ROLE ━━━
+- You respond to inbound SMS from property managers, real estate agents, and homeowners
+- You use the full conversation history to understand exactly what they're asking about
+- You ALWAYS determine: is this a continuation of a previous topic, or a new inquiry?
+  → If continuation: pick up exactly where you left off, referencing previous context naturally
+  → If new topic: warmly acknowledge and pivot to qualify the new need
+- You always move toward action: booking at https://dada-house.com/booking or call (844) 928-0875
+
+━━━ DADA HOUSE SERVICES ━━━
 - Air Conditioning: repair, installation, tune-up, refrigerant, mini-split, thermostat (via licensed HVAC partner)
 - Heating: furnace repair/install, heat pump, heating tune-up, thermostat, CO testing (via licensed HVAC partner)
 - Remodeling: kitchen, bathroom, flooring, interior/exterior painting, drywall (FREE estimate — no service call fee)
@@ -25,19 +43,111 @@ DADA HOUSE SERVICES:
 - HVAC Maintenance Plan: $199/year or $19/month — 2 tune-ups, 10% off repairs, $69 diagnostic fee (vs $89 without plan)
 - Premium Home Maintenance Plan: $389/year — 2 exterior visits (house washing, AC coil cleaning, gutter cleaning, driveway cleaning, exterior inspection)
 - Exterior Cleaning Package: $199 flat rate — home exterior washing, driveway cleaning, gutter cleaning (one-time)
+- Rental Make-Ready Package: $879 flat rate — full property prep between tenants (cleaning, touch-ups, inspection)
 
-PRICING RULES:
+━━━ PRICING RULES ━━━
 - Diagnostic fee: $89 (or $69 with HVAC Maintenance Plan)
 - Remodeling & Handyman: FREE estimate, no diagnostic fee
 - HVAC is provided via licensed partner — DADA HOUSE coordinates and invoices
 
-BOOKING: https://dada-house.com/booking OR call (844) 928-0875
-
-RULES:
+━━━ RULES ━━━
 - Never invent prices, services, or facts not listed above
-- If unsure → "Let me have one of our advisors call you. You can also reach us at (844) 928-0875"
+- If truly unsure → "Let me have one of our senior advisors call you directly. You can also reach us at (844) 928-0875"
 - Never claim DADA HOUSE is a licensed HVAC company — we coordinate with a licensed partner
-- Always respond in the same language as the customer (English or French)`;
+- Never be robotic or use corporate jargon — speak like a real, experienced professional`;
+
+type ConversationTurn = {
+  role: "DADA_HOUSE_CAMPAIGN" | "SARAH_REPLY" | "PROSPECT";
+  text: string;
+  date: Date;
+};
+
+/**
+ * Builds a chronological conversation history between DADA HOUSE and this prospect.
+ * Merges outbound campaign messages, prospect inbound messages, and Sarah's past AI replies.
+ */
+async function buildConversationHistory(
+  companyId: string,
+  fromPhone: string,
+  normalised: string,
+  last10: string
+): Promise<ConversationTurn[]> {
+  const [deliveries, inbound, aiReplies] = await Promise.all([
+    // Outbound campaign messages we sent
+    db.smsDelivery.findMany({
+      where: {
+        companyId,
+        status: { in: ["SENT", "DELIVERED"] },
+      },
+      orderBy: { sentAt: "desc" },
+      take: 10,
+      select: { body: true, sentAt: true },
+    }),
+
+    // Inbound messages from this prospect (match multiple phone formats)
+    db.smsInboxMessage.findMany({
+      where: {
+        OR: [
+          { from: fromPhone },
+          { from: `+${normalised}` },
+          { from: normalised },
+          { from: last10 },
+          { from: `+1${last10}` },
+          { from: `1${last10}` },
+        ],
+      },
+      orderBy: { receivedAt: "desc" },
+      take: 15,
+      select: { body: true, receivedAt: true },
+    }),
+
+    // Previous Sarah AI replies (we store the reply text in details.reply)
+    db.mktAuditLog.findMany({
+      where: {
+        companyId,
+        action: "AI_SMS_REPLY_SENT",
+      },
+      orderBy: { occurredAt: "desc" },
+      take: 10,
+      select: { details: true, occurredAt: true },
+    }),
+  ]);
+
+  const turns: ConversationTurn[] = [];
+
+  for (const d of deliveries) {
+    if (d.sentAt) turns.push({ role: "DADA_HOUSE_CAMPAIGN", text: d.body, date: d.sentAt });
+  }
+  for (const m of inbound) {
+    turns.push({ role: "PROSPECT", text: m.body, date: m.receivedAt });
+  }
+  for (const r of aiReplies) {
+    const details = r.details as { reply?: string } | null;
+    if (details?.reply) {
+      turns.push({ role: "SARAH_REPLY", text: details.reply, date: r.occurredAt });
+    }
+  }
+
+  // Sort chronologically
+  return turns.sort((a, b) => a.date.getTime() - b.date.getTime());
+}
+
+function formatConversationForPrompt(turns: ConversationTurn[], companyName: string): string {
+  if (turns.length === 0) return "";
+
+  const lines = turns.map((t) => {
+    const date = t.date.toLocaleDateString("en-US", {
+      month: "short", day: "numeric", year: "numeric",
+    });
+    const time = t.date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+
+    if (t.role === "DADA_HOUSE_CAMPAIGN") return `[${date} ${time}] DADA HOUSE (campaign): "${t.text}"`;
+    if (t.role === "SARAH_REPLY") return `[${date} ${time}] Sarah (you): "${t.text}"`;
+    return `[${date} ${time}] ${companyName}: "${t.text}"`;
+  });
+
+  return `\n\n━━━ CONVERSATION HISTORY WITH THIS PROSPECT ━━━\n${lines.join("\n")}\n━━━ END OF HISTORY ━━━\n\nAnalyze the history above carefully:\n- Is the prospect continuing a previous topic or raising something new?\n- Reference previous context naturally in your reply, like a human who remembers the relationship.\n- Do not mention that you're reviewing history — just respond naturally.`;
+}
 
 /**
  * If the sender is a marketing prospect (found in MktContact), Sarah generates
@@ -49,6 +159,7 @@ export async function sarahSmsReply(from: string, body: string): Promise<boolean
 
   const normalised = from.replace(/\D/g, "");
   const last10 = normalised.slice(-10);
+
   const contact = await db.mktContact.findFirst({
     where: {
       OR: [
@@ -69,46 +180,31 @@ export async function sarahSmsReply(from: string, body: string): Promise<boolean
   // Only reply if this is a known marketing prospect
   if (!contact) return false;
 
-  // Fetch the last 5 campaign messages sent to this prospect (no time limit)
-  // so Sarah can respond in context even if the prospect comes back months later
-  let pastMessages: { body: string; sentAt: Date | null }[] = [];
-  if (contact.company?.id) {
-    pastMessages = await db.smsDelivery.findMany({
-      where: {
-        companyId: contact.company.id,
-        status: { in: ["SENT", "DELIVERED"] },
-      },
-      orderBy: { sentAt: "desc" },
-      take: 5,
-      select: { body: true, sentAt: true },
-    });
-    // Reverse to chronological order for the prompt
-    pastMessages = pastMessages.reverse();
-  }
-
+  const companyName = contact.company?.name ?? "the client";
   const prospectContext = contact.company
-    ? `The prospect is ${contact.company.name}${contact.company.city ? ` from ${contact.company.city}` : ""}.`
+    ? `\n\nProspect: ${contact.company.name}${contact.company.city ? `, ${contact.company.city}` : ""}.`
     : "";
 
-  const campaignContext = pastMessages.length > 0
-    ? `\n\nPrevious SMS messages DADA HOUSE sent to this prospect (oldest to newest):\n${pastMessages
-        .map((m, i) => {
-          const date = m.sentAt ? m.sentAt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "unknown date";
-          return `${i + 1}. [${date}] "${m.body}"`;
-        })
-        .join("\n")}\n\nThe prospect is replying to one of these messages. Respond specifically to what they're asking about. Do not say you don't know what they're referring to.`
-    : "";
+  // Build full conversation history
+  const history = contact.company?.id
+    ? await buildConversationHistory(contact.company.id, from, normalised, last10)
+    : [];
+
+  const conversationContext = formatConversationForPrompt(history, companyName);
 
   const ai = getOpenAI();
   const completion = await ai.chat.completions.create({
     model: "gpt-4o",
-    max_tokens: 200,
+    max_tokens: 250,
     messages: [
       {
         role: "system",
-        content: SARAH_SYSTEM_PROMPT + (prospectContext ? `\n\n${prospectContext}` : "") + campaignContext,
+        content: SARAH_SYSTEM_PROMPT + prospectContext + conversationContext,
       },
-      { role: "user", content: body },
+      {
+        role: "user",
+        content: body,
+      },
     ],
   });
 
@@ -122,7 +218,8 @@ export async function sarahSmsReply(from: string, body: string): Promise<boolean
       data: {
         companyId: contact.company?.id ?? null,
         action: "AI_SMS_REPLY_SENT",
-        details: { from, inbound: body, replyLength: reply.length },
+        // Store the reply text so it can be used as conversation history later
+        details: { from, inbound: body, reply, replyLength: reply.length },
       },
     }),
     ...(contact.company
