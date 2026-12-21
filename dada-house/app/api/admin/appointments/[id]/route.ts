@@ -9,6 +9,16 @@ import { notifyCanceled } from "@/lib/dispatch-notify";
 import { logJobEvent } from "@/lib/dispatch";
 import { ctInstant } from "@/lib/dispatch-time";
 
+/** Parses "3 PM – 5 PM" or "8 AM – 12 PM" → minutes after midnight for the start time. */
+function windowStartMin(window: string | null | undefined): number {
+  if (!window) return 9 * 60;
+  const m = window.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+  if (!m) return 9 * 60;
+  let h = Number(m[1]) % 12;
+  if (m[3].toUpperCase() === "PM") h += 12;
+  return h * 60 + (m[2] ? Number(m[2]) : 0);
+}
+
 const updateSchema = z.object({
   status: z
     .enum(["PENDING", "CONFIRMED", "IN_PROGRESS", "COMPLETED", "CANCELLED"])
@@ -82,7 +92,7 @@ export async function PATCH(
       ...("technicianId" in d && { technicianId: d.technicianId }),
       ...(d.eta             && { eta: new Date(d.eta) }),
       ...("arrivalWindow" in d && { arrivalWindow: d.arrivalWindow }),
-      ...(d.scheduledDate   && { scheduledStart: ctInstant(d.scheduledDate.slice(0, 10), 9 * 60) }),
+      ...(d.scheduledDate   && { scheduledStart: ctInstant(d.scheduledDate.slice(0, 10), windowStartMin(d.arrivalWindow)) }),
       ...(d.service         && { service: d.service }),
       ...("subservice"  in d && { subservice: d.subservice }),
       ...("preferredDate" in d && { preferredDate: d.preferredDate ? ctInstant(d.preferredDate.slice(0, 10), 720) : null }),
