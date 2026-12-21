@@ -56,6 +56,8 @@ export default function ProspectDetailPage() {
   const [editingNotes, setEditingNotes] = useState(false);
   const [notes, setNotes] = useState("");
   const [savingNotes, setSavingNotes] = useState(false);
+  const [enrolling, setEnrolling] = useState(false);
+  const [enrollMsg, setEnrollMsg] = useState("");
 
   useEffect(() => {
     if (!id) return;
@@ -69,6 +71,31 @@ export default function ProspectDetailPage() {
       })
       .finally(() => setLoading(false));
   }, [id]);
+
+  async function enrollInFollowUp() {
+    setEnrolling(true); setEnrollMsg("");
+    try {
+      // Find the LINK_CLICKED sequence
+      const seqRes = await fetch("/api/admin/mkt/sequences");
+      const seqData = await seqRes.json();
+      const seq = (seqData.sequences ?? []).find((s: { triggerType?: string }) => s.triggerType === "LINK_CLICKED");
+      if (!seq) { setEnrollMsg("No follow-up sequence found. Set it up first."); return; }
+
+      const res = await fetch("/api/admin/mkt/enroll", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sequenceId: seq.id, companyIds: [id] }),
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error);
+      setEnrollMsg(d.enrolled > 0 ? "Enrolled! Emails + SMS scheduled." : "Already enrolled or skipped.");
+      // Refresh
+      const r = await fetch(`/api/admin/mkt/companies/${id}`);
+      const data = await r.json();
+      setCompany(data.company); setTimeline(data.timeline ?? []);
+    } catch (e) { setEnrollMsg(e instanceof Error ? e.message : "Error"); }
+    finally { setEnrolling(false); }
+  }
 
   async function saveNotes() {
     setSavingNotes(true);
@@ -116,13 +143,21 @@ export default function ProspectDetailPage() {
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${company.leadScore >= 40 ? "bg-red-50 border border-red-200" : company.leadScore >= 20 ? "bg-orange-50 border border-orange-200" : "bg-slate-50 border border-slate-200"}`}>
               {company.leadScore >= 40 && <Flame size={14} className="text-red-500" />}
               <span className={`font-black text-sm ${company.leadScore >= 40 ? "text-red-600" : company.leadScore >= 20 ? "text-orange-600" : "text-slate-400"}`}>
                 Score: {company.leadScore}
               </span>
             </div>
+            {!company.enrollments.some(e => e.status === "ACTIVE") && !company.pmCompany && (
+              <button onClick={enrollInFollowUp} disabled={enrolling}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-500 text-white text-xs font-bold rounded-xl hover:bg-orange-600 disabled:opacity-60">
+                {enrolling ? <Loader2 size={12} className="animate-spin" /> : <Clock size={12} />}
+                Enroll in Follow-up
+              </button>
+            )}
+            {enrollMsg && <span className="text-xs text-green-600 font-semibold">{enrollMsg}</span>}
           </div>
         </div>
 
