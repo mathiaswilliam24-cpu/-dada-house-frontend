@@ -2,7 +2,7 @@
 import { useEffect, useState, useCallback } from "react";
 import {
   Building2, Search, Flame, Mail, MousePointer, UserCheck,
-  Loader2, ChevronDown, ExternalLink, Filter,
+  Loader2, ChevronDown, ExternalLink, Filter, Plus, X,
 } from "lucide-react";
 
 type Contact = { id: string; firstName?: string; lastName?: string; email?: string; phone?: string };
@@ -37,6 +37,90 @@ function scoreColor(s: number) {
 
 const STATUSES = ["", "NEW_PROSPECT", "EMAIL_SENT", "LINK_CLICKED", "INTERESTED", "REGISTRATION_STARTED", "REGISTERED", "FIRST_BOOKING", "ACTIVE_CUSTOMER", "UNSUBSCRIBED", "BOUNCED"];
 
+function NewProspectModal({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ name: "", firstName: "", lastName: "", email: "", phone: "", city: "", state: "" });
+  const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await fetch("/api/admin/mkt/companies", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (res.ok) { onCreated(); onClose(); }
+    } finally { setSaving(false); }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md mx-4 p-6">
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="text-lg font-black text-[#0A1628]">New Prospect</h2>
+          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100"><X size={16} /></button>
+        </div>
+        <form onSubmit={submit} className="space-y-3">
+          <div>
+            <label className="text-xs font-semibold text-slate-500 mb-1 block">Company Name *</label>
+            <input required value={form.name} onChange={e => set("name", e.target.value)}
+              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#F97316]" />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-semibold text-slate-500 mb-1 block">First Name</label>
+              <input value={form.firstName} onChange={e => set("firstName", e.target.value)}
+                className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#F97316]" />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-500 mb-1 block">Last Name</label>
+              <input value={form.lastName} onChange={e => set("lastName", e.target.value)}
+                className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#F97316]" />
+            </div>
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-slate-500 mb-1 block">Email</label>
+            <input type="email" value={form.email} onChange={e => set("email", e.target.value)}
+              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#F97316]" />
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-slate-500 mb-1 block">Phone (for SMS)</label>
+            <input value={form.phone} onChange={e => set("phone", e.target.value)}
+              placeholder="+12815551234"
+              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#F97316]" />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs font-semibold text-slate-500 mb-1 block">City</label>
+              <input value={form.city} onChange={e => set("city", e.target.value)}
+                className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#F97316]" />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-slate-500 mb-1 block">State</label>
+              <input value={form.state} onChange={e => set("state", e.target.value)}
+                placeholder="NC"
+                className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#F97316]" />
+            </div>
+          </div>
+          <div className="flex gap-2 pt-2">
+            <button type="button" onClick={onClose}
+              className="flex-1 px-4 py-2.5 border border-slate-200 text-sm font-semibold rounded-xl hover:bg-slate-50">
+              Cancel
+            </button>
+            <button type="submit" disabled={saving}
+              className="flex-1 px-4 py-2.5 bg-[#F97316] text-white text-sm font-bold rounded-xl hover:bg-orange-600 disabled:opacity-50 flex items-center justify-center gap-2">
+              {saving ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
+              Create
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 export default function ProspectsPage() {
   const [companies, setCompanies] = useState<Company[]>([]);
   const [total, setTotal] = useState(0);
@@ -45,6 +129,7 @@ export default function ProspectsPage() {
   const [status, setStatus] = useState("");
   const [minScore, setMinScore] = useState("");
   const [page, setPage] = useState(1);
+  const [showNew, setShowNew] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -64,15 +149,22 @@ export default function ProspectsPage() {
 
   return (
     <div className="space-y-6">
+      {showNew && <NewProspectModal onClose={() => setShowNew(false)} onCreated={load} />}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-black text-[#0A1628]">Prospect Database</h1>
           <p className="text-slate-400 text-sm mt-0.5">{total.toLocaleString()} companies</p>
         </div>
-        <a href="/admin/mkt/import"
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F97316] text-white text-sm font-bold rounded-xl hover:bg-orange-600">
-          Import Contacts
-        </a>
+        <div className="flex items-center gap-2">
+          <button onClick={() => setShowNew(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 text-[#0A1628] text-sm font-bold rounded-xl hover:bg-slate-50">
+            <Plus size={15} /> New Prospect
+          </button>
+          <a href="/admin/mkt/import"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F97316] text-white text-sm font-bold rounded-xl hover:bg-orange-600">
+            Import Contacts
+          </a>
+        </div>
       </div>
 
       {/* Filters */}
