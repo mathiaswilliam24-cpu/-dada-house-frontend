@@ -37,7 +37,7 @@ export default async function DispatcherLayout({ children }: { children: React.R
   if (!FULL_ADMIN_ACCESS_ROLES.includes(session.user.role)) redirect("/");
   return (
     <div className="min-h-screen bg-gray-50 flex">
-      <aside className="w-56 bg-[#0D1D5E] text-white flex flex-col shrink-0 fixed inset-y-0 left-0 z-30 hidden lg:flex">
+      <aside className="w-56 bg-[#0D1D5E] text-white flex flex-col shrink-0 fixed inset-y-0 left-0 z-30 hidden md:flex">
         <div className="p-4 border-b border-white/10">
           <Link href="/" className="flex items-center gap-2">
             <Image src="/logo dada house.png" alt="DADA HOUSE" width={100} height={36} className="h-8 w-auto" />
@@ -61,7 +61,7 @@ export default async function DispatcherLayout({ children }: { children: React.R
           </form>
         </div>
       </aside>
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-30 bg-[#0D1D5E] text-white px-4 h-14 flex items-center justify-between gap-2">
+      <header className="md:hidden fixed top-0 left-0 right-0 z-30 bg-[#0D1D5E] text-white px-4 h-14 flex items-center justify-between gap-2">
         <span className="font-bold text-sm text-[#F7921A] shrink-0">DISPATCHER</span>
         <div className="flex items-center gap-2 min-w-0">
           <AgentStatusControl compact />
@@ -72,8 +72,8 @@ export default async function DispatcherLayout({ children }: { children: React.R
           </nav>
         </div>
       </header>
-      <main className="flex-1 lg:ml-56 min-w-0">
-        <div className="pt-14 lg:pt-0 p-4 sm:p-6 lg:p-8"><PageTransition>{children}</PageTransition></div>
+      <main className="flex-1 md:ml-56 min-w-0">
+        <div className="pt-14 md:pt-0 p-4 sm:p-6 lg:p-8"><PageTransition>{children}</PageTransition></div>
       </main>
       <Softphone />
       <StaffPushPrompt />

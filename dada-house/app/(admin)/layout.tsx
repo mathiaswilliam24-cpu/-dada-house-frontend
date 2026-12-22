@@ -212,7 +212,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="min-h-screen bg-gray-50 flex">
       {/* ── Sidebar ── */}
-      <aside className="w-56 bg-[#0F2A7A] text-white flex flex-col shrink-0 fixed inset-y-0 left-0 z-30 hidden lg:flex">
+      <aside className="w-56 bg-[#0F2A7A] text-white flex flex-col shrink-0 fixed inset-y-0 left-0 z-30 hidden md:flex">
         {/* Logo */}
         <div className="p-4 border-b border-white/10 shrink-0">
           <Link href="/" className="flex items-center gap-2.5">
@@ -282,7 +282,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </aside>
 
       {/* ── Mobile top bar ── */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-30 bg-[#0F2A7A] text-white px-4 h-14 flex items-center justify-between">
+      <header className="md:hidden fixed top-0 left-0 right-0 z-30 bg-[#0F2A7A] text-white px-4 h-14 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <div className="w-7 h-7 bg-[#F7921A] rounded flex items-center justify-center">
             <Home className="w-4 h-4 text-white" />
@@ -306,8 +306,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </header>
 
       {/* ── Main content ── */}
-      <main className="flex-1 lg:ml-56 min-w-0 min-h-screen">
-        <div className="pt-14 lg:pt-0">
+      <main className="flex-1 md:ml-56 min-w-0 min-h-screen">
+        <div className="pt-14 md:pt-0">
           <div className="p-4 sm:p-6 lg:p-8">{children}</div>
         </div>
       </main>
