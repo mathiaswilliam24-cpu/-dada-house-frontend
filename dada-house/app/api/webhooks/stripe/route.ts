@@ -43,22 +43,19 @@ const signUrl = (token: string) => `${(process.env.NEXT_PUBLIC_APP_URL || "https
 
 export const runtime = "nodejs";
 
-async function sendConfirmationEmail(contract: {
-  id: string;
-  token: string;
-  membershipNumber: string | null;
-  email: string | null;
-  firstName: string | null;
-  lastName: string | null;
-  numberOfSystems: number;
-  billingInterval: string | null;
-  annualTotal: number | null;
-  monthlyTotal: number | null;
-  membershipStartDate: Date | null;
-  renewalDate: Date | null;
-}) {
+type ConfirmContract = {
+  id: string; token: string; membershipNumber: string | null;
+  email: string | null; firstName: string | null; lastName: string | null;
+  numberOfSystems: number; billingInterval: string | null;
+  annualTotal: number | null; monthlyTotal: number | null;
+  membershipStartDate: Date | null; renewalDate: Date | null;
+  phone: string | null;
+};
+
+/** HVAC Maintenance Plan confirmation — still needs signing after payment. */
+async function sendConfirmationEmail(contract: ConfirmContract) {
   if (!contract.email) return;
-  const isAnnual = contract.billingInterval === "annual";
+  const isAnnual = (contract.billingInterval ?? "").toLowerCase() === "annual";
   const amount = isAnnual ? contract.annualTotal : contract.monthlyTotal;
 
   await resend.emails.send({
@@ -74,7 +71,6 @@ async function sendConfirmationEmail(contract: {
         <div style="padding:32px 24px">
           <h2 style="color:#0A1628;margin:0 0 8px">Welcome to the DADA HOUSE Comfort Family! 🎉</h2>
           <p style="color:#64748b;margin:0 0 24px">Hi ${contract.firstName}, your HVAC Maintenance Plan is now active.</p>
-
           <div style="background:#F8FAFC;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:24px">
             <table style="width:100%;font-size:14px;color:#334155">
               <tr><td style="padding:4px 0;color:#64748b">Membership Number</td><td style="text-align:right;font-weight:bold;color:#F7921A">${contract.membershipNumber}</td></tr>
@@ -83,20 +79,17 @@ async function sendConfirmationEmail(contract: {
               ${contract.membershipStartDate ? `<tr><td style="padding:4px 0;color:#64748b">Start Date</td><td style="text-align:right;font-weight:bold">${new Date(contract.membershipStartDate).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}</td></tr>` : ""}
             </table>
           </div>
-
           <div style="background:#FFF7ED;border:2px solid #F7921A;border-radius:12px;padding:18px;margin-bottom:24px;text-align:center">
             <p style="margin:0 0 6px;font-weight:bold;color:#0A1628;font-size:16px">Last step: sign your contract</p>
-            <p style="margin:0 0 14px;color:#64748b;font-size:13px">Your contract is ready with your information and your payment. You'll receive the signed copy and your receipt by email.</p>
+            <p style="margin:0 0 14px;color:#64748b;font-size:13px">Your contract is ready. You'll receive the signed copy and receipt by email.</p>
             <a href="${signUrl(contract.token)}" style="background:#F7921A;color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:14px">Open &amp; sign my contract</a>
           </div>
-
           <p style="color:#334155;font-size:14px"><strong>What's next?</strong></p>
           <ul style="color:#64748b;font-size:14px;line-height:1.8">
             <li>Our scheduling team will contact you within 24 hours to confirm your first tune-up appointment.</li>
             <li>You'll receive appointment reminders 48 and 24 hours before your visit.</li>
             <li>As a member, call <strong>(844) 928-0875</strong> for priority service anytime.</li>
           </ul>
-
           <div style="text-align:center;margin-top:28px">
             <a href="https://dada-house.com/dashboard" style="background:#1B3FA8;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:14px">Access Your Dashboard →</a>
           </div>
@@ -110,18 +103,88 @@ async function sendConfirmationEmail(contract: {
   }).catch(err => console.error("Confirmation email error:", err));
 }
 
-async function sendConfirmationSMS(contract: {
-  token: string;
-  phone: string | null;
-  membershipNumber: string | null;
-  firstName: string | null;
-  numberOfSystems: number;
-}) {
+async function sendConfirmationSMS(contract: Pick<ConfirmContract, "token" | "phone" | "membershipNumber" | "firstName" | "numberOfSystems">) {
   if (!contract.phone) return;
   const phone = normalizePhone(contract.phone);
   const link = await createShortLink(signUrl(contract.token)).catch(() => signUrl(contract.token));
   const msg = `Hi ${contract.firstName}! 🏠 Your DADA HOUSE HVAC Maintenance Plan is active (Membership #${contract.membershipNumber}). ${contract.numberOfSystems} system${contract.numberOfSystems !== 1 ? "s" : ""} covered. Last step - sign your contract: ${link} . Call (844) 928-0875 for priority service. Reply STOP to opt out.`;
   await sendSMS(phone, msg).catch(err => console.error("Confirmation SMS error:", err));
+}
+
+/** Home Maintenance Plan (exterior services) — agreement already signed in the wizard. */
+async function sendHomePlanConfirmationEmail(contract: ConfirmContract) {
+  if (!contract.email) return;
+  const amount = contract.annualTotal ?? 0;
+  const startDate = contract.membershipStartDate
+    ? new Date(contract.membershipStartDate).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+    : "today";
+  const renewDate = contract.renewalDate
+    ? new Date(contract.renewalDate).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+    : "one year from today";
+
+  await resend.emails.send({
+    from: FROM_EMAIL,
+    to: contract.email,
+    subject: `Welcome to DADA HOUSE Home Maintenance Plan — #${contract.membershipNumber}`,
+    html: `
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#fff">
+        <div style="background:#0A1628;padding:32px 24px;text-align:center">
+          <h1 style="color:#F7921A;margin:0;font-size:24px">DADA HOUSE</h1>
+          <p style="color:#94a3b8;margin:8px 0 0;font-size:14px">Premium Home Maintenance Plan</p>
+        </div>
+        <div style="padding:32px 24px">
+          <h2 style="color:#0A1628;margin:0 0 8px">Welcome to the DADA HOUSE Family, ${contract.firstName}! 🎉</h2>
+          <p style="color:#64748b;margin:0 0 24px">Your Annual Home Maintenance Plan is now <strong style="color:#059669">active</strong>. Here's your membership summary.</p>
+
+          <div style="background:#F8FAFC;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:24px">
+            <table style="width:100%;font-size:14px;color:#334155">
+              <tr><td style="padding:4px 0;color:#64748b">Membership Number</td><td style="text-align:right;font-weight:bold;color:#F7921A">#${contract.membershipNumber}</td></tr>
+              <tr><td style="padding:4px 0;color:#64748b">Annual Price</td><td style="text-align:right;font-weight:bold">$${amount.toFixed(0)}/year</td></tr>
+              <tr><td style="padding:4px 0;color:#64748b">Start Date</td><td style="text-align:right;font-weight:bold">${startDate}</td></tr>
+              <tr><td style="padding:4px 0;color:#64748b">Renewal Date</td><td style="text-align:right;font-weight:bold">${renewDate}</td></tr>
+              <tr><td style="padding:4px 0;color:#64748b">Visits Included</td><td style="text-align:right;font-weight:bold">2 per year</td></tr>
+            </table>
+          </div>
+
+          <div style="background:#F0FDF4;border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin-bottom:24px">
+            <p style="margin:0 0 8px;font-weight:bold;color:#166534;font-size:14px">✅ Agreement signed electronically</p>
+            <p style="margin:0;color:#15803d;font-size:13px">Your Annual Home Maintenance Plan Agreement has been signed and recorded. A copy will be provided upon request.</p>
+          </div>
+
+          <p style="color:#334155;font-size:14px"><strong>Each visit includes:</strong></p>
+          <ul style="color:#64748b;font-size:14px;line-height:1.8;margin-bottom:24px">
+            <li>Exterior house washing (siding &amp; façade)</li>
+            <li>AC condenser coil cleaning (outdoor unit)</li>
+            <li>Gutter cleaning (full clear-out)</li>
+            <li>Driveway pressure washing</li>
+            <li>Preventive exterior inspection with written report</li>
+          </ul>
+
+          <p style="color:#334155;font-size:14px"><strong>What's next?</strong></p>
+          <ul style="color:#64748b;font-size:14px;line-height:1.8">
+            <li>Our team will contact you within 24–48 hours to schedule your first exterior service visit.</li>
+            <li>You'll receive a reminder 48 and 24 hours before your appointment.</li>
+            <li>As a member, call <strong>(844) 928-0875</strong> for priority support anytime.</li>
+          </ul>
+
+          <div style="text-align:center;margin-top:28px">
+            <a href="https://dada-house.com/dashboard" style="background:#1B3FA8;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:14px">Access Your Dashboard →</a>
+          </div>
+        </div>
+        <div style="background:#F8FAFC;padding:16px 24px;text-align:center;font-size:12px;color:#94a3b8">
+          DADA HOUSE · (844) 928-0875 · Texas &amp; North Carolina<br>
+          <a href="mailto:customerservice@dada-house.com" style="color:#94a3b8">customerservice@dada-house.com</a>
+        </div>
+      </div>
+    `,
+  }).catch(err => console.error("Home plan confirmation email error:", err));
+}
+
+async function sendHomePlanConfirmationSMS(contract: Pick<ConfirmContract, "phone" | "membershipNumber" | "firstName">) {
+  if (!contract.phone) return;
+  const phone = normalizePhone(contract.phone);
+  const msg = `Hi ${contract.firstName}! 🏠 Your DADA HOUSE Home Maintenance Plan is active (Membership #${contract.membershipNumber}). 2 exterior service visits/year included. Our team will contact you within 24-48h to schedule your first visit. Priority line: (844) 928-0875. Reply STOP to opt out.`;
+  await sendSMS(phone, msg).catch(err => console.error("Home plan confirmation SMS error:", err));
 }
 
 export async function POST(req: NextRequest) {
@@ -157,18 +220,21 @@ export async function POST(req: NextRequest) {
         const contractId = session.metadata?.contractId;
         if (!contractId) break;
 
-        const contract = await db.maintenanceContract.findUnique({ where: { id: contractId } });
+        const contract = await db.maintenanceContract.findUnique({ where: { id: contractId }, select: { id: true, status: true, stripeSubscriptionId: true, billingInterval: true, signedAt: true, firstName: true, lastName: true, email: true, phone: true, membershipNumber: true, numberOfSystems: true, annualTotal: true, monthlyTotal: true, membershipStartDate: true, renewalDate: true, token: true, customerId: true, preferredLanguage: true } });
         if (!contract) break;
         // Stripe can deliver the same event more than once — activate and notify only once.
         if (contract.status === "ACTIVE" && contract.stripeSubscriptionId === session.subscription) break;
 
         const now = new Date();
         const renewalDate = new Date(now);
-        if (contract.billingInterval === "annual") {
+        const intervalLower = (contract.billingInterval ?? "").toLowerCase();
+        if (intervalLower === "annual") {
           renewalDate.setFullYear(renewalDate.getFullYear() + 1);
         } else {
           renewalDate.setMonth(renewalDate.getMonth() + 1);
         }
+
+        const isHomePlan = session.metadata?.planType === "home_maintenance";
 
         const updated = await db.maintenanceContract.update({
           where: { id: contractId },
@@ -179,15 +245,23 @@ export async function POST(req: NextRequest) {
             paidAt: now,
             membershipStartDate: now,
             renewalDate,
-            signedAt: now,
+            // Preserve pre-payment signedAt for home plan (signed in wizard before Stripe)
+            ...(contract.signedAt ? {} : { signedAt: now }),
           },
         });
 
-        // Send confirmations
-        await Promise.all([
-          sendConfirmationEmail(updated),
-          sendConfirmationSMS(updated),
-        ]);
+        // Send confirmations — different messages for HVAC vs Home Maintenance Plan
+        if (isHomePlan) {
+          await Promise.all([
+            sendHomePlanConfirmationEmail(updated),
+            sendHomePlanConfirmationSMS(updated),
+          ]);
+        } else {
+          await Promise.all([
+            sendConfirmationEmail(updated),
+            sendConfirmationSMS(updated),
+          ]);
+        }
         // Then the invitation to create the customer account (links it to these records).
         await sendAccountInviteSMS(updated, session.amount_total != null ? session.amount_total / 100 : null);
 
@@ -203,7 +277,7 @@ export async function POST(req: NextRequest) {
             `Customer: ${[updated.firstName, updated.lastName].filter(Boolean).join(" ") || "-"}`,
             `Phone: ${updated.phone ?? "-"}`,
             `Systems: ${updated.numberOfSystems}`,
-            `Plan: HVAC Maintenance Plan (${updated.billingInterval ?? ""})${updated.membershipNumber ? ` #${updated.membershipNumber}` : ""}`,
+            `Plan: ${isHomePlan ? "Home Maintenance Plan" : "HVAC Maintenance Plan"} (${updated.billingInterval ?? ""})${updated.membershipNumber ? ` #${updated.membershipNumber}` : ""}`,
             `Payment: CONFIRMED - ${paidAmount}`,
             session.metadata?.promoCode ? `Promotion: ${session.metadata.promoCode}` : null,
             session.metadata?.source === "voice_agent" ? "Source: AI receptionist (phone)" : "Source: website",
