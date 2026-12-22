@@ -8,6 +8,7 @@ import { PageTransition } from "@/components/layout/page-transition";
 import { AgentStatusControl } from "@/components/call-center/agent-status-control";
 import { Softphone } from "@/components/call-center/softphone";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
+import { DispatcherMobileNav } from "@/components/layout/DispatcherMobileNav";
 
 const navItems = [
   { href: "/dispatcher/command", label: "Command Center", icon: Gauge },
@@ -63,13 +64,13 @@ export default async function DispatcherLayout({ children }: { children: React.R
       </aside>
       <header className="md:hidden fixed top-0 left-0 right-0 z-30 bg-[#0D1D5E] text-white px-4 h-14 flex items-center justify-between gap-2">
         <span className="font-bold text-sm text-[#F7921A] shrink-0">DISPATCHER</span>
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-3">
           <AgentStatusControl compact />
-          <nav className="flex gap-1 items-center overflow-x-auto shrink-0">
-            {navItems.map(({ href, icon: Icon, highlight }) => (
-              <Link key={href} href={href} className={`p-2 rounded-lg transition-colors shrink-0 ${highlight ? "bg-[#F7921A] text-white" : "text-gray-300 hover:text-white hover:bg-white/10"}`}><Icon size={18} /></Link>
-            ))}
-          </nav>
+          <DispatcherMobileNav
+            navItems={navItems}
+            userName={session.user.name ?? session.user.email ?? ""}
+            signOutAction={async () => { "use server"; await signOut({ redirectTo: "/" }); }}
+          />
         </div>
       </header>
       <main className="flex-1 md:ml-56 min-w-0">

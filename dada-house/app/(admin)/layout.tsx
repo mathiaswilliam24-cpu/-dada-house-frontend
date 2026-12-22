@@ -12,6 +12,7 @@ import {
 
 import { signOut } from "@/auth";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
+import { AdminMobileNav } from "@/components/layout/AdminMobileNav";
 
 type NavItem = { href: string; label: string; icon: React.ComponentType<{ size?: number; className?: string }>; superAdminOnly?: boolean };
 type NavGroup = { label: string | null; items: NavItem[] };
@@ -292,17 +293,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <span className="text-[#F7921A]">ADMIN</span>
           </span>
         </Link>
-        <nav className="flex items-center gap-1">
-          {visibleAllItems.slice(0, 5).map(({ href, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              className="p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
-            >
-              <Icon size={18} />
-            </Link>
-          ))}
-        </nav>
+        <AdminMobileNav
+          navGroups={visibleNavGroups}
+          userName={session.user.name ?? session.user.email ?? ""}
+          roleLabel={ROLE_LABEL[session.user.role] ?? "Administrator"}
+          avatarLetter={(session.user.name?.trim() || session.user.email || "A")[0]?.toUpperCase() ?? "A"}
+          signOutAction={async () => { "use server"; await signOut({ redirectTo: "/" }); }}
+        />
       </header>
 
       {/* ── Main content ── */}
