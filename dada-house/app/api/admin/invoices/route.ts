@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/api-auth";
 import { db } from "@/lib/db";
 import { nextCallNumber } from "@/lib/dispatch";
 import { findOrCreateCustomerByPhone } from "@/lib/customers";
+import { parseDateDeadline } from "@/lib/dates";
 import crypto from "crypto";
 
 export const dynamic = "force-dynamic";
@@ -131,7 +132,7 @@ export async function POST(req: NextRequest) {
       amount,
       status: invoiceStatus,
       notes: notes || null,
-      dueDate: dueDate ? new Date(dueDate) : null,
+      dueDate: parseDateDeadline(dueDate),
       paymentToken,
       ...(body.lineItems ? { lineItems: body.lineItems } : {}),
     },

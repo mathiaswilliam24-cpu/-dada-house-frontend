@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
+import { parseDateInput, parseDateDeadline } from "@/lib/dates";
 
 export async function GET() {
   const session = await auth();
@@ -28,8 +29,8 @@ export async function POST(req: Request) {
       isDirect: body.isDirect ?? false,
       department: body.department || null,
       location: body.location || null,
-      effectiveDate: body.effectiveDate ? new Date(body.effectiveDate) : new Date(),
-      endDate: body.endDate ? new Date(body.endDate) : null,
+      effectiveDate: parseDateInput(body.effectiveDate) ?? new Date(),
+      endDate: parseDateDeadline(body.endDate),
       isActive: body.isActive ?? true,
       notes: body.notes || null,
     },

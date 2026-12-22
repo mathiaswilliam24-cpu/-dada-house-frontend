@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { z } from "zod";
+import { parseDateInput } from "@/lib/dates";
 
 const BookSchema = z.object({
   propertyId: z.string(),
@@ -78,7 +79,7 @@ export async function POST(req: Request) {
       packageId,
       bookingNumber,
       status: "DRAFT",
-      preferredDate: new Date(preferredDate),
+      preferredDate: parseDateInput(preferredDate) ?? new Date(),
       preferredTime: preferredTime ?? null,
       conditionNotes: conditionNotes ?? null,
       subtotal,

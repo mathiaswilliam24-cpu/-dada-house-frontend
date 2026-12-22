@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/api-auth";
 import { db } from "@/lib/db";
+import { parseDateDeadline, parseDateInput } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -40,8 +41,8 @@ export async function PATCH(
   if (amount !== undefined) data.amount = parseFloat(amount);
   if (notes !== undefined) data.notes = notes;
   if (pdfUrl !== undefined) data.pdfUrl = pdfUrl;
-  if (paidAt) data.paidAt = new Date(paidAt);
-  if (dueDate !== undefined) data.dueDate = dueDate ? new Date(dueDate) : null;
+  if (paidAt) data.paidAt = parseDateInput(paidAt) ?? new Date();
+  if (dueDate !== undefined) data.dueDate = parseDateDeadline(dueDate);
   if (lineItems !== undefined) data.lineItems = lineItems;
   if (paymentMethod !== undefined) data.paymentMethod = paymentMethod;
 

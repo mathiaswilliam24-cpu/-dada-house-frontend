@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
+import { parseDateInput, parseDateDeadline } from "@/lib/dates";
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -21,8 +22,8 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       isDirect: body.isDirect ?? false,
       department: body.department || null,
       location: body.location || null,
-      effectiveDate: body.effectiveDate ? new Date(body.effectiveDate) : undefined,
-      endDate: body.endDate ? new Date(body.endDate) : null,
+      effectiveDate: parseDateInput(body.effectiveDate) ?? undefined,
+      endDate: parseDateDeadline(body.endDate),
       isActive: body.isActive ?? true,
       notes: body.notes || null,
     },

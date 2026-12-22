@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/api-auth";
 import { db } from "@/lib/db";
 import { nextCallNumber } from "@/lib/dispatch";
 import crypto from "crypto";
+import { parseDateInput } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ export async function POST(
       subservice: subservice || null,
       address: address || "",
       city: city || "Houston",
-      preferredDate: preferredDate ? new Date(preferredDate) : null,
+      preferredDate: parseDateInput(preferredDate),
       preferredTime: preferredTime || null,
       description: description || null,
       notes: notes || null,

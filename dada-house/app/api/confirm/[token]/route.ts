@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { resend, FROM_EMAIL } from "@/lib/resend";
+import { parseDateInput } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -95,7 +96,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ to
   await db.appointment.update({
     where: { id: appointment.id },
     data: {
-      ...(preferredDate !== undefined ? { preferredDate: preferredDate ? new Date(preferredDate) : null } : {}),
+      ...(preferredDate !== undefined ? { preferredDate: parseDateInput(preferredDate) } : {}),
       ...(preferredTime !== undefined ? { preferredTime } : {}),
       ...(description !== undefined ? { description } : {}),
     },

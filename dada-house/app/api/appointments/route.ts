@@ -3,6 +3,7 @@ import { requireAuth, getAuthToken } from "@/lib/api-auth";
 import { db } from "@/lib/db";
 import { appointmentSchema } from "@/lib/validations";
 import { nextCallNumber, autoAssignFromBooking } from "@/lib/dispatch";
+import { parseDateInput } from "@/lib/dates";
 import { resend, FROM_EMAIL } from "@/lib/resend";
 import { sendSMS } from "@/lib/twilio";
 import { sendOutboundSms } from "@/lib/messaging";
@@ -64,7 +65,7 @@ export async function POST(req: NextRequest) {
           appointmentNumber,
           userId: clientUser.id,
           ...parsed.data,
-          preferredDate: parsed.data.preferredDate ? new Date(parsed.data.preferredDate) : null,
+          preferredDate: parseDateInput(parsed.data.preferredDate),
           status: "PENDING",
           diagnosticFee,
           diagnosticFeeStatus: "PENDING",
@@ -134,7 +135,7 @@ export async function POST(req: NextRequest) {
         appointmentNumber,
         userId: clientUser.id,
         ...parsed.data,
-        preferredDate: parsed.data.preferredDate ? new Date(parsed.data.preferredDate) : null,
+        preferredDate: parseDateInput(parsed.data.preferredDate),
       },
     });
 

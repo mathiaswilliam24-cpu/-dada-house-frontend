@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireTechnician } from "@/lib/api-auth";
 import { db } from "@/lib/db";
+import { parseDateDeadline } from "@/lib/dates";
 
 export async function POST(
   req: NextRequest,
@@ -24,7 +25,7 @@ export async function POST(
       status: "DRAFT",
       notes: notes ?? null,
       lineItems: lineItems ?? null,
-      dueDate: dueDate ? new Date(dueDate) : null,
+      dueDate: parseDateDeadline(dueDate),
     },
     update: {
       amount: parseFloat(amount),

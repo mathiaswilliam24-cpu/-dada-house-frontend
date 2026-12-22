@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireTechnician } from "@/lib/api-auth";
 import { db } from "@/lib/db";
 import { findOrCreateCustomerByPhone } from "@/lib/customers";
+import { parseDateInput } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -54,7 +55,7 @@ export async function POST(
       type,
       makeModel: makeModel || null,
       serialNumber: serialNumber || null,
-      installDate: installDate ? new Date(installDate) : null,
+      installDate: parseDateInput(installDate),
       age: age || null,
       location: location || null,
       notes: notes || null,

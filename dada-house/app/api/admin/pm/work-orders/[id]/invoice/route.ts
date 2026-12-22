@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { sendPMInvoiceReady } from "@/lib/pm-emails";
+import { parseDateDeadline } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -70,7 +71,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       taxAmount,
       total,
       balanceDue: total,
-      dueDate: dueDate ? new Date(dueDate) : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+      dueDate: parseDateDeadline(dueDate) ?? new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     },
   });
 
