@@ -8,6 +8,8 @@ import { ServiceDiagnosticForm } from "@/components/technician/service-diagnosti
 import { SystemStartupForm } from "@/components/technician/system-startup-form";
 import { VentCleaningForm } from "@/components/technician/vent-cleaning-form";
 import { DuctCleaningForm } from "@/components/technician/duct-cleaning-form";
+import { GutterCleaningForm } from "@/components/technician/gutter-cleaning-form";
+import { DrivewayCleaningForm } from "@/components/technician/driveway-cleaning-form";
 
 const FORM_NAMES: Record<string, string> = {
   "residential-diagnostic": "Residential Diagnostic Forms",
@@ -20,6 +22,8 @@ const FORM_NAMES: Record<string, string> = {
   "drain-line-cleaning": "Drain Line Cleaning",
   "air-vent-cleaning": "Air Vent & Register Cleaning",
   "whole-system-duct-cleaning": "Whole-System Air Duct Cleaning",
+  "gutter-cleaning": "Gutter Cleaning Inspection",
+  "driveway-pressure-wash": "Driveway Pressure Wash Inspection",
   miscellaneous: "Miscellaneous",
 };
 
@@ -58,6 +62,10 @@ function ServiceFormInner() {
         <VentCleaningForm jobId={id} />
       ) : formSlug === "whole-system-duct-cleaning" ? (
         <DuctCleaningForm jobId={id} />
+      ) : formSlug === "gutter-cleaning" ? (
+        <GutterCleaningForm jobId={id} />
+      ) : formSlug === "driveway-pressure-wash" ? (
+        <DrivewayCleaningForm jobId={id} />
       ) : (
         <DynamicForm jobId={id} slug={formSlug} estimateId={estimateId} />
       )}

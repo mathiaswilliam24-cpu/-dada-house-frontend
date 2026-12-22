@@ -282,8 +282,11 @@ model Appointment {
   diagnosisForm     DiagnosisForm?
   serviceDiagnostic ServiceDiagnostic?
   systemStartup     SystemStartup?
-  ventCleaning      VentCleaning?
-  ductCleaning      DuctCleaning?
+  ventCleaning         VentCleaning?
+  ductCleaning         DuctCleaning?
+  gutterCleaning         GutterCleaning?
+  drivewayPressureWash   DrivewayPressureWash?
+  annualMaintenanceForm  AnnualMaintenanceForm?
   jobPhotos         JobPhoto[]
   payments          JobPayment[]
   checklist         ServiceChecklist?
@@ -3844,4 +3847,141 @@ model MktSmsQueue {
 
   @@index([status, scheduledAt])
   @@index([enrollmentId])
+}
+
+// ── Smart Service Inspection Forms ──────────────────────────────────────────
+
+model GutterCleaning {
+  id            String  @id @default(cuid())
+  appointmentId String  @unique
+  technicianId  String?
+
+  propertyType String?
+  stories      String?
+  accessType   Json    @default("[]")
+  ladderUsed   String?
+  safeToWork   Boolean?
+  safetyNotes  String?
+
+  gutterCondition       String?
+  downspoutCount        Int?
+  downspoutsBlocked     Int?
+  debrisLevel           String?
+  debrisType            Json    @default("[]")
+  gutterGuardsPresent   Boolean?
+  gutterGuardsCondition String?
+  moistureOrMold        Boolean?
+  beforeNotes           String?
+
+  beforePhotos Json @default("[]")
+
+  workPerformed     Json    @default("[]")
+  debrisDisposal    String?
+  downspoutsChecked Boolean?
+
+  afterPhotos Json @default("[]")
+
+  conditionAfter  String?
+  flowTest        String?
+  remainingIssues String?
+
+  structuralFindings   Json    @default("[]")
+  fasciaCondition      String?
+  soffitCondition      String?
+
+  recommendations      Json    @default("[]")
+  recommendationsNotes String?
+
+  customerPresent Boolean?
+  workExplained   Boolean?
+  customerNotes   String?
+
+  technicianSignatureUrl String?
+  customerSignatureUrl   String?
+
+  completedAt          DateTime?
+  reportToken          String?   @unique
+  customerReportSentAt DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+}
+
+model DrivewayPressureWash {
+  id            String  @id @default(cuid())
+  appointmentId String  @unique
+  technicianId  String?
+
+  surfaceType      Json    @default("[]")
+  totalSqFt        Int?
+  numberOfAreas    Int?
+  areaDescriptions String?
+
+  overallCondition  String?
+  stainTypes        Json    @default("[]")
+  mossOrAlgaeLevel  String?
+  cracksDamage      Boolean?
+  cracksDamageNotes String?
+  beforeNotes       String?
+
+  beforePhotos Json @default("[]")
+
+  pressureLevel String?
+  nozzleType    String?
+  chemicalsUsed Json    @default("[]")
+  chemicalNotes String?
+
+  areasWashed         Json @default("[]")
+  additionalTreatment Json @default("[]")
+
+  afterPhotos Json @default("[]")
+
+  conditionAfter  String?
+  surfaceRating   String?
+  remainingIssues String?
+
+  damageFound  Boolean?
+  findingNotes String?
+
+  recommendations      Json    @default("[]")
+  recommendationsNotes String?
+
+  customerPresent Boolean?
+  workExplained   Boolean?
+  customerNotes   String?
+
+  technicianSignatureUrl String?
+  customerSignatureUrl   String?
+
+  completedAt          DateTime?
+  reportToken          String?   @unique
+  customerReportSentAt DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+}
+
+model AnnualMaintenanceForm {
+  id            String  @id @default(cuid())
+  appointmentId String  @unique
+  technicianId  String?
+
+  propertyData     Json @default("{}")
+  exteriorWashing  Json @default("{}")
+  acCleaning       Json @default("{}")
+  gutterCleaning   Json @default("{}")
+  drivewayCleaning Json @default("{}")
+  finalInspection  Json @default("{}")
+
+  reportDraft  String?   @db.Text
+  reportSentAt DateTime?
+  reportToken  String?   @unique
+
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
 }

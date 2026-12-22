@@ -6,9 +6,9 @@ import { buttonVariants } from "@/components/ui/button";
 import CTASection from "@/components/home/cta-section";
 
 export const metadata: Metadata = {
-  title: "Premium Home Maintenance Plan — DADA HOUSE | $389/Year",
+  title: "Premium Home Maintenance Plan — DADA HOUSE | From $389/Year",
   description:
-    "Keep your home clean, protected and looking beautiful. $389/year — 2 services: exterior house washing, AC condenser cleaning, gutter cleaning, driveway cleaning & preventive exterior care. Serving Texas & North Carolina.",
+    "Keep your home clean, protected and looking beautiful. From $389/year — 2 exterior service visits: house washing, AC condenser cleaning, gutter cleaning, driveway cleaning & preventive exterior care. Serving Texas & North Carolina.",
   alternates: { canonical: "/home-maintenance-plan" },
 };
 
@@ -124,7 +124,7 @@ export default function HomeMaintenancePlanPage() {
                   className={cn(buttonVariants({ size: "lg" }), "gap-2 font-bold text-base shadow-xl shadow-orange-900/30")}
                 >
                   <Calendar size={18} />
-                  Enroll Now Online — $389/Year
+                  Enroll Now — From $389/Year
                 </Link>
                 <a href="tel:3466499353"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-base text-white transition-colors"
@@ -145,62 +145,55 @@ export default function HomeMaintenancePlanPage() {
             </div>
 
             {/* Price cards */}
-            <div className="space-y-4">
-              {/* One-Time $199 */}
-              <div className="rounded-2xl p-6 border border-white/15" style={{ background: "rgba(255,255,255,0.05)" }}>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-white font-black text-base">One-Time Service</span>
-                  <span className="px-3 py-1 bg-white/10 text-slate-300 text-xs font-bold rounded-full uppercase">Quick Book</span>
+            <div className="space-y-3">
+              {/* Tier 1 — $389 */}
+              <div className="rounded-2xl p-5 border-2 border-[#F7921A]" style={{ background: "rgba(247,146,26,0.08)" }}>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-white font-black text-sm">Standard — 1 Story · ≤1,500 sq ft · 1-car</span>
+                  <span className="px-2.5 py-1 bg-[#F7921A] text-white text-xs font-bold rounded-full uppercase">Most Popular</span>
                 </div>
-                <div className="flex items-baseline gap-2 mb-1">
-                  <span className="text-5xl font-black text-white">$199</span>
-                  <span className="text-slate-400 text-base">flat rate</span>
+                <div className="flex items-baseline gap-2 mb-3">
+                  <span className="text-4xl font-black text-[#F7921A]">$389</span>
+                  <span className="text-slate-400 text-sm">/year</span>
                 </div>
-                <p className="text-slate-400 text-xs mb-4">1 visit — no commitment required</p>
-                <div className="space-y-2 mb-5">
-                  {["Home Exterior Cleaning", "Driveway Cleaning", "Gutter Cleaning"].map(item => (
-                    <div key={item} className="flex items-center gap-2 text-slate-300 text-sm">
-                      <CheckCircle size={14} className="text-slate-400 shrink-0" />
-                      {item}
-                    </div>
-                  ))}
-                </div>
-                <Link
-                  href="/exterior-cleaning-plan"
-                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold text-white transition-colors"
-                  style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)" }}
-                >
-                  Book $199 Plan <ArrowRight size={14} />
+                <Link href="/home-maintenance-plan/enroll" className={cn(buttonVariants(), "w-full justify-center gap-2 font-bold text-sm")}>
+                  <Calendar size={14} /> Enroll Now
                 </Link>
               </div>
 
-              {/* Annual $389 */}
-              <div className="rounded-2xl p-6 border-2 border-[#F7921A]" style={{ background: "rgba(247,146,26,0.08)" }}>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-white font-black text-base">Annual Plan</span>
-                  <span className="px-3 py-1 bg-[#F7921A] text-white text-xs font-bold rounded-full uppercase">Best Value</span>
+              {/* Tier 2 — $589 */}
+              <div className="rounded-2xl p-5 border border-white/15" style={{ background: "rgba(255,255,255,0.05)" }}>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-white font-black text-sm">Medium — 2 Stories · 1,500–2,500 sq ft · 2-car</span>
                 </div>
-                <div className="flex items-baseline gap-2 mb-1">
-                  <span className="text-5xl font-black text-[#F7921A]">$389</span>
-                  <span className="text-slate-400 text-base">/year</span>
+                <div className="flex items-baseline gap-2 mb-3">
+                  <span className="text-4xl font-black text-white">$589</span>
+                  <span className="text-slate-400 text-sm">/year</span>
                 </div>
-                <p className="text-slate-400 text-xs mb-4">2 complete service visits per year</p>
-                <div className="space-y-2 mb-5">
-                  {["Exterior House Washing", "AC Condenser Coil Cleaning", "Gutter Cleaning", "Driveway Cleaning", "Preventive Exterior Inspection"].map(item => (
-                    <div key={item} className="flex items-center gap-2 text-slate-300 text-sm">
-                      <CheckCircle size={14} className="text-[#F7921A] shrink-0" />
-                      {item}
-                    </div>
-                  ))}
-                </div>
-                <Link
-                  href="/home-maintenance-plan/enroll"
-                  className={cn(buttonVariants(), "w-full justify-center gap-2 font-bold text-sm")}
-                >
-                  <Calendar size={15} />
-                  Enroll Now — $389/Year
+                <Link href="/home-maintenance-plan/enroll"
+                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold text-white transition-colors"
+                  style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)" }}>
+                  <Calendar size={14} /> Enroll Now
                 </Link>
               </div>
+
+              {/* Tier 3 — $789 */}
+              <div className="rounded-2xl p-5 border border-white/15" style={{ background: "rgba(255,255,255,0.05)" }}>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-white font-black text-sm">Large — 2 Stories · 2,500–3,500 sq ft · 2+ cars</span>
+                </div>
+                <div className="flex items-baseline gap-2 mb-3">
+                  <span className="text-4xl font-black text-white">$789</span>
+                  <span className="text-slate-400 text-sm">/year</span>
+                </div>
+                <Link href="/home-maintenance-plan/enroll"
+                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold text-white transition-colors"
+                  style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)" }}>
+                  <Calendar size={14} /> Enroll Now
+                </Link>
+              </div>
+
+              <p className="text-slate-400 text-xs text-center pt-1">All plans: 2 visits/year · Same 5 services · Cancel anytime</p>
 
               <div className="flex items-center gap-3 p-4 rounded-xl" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}>
                 <span className="text-2xl">🇺🇸</span>
@@ -281,61 +274,70 @@ export default function HomeMaintenancePlanPage() {
             <p className="text-slate-500">No hidden fees — pick the option that fits your needs.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* One-Time $199 */}
-            <div className="rounded-3xl p-8 border-2 border-slate-200 bg-[#F8FAFC] flex flex-col">
-              <div className="mb-2">
-                <span className="inline-block px-3 py-1 bg-slate-200 text-slate-600 text-xs font-bold rounded-full uppercase tracking-wider">One-Time Service</span>
+          {/* Annual tiers */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+            {[
+              { price: "$389", label: "Standard", desc: "1-story · ≤1,500 sq ft · 1-car driveway", popular: true },
+              { price: "$589", label: "Medium",   desc: "2-story · 1,500–2,500 sq ft · 2-car driveway", popular: false },
+              { price: "$789", label: "Large",    desc: "2-story · 2,500–3,500 sq ft · 2-car or more", popular: false },
+            ].map(t => (
+              <div key={t.label} className={`rounded-3xl p-7 flex flex-col ${t.popular ? "border-2 border-[#F7921A] bg-gradient-to-br from-[#0A1628] to-[#0D2550] text-white relative overflow-hidden" : "border-2 border-slate-200 bg-[#F8FAFC]"}`}>
+                {t.popular && <div className="absolute top-0 right-0 w-40 h-40 rounded-full blur-3xl opacity-20 pointer-events-none" style={{ background: "radial-gradient(circle, #F7921A, transparent 70%)", transform: "translate(30%,-30%)" }} />}
+                <div className="mb-2">
+                  {t.popular
+                    ? <span className="inline-block px-3 py-1 bg-[#F7921A] text-white text-xs font-bold rounded-full uppercase tracking-wider">Most Popular</span>
+                    : <span className="inline-block px-3 py-1 bg-slate-200 text-slate-600 text-xs font-bold rounded-full uppercase tracking-wider">{t.label}</span>}
+                </div>
+                <div className="flex items-baseline gap-2 mb-1 mt-3">
+                  <span className={`text-5xl font-black ${t.popular ? "text-[#F7921A]" : "text-[#0A1628]"}`}>{t.price}</span>
+                  <span className={`text-base ${t.popular ? "text-slate-400" : "text-slate-400"}`}>/year</span>
+                </div>
+                <p className={`text-sm mb-5 ${t.popular ? "text-slate-400" : "text-slate-500"}`}>{t.desc}</p>
+                <div className="space-y-2 mb-6 flex-1">
+                  {["Exterior House Washing", "AC Condenser Coil Cleaning", "Gutter Cleaning", "Driveway Cleaning", "Preventive Exterior Inspection"].map(s => (
+                    <div key={s} className={`flex items-center gap-2 text-sm ${t.popular ? "text-slate-300" : "text-slate-700"}`}>
+                      <CheckCircle size={14} className={t.popular ? "text-[#F7921A] shrink-0" : "text-slate-400 shrink-0"} />
+                      {s}
+                    </div>
+                  ))}
+                </div>
+                <Link href="/home-maintenance-plan/enroll"
+                  className={t.popular
+                    ? cn(buttonVariants({ size: "lg" }), "gap-2 font-bold text-sm shadow-xl shadow-orange-900/40 justify-center")
+                    : "inline-flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm text-[#0A1628] border-2 border-[#0A1628] hover:bg-[#0A1628] hover:text-white transition-colors"}>
+                  <Calendar size={15} /> Enroll Now
+                </Link>
               </div>
-              <div className="flex items-baseline gap-2 mb-1 mt-4">
-                <span className="text-6xl font-black text-[#0A1628]">$199</span>
-                <span className="text-slate-400 text-lg">flat</span>
+            ))}
+          </div>
+
+          {/* One-time + Custom */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-2xl p-6 border-2 border-slate-200 bg-[#F8FAFC] flex flex-col">
+              <span className="inline-block px-3 py-1 bg-slate-200 text-slate-600 text-xs font-bold rounded-full uppercase tracking-wider mb-3 self-start">One-Time Service</span>
+              <div className="flex items-baseline gap-2 mb-1">
+                <span className="text-5xl font-black text-[#0A1628]">$199</span>
+                <span className="text-slate-400">flat</span>
               </div>
-              <p className="text-slate-500 text-sm mb-6">1 visit — no commitment required</p>
-              <div className="space-y-3 mb-8 flex-1">
+              <p className="text-slate-500 text-sm mb-4">1 visit · No commitment required</p>
+              <div className="space-y-2 mb-6 flex-1">
                 {["Home Exterior Cleaning", "Driveway Pressure Washing", "Gutter Cleaning"].map(s => (
                   <div key={s} className="flex items-center gap-2 text-slate-700 text-sm">
-                    <CheckCircle size={15} className="text-slate-400 shrink-0" />
-                    {s}
+                    <CheckCircle size={14} className="text-slate-400 shrink-0" /> {s}
                   </div>
                 ))}
               </div>
-              <Link
-                href="/exterior-cleaning-plan"
-                className="inline-flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-base text-[#0A1628] border-2 border-[#0A1628] hover:bg-[#0A1628] hover:text-white transition-colors"
-              >
-                Book $199 Plan <ArrowRight size={16} />
+              <Link href="/exterior-cleaning-plan" className="inline-flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm text-[#0A1628] border-2 border-[#0A1628] hover:bg-[#0A1628] hover:text-white transition-colors">
+                Book $199 Plan <ArrowRight size={15} />
               </Link>
             </div>
-
-            {/* Annual $389 */}
-            <div className="rounded-3xl p-8 border-2 border-[#F7921A] bg-gradient-to-br from-[#0A1628] to-[#0D2550] text-white flex flex-col relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-40 h-40 rounded-full blur-3xl opacity-20 pointer-events-none"
-                style={{ background: "radial-gradient(circle, #F7921A, transparent 70%)", transform: "translate(30%,-30%)" }} />
-              <div className="mb-2">
-                <span className="inline-block px-3 py-1 bg-[#F7921A] text-white text-xs font-bold rounded-full uppercase tracking-wider">Best Value</span>
-              </div>
-              <div className="flex items-baseline gap-2 mb-1 mt-4">
-                <span className="text-6xl font-black text-[#F7921A]">$389</span>
-                <span className="text-slate-400 text-lg">/year</span>
-              </div>
-              <p className="text-slate-400 text-sm mb-6">2 visits/year · Less than $1.07/day</p>
-              <div className="space-y-3 mb-8 flex-1">
-                {["Exterior House Washing", "AC Condenser Coil Cleaning", "Gutter Cleaning", "Driveway Cleaning", "Preventive Exterior Inspection"].map(s => (
-                  <div key={s} className="flex items-center gap-2 text-slate-300 text-sm">
-                    <CheckCircle size={15} className="text-[#F7921A] shrink-0" />
-                    {s}
-                  </div>
-                ))}
-              </div>
-              <Link
-                href="/home-maintenance-plan/enroll"
-                className={cn(buttonVariants({ size: "lg" }), "gap-2 font-bold text-base shadow-xl shadow-orange-900/40 justify-center")}
-              >
-                <Calendar size={18} />
-                Enroll Now — Start Today
-              </Link>
-              <p className="text-slate-500 text-xs text-center mt-3">Cancel anytime · No long-term commitment</p>
+            <div className="rounded-2xl p-6 border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col justify-center text-center">
+              <p className="text-2xl mb-2">🏠</p>
+              <p className="font-black text-[#0A1628] mb-1">Larger Home?</p>
+              <p className="text-slate-500 text-sm mb-4">3+ floors or over 3,500 sq ft? We'll come out and give you a custom quote.</p>
+              <a href="tel:3466499353" className="inline-flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm bg-[#0A1628] text-white hover:bg-[#0D2550] transition-colors">
+                <Phone size={14} /> Call (346) 649-9353
+              </a>
             </div>
           </div>
         </div>

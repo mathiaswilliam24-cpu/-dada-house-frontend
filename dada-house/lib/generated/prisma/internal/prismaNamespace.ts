@@ -541,7 +541,10 @@ export const ModelName = {
   SmsTrackingLink: 'SmsTrackingLink',
   SmsClickEvent: 'SmsClickEvent',
   SmsInboxMessage: 'SmsInboxMessage',
-  MktSmsQueue: 'MktSmsQueue'
+  MktSmsQueue: 'MktSmsQueue',
+  GutterCleaning: 'GutterCleaning',
+  DrivewayPressureWash: 'DrivewayPressureWash',
+  AnnualMaintenanceForm: 'AnnualMaintenanceForm'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -557,7 +560,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialAlert" | "financialDailySnapshot" | "expenseRecord" | "yearEndReport" | "pMCompany" | "pMCompanyMember" | "pMProperty" | "pMTenant" | "pMPropertyUnit" | "pMAccessCredential" | "pMServicePackage" | "pMPackageItem" | "pMAdditionalService" | "pMServiceArea" | "pMBooking" | "pMBookingAddon" | "pMBookingStatusHistory" | "pMWorkOrder" | "pMWorkOrderTask" | "pMWorkOrderPhoto" | "pMAdditionalWorkRequest" | "pMQualityInspection" | "pMCompletionReport" | "pMInvoice" | "pMPayment" | "pMNotification" | "pMAuditLog" | "pMMarketingCampaign" | "pMMarketingLead" | "pMPromoCode" | "pMPartnerProgram" | "pricingSettings" | "mktCompany" | "mktContact" | "mktList" | "mktListMember" | "mktTemplate" | "mktSequence" | "mktSequenceStep" | "mktCampaign" | "mktEnrollment" | "mktEmailQueue" | "mktEmailDelivery" | "mktEmailEvent" | "mktTrackingLink" | "mktClickEvent" | "mktWebsiteEvent" | "mktConversion" | "mktRevenueAttribution" | "mktSuppression" | "mktPreference" | "mktImportLog" | "mktCampaignCost" | "mktAbTest" | "mktAuditLog" | "smsConsent" | "smsCampaign" | "smsDelivery" | "callbackRequest" | "smsTrackingLink" | "smsClickEvent" | "smsInboxMessage" | "mktSmsQueue"
+    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialAlert" | "financialDailySnapshot" | "expenseRecord" | "yearEndReport" | "pMCompany" | "pMCompanyMember" | "pMProperty" | "pMTenant" | "pMPropertyUnit" | "pMAccessCredential" | "pMServicePackage" | "pMPackageItem" | "pMAdditionalService" | "pMServiceArea" | "pMBooking" | "pMBookingAddon" | "pMBookingStatusHistory" | "pMWorkOrder" | "pMWorkOrderTask" | "pMWorkOrderPhoto" | "pMAdditionalWorkRequest" | "pMQualityInspection" | "pMCompletionReport" | "pMInvoice" | "pMPayment" | "pMNotification" | "pMAuditLog" | "pMMarketingCampaign" | "pMMarketingLead" | "pMPromoCode" | "pMPartnerProgram" | "pricingSettings" | "mktCompany" | "mktContact" | "mktList" | "mktListMember" | "mktTemplate" | "mktSequence" | "mktSequenceStep" | "mktCampaign" | "mktEnrollment" | "mktEmailQueue" | "mktEmailDelivery" | "mktEmailEvent" | "mktTrackingLink" | "mktClickEvent" | "mktWebsiteEvent" | "mktConversion" | "mktRevenueAttribution" | "mktSuppression" | "mktPreference" | "mktImportLog" | "mktCampaignCost" | "mktAbTest" | "mktAuditLog" | "smsConsent" | "smsCampaign" | "smsDelivery" | "callbackRequest" | "smsTrackingLink" | "smsClickEvent" | "smsInboxMessage" | "mktSmsQueue" | "gutterCleaning" | "drivewayPressureWash" | "annualMaintenanceForm"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -12253,6 +12256,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GutterCleaning: {
+      payload: Prisma.$GutterCleaningPayload<ExtArgs>
+      fields: Prisma.GutterCleaningFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GutterCleaningFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GutterCleaningFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload>
+        }
+        findFirst: {
+          args: Prisma.GutterCleaningFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GutterCleaningFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload>
+        }
+        findMany: {
+          args: Prisma.GutterCleaningFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload>[]
+        }
+        create: {
+          args: Prisma.GutterCleaningCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload>
+        }
+        createMany: {
+          args: Prisma.GutterCleaningCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GutterCleaningCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload>[]
+        }
+        delete: {
+          args: Prisma.GutterCleaningDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload>
+        }
+        update: {
+          args: Prisma.GutterCleaningUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload>
+        }
+        deleteMany: {
+          args: Prisma.GutterCleaningDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GutterCleaningUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GutterCleaningUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload>[]
+        }
+        upsert: {
+          args: Prisma.GutterCleaningUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GutterCleaningPayload>
+        }
+        aggregate: {
+          args: Prisma.GutterCleaningAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGutterCleaning>
+        }
+        groupBy: {
+          args: Prisma.GutterCleaningGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GutterCleaningGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GutterCleaningCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GutterCleaningCountAggregateOutputType> | number
+        }
+      }
+    }
+    DrivewayPressureWash: {
+      payload: Prisma.$DrivewayPressureWashPayload<ExtArgs>
+      fields: Prisma.DrivewayPressureWashFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DrivewayPressureWashFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DrivewayPressureWashFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload>
+        }
+        findFirst: {
+          args: Prisma.DrivewayPressureWashFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DrivewayPressureWashFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload>
+        }
+        findMany: {
+          args: Prisma.DrivewayPressureWashFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload>[]
+        }
+        create: {
+          args: Prisma.DrivewayPressureWashCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload>
+        }
+        createMany: {
+          args: Prisma.DrivewayPressureWashCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DrivewayPressureWashCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload>[]
+        }
+        delete: {
+          args: Prisma.DrivewayPressureWashDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload>
+        }
+        update: {
+          args: Prisma.DrivewayPressureWashUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload>
+        }
+        deleteMany: {
+          args: Prisma.DrivewayPressureWashDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DrivewayPressureWashUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DrivewayPressureWashUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload>[]
+        }
+        upsert: {
+          args: Prisma.DrivewayPressureWashUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivewayPressureWashPayload>
+        }
+        aggregate: {
+          args: Prisma.DrivewayPressureWashAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDrivewayPressureWash>
+        }
+        groupBy: {
+          args: Prisma.DrivewayPressureWashGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DrivewayPressureWashGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DrivewayPressureWashCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DrivewayPressureWashCountAggregateOutputType> | number
+        }
+      }
+    }
+    AnnualMaintenanceForm: {
+      payload: Prisma.$AnnualMaintenanceFormPayload<ExtArgs>
+      fields: Prisma.AnnualMaintenanceFormFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AnnualMaintenanceFormFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AnnualMaintenanceFormFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload>
+        }
+        findFirst: {
+          args: Prisma.AnnualMaintenanceFormFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AnnualMaintenanceFormFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload>
+        }
+        findMany: {
+          args: Prisma.AnnualMaintenanceFormFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload>[]
+        }
+        create: {
+          args: Prisma.AnnualMaintenanceFormCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload>
+        }
+        createMany: {
+          args: Prisma.AnnualMaintenanceFormCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AnnualMaintenanceFormCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload>[]
+        }
+        delete: {
+          args: Prisma.AnnualMaintenanceFormDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload>
+        }
+        update: {
+          args: Prisma.AnnualMaintenanceFormUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload>
+        }
+        deleteMany: {
+          args: Prisma.AnnualMaintenanceFormDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AnnualMaintenanceFormUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AnnualMaintenanceFormUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload>[]
+        }
+        upsert: {
+          args: Prisma.AnnualMaintenanceFormUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnualMaintenanceFormPayload>
+        }
+        aggregate: {
+          args: Prisma.AnnualMaintenanceFormAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAnnualMaintenanceForm>
+        }
+        groupBy: {
+          args: Prisma.AnnualMaintenanceFormGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnualMaintenanceFormGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AnnualMaintenanceFormCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnualMaintenanceFormCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -15370,6 +15595,118 @@ export const MktSmsQueueScalarFieldEnum = {
 export type MktSmsQueueScalarFieldEnum = (typeof MktSmsQueueScalarFieldEnum)[keyof typeof MktSmsQueueScalarFieldEnum]
 
 
+export const GutterCleaningScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  technicianId: 'technicianId',
+  propertyType: 'propertyType',
+  stories: 'stories',
+  accessType: 'accessType',
+  ladderUsed: 'ladderUsed',
+  safeToWork: 'safeToWork',
+  safetyNotes: 'safetyNotes',
+  gutterCondition: 'gutterCondition',
+  downspoutCount: 'downspoutCount',
+  downspoutsBlocked: 'downspoutsBlocked',
+  debrisLevel: 'debrisLevel',
+  debrisType: 'debrisType',
+  gutterGuardsPresent: 'gutterGuardsPresent',
+  gutterGuardsCondition: 'gutterGuardsCondition',
+  moistureOrMold: 'moistureOrMold',
+  beforeNotes: 'beforeNotes',
+  beforePhotos: 'beforePhotos',
+  workPerformed: 'workPerformed',
+  debrisDisposal: 'debrisDisposal',
+  downspoutsChecked: 'downspoutsChecked',
+  afterPhotos: 'afterPhotos',
+  conditionAfter: 'conditionAfter',
+  flowTest: 'flowTest',
+  remainingIssues: 'remainingIssues',
+  structuralFindings: 'structuralFindings',
+  fasciaCondition: 'fasciaCondition',
+  soffitCondition: 'soffitCondition',
+  recommendations: 'recommendations',
+  recommendationsNotes: 'recommendationsNotes',
+  customerPresent: 'customerPresent',
+  workExplained: 'workExplained',
+  customerNotes: 'customerNotes',
+  technicianSignatureUrl: 'technicianSignatureUrl',
+  customerSignatureUrl: 'customerSignatureUrl',
+  completedAt: 'completedAt',
+  reportToken: 'reportToken',
+  customerReportSentAt: 'customerReportSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GutterCleaningScalarFieldEnum = (typeof GutterCleaningScalarFieldEnum)[keyof typeof GutterCleaningScalarFieldEnum]
+
+
+export const DrivewayPressureWashScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  technicianId: 'technicianId',
+  surfaceType: 'surfaceType',
+  totalSqFt: 'totalSqFt',
+  numberOfAreas: 'numberOfAreas',
+  areaDescriptions: 'areaDescriptions',
+  overallCondition: 'overallCondition',
+  stainTypes: 'stainTypes',
+  mossOrAlgaeLevel: 'mossOrAlgaeLevel',
+  cracksDamage: 'cracksDamage',
+  cracksDamageNotes: 'cracksDamageNotes',
+  beforeNotes: 'beforeNotes',
+  beforePhotos: 'beforePhotos',
+  pressureLevel: 'pressureLevel',
+  nozzleType: 'nozzleType',
+  chemicalsUsed: 'chemicalsUsed',
+  chemicalNotes: 'chemicalNotes',
+  areasWashed: 'areasWashed',
+  additionalTreatment: 'additionalTreatment',
+  afterPhotos: 'afterPhotos',
+  conditionAfter: 'conditionAfter',
+  surfaceRating: 'surfaceRating',
+  remainingIssues: 'remainingIssues',
+  damageFound: 'damageFound',
+  findingNotes: 'findingNotes',
+  recommendations: 'recommendations',
+  recommendationsNotes: 'recommendationsNotes',
+  customerPresent: 'customerPresent',
+  workExplained: 'workExplained',
+  customerNotes: 'customerNotes',
+  technicianSignatureUrl: 'technicianSignatureUrl',
+  customerSignatureUrl: 'customerSignatureUrl',
+  completedAt: 'completedAt',
+  reportToken: 'reportToken',
+  customerReportSentAt: 'customerReportSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DrivewayPressureWashScalarFieldEnum = (typeof DrivewayPressureWashScalarFieldEnum)[keyof typeof DrivewayPressureWashScalarFieldEnum]
+
+
+export const AnnualMaintenanceFormScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  technicianId: 'technicianId',
+  propertyData: 'propertyData',
+  exteriorWashing: 'exteriorWashing',
+  acCleaning: 'acCleaning',
+  gutterCleaning: 'gutterCleaning',
+  drivewayCleaning: 'drivewayCleaning',
+  finalInspection: 'finalInspection',
+  reportDraft: 'reportDraft',
+  reportSentAt: 'reportSentAt',
+  reportToken: 'reportToken',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AnnualMaintenanceFormScalarFieldEnum = (typeof AnnualMaintenanceFormScalarFieldEnum)[keyof typeof AnnualMaintenanceFormScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -16132,6 +16469,9 @@ export type GlobalOmitConfig = {
   smsClickEvent?: Prisma.SmsClickEventOmit
   smsInboxMessage?: Prisma.SmsInboxMessageOmit
   mktSmsQueue?: Prisma.MktSmsQueueOmit
+  gutterCleaning?: Prisma.GutterCleaningOmit
+  drivewayPressureWash?: Prisma.DrivewayPressureWashOmit
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormOmit
 }
 
 /* Types for Logging */

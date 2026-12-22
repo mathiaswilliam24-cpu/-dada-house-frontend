@@ -2,7 +2,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { ChevronRight, Loader2, FileText, CheckSquare, CheckCircle2, ClipboardList } from "lucide-react";
+import { ChevronRight, Loader2, FileText, CheckSquare, CheckCircle2, ClipboardList, Droplets, Home } from "lucide-react";
 
 type ChecklistItem = { key: string; label: string; checked: boolean; note: string };
 
@@ -17,6 +17,10 @@ const DIAGNOSTIC_STATUS_LABEL: Record<string, string> = {
 type FormsJob = {
   serviceDiagnostic?: { id: string; status: string; completedAt: string | null } | null;
   checklist?: { id: string; items: ChecklistItem[]; completedAt: string | null } | null;
+  gutterCleaning?: { id: string; completedAt: string | null } | null;
+  drivewayPressureWash?: { id: string; completedAt: string | null } | null;
+  annualMaintenanceForm?: { id: string; completedAt: string | null } | null;
+  service?: string | null;
 };
 
 type EstimateSummary = { id: string };
@@ -100,6 +104,60 @@ export default function TechFormsPage() {
           </div>
           <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
         </Link>
+      </div>
+
+      {/* Inspection Forms */}
+      <div>
+        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide px-1 mb-2">Inspection Reports</p>
+        <div className="bg-white rounded-2xl border border-gray-200 divide-y divide-gray-100">
+          <Link href={`/technician/jobs/${id}/forms/gutter-cleaning`} className="flex items-center justify-between p-4">
+            <div className="flex items-center gap-2.5">
+              <Droplets className="w-4 h-4 text-cyan-600" />
+              <div>
+                <p className="text-sm font-semibold text-gray-800">Gutter Cleaning Inspection</p>
+                <p className="text-xs text-gray-400">
+                  {!job.gutterCleaning ? "Not started" : job.gutterCleaning.completedAt ? "Completed" : "In progress"}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 text-gray-400">
+              {job.gutterCleaning?.completedAt && <CheckCircle2 className="w-4 h-4 text-green-500" />}
+              <ChevronRight className="w-4 h-4" />
+            </div>
+          </Link>
+
+          <Link href={`/technician/jobs/${id}/forms/driveway-cleaning`} className="flex items-center justify-between p-4">
+            <div className="flex items-center gap-2.5">
+              <Droplets className="w-4 h-4 text-blue-600" />
+              <div>
+                <p className="text-sm font-semibold text-gray-800">Driveway Pressure Wash Inspection</p>
+                <p className="text-xs text-gray-400">
+                  {!job.drivewayPressureWash ? "Not started" : job.drivewayPressureWash.completedAt ? "Completed" : "In progress"}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 text-gray-400">
+              {job.drivewayPressureWash?.completedAt && <CheckCircle2 className="w-4 h-4 text-green-500" />}
+              <ChevronRight className="w-4 h-4" />
+            </div>
+          </Link>
+
+          <Link href={`/technician/jobs/${id}/forms/annual-maintenance`} className="flex items-center justify-between p-4">
+            <div className="flex items-center gap-2.5">
+              <Home className="w-4 h-4 text-orange-500" />
+              <div>
+                <p className="text-sm font-semibold text-gray-800">Annual Home Maintenance Plan</p>
+                <p className="text-xs text-gray-400">
+                  {!job.annualMaintenanceForm ? "Not started" : job.annualMaintenanceForm.completedAt ? "Completed" : "In progress"}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 text-gray-400">
+              {job.annualMaintenanceForm?.completedAt && <CheckCircle2 className="w-4 h-4 text-green-500" />}
+              <ChevronRight className="w-4 h-4" />
+            </div>
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -15,6 +15,8 @@ const FORM_TYPES = [
   { slug: "drain-line-cleaning", name: "Drain Line Cleaning" },
   { slug: "air-vent-cleaning", name: "Air Vent & Register Cleaning" },
   { slug: "whole-system-duct-cleaning", name: "Whole-System Air Duct Cleaning" },
+  { slug: "gutter-cleaning", name: "Gutter Cleaning Inspection" },
+  { slug: "driveway-pressure-wash", name: "Driveway Pressure Wash Inspection" },
   { slug: "miscellaneous", name: "Miscellaneous" },
 ];
 

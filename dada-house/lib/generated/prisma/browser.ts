@@ -817,3 +817,18 @@ export type SmsInboxMessage = Prisma.SmsInboxMessageModel
  * SMS queue item for sequence-triggered SMS steps.
  */
 export type MktSmsQueue = Prisma.MktSmsQueueModel
+/**
+ * Model GutterCleaning
+ * 
+ */
+export type GutterCleaning = Prisma.GutterCleaningModel
+/**
+ * Model DrivewayPressureWash
+ * 
+ */
+export type DrivewayPressureWash = Prisma.DrivewayPressureWashModel
+/**
+ * Model AnnualMaintenanceForm
+ * 
+ */
+export type AnnualMaintenanceForm = Prisma.AnnualMaintenanceFormModel

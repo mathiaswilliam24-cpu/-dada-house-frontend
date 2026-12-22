@@ -39,7 +39,15 @@ export const JOB_TYPES = {
   },
   HOME_MAINTENANCE: {
     label: "Home Maintenance Plan", color: "#059669", minutes: 180, skill: "maintenance",
-    categories: ["One-Time Exterior Clean ($199)", "Annual Plan Visit — Visit 1 ($389/yr)", "Annual Plan Visit — Visit 2 ($389/yr)"],
+    categories: [
+      "Annual Plan Visit 1 — Standard ($389/yr)",
+      "Annual Plan Visit 2 — Standard ($389/yr)",
+      "Annual Plan Visit 1 — Medium ($589/yr)",
+      "Annual Plan Visit 2 — Medium ($589/yr)",
+      "Annual Plan Visit 1 — Large ($789/yr)",
+      "Annual Plan Visit 2 — Large ($789/yr)",
+      "One-Time Exterior Clean ($199)",
+    ],
   },
   OTHER: {
     label: "Other", color: "#475569", minutes: 60, skill: "",

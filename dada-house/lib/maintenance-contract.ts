@@ -15,6 +15,19 @@ export type ContractFacts = {
   systemMakeModel: string | null;
   properties: PropertyLike[];
   hvacSystems: SystemLike[];
+  // Home Maintenance Plan extra fields
+  firstName?: string | null;
+  lastName?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  annualTotal?: number | null;
+  membershipNumber?: string | null;
+  membershipStartDate?: Date | null;
+  renewalDate?: Date | null;
+  billingAddress?: unknown;
+  agreementVersion?: string | null;
+  createdAt?: Date;
+  id?: string;
 };
 
 export const propertyLine = (p: PropertyLike) => `${p.address}${p.apt ? `, ${p.apt}` : ""}, ${p.city}, ${p.state} ${p.zipCode}`;
@@ -37,12 +50,58 @@ export function describeSystems(c: ContractFacts): string {
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
+const fmtD = (d: Date | null | undefined) =>
+  d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" }) : "________";
+const fmtP = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
 
 /** Fills the blanks of the plan's contract template ("Number of systems covered: ____", …) with this customer's facts. */
 export function fillContractHtml(html: string, c: ContractFacts): string {
-  return html
+  // Legacy HVAC blanks
+  let out = html
     .replace(/(Number of systems covered:\s*)_{3,}/i, `$1<strong>${c.numberOfSystems}</strong>`)
     .replace(/(Description of Systems\/Areas Served:\s*)_{3,}/i, `$1<strong>${esc(describeSystems(c))}</strong>`);
+
+  // Home Plan {{PLACEHOLDER}} tokens
+  if (out.includes("{{")) {
+    const billing = (c.billingAddress && typeof c.billingAddress === "object") ? c.billingAddress as Record<string, unknown> : {};
+    const propertyAddr = c.properties.length
+      ? propertyLine(c.properties[0])
+      : [billing["address"], billing["city"], billing["state"], billing["zip"]].filter(Boolean).join(", ") || "________";
+
+    const tierMap: Record<number, { label: string; profile: string }> = {
+      389: { label: "Standard", profile: "1-story · up to 1,500 sq ft · 1-car driveway" },
+      589: { label: "Medium",   profile: "2-story · 1,500–2,500 sq ft · 2-car driveway" },
+      789: { label: "Large",    profile: "2-story · 2,500–3,500 sq ft · 2-car driveway or more" },
+    };
+    const tierInfo = c.annualTotal ? (tierMap[c.annualTotal] ?? { label: "Custom", profile: String(billing["homeProfile"] ?? "") }) : { label: "________", profile: "________" };
+
+    const agreementNumber = c.membershipNumber
+      ? `HMP-${c.membershipNumber}`
+      : c.id ? `HMP-${c.id.slice(-6).toUpperCase()}` : "________";
+
+    const customerName = [c.firstName, c.lastName].filter(Boolean).join(" ") || "________";
+    const startDate = fmtD(c.membershipStartDate ?? c.createdAt);
+    const endDate   = (() => {
+      const base = c.renewalDate ?? (c.membershipStartDate ? new Date(new Date(c.membershipStartDate).setFullYear(new Date(c.membershipStartDate).getFullYear() + 1)) : null);
+      return fmtD(base);
+    })();
+
+    out = out
+      .replace(/\{\{AGREEMENT_NUMBER\}\}/g, esc(agreementNumber))
+      .replace(/\{\{AGREEMENT_DATE\}\}/g,   esc(fmtD(c.createdAt)))
+      .replace(/\{\{CUSTOMER_NAME\}\}/g,     esc(customerName))
+      .replace(/\{\{CUSTOMER_EMAIL\}\}/g,    esc(c.email ?? "________"))
+      .replace(/\{\{CUSTOMER_PHONE\}\}/g,    esc(c.phone ?? "________"))
+      .replace(/\{\{PROPERTY_ADDRESS\}\}/g,  esc(propertyAddr))
+      .replace(/\{\{PLAN_TIER\}\}/g,         esc(tierInfo.label))
+      .replace(/\{\{HOME_PROFILE\}\}/g,      esc(tierInfo.profile))
+      .replace(/\{\{ANNUAL_PRICE\}\}/g,      c.annualTotal ? esc(fmtP(c.annualTotal)) : "________")
+      .replace(/\{\{MEMBERSHIP_NUMBER\}\}/g, esc(c.membershipNumber ?? agreementNumber))
+      .replace(/\{\{START_DATE\}\}/g,        esc(startDate))
+      .replace(/\{\{END_DATE\}\}/g,          esc(endDate));
+  }
+
+  return out;
 }
 
 export type PaymentReceipt = {

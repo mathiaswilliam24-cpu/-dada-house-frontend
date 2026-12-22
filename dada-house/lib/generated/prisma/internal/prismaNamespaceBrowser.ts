@@ -208,7 +208,10 @@ export const ModelName = {
   SmsTrackingLink: 'SmsTrackingLink',
   SmsClickEvent: 'SmsClickEvent',
   SmsInboxMessage: 'SmsInboxMessage',
-  MktSmsQueue: 'MktSmsQueue'
+  MktSmsQueue: 'MktSmsQueue',
+  GutterCleaning: 'GutterCleaning',
+  DrivewayPressureWash: 'DrivewayPressureWash',
+  AnnualMaintenanceForm: 'AnnualMaintenanceForm'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -3303,6 +3306,118 @@ export const MktSmsQueueScalarFieldEnum = {
 } as const
 
 export type MktSmsQueueScalarFieldEnum = (typeof MktSmsQueueScalarFieldEnum)[keyof typeof MktSmsQueueScalarFieldEnum]
+
+
+export const GutterCleaningScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  technicianId: 'technicianId',
+  propertyType: 'propertyType',
+  stories: 'stories',
+  accessType: 'accessType',
+  ladderUsed: 'ladderUsed',
+  safeToWork: 'safeToWork',
+  safetyNotes: 'safetyNotes',
+  gutterCondition: 'gutterCondition',
+  downspoutCount: 'downspoutCount',
+  downspoutsBlocked: 'downspoutsBlocked',
+  debrisLevel: 'debrisLevel',
+  debrisType: 'debrisType',
+  gutterGuardsPresent: 'gutterGuardsPresent',
+  gutterGuardsCondition: 'gutterGuardsCondition',
+  moistureOrMold: 'moistureOrMold',
+  beforeNotes: 'beforeNotes',
+  beforePhotos: 'beforePhotos',
+  workPerformed: 'workPerformed',
+  debrisDisposal: 'debrisDisposal',
+  downspoutsChecked: 'downspoutsChecked',
+  afterPhotos: 'afterPhotos',
+  conditionAfter: 'conditionAfter',
+  flowTest: 'flowTest',
+  remainingIssues: 'remainingIssues',
+  structuralFindings: 'structuralFindings',
+  fasciaCondition: 'fasciaCondition',
+  soffitCondition: 'soffitCondition',
+  recommendations: 'recommendations',
+  recommendationsNotes: 'recommendationsNotes',
+  customerPresent: 'customerPresent',
+  workExplained: 'workExplained',
+  customerNotes: 'customerNotes',
+  technicianSignatureUrl: 'technicianSignatureUrl',
+  customerSignatureUrl: 'customerSignatureUrl',
+  completedAt: 'completedAt',
+  reportToken: 'reportToken',
+  customerReportSentAt: 'customerReportSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GutterCleaningScalarFieldEnum = (typeof GutterCleaningScalarFieldEnum)[keyof typeof GutterCleaningScalarFieldEnum]
+
+
+export const DrivewayPressureWashScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  technicianId: 'technicianId',
+  surfaceType: 'surfaceType',
+  totalSqFt: 'totalSqFt',
+  numberOfAreas: 'numberOfAreas',
+  areaDescriptions: 'areaDescriptions',
+  overallCondition: 'overallCondition',
+  stainTypes: 'stainTypes',
+  mossOrAlgaeLevel: 'mossOrAlgaeLevel',
+  cracksDamage: 'cracksDamage',
+  cracksDamageNotes: 'cracksDamageNotes',
+  beforeNotes: 'beforeNotes',
+  beforePhotos: 'beforePhotos',
+  pressureLevel: 'pressureLevel',
+  nozzleType: 'nozzleType',
+  chemicalsUsed: 'chemicalsUsed',
+  chemicalNotes: 'chemicalNotes',
+  areasWashed: 'areasWashed',
+  additionalTreatment: 'additionalTreatment',
+  afterPhotos: 'afterPhotos',
+  conditionAfter: 'conditionAfter',
+  surfaceRating: 'surfaceRating',
+  remainingIssues: 'remainingIssues',
+  damageFound: 'damageFound',
+  findingNotes: 'findingNotes',
+  recommendations: 'recommendations',
+  recommendationsNotes: 'recommendationsNotes',
+  customerPresent: 'customerPresent',
+  workExplained: 'workExplained',
+  customerNotes: 'customerNotes',
+  technicianSignatureUrl: 'technicianSignatureUrl',
+  customerSignatureUrl: 'customerSignatureUrl',
+  completedAt: 'completedAt',
+  reportToken: 'reportToken',
+  customerReportSentAt: 'customerReportSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DrivewayPressureWashScalarFieldEnum = (typeof DrivewayPressureWashScalarFieldEnum)[keyof typeof DrivewayPressureWashScalarFieldEnum]
+
+
+export const AnnualMaintenanceFormScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  technicianId: 'technicianId',
+  propertyData: 'propertyData',
+  exteriorWashing: 'exteriorWashing',
+  acCleaning: 'acCleaning',
+  gutterCleaning: 'gutterCleaning',
+  drivewayCleaning: 'drivewayCleaning',
+  finalInspection: 'finalInspection',
+  reportDraft: 'reportDraft',
+  reportSentAt: 'reportSentAt',
+  reportToken: 'reportToken',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AnnualMaintenanceFormScalarFieldEnum = (typeof AnnualMaintenanceFormScalarFieldEnum)[keyof typeof AnnualMaintenanceFormScalarFieldEnum]
 
 
 export const SortOrder = {

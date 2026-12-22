@@ -622,6 +622,9 @@ export type AppointmentWhereInput = {
   systemStartup?: Prisma.XOR<Prisma.SystemStartupNullableScalarRelationFilter, Prisma.SystemStartupWhereInput> | null
   ventCleaning?: Prisma.XOR<Prisma.VentCleaningNullableScalarRelationFilter, Prisma.VentCleaningWhereInput> | null
   ductCleaning?: Prisma.XOR<Prisma.DuctCleaningNullableScalarRelationFilter, Prisma.DuctCleaningWhereInput> | null
+  gutterCleaning?: Prisma.XOR<Prisma.GutterCleaningNullableScalarRelationFilter, Prisma.GutterCleaningWhereInput> | null
+  drivewayPressureWash?: Prisma.XOR<Prisma.DrivewayPressureWashNullableScalarRelationFilter, Prisma.DrivewayPressureWashWhereInput> | null
+  annualMaintenanceForm?: Prisma.XOR<Prisma.AnnualMaintenanceFormNullableScalarRelationFilter, Prisma.AnnualMaintenanceFormWhereInput> | null
   jobPhotos?: Prisma.JobPhotoListRelationFilter
   payments?: Prisma.JobPaymentListRelationFilter
   checklist?: Prisma.XOR<Prisma.ServiceChecklistNullableScalarRelationFilter, Prisma.ServiceChecklistWhereInput> | null
@@ -701,6 +704,9 @@ export type AppointmentOrderByWithRelationInput = {
   systemStartup?: Prisma.SystemStartupOrderByWithRelationInput
   ventCleaning?: Prisma.VentCleaningOrderByWithRelationInput
   ductCleaning?: Prisma.DuctCleaningOrderByWithRelationInput
+  gutterCleaning?: Prisma.GutterCleaningOrderByWithRelationInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashOrderByWithRelationInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormOrderByWithRelationInput
   jobPhotos?: Prisma.JobPhotoOrderByRelationAggregateInput
   payments?: Prisma.JobPaymentOrderByRelationAggregateInput
   checklist?: Prisma.ServiceChecklistOrderByWithRelationInput
@@ -783,6 +789,9 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
   systemStartup?: Prisma.XOR<Prisma.SystemStartupNullableScalarRelationFilter, Prisma.SystemStartupWhereInput> | null
   ventCleaning?: Prisma.XOR<Prisma.VentCleaningNullableScalarRelationFilter, Prisma.VentCleaningWhereInput> | null
   ductCleaning?: Prisma.XOR<Prisma.DuctCleaningNullableScalarRelationFilter, Prisma.DuctCleaningWhereInput> | null
+  gutterCleaning?: Prisma.XOR<Prisma.GutterCleaningNullableScalarRelationFilter, Prisma.GutterCleaningWhereInput> | null
+  drivewayPressureWash?: Prisma.XOR<Prisma.DrivewayPressureWashNullableScalarRelationFilter, Prisma.DrivewayPressureWashWhereInput> | null
+  annualMaintenanceForm?: Prisma.XOR<Prisma.AnnualMaintenanceFormNullableScalarRelationFilter, Prisma.AnnualMaintenanceFormWhereInput> | null
   jobPhotos?: Prisma.JobPhotoListRelationFilter
   payments?: Prisma.JobPaymentListRelationFilter
   checklist?: Prisma.XOR<Prisma.ServiceChecklistNullableScalarRelationFilter, Prisma.ServiceChecklistWhereInput> | null
@@ -975,6 +984,9 @@ export type AppointmentCreateInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -1049,6 +1061,9 @@ export type AppointmentUncheckedCreateInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -1123,6 +1138,9 @@ export type AppointmentUpdateInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -1197,6 +1215,9 @@ export type AppointmentUncheckedUpdateInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -2085,6 +2106,48 @@ export type AppointmentUpdateOneWithoutHvacDiagnosticsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutHvacDiagnosticsInput, Prisma.AppointmentUpdateWithoutHvacDiagnosticsInput>, Prisma.AppointmentUncheckedUpdateWithoutHvacDiagnosticsInput>
 }
 
+export type AppointmentCreateNestedOneWithoutGutterCleaningInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutGutterCleaningInput, Prisma.AppointmentUncheckedCreateWithoutGutterCleaningInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutGutterCleaningInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+}
+
+export type AppointmentUpdateOneRequiredWithoutGutterCleaningNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutGutterCleaningInput, Prisma.AppointmentUncheckedCreateWithoutGutterCleaningInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutGutterCleaningInput
+  upsert?: Prisma.AppointmentUpsertWithoutGutterCleaningInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutGutterCleaningInput, Prisma.AppointmentUpdateWithoutGutterCleaningInput>, Prisma.AppointmentUncheckedUpdateWithoutGutterCleaningInput>
+}
+
+export type AppointmentCreateNestedOneWithoutDrivewayPressureWashInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutDrivewayPressureWashInput, Prisma.AppointmentUncheckedCreateWithoutDrivewayPressureWashInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutDrivewayPressureWashInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+}
+
+export type AppointmentUpdateOneRequiredWithoutDrivewayPressureWashNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutDrivewayPressureWashInput, Prisma.AppointmentUncheckedCreateWithoutDrivewayPressureWashInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutDrivewayPressureWashInput
+  upsert?: Prisma.AppointmentUpsertWithoutDrivewayPressureWashInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutDrivewayPressureWashInput, Prisma.AppointmentUpdateWithoutDrivewayPressureWashInput>, Prisma.AppointmentUncheckedUpdateWithoutDrivewayPressureWashInput>
+}
+
+export type AppointmentCreateNestedOneWithoutAnnualMaintenanceFormInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutAnnualMaintenanceFormInput, Prisma.AppointmentUncheckedCreateWithoutAnnualMaintenanceFormInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutAnnualMaintenanceFormInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+}
+
+export type AppointmentUpdateOneRequiredWithoutAnnualMaintenanceFormNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutAnnualMaintenanceFormInput, Prisma.AppointmentUncheckedCreateWithoutAnnualMaintenanceFormInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutAnnualMaintenanceFormInput
+  upsert?: Prisma.AppointmentUpsertWithoutAnnualMaintenanceFormInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutAnnualMaintenanceFormInput, Prisma.AppointmentUpdateWithoutAnnualMaintenanceFormInput>, Prisma.AppointmentUncheckedUpdateWithoutAnnualMaintenanceFormInput>
+}
+
 export type AppointmentCreateWithoutUserInput = {
   id?: string
   appointmentNumber: string
@@ -2150,6 +2213,9 @@ export type AppointmentCreateWithoutUserInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -2223,6 +2289,9 @@ export type AppointmentUncheckedCreateWithoutUserInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -2306,6 +2375,9 @@ export type AppointmentCreateWithoutDispatcherInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -2379,6 +2451,9 @@ export type AppointmentUncheckedCreateWithoutDispatcherInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -2462,6 +2537,9 @@ export type AppointmentCreateWithoutTechnicianInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -2535,6 +2613,9 @@ export type AppointmentUncheckedCreateWithoutTechnicianInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -2724,6 +2805,9 @@ export type AppointmentCreateWithoutInvoiceInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -2797,6 +2881,9 @@ export type AppointmentUncheckedCreateWithoutInvoiceInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -2886,6 +2973,9 @@ export type AppointmentUpdateWithoutInvoiceInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -2959,6 +3049,9 @@ export type AppointmentUncheckedUpdateWithoutInvoiceInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -3032,6 +3125,9 @@ export type AppointmentCreateWithoutNotificationsInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -3105,6 +3201,9 @@ export type AppointmentUncheckedCreateWithoutNotificationsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -3194,6 +3293,9 @@ export type AppointmentUpdateWithoutNotificationsInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -3267,6 +3369,9 @@ export type AppointmentUncheckedUpdateWithoutNotificationsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -3340,6 +3445,9 @@ export type AppointmentCreateWithoutMaintenanceLogsInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -3413,6 +3521,9 @@ export type AppointmentUncheckedCreateWithoutMaintenanceLogsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -3502,6 +3613,9 @@ export type AppointmentUpdateWithoutMaintenanceLogsInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -3575,6 +3689,9 @@ export type AppointmentUncheckedUpdateWithoutMaintenanceLogsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -3648,6 +3765,9 @@ export type AppointmentCreateWithoutDiagnosisFormInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -3721,6 +3841,9 @@ export type AppointmentUncheckedCreateWithoutDiagnosisFormInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -3810,6 +3933,9 @@ export type AppointmentUpdateWithoutDiagnosisFormInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -3883,6 +4009,9 @@ export type AppointmentUncheckedUpdateWithoutDiagnosisFormInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -3956,6 +4085,9 @@ export type AppointmentCreateWithoutServiceDiagnosticInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -4029,6 +4161,9 @@ export type AppointmentUncheckedCreateWithoutServiceDiagnosticInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -4118,6 +4253,9 @@ export type AppointmentUpdateWithoutServiceDiagnosticInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -4191,6 +4329,9 @@ export type AppointmentUncheckedUpdateWithoutServiceDiagnosticInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -4264,6 +4405,9 @@ export type AppointmentCreateWithoutSystemStartupInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -4337,6 +4481,9 @@ export type AppointmentUncheckedCreateWithoutSystemStartupInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -4426,6 +4573,9 @@ export type AppointmentUpdateWithoutSystemStartupInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -4499,6 +4649,9 @@ export type AppointmentUncheckedUpdateWithoutSystemStartupInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -4572,6 +4725,9 @@ export type AppointmentCreateWithoutVentCleaningInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticCreateNestedOneWithoutAppointmentInput
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -4645,6 +4801,9 @@ export type AppointmentUncheckedCreateWithoutVentCleaningInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedCreateNestedOneWithoutAppointmentInput
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -4734,6 +4893,9 @@ export type AppointmentUpdateWithoutVentCleaningInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticUpdateOneWithoutAppointmentNestedInput
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -4807,6 +4969,9 @@ export type AppointmentUncheckedUpdateWithoutVentCleaningInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedUpdateOneWithoutAppointmentNestedInput
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -4880,6 +5045,9 @@ export type AppointmentCreateWithoutDuctCleaningInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticCreateNestedOneWithoutAppointmentInput
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -4953,6 +5121,9 @@ export type AppointmentUncheckedCreateWithoutDuctCleaningInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedCreateNestedOneWithoutAppointmentInput
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -5042,6 +5213,9 @@ export type AppointmentUpdateWithoutDuctCleaningInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticUpdateOneWithoutAppointmentNestedInput
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -5115,6 +5289,9 @@ export type AppointmentUncheckedUpdateWithoutDuctCleaningInput = {
   serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedUpdateOneWithoutAppointmentNestedInput
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -5189,6 +5366,9 @@ export type AppointmentCreateWithoutJobPhotosInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
@@ -5262,6 +5442,9 @@ export type AppointmentUncheckedCreateWithoutJobPhotosInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
@@ -5351,6 +5534,9 @@ export type AppointmentUpdateWithoutJobPhotosInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
@@ -5424,6 +5610,9 @@ export type AppointmentUncheckedUpdateWithoutJobPhotosInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -5497,6 +5686,9 @@ export type AppointmentCreateWithoutPaymentsInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
@@ -5570,6 +5762,9 @@ export type AppointmentUncheckedCreateWithoutPaymentsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
@@ -5659,6 +5854,9 @@ export type AppointmentUpdateWithoutPaymentsInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
@@ -5732,6 +5930,9 @@ export type AppointmentUncheckedUpdateWithoutPaymentsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -5805,6 +6006,9 @@ export type AppointmentCreateWithoutChecklistInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
@@ -5878,6 +6082,9 @@ export type AppointmentUncheckedCreateWithoutChecklistInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
@@ -5967,6 +6174,9 @@ export type AppointmentUpdateWithoutChecklistInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
@@ -6040,6 +6250,9 @@ export type AppointmentUncheckedUpdateWithoutChecklistInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -6113,6 +6326,9 @@ export type AppointmentCreateWithoutTimeLogInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -6186,6 +6402,9 @@ export type AppointmentUncheckedCreateWithoutTimeLogInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -6275,6 +6494,9 @@ export type AppointmentUpdateWithoutTimeLogInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -6348,6 +6570,9 @@ export type AppointmentUncheckedUpdateWithoutTimeLogInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -6421,6 +6646,9 @@ export type AppointmentCreateWithoutPartsInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -6494,6 +6722,9 @@ export type AppointmentUncheckedCreateWithoutPartsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -6583,6 +6814,9 @@ export type AppointmentUpdateWithoutPartsInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -6656,6 +6890,9 @@ export type AppointmentUncheckedUpdateWithoutPartsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -6728,6 +6965,9 @@ export type AppointmentCreateWithoutCustomerInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -6801,6 +7041,9 @@ export type AppointmentUncheckedCreateWithoutCustomerInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -6900,6 +7143,9 @@ export type AppointmentCreateWithoutProjectInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -6973,6 +7219,9 @@ export type AppointmentUncheckedCreateWithoutProjectInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -7072,6 +7321,9 @@ export type AppointmentCreateWithoutMaintenanceVisitInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -7145,6 +7397,9 @@ export type AppointmentUncheckedCreateWithoutMaintenanceVisitInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -7234,6 +7489,9 @@ export type AppointmentUpdateWithoutMaintenanceVisitInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -7307,6 +7565,9 @@ export type AppointmentUncheckedUpdateWithoutMaintenanceVisitInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -7380,6 +7641,9 @@ export type AppointmentCreateWithoutCallsInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -7453,6 +7717,9 @@ export type AppointmentUncheckedCreateWithoutCallsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -7542,6 +7809,9 @@ export type AppointmentUpdateWithoutCallsInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -7615,6 +7885,9 @@ export type AppointmentUncheckedUpdateWithoutCallsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -7688,6 +7961,9 @@ export type AppointmentCreateWithoutFormSubmissionsInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -7761,6 +8037,9 @@ export type AppointmentUncheckedCreateWithoutFormSubmissionsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -7850,6 +8129,9 @@ export type AppointmentUpdateWithoutFormSubmissionsInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -7923,6 +8205,9 @@ export type AppointmentUncheckedUpdateWithoutFormSubmissionsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -7996,6 +8281,9 @@ export type AppointmentCreateWithoutAssignmentsInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -8069,6 +8357,9 @@ export type AppointmentUncheckedCreateWithoutAssignmentsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -8158,6 +8449,9 @@ export type AppointmentUpdateWithoutAssignmentsInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -8231,6 +8525,9 @@ export type AppointmentUncheckedUpdateWithoutAssignmentsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -8304,6 +8601,9 @@ export type AppointmentCreateWithoutEventsInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -8377,6 +8677,9 @@ export type AppointmentUncheckedCreateWithoutEventsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -8466,6 +8769,9 @@ export type AppointmentUpdateWithoutEventsInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -8539,6 +8845,9 @@ export type AppointmentUncheckedUpdateWithoutEventsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -8613,6 +8922,9 @@ export type AppointmentCreateWithoutHvacDiagnosticsInput = {
   systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
@@ -8686,6 +8998,9 @@ export type AppointmentUncheckedCreateWithoutHvacDiagnosticsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
   ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
   ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
   jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
   payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
@@ -8775,6 +9090,9 @@ export type AppointmentUpdateWithoutHvacDiagnosticsInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -8848,11 +9166,974 @@ export type AppointmentUncheckedUpdateWithoutHvacDiagnosticsInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentCreateWithoutGutterCleaningInput = {
+  id?: string
+  appointmentNumber: string
+  service: string
+  subservice?: string | null
+  name: string
+  phone: string
+  email: string
+  address: string
+  city?: string
+  zipCode?: string
+  taxCounty?: string | null
+  description?: string | null
+  preferredDate?: Date | string | null
+  preferredTime?: string | null
+  status?: $Enums.AppointmentStatus
+  notes?: string | null
+  photos?: Prisma.AppointmentCreatephotosInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eta?: Date | string | null
+  techStatus?: $Enums.TechStatus | null
+  propertyId?: string | null
+  stripePaymentIntentId?: string | null
+  signatureUrl?: string | null
+  totalAmount?: number | null
+  approvedAt?: Date | string | null
+  priority?: $Enums.JobPriority
+  isEmergency?: boolean
+  diagnosticFee?: number | null
+  diagnosticFeeStatus?: string | null
+  adminNotes?: string | null
+  source?: string
+  confirmationToken?: string | null
+  confirmedAt?: Date | string | null
+  jobType?: string | null
+  jobCategory?: string | null
+  customerType?: string | null
+  scheduledStart?: Date | string | null
+  scheduledEnd?: Date | string | null
+  estimatedMinutes?: number | null
+  arrivalWindow?: string | null
+  billingAddress?: string | null
+  equipmentId?: string | null
+  createdById?: string | null
+  leadSource?: string | null
+  lat?: number | null
+  lng?: number | null
+  assignments?: Prisma.JobAssignmentCreateNestedManyWithoutAppointmentInput
+  events?: Prisma.JobEventCreateNestedManyWithoutAppointmentInput
+  user?: Prisma.UserCreateNestedOneWithoutAppointmentsInput
+  technician?: Prisma.UserCreateNestedOneWithoutTechnicianAppointmentsInput
+  dispatcher?: Prisma.UserCreateNestedOneWithoutDispatchedAppointmentsInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutAppointmentsInput
+  project?: Prisma.ProjectCreateNestedOneWithoutAppointmentsInput
+  maintenanceVisit?: Prisma.MaintenanceVisitCreateNestedOneWithoutAppointmentInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutAppointmentInput
+  notifications?: Prisma.NotificationLogCreateNestedManyWithoutAppointmentInput
+  maintenanceLogs?: Prisma.MaintenanceLogCreateNestedManyWithoutAppointmentInput
+  formSubmissions?: Prisma.FormSubmissionCreateNestedManyWithoutAppointmentInput
+  calls?: Prisma.CallCreateNestedManyWithoutAppointmentInput
+  diagnosisForm?: Prisma.DiagnosisFormCreateNestedOneWithoutAppointmentInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticCreateNestedOneWithoutAppointmentInput
+  systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
+  ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
+  ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
+  payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
+  checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
+  timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
+  parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentUncheckedCreateWithoutGutterCleaningInput = {
+  id?: string
+  appointmentNumber: string
+  userId?: string | null
+  service: string
+  subservice?: string | null
+  name: string
+  phone: string
+  email: string
+  address: string
+  city?: string
+  zipCode?: string
+  taxCounty?: string | null
+  description?: string | null
+  preferredDate?: Date | string | null
+  preferredTime?: string | null
+  status?: $Enums.AppointmentStatus
+  notes?: string | null
+  photos?: Prisma.AppointmentCreatephotosInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  technicianId?: string | null
+  dispatcherId?: string | null
+  eta?: Date | string | null
+  techStatus?: $Enums.TechStatus | null
+  propertyId?: string | null
+  stripePaymentIntentId?: string | null
+  signatureUrl?: string | null
+  totalAmount?: number | null
+  approvedAt?: Date | string | null
+  priority?: $Enums.JobPriority
+  isEmergency?: boolean
+  diagnosticFee?: number | null
+  diagnosticFeeStatus?: string | null
+  adminNotes?: string | null
+  source?: string
+  confirmationToken?: string | null
+  confirmedAt?: Date | string | null
+  customerId?: string | null
+  projectId?: string | null
+  jobType?: string | null
+  jobCategory?: string | null
+  customerType?: string | null
+  scheduledStart?: Date | string | null
+  scheduledEnd?: Date | string | null
+  estimatedMinutes?: number | null
+  arrivalWindow?: string | null
+  billingAddress?: string | null
+  equipmentId?: string | null
+  createdById?: string | null
+  leadSource?: string | null
+  lat?: number | null
+  lng?: number | null
+  assignments?: Prisma.JobAssignmentUncheckedCreateNestedManyWithoutAppointmentInput
+  events?: Prisma.JobEventUncheckedCreateNestedManyWithoutAppointmentInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUncheckedCreateNestedOneWithoutAppointmentInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutAppointmentInput
+  notifications?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutAppointmentInput
+  maintenanceLogs?: Prisma.MaintenanceLogUncheckedCreateNestedManyWithoutAppointmentInput
+  formSubmissions?: Prisma.FormSubmissionUncheckedCreateNestedManyWithoutAppointmentInput
+  calls?: Prisma.CallUncheckedCreateNestedManyWithoutAppointmentInput
+  diagnosisForm?: Prisma.DiagnosisFormUncheckedCreateNestedOneWithoutAppointmentInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedCreateNestedOneWithoutAppointmentInput
+  systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
+  ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
+  payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
+  checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
+  timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
+  parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentCreateOrConnectWithoutGutterCleaningInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutGutterCleaningInput, Prisma.AppointmentUncheckedCreateWithoutGutterCleaningInput>
+}
+
+export type AppointmentUpsertWithoutGutterCleaningInput = {
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutGutterCleaningInput, Prisma.AppointmentUncheckedUpdateWithoutGutterCleaningInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutGutterCleaningInput, Prisma.AppointmentUncheckedCreateWithoutGutterCleaningInput>
+  where?: Prisma.AppointmentWhereInput
+}
+
+export type AppointmentUpdateToOneWithWhereWithoutGutterCleaningInput = {
+  where?: Prisma.AppointmentWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutGutterCleaningInput, Prisma.AppointmentUncheckedUpdateWithoutGutterCleaningInput>
+}
+
+export type AppointmentUpdateWithoutGutterCleaningInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  service?: Prisma.StringFieldUpdateOperationsInput | string
+  subservice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  taxCounty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photos?: Prisma.AppointmentUpdatephotosInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  techStatus?: Prisma.NullableEnumTechStatusFieldUpdateOperationsInput | $Enums.TechStatus | null
+  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signatureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumJobPriorityFieldUpdateOperationsInput | $Enums.JobPriority
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diagnosticFee?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  diagnosticFeeStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  arrivalWindow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  assignments?: Prisma.JobAssignmentUpdateManyWithoutAppointmentNestedInput
+  events?: Prisma.JobEventUpdateManyWithoutAppointmentNestedInput
+  user?: Prisma.UserUpdateOneWithoutAppointmentsNestedInput
+  technician?: Prisma.UserUpdateOneWithoutTechnicianAppointmentsNestedInput
+  dispatcher?: Prisma.UserUpdateOneWithoutDispatchedAppointmentsNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutAppointmentsNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutAppointmentsNestedInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUpdateOneWithoutAppointmentNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutAppointmentNestedInput
+  notifications?: Prisma.NotificationLogUpdateManyWithoutAppointmentNestedInput
+  maintenanceLogs?: Prisma.MaintenanceLogUpdateManyWithoutAppointmentNestedInput
+  formSubmissions?: Prisma.FormSubmissionUpdateManyWithoutAppointmentNestedInput
+  calls?: Prisma.CallUpdateManyWithoutAppointmentNestedInput
+  diagnosisForm?: Prisma.DiagnosisFormUpdateOneWithoutAppointmentNestedInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUpdateOneWithoutAppointmentNestedInput
+  systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
+  ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
+  ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
+  payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
+  checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
+  timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
+  parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutGutterCleaningInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  service?: Prisma.StringFieldUpdateOperationsInput | string
+  subservice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  taxCounty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photos?: Prisma.AppointmentUpdatephotosInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatcherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  techStatus?: Prisma.NullableEnumTechStatusFieldUpdateOperationsInput | $Enums.TechStatus | null
+  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signatureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumJobPriorityFieldUpdateOperationsInput | $Enums.JobPriority
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diagnosticFee?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  diagnosticFeeStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  arrivalWindow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  assignments?: Prisma.JobAssignmentUncheckedUpdateManyWithoutAppointmentNestedInput
+  events?: Prisma.JobEventUncheckedUpdateManyWithoutAppointmentNestedInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUncheckedUpdateOneWithoutAppointmentNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateOneWithoutAppointmentNestedInput
+  notifications?: Prisma.NotificationLogUncheckedUpdateManyWithoutAppointmentNestedInput
+  maintenanceLogs?: Prisma.MaintenanceLogUncheckedUpdateManyWithoutAppointmentNestedInput
+  formSubmissions?: Prisma.FormSubmissionUncheckedUpdateManyWithoutAppointmentNestedInput
+  calls?: Prisma.CallUncheckedUpdateManyWithoutAppointmentNestedInput
+  diagnosisForm?: Prisma.DiagnosisFormUncheckedUpdateOneWithoutAppointmentNestedInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedUpdateOneWithoutAppointmentNestedInput
+  systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
+  ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
+  payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
+  checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
+  timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
+  parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentCreateWithoutDrivewayPressureWashInput = {
+  id?: string
+  appointmentNumber: string
+  service: string
+  subservice?: string | null
+  name: string
+  phone: string
+  email: string
+  address: string
+  city?: string
+  zipCode?: string
+  taxCounty?: string | null
+  description?: string | null
+  preferredDate?: Date | string | null
+  preferredTime?: string | null
+  status?: $Enums.AppointmentStatus
+  notes?: string | null
+  photos?: Prisma.AppointmentCreatephotosInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eta?: Date | string | null
+  techStatus?: $Enums.TechStatus | null
+  propertyId?: string | null
+  stripePaymentIntentId?: string | null
+  signatureUrl?: string | null
+  totalAmount?: number | null
+  approvedAt?: Date | string | null
+  priority?: $Enums.JobPriority
+  isEmergency?: boolean
+  diagnosticFee?: number | null
+  diagnosticFeeStatus?: string | null
+  adminNotes?: string | null
+  source?: string
+  confirmationToken?: string | null
+  confirmedAt?: Date | string | null
+  jobType?: string | null
+  jobCategory?: string | null
+  customerType?: string | null
+  scheduledStart?: Date | string | null
+  scheduledEnd?: Date | string | null
+  estimatedMinutes?: number | null
+  arrivalWindow?: string | null
+  billingAddress?: string | null
+  equipmentId?: string | null
+  createdById?: string | null
+  leadSource?: string | null
+  lat?: number | null
+  lng?: number | null
+  assignments?: Prisma.JobAssignmentCreateNestedManyWithoutAppointmentInput
+  events?: Prisma.JobEventCreateNestedManyWithoutAppointmentInput
+  user?: Prisma.UserCreateNestedOneWithoutAppointmentsInput
+  technician?: Prisma.UserCreateNestedOneWithoutTechnicianAppointmentsInput
+  dispatcher?: Prisma.UserCreateNestedOneWithoutDispatchedAppointmentsInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutAppointmentsInput
+  project?: Prisma.ProjectCreateNestedOneWithoutAppointmentsInput
+  maintenanceVisit?: Prisma.MaintenanceVisitCreateNestedOneWithoutAppointmentInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutAppointmentInput
+  notifications?: Prisma.NotificationLogCreateNestedManyWithoutAppointmentInput
+  maintenanceLogs?: Prisma.MaintenanceLogCreateNestedManyWithoutAppointmentInput
+  formSubmissions?: Prisma.FormSubmissionCreateNestedManyWithoutAppointmentInput
+  calls?: Prisma.CallCreateNestedManyWithoutAppointmentInput
+  diagnosisForm?: Prisma.DiagnosisFormCreateNestedOneWithoutAppointmentInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticCreateNestedOneWithoutAppointmentInput
+  systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
+  ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
+  ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
+  payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
+  checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
+  timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
+  parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentUncheckedCreateWithoutDrivewayPressureWashInput = {
+  id?: string
+  appointmentNumber: string
+  userId?: string | null
+  service: string
+  subservice?: string | null
+  name: string
+  phone: string
+  email: string
+  address: string
+  city?: string
+  zipCode?: string
+  taxCounty?: string | null
+  description?: string | null
+  preferredDate?: Date | string | null
+  preferredTime?: string | null
+  status?: $Enums.AppointmentStatus
+  notes?: string | null
+  photos?: Prisma.AppointmentCreatephotosInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  technicianId?: string | null
+  dispatcherId?: string | null
+  eta?: Date | string | null
+  techStatus?: $Enums.TechStatus | null
+  propertyId?: string | null
+  stripePaymentIntentId?: string | null
+  signatureUrl?: string | null
+  totalAmount?: number | null
+  approvedAt?: Date | string | null
+  priority?: $Enums.JobPriority
+  isEmergency?: boolean
+  diagnosticFee?: number | null
+  diagnosticFeeStatus?: string | null
+  adminNotes?: string | null
+  source?: string
+  confirmationToken?: string | null
+  confirmedAt?: Date | string | null
+  customerId?: string | null
+  projectId?: string | null
+  jobType?: string | null
+  jobCategory?: string | null
+  customerType?: string | null
+  scheduledStart?: Date | string | null
+  scheduledEnd?: Date | string | null
+  estimatedMinutes?: number | null
+  arrivalWindow?: string | null
+  billingAddress?: string | null
+  equipmentId?: string | null
+  createdById?: string | null
+  leadSource?: string | null
+  lat?: number | null
+  lng?: number | null
+  assignments?: Prisma.JobAssignmentUncheckedCreateNestedManyWithoutAppointmentInput
+  events?: Prisma.JobEventUncheckedCreateNestedManyWithoutAppointmentInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUncheckedCreateNestedOneWithoutAppointmentInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutAppointmentInput
+  notifications?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutAppointmentInput
+  maintenanceLogs?: Prisma.MaintenanceLogUncheckedCreateNestedManyWithoutAppointmentInput
+  formSubmissions?: Prisma.FormSubmissionUncheckedCreateNestedManyWithoutAppointmentInput
+  calls?: Prisma.CallUncheckedCreateNestedManyWithoutAppointmentInput
+  diagnosisForm?: Prisma.DiagnosisFormUncheckedCreateNestedOneWithoutAppointmentInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedCreateNestedOneWithoutAppointmentInput
+  systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
+  ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
+  payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
+  checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
+  timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
+  parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentCreateOrConnectWithoutDrivewayPressureWashInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutDrivewayPressureWashInput, Prisma.AppointmentUncheckedCreateWithoutDrivewayPressureWashInput>
+}
+
+export type AppointmentUpsertWithoutDrivewayPressureWashInput = {
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutDrivewayPressureWashInput, Prisma.AppointmentUncheckedUpdateWithoutDrivewayPressureWashInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutDrivewayPressureWashInput, Prisma.AppointmentUncheckedCreateWithoutDrivewayPressureWashInput>
+  where?: Prisma.AppointmentWhereInput
+}
+
+export type AppointmentUpdateToOneWithWhereWithoutDrivewayPressureWashInput = {
+  where?: Prisma.AppointmentWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutDrivewayPressureWashInput, Prisma.AppointmentUncheckedUpdateWithoutDrivewayPressureWashInput>
+}
+
+export type AppointmentUpdateWithoutDrivewayPressureWashInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  service?: Prisma.StringFieldUpdateOperationsInput | string
+  subservice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  taxCounty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photos?: Prisma.AppointmentUpdatephotosInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  techStatus?: Prisma.NullableEnumTechStatusFieldUpdateOperationsInput | $Enums.TechStatus | null
+  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signatureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumJobPriorityFieldUpdateOperationsInput | $Enums.JobPriority
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diagnosticFee?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  diagnosticFeeStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  arrivalWindow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  assignments?: Prisma.JobAssignmentUpdateManyWithoutAppointmentNestedInput
+  events?: Prisma.JobEventUpdateManyWithoutAppointmentNestedInput
+  user?: Prisma.UserUpdateOneWithoutAppointmentsNestedInput
+  technician?: Prisma.UserUpdateOneWithoutTechnicianAppointmentsNestedInput
+  dispatcher?: Prisma.UserUpdateOneWithoutDispatchedAppointmentsNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutAppointmentsNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutAppointmentsNestedInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUpdateOneWithoutAppointmentNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutAppointmentNestedInput
+  notifications?: Prisma.NotificationLogUpdateManyWithoutAppointmentNestedInput
+  maintenanceLogs?: Prisma.MaintenanceLogUpdateManyWithoutAppointmentNestedInput
+  formSubmissions?: Prisma.FormSubmissionUpdateManyWithoutAppointmentNestedInput
+  calls?: Prisma.CallUpdateManyWithoutAppointmentNestedInput
+  diagnosisForm?: Prisma.DiagnosisFormUpdateOneWithoutAppointmentNestedInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUpdateOneWithoutAppointmentNestedInput
+  systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
+  ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
+  ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
+  payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
+  checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
+  timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
+  parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutDrivewayPressureWashInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  service?: Prisma.StringFieldUpdateOperationsInput | string
+  subservice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  taxCounty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photos?: Prisma.AppointmentUpdatephotosInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatcherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  techStatus?: Prisma.NullableEnumTechStatusFieldUpdateOperationsInput | $Enums.TechStatus | null
+  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signatureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumJobPriorityFieldUpdateOperationsInput | $Enums.JobPriority
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diagnosticFee?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  diagnosticFeeStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  arrivalWindow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  assignments?: Prisma.JobAssignmentUncheckedUpdateManyWithoutAppointmentNestedInput
+  events?: Prisma.JobEventUncheckedUpdateManyWithoutAppointmentNestedInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUncheckedUpdateOneWithoutAppointmentNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateOneWithoutAppointmentNestedInput
+  notifications?: Prisma.NotificationLogUncheckedUpdateManyWithoutAppointmentNestedInput
+  maintenanceLogs?: Prisma.MaintenanceLogUncheckedUpdateManyWithoutAppointmentNestedInput
+  formSubmissions?: Prisma.FormSubmissionUncheckedUpdateManyWithoutAppointmentNestedInput
+  calls?: Prisma.CallUncheckedUpdateManyWithoutAppointmentNestedInput
+  diagnosisForm?: Prisma.DiagnosisFormUncheckedUpdateOneWithoutAppointmentNestedInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedUpdateOneWithoutAppointmentNestedInput
+  systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
+  ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
+  payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
+  checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
+  timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
+  parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentCreateWithoutAnnualMaintenanceFormInput = {
+  id?: string
+  appointmentNumber: string
+  service: string
+  subservice?: string | null
+  name: string
+  phone: string
+  email: string
+  address: string
+  city?: string
+  zipCode?: string
+  taxCounty?: string | null
+  description?: string | null
+  preferredDate?: Date | string | null
+  preferredTime?: string | null
+  status?: $Enums.AppointmentStatus
+  notes?: string | null
+  photos?: Prisma.AppointmentCreatephotosInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eta?: Date | string | null
+  techStatus?: $Enums.TechStatus | null
+  propertyId?: string | null
+  stripePaymentIntentId?: string | null
+  signatureUrl?: string | null
+  totalAmount?: number | null
+  approvedAt?: Date | string | null
+  priority?: $Enums.JobPriority
+  isEmergency?: boolean
+  diagnosticFee?: number | null
+  diagnosticFeeStatus?: string | null
+  adminNotes?: string | null
+  source?: string
+  confirmationToken?: string | null
+  confirmedAt?: Date | string | null
+  jobType?: string | null
+  jobCategory?: string | null
+  customerType?: string | null
+  scheduledStart?: Date | string | null
+  scheduledEnd?: Date | string | null
+  estimatedMinutes?: number | null
+  arrivalWindow?: string | null
+  billingAddress?: string | null
+  equipmentId?: string | null
+  createdById?: string | null
+  leadSource?: string | null
+  lat?: number | null
+  lng?: number | null
+  assignments?: Prisma.JobAssignmentCreateNestedManyWithoutAppointmentInput
+  events?: Prisma.JobEventCreateNestedManyWithoutAppointmentInput
+  user?: Prisma.UserCreateNestedOneWithoutAppointmentsInput
+  technician?: Prisma.UserCreateNestedOneWithoutTechnicianAppointmentsInput
+  dispatcher?: Prisma.UserCreateNestedOneWithoutDispatchedAppointmentsInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutAppointmentsInput
+  project?: Prisma.ProjectCreateNestedOneWithoutAppointmentsInput
+  maintenanceVisit?: Prisma.MaintenanceVisitCreateNestedOneWithoutAppointmentInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutAppointmentInput
+  notifications?: Prisma.NotificationLogCreateNestedManyWithoutAppointmentInput
+  maintenanceLogs?: Prisma.MaintenanceLogCreateNestedManyWithoutAppointmentInput
+  formSubmissions?: Prisma.FormSubmissionCreateNestedManyWithoutAppointmentInput
+  calls?: Prisma.CallCreateNestedManyWithoutAppointmentInput
+  diagnosisForm?: Prisma.DiagnosisFormCreateNestedOneWithoutAppointmentInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticCreateNestedOneWithoutAppointmentInput
+  systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
+  ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
+  ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
+  payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
+  checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
+  timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
+  parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentUncheckedCreateWithoutAnnualMaintenanceFormInput = {
+  id?: string
+  appointmentNumber: string
+  userId?: string | null
+  service: string
+  subservice?: string | null
+  name: string
+  phone: string
+  email: string
+  address: string
+  city?: string
+  zipCode?: string
+  taxCounty?: string | null
+  description?: string | null
+  preferredDate?: Date | string | null
+  preferredTime?: string | null
+  status?: $Enums.AppointmentStatus
+  notes?: string | null
+  photos?: Prisma.AppointmentCreatephotosInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  technicianId?: string | null
+  dispatcherId?: string | null
+  eta?: Date | string | null
+  techStatus?: $Enums.TechStatus | null
+  propertyId?: string | null
+  stripePaymentIntentId?: string | null
+  signatureUrl?: string | null
+  totalAmount?: number | null
+  approvedAt?: Date | string | null
+  priority?: $Enums.JobPriority
+  isEmergency?: boolean
+  diagnosticFee?: number | null
+  diagnosticFeeStatus?: string | null
+  adminNotes?: string | null
+  source?: string
+  confirmationToken?: string | null
+  confirmedAt?: Date | string | null
+  customerId?: string | null
+  projectId?: string | null
+  jobType?: string | null
+  jobCategory?: string | null
+  customerType?: string | null
+  scheduledStart?: Date | string | null
+  scheduledEnd?: Date | string | null
+  estimatedMinutes?: number | null
+  arrivalWindow?: string | null
+  billingAddress?: string | null
+  equipmentId?: string | null
+  createdById?: string | null
+  leadSource?: string | null
+  lat?: number | null
+  lng?: number | null
+  assignments?: Prisma.JobAssignmentUncheckedCreateNestedManyWithoutAppointmentInput
+  events?: Prisma.JobEventUncheckedCreateNestedManyWithoutAppointmentInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUncheckedCreateNestedOneWithoutAppointmentInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutAppointmentInput
+  notifications?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutAppointmentInput
+  maintenanceLogs?: Prisma.MaintenanceLogUncheckedCreateNestedManyWithoutAppointmentInput
+  formSubmissions?: Prisma.FormSubmissionUncheckedCreateNestedManyWithoutAppointmentInput
+  calls?: Prisma.CallUncheckedCreateNestedManyWithoutAppointmentInput
+  diagnosisForm?: Prisma.DiagnosisFormUncheckedCreateNestedOneWithoutAppointmentInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedCreateNestedOneWithoutAppointmentInput
+  systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
+  ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
+  payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
+  checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
+  timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
+  parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentCreateOrConnectWithoutAnnualMaintenanceFormInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutAnnualMaintenanceFormInput, Prisma.AppointmentUncheckedCreateWithoutAnnualMaintenanceFormInput>
+}
+
+export type AppointmentUpsertWithoutAnnualMaintenanceFormInput = {
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutAnnualMaintenanceFormInput, Prisma.AppointmentUncheckedUpdateWithoutAnnualMaintenanceFormInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutAnnualMaintenanceFormInput, Prisma.AppointmentUncheckedCreateWithoutAnnualMaintenanceFormInput>
+  where?: Prisma.AppointmentWhereInput
+}
+
+export type AppointmentUpdateToOneWithWhereWithoutAnnualMaintenanceFormInput = {
+  where?: Prisma.AppointmentWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutAnnualMaintenanceFormInput, Prisma.AppointmentUncheckedUpdateWithoutAnnualMaintenanceFormInput>
+}
+
+export type AppointmentUpdateWithoutAnnualMaintenanceFormInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  service?: Prisma.StringFieldUpdateOperationsInput | string
+  subservice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  taxCounty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photos?: Prisma.AppointmentUpdatephotosInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  techStatus?: Prisma.NullableEnumTechStatusFieldUpdateOperationsInput | $Enums.TechStatus | null
+  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signatureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumJobPriorityFieldUpdateOperationsInput | $Enums.JobPriority
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diagnosticFee?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  diagnosticFeeStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  arrivalWindow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  assignments?: Prisma.JobAssignmentUpdateManyWithoutAppointmentNestedInput
+  events?: Prisma.JobEventUpdateManyWithoutAppointmentNestedInput
+  user?: Prisma.UserUpdateOneWithoutAppointmentsNestedInput
+  technician?: Prisma.UserUpdateOneWithoutTechnicianAppointmentsNestedInput
+  dispatcher?: Prisma.UserUpdateOneWithoutDispatchedAppointmentsNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutAppointmentsNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutAppointmentsNestedInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUpdateOneWithoutAppointmentNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutAppointmentNestedInput
+  notifications?: Prisma.NotificationLogUpdateManyWithoutAppointmentNestedInput
+  maintenanceLogs?: Prisma.MaintenanceLogUpdateManyWithoutAppointmentNestedInput
+  formSubmissions?: Prisma.FormSubmissionUpdateManyWithoutAppointmentNestedInput
+  calls?: Prisma.CallUpdateManyWithoutAppointmentNestedInput
+  diagnosisForm?: Prisma.DiagnosisFormUpdateOneWithoutAppointmentNestedInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUpdateOneWithoutAppointmentNestedInput
+  systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
+  ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
+  ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
+  payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
+  checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
+  timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
+  parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutAnnualMaintenanceFormInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  service?: Prisma.StringFieldUpdateOperationsInput | string
+  subservice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  taxCounty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photos?: Prisma.AppointmentUpdatephotosInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatcherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  techStatus?: Prisma.NullableEnumTechStatusFieldUpdateOperationsInput | $Enums.TechStatus | null
+  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signatureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumJobPriorityFieldUpdateOperationsInput | $Enums.JobPriority
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diagnosticFee?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  diagnosticFeeStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  arrivalWindow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  assignments?: Prisma.JobAssignmentUncheckedUpdateManyWithoutAppointmentNestedInput
+  events?: Prisma.JobEventUncheckedUpdateManyWithoutAppointmentNestedInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUncheckedUpdateOneWithoutAppointmentNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateOneWithoutAppointmentNestedInput
+  notifications?: Prisma.NotificationLogUncheckedUpdateManyWithoutAppointmentNestedInput
+  maintenanceLogs?: Prisma.MaintenanceLogUncheckedUpdateManyWithoutAppointmentNestedInput
+  formSubmissions?: Prisma.FormSubmissionUncheckedUpdateManyWithoutAppointmentNestedInput
+  calls?: Prisma.CallUncheckedUpdateManyWithoutAppointmentNestedInput
+  diagnosisForm?: Prisma.DiagnosisFormUncheckedUpdateOneWithoutAppointmentNestedInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedUpdateOneWithoutAppointmentNestedInput
+  systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
+  ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
+  payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
+  checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
+  timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
+  parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateManyUserInput = {
@@ -9082,6 +10363,9 @@ export type AppointmentUpdateWithoutUserInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -9155,6 +10439,9 @@ export type AppointmentUncheckedUpdateWithoutUserInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -9282,6 +10569,9 @@ export type AppointmentUpdateWithoutDispatcherInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -9355,6 +10645,9 @@ export type AppointmentUncheckedUpdateWithoutDispatcherInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -9482,6 +10775,9 @@ export type AppointmentUpdateWithoutTechnicianInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -9555,6 +10851,9 @@ export type AppointmentUncheckedUpdateWithoutTechnicianInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -9736,6 +11035,9 @@ export type AppointmentUpdateWithoutCustomerInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -9809,6 +11111,9 @@ export type AppointmentUncheckedUpdateWithoutCustomerInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -9990,6 +11295,9 @@ export type AppointmentUpdateWithoutProjectInput = {
   systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
@@ -10063,6 +11371,9 @@ export type AppointmentUncheckedUpdateWithoutProjectInput = {
   systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
@@ -10308,6 +11619,9 @@ export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   systemStartup?: boolean | Prisma.Appointment$systemStartupArgs<ExtArgs>
   ventCleaning?: boolean | Prisma.Appointment$ventCleaningArgs<ExtArgs>
   ductCleaning?: boolean | Prisma.Appointment$ductCleaningArgs<ExtArgs>
+  gutterCleaning?: boolean | Prisma.Appointment$gutterCleaningArgs<ExtArgs>
+  drivewayPressureWash?: boolean | Prisma.Appointment$drivewayPressureWashArgs<ExtArgs>
+  annualMaintenanceForm?: boolean | Prisma.Appointment$annualMaintenanceFormArgs<ExtArgs>
   jobPhotos?: boolean | Prisma.Appointment$jobPhotosArgs<ExtArgs>
   payments?: boolean | Prisma.Appointment$paymentsArgs<ExtArgs>
   checklist?: boolean | Prisma.Appointment$checklistArgs<ExtArgs>
@@ -10512,6 +11826,9 @@ export type AppointmentInclude<ExtArgs extends runtime.Types.Extensions.Internal
   systemStartup?: boolean | Prisma.Appointment$systemStartupArgs<ExtArgs>
   ventCleaning?: boolean | Prisma.Appointment$ventCleaningArgs<ExtArgs>
   ductCleaning?: boolean | Prisma.Appointment$ductCleaningArgs<ExtArgs>
+  gutterCleaning?: boolean | Prisma.Appointment$gutterCleaningArgs<ExtArgs>
+  drivewayPressureWash?: boolean | Prisma.Appointment$drivewayPressureWashArgs<ExtArgs>
+  annualMaintenanceForm?: boolean | Prisma.Appointment$annualMaintenanceFormArgs<ExtArgs>
   jobPhotos?: boolean | Prisma.Appointment$jobPhotosArgs<ExtArgs>
   payments?: boolean | Prisma.Appointment$paymentsArgs<ExtArgs>
   checklist?: boolean | Prisma.Appointment$checklistArgs<ExtArgs>
@@ -10556,6 +11873,9 @@ export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.Interna
     systemStartup: Prisma.$SystemStartupPayload<ExtArgs> | null
     ventCleaning: Prisma.$VentCleaningPayload<ExtArgs> | null
     ductCleaning: Prisma.$DuctCleaningPayload<ExtArgs> | null
+    gutterCleaning: Prisma.$GutterCleaningPayload<ExtArgs> | null
+    drivewayPressureWash: Prisma.$DrivewayPressureWashPayload<ExtArgs> | null
+    annualMaintenanceForm: Prisma.$AnnualMaintenanceFormPayload<ExtArgs> | null
     jobPhotos: Prisma.$JobPhotoPayload<ExtArgs>[]
     payments: Prisma.$JobPaymentPayload<ExtArgs>[]
     checklist: Prisma.$ServiceChecklistPayload<ExtArgs> | null
@@ -11028,6 +12348,9 @@ export interface Prisma__AppointmentClient<T, Null = never, ExtArgs extends runt
   systemStartup<T extends Prisma.Appointment$systemStartupArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$systemStartupArgs<ExtArgs>>): Prisma.Prisma__SystemStartupClient<runtime.Types.Result.GetResult<Prisma.$SystemStartupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   ventCleaning<T extends Prisma.Appointment$ventCleaningArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$ventCleaningArgs<ExtArgs>>): Prisma.Prisma__VentCleaningClient<runtime.Types.Result.GetResult<Prisma.$VentCleaningPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   ductCleaning<T extends Prisma.Appointment$ductCleaningArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$ductCleaningArgs<ExtArgs>>): Prisma.Prisma__DuctCleaningClient<runtime.Types.Result.GetResult<Prisma.$DuctCleaningPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  gutterCleaning<T extends Prisma.Appointment$gutterCleaningArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$gutterCleaningArgs<ExtArgs>>): Prisma.Prisma__GutterCleaningClient<runtime.Types.Result.GetResult<Prisma.$GutterCleaningPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  drivewayPressureWash<T extends Prisma.Appointment$drivewayPressureWashArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$drivewayPressureWashArgs<ExtArgs>>): Prisma.Prisma__DrivewayPressureWashClient<runtime.Types.Result.GetResult<Prisma.$DrivewayPressureWashPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  annualMaintenanceForm<T extends Prisma.Appointment$annualMaintenanceFormArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$annualMaintenanceFormArgs<ExtArgs>>): Prisma.Prisma__AnnualMaintenanceFormClient<runtime.Types.Result.GetResult<Prisma.$AnnualMaintenanceFormPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   jobPhotos<T extends Prisma.Appointment$jobPhotosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$jobPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Appointment$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   checklist<T extends Prisma.Appointment$checklistArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$checklistArgs<ExtArgs>>): Prisma.Prisma__ServiceChecklistClient<runtime.Types.Result.GetResult<Prisma.$ServiceChecklistPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -11885,6 +13208,63 @@ export type Appointment$ductCleaningArgs<ExtArgs extends runtime.Types.Extension
    */
   include?: Prisma.DuctCleaningInclude<ExtArgs> | null
   where?: Prisma.DuctCleaningWhereInput
+}
+
+/**
+ * Appointment.gutterCleaning
+ */
+export type Appointment$gutterCleaningArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GutterCleaning
+   */
+  select?: Prisma.GutterCleaningSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GutterCleaning
+   */
+  omit?: Prisma.GutterCleaningOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GutterCleaningInclude<ExtArgs> | null
+  where?: Prisma.GutterCleaningWhereInput
+}
+
+/**
+ * Appointment.drivewayPressureWash
+ */
+export type Appointment$drivewayPressureWashArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DrivewayPressureWash
+   */
+  select?: Prisma.DrivewayPressureWashSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DrivewayPressureWash
+   */
+  omit?: Prisma.DrivewayPressureWashOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DrivewayPressureWashInclude<ExtArgs> | null
+  where?: Prisma.DrivewayPressureWashWhereInput
+}
+
+/**
+ * Appointment.annualMaintenanceForm
+ */
+export type Appointment$annualMaintenanceFormArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AnnualMaintenanceForm
+   */
+  select?: Prisma.AnnualMaintenanceFormSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AnnualMaintenanceForm
+   */
+  omit?: Prisma.AnnualMaintenanceFormOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AnnualMaintenanceFormInclude<ExtArgs> | null
+  where?: Prisma.AnnualMaintenanceFormWhereInput
 }
 
 /**
