@@ -37,10 +37,10 @@ export default async function HomePlanConfirmationPage({
             Your payment is being processed. You will receive a confirmation email shortly.
             If you have any questions, please call us.
           </p>
-          <a href="tel:3466499353"
+          <a href="tel:+18449280875"
             className="inline-flex items-center gap-2 px-6 py-3 bg-[#1B3FA8] text-white font-bold rounded-xl">
             <Phone size={16} />
-            (346) 649-9353
+            (844) 928-0875
           </a>
         </div>
       </div>
@@ -115,10 +115,10 @@ export default async function HomePlanConfirmationPage({
           <Link href="/" className={cn(buttonVariants(), "flex-1 justify-center")}>
             Back to Home
           </Link>
-          <a href="tel:3466499353"
+          <a href="tel:+18449280875"
             className="flex-1 flex items-center justify-center gap-2 px-5 py-3 border-2 border-[#1B3FA8] text-[#1B3FA8] font-bold rounded-xl hover:bg-[#1B3FA8] hover:text-white transition-colors text-sm">
             <Phone size={15} />
-            Call Us: (346) 649-9353
+            Call Us: (844) 928-0875
           </a>
         </div>
       </div>

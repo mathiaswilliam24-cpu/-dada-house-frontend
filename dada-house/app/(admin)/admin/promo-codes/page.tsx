@@ -100,7 +100,7 @@ export default function PromoCodesPage() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Promo Codes</h1>
           <p className="text-gray-500 text-sm mt-0.5">
-            Discount codes for the HVAC maintenance plan — applied automatically at Stripe checkout
+            Discount codes for maintenance plans — applied automatically at Stripe checkout
           </p>
         </div>
         <button

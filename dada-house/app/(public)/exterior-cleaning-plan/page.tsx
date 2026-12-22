@@ -6,8 +6,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Exterior Cleaning Plan — $199 | DADA HOUSE",
-  description: "Home exterior washing, driveway cleaning & gutter cleaning in one package. $199 flat — no hidden fees. Serving Texas & North Carolina.",
+  title: "One-Time Exterior Cleaning — From $199 | DADA HOUSE",
+  description: "Home exterior washing, driveway cleaning & gutter cleaning in one visit. From $199 flat — no annual commitment, no hidden fees. Serving Texas & North Carolina.",
 };
 
 export default function ExteriorCleaningPlanPage() {
@@ -27,10 +27,10 @@ export default function ExteriorCleaningPlanPage() {
         {/* Overlay CTA at bottom of image on mobile */}
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-full max-w-xs px-4 sm:hidden">
           <Link
-            href="/booking"
+            href="/exterior-cleaning-plan/enroll"
             className={cn(buttonVariants(), "w-full justify-center bg-[#F97316] hover:bg-[#ea6a0a] text-white font-black py-4 rounded-xl text-base")}
           >
-            Book Now — $199 <ArrowRight size={16} className="ml-2" />
+            Book Now — From $199 <ArrowRight size={16} className="ml-2" />
           </Link>
         </div>
       </section>
@@ -39,10 +39,10 @@ export default function ExteriorCleaningPlanPage() {
       <section className="bg-[#0A1628] py-6 px-4 hidden sm:block">
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
-            href="/booking"
+            href="/exterior-cleaning-plan/enroll"
             className={cn(buttonVariants(), "bg-[#F97316] hover:bg-[#ea6a0a] text-white font-black px-10 py-4 rounded-xl text-lg justify-center")}
           >
-            Book Now — $199 <ArrowRight size={18} className="ml-2" />
+            Book Now — From $199 <ArrowRight size={18} className="ml-2" />
           </Link>
           <a
             href="tel:+18449280875"
@@ -54,6 +54,37 @@ export default function ExteriorCleaningPlanPage() {
         <p className="text-white/40 text-sm text-center mt-3">No hidden fees · Same-week availability · Licensed &amp; insured</p>
       </section>
 
+      {/* Pricing tiers */}
+      <section className="py-14 px-4 bg-[#F8FAFC] border-b border-slate-200">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-2xl font-black text-[#0A1628] text-center mb-2">Transparent Pricing by Home Size</h2>
+          <p className="text-slate-500 text-center text-sm mb-8">1 visit · No annual commitment · Same 5 services every time</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+            {[
+              { price: "$199", label: "Standard", desc: "1-story · up to 1,500 sq ft · 1-car driveway", popular: true },
+              { price: "$299", label: "Medium",   desc: "2-story · 1,500–2,500 sq ft · 2-car driveway", popular: false },
+              { price: "$399", label: "Large",    desc: "2-story · 2,500–3,500 sq ft · 2-car or more", popular: false },
+            ].map(t => (
+              <div key={t.label} className={`rounded-2xl p-5 border-2 text-center ${t.popular ? "border-[#F97316] bg-white shadow-lg shadow-orange-100" : "border-slate-200 bg-white"}`}>
+                {t.popular && <span className="inline-block px-2 py-0.5 bg-[#F97316] text-white text-[10px] font-black uppercase tracking-widest rounded-full mb-2">Most Popular</span>}
+                {!t.popular && <span className="inline-block px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] font-black uppercase tracking-widest rounded-full mb-2">{t.label}</span>}
+                <div className="flex items-baseline justify-center gap-1 mb-1">
+                  <span className={`text-4xl font-black ${t.popular ? "text-[#F97316]" : "text-[#0A1628]"}`}>{t.price}</span>
+                  <span className="text-slate-400 text-sm">flat</span>
+                </div>
+                <p className="text-slate-500 text-xs mt-1">{t.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            <p className="text-slate-400 text-xs mb-3">3+ floors or over 3,500 sq ft? <a href="tel:+18449280875" className="text-[#F97316] font-bold underline">Call us for a custom quote</a></p>
+            <Link href="/exterior-cleaning-plan/enroll" className={cn(buttonVariants(), "bg-[#F97316] hover:bg-[#ea6a0a] text-white font-black px-8 py-3 rounded-xl justify-center")}>
+              Book My Visit <ArrowRight size={16} className="ml-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Why DADA HOUSE */}
       <section className="py-16 px-4">
         <div className="max-w-2xl mx-auto">
@@ -62,7 +93,7 @@ export default function ExteriorCleaningPlanPage() {
             {[
               "Licensed, insured, and background-checked technicians",
               "Before & after photos provided after every visit",
-              "Flat $199 rate — no surprises on the invoice",
+              "Flat rate — no surprises on the invoice",
               "Same-week scheduling available in most areas",
               "Satisfaction guaranteed — we come back if you're not happy",
             ].map((item) => (
@@ -129,10 +160,10 @@ export default function ExteriorCleaningPlanPage() {
           <p className="text-white/60 mb-8">Schedule online in 2 minutes or call us directly.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/booking"
+              href="/exterior-cleaning-plan/enroll"
               className={cn(buttonVariants(), "bg-[#F97316] hover:bg-[#ea6a0a] text-white font-black px-8 py-4 rounded-xl text-base justify-center")}
             >
-              Book Online — $199 <ArrowRight size={16} className="ml-2" />
+              Book Online — From $199 <ArrowRight size={16} className="ml-2" />
             </Link>
             <a
               href="tel:+18449280875"

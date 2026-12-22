@@ -10,6 +10,22 @@ export type PropertyProfile = {
   drivewayCars: 1 | 2 | 3;  // 1 / 2 / 3+
 };
 
+export const ONE_TIME_TIERS: HomePlanTier[] = [
+  { price: 199, label: "Standard", description: "1-story · up to 1,500 sq ft · 1-car driveway" },
+  { price: 299, label: "Medium",   description: "2-story · 1,500–2,500 sq ft · 2-car driveway" },
+  { price: 399, label: "Large",    description: "2-story · 2,500–3,500 sq ft · 2-car or more" },
+];
+
+export function calcOneTimeTier(p: PropertyProfile): HomePlanTier | null {
+  if (p.floors === 1 && p.sqft <= 1500 && p.drivewayCars <= 1)
+    return ONE_TIME_TIERS[0];
+  if (p.floors <= 2 && p.sqft >= 1500 && p.sqft <= 2500 && p.drivewayCars <= 2)
+    return ONE_TIME_TIERS[1];
+  if (p.floors <= 2 && p.sqft >= 2500 && p.sqft <= 3500 && p.drivewayCars >= 2)
+    return ONE_TIME_TIERS[2];
+  return null;
+}
+
 export function calcHomePlanTier(p: PropertyProfile): HomePlanTier | null {
   const { floors, sqft, drivewayCars } = p;
 

@@ -187,6 +187,48 @@ async function sendHomePlanConfirmationSMS(contract: Pick<ConfirmContract, "phon
   await sendSMS(phone, msg).catch(err => console.error("Home plan confirmation SMS error:", err));
 }
 
+function buildExteriorCleanConfirmEmail({ name, appointmentNumber, address, subservice, price }: {
+  name: string; appointmentNumber: string; address: string; subservice: string; price: string;
+}) {
+  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f4f6fb;font-family:Arial,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6fb;padding:32px 16px;">
+  <tr><td align="center">
+    <table width="100%" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);">
+      <tr><td style="background:#1B3FA8;padding:24px 32px;text-align:center;">
+        <p style="margin:0;color:#F7921A;font-size:22px;font-weight:900;">DADA HOUSE</p>
+        <p style="margin:4px 0 0;color:#fff;font-size:13px;opacity:.8;">Exterior Cleaning Service</p>
+      </td></tr>
+      <tr><td style="padding:28px 32px;">
+        <p style="margin:0 0 4px;font-size:18px;font-weight:700;color:#16a34a;">✅ Booking Confirmed!</p>
+        <p style="margin:0 0 20px;color:#666;font-size:13px;">Hi ${name}, your one-time exterior cleaning visit is confirmed.</p>
+        <table width="100%" style="background:#f8faff;border-radius:12px;padding:16px;margin-bottom:16px;">
+          <tr><td style="padding:4px 0;color:#555;font-size:13px;"><strong style="color:#1B3FA8;">Booking #:</strong> ${appointmentNumber}</td></tr>
+          <tr><td style="padding:4px 0;color:#555;font-size:13px;"><strong style="color:#1B3FA8;">Service:</strong> ${subservice || "One-Time Exterior Clean"}</td></tr>
+          <tr><td style="padding:4px 0;color:#555;font-size:13px;"><strong style="color:#1B3FA8;">Address:</strong> ${address}</td></tr>
+          ${price ? `<tr><td style="padding:4px 0;color:#555;font-size:13px;"><strong style="color:#1B3FA8;">Amount Paid:</strong> ${price}</td></tr>` : ""}
+        </table>
+        <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#0A1628;">Services included in your visit:</p>
+        <ul style="margin:0 0 20px;padding-left:20px;color:#555;font-size:13px;line-height:1.8;">
+          <li>Exterior House Washing (siding &amp; façade)</li>
+          <li>AC Condenser Coil Cleaning</li>
+          <li>Gutter Cleaning</li>
+          <li>Driveway Pressure Washing</li>
+          <li>Preventive Exterior Inspection + Report</li>
+        </ul>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin-bottom:16px;">
+          <p style="margin:0;color:#166534;font-size:13px;font-weight:600;">📅 Next Step</p>
+          <p style="margin:4px 0 0;color:#15803d;font-size:13px;">Our team will contact you within 24–48 hours to schedule your visit date and time.</p>
+        </div>
+        <p style="margin:0;color:#999;font-size:12px;text-align:center;">Questions? Call (844) 928-0875 · customerservice@dada-house.com</p>
+      </td></tr>
+      <tr><td style="background:#f4f6fb;padding:16px 32px;text-align:center;">
+        <p style="margin:0;color:#999;font-size:12px;">DADA HOUSE LLC · TX · NC · (844) 928-0875</p>
+      </td></tr>
+    </table>
+  </td></tr>
+</table></body></html>`;
+}
+
 export async function POST(req: NextRequest) {
   const stripe = getStripe();
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -295,6 +337,73 @@ export async function POST(req: NextRequest) {
         break;
       }
 
+      default: break;
+    }
+
+    // ── ONE-TIME EXTERIOR CLEAN (mode: "payment") ──────────────────────────
+    if (event.type === "checkout.session.completed") {
+      const session = event.data.object as Stripe.Checkout.Session;
+      if (session.mode === "payment" && session.metadata?.planType === "exterior_clean_one_time") {
+        const appointmentId = session.metadata?.appointmentId;
+        if (appointmentId) {
+          const appt = await db.appointment.findUnique({ where: { id: appointmentId } });
+          if (appt && appt.status !== "CONFIRMED") {
+            const paymentIntentId = typeof session.payment_intent === "string"
+              ? session.payment_intent : null;
+
+            await db.appointment.update({
+              where: { id: appointmentId },
+              data: { status: "CONFIRMED", stripePaymentIntentId: paymentIntentId },
+            });
+
+            const firstName = appt.name.split(" ")[0] ?? appt.name;
+            const price = appt.totalAmount ? `$${appt.totalAmount}` : "";
+
+            if (appt.phone) {
+              await sendOutboundSms(appt.phone,
+                `Hi ${firstName}! ✅ Your DADA HOUSE Exterior Cleaning visit is confirmed${price ? ` (${price})` : ""}. We'll contact you within 24-48h to schedule your date. Questions? Call (844) 928-0875. Ref #${appt.appointmentNumber}.`
+              ).catch(console.error);
+            }
+
+            // Confirmation email to customer
+            if (appt.email) {
+              await resend.emails.send({
+                from: FROM_EMAIL,
+                to: appt.email,
+                subject: `✅ Booking Confirmed — Exterior Cleaning #${appt.appointmentNumber} | DADA HOUSE`,
+                html: buildExteriorCleanConfirmEmail({
+                  name: appt.name,
+                  appointmentNumber: appt.appointmentNumber,
+                  address: `${appt.address}, ${appt.city}`,
+                  subservice: appt.subservice ?? "",
+                  price,
+                }),
+              }).catch(console.error);
+            }
+
+            // Office alert
+            await alertOffice({
+              title: "NEW ONE-TIME EXTERIOR CLEAN BOOKING",
+              url: "/admin/appointments",
+              tag: `ec-${appointmentId}`,
+              text: [
+                `Customer: ${appt.name}`,
+                `Phone: ${appt.phone}`,
+                `Email: ${appt.email}`,
+                `Service: ${appt.subservice ?? "One-Time Exterior Clean"}`,
+                `Address: ${appt.address}, ${appt.city}`,
+                `Payment: CONFIRMED${price ? ` - ${price}` : ""}`,
+                `Appointment #${appt.appointmentNumber}`,
+                "Action: schedule the visit within 24-48h",
+              ].join("\n"),
+            }).catch(console.error);
+          }
+        }
+      }
+    }
+
+    // Resume original switch for remaining event types
+    switch (event.type) {
       case "payment_intent.succeeded": {
         // (Same bookkeeping as /api/payments/webhook, so one Stripe endpoint covers every payment.)
         const intent = event.data.object as Stripe.PaymentIntent;

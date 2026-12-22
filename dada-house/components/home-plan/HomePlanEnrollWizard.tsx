@@ -341,9 +341,9 @@ export default function HomePlanEnrollWizard() {
                   <p className="text-sm font-black text-amber-800">Your home requires a custom quote</p>
                   <p className="text-xs text-amber-700">Homes larger than 3,500 sq ft or with 3+ floors need an on-site evaluation before we can give you a price.</p>
                   <div className="flex flex-col sm:flex-row gap-2 pt-1">
-                    <a href="tel:3466499353"
+                    <a href="tel:+18449280875"
                       className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0A1628] text-white text-sm font-bold rounded-xl">
-                      <Phone size={14} /> Call (346) 649-9353
+                      <Phone size={14} /> Call (844) 928-0875
                     </a>
                     <a href="/booking"
                       className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border-2 border-[#0A1628] text-[#0A1628] text-sm font-bold rounded-xl hover:bg-[#0A1628] hover:text-white transition-colors">

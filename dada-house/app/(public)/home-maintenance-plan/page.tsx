@@ -73,7 +73,7 @@ const faqs = [
   },
   {
     q: "What areas do you serve?",
-    a: "We currently serve Texas and North Carolina. Call (346) 649-9353 to confirm your city.",
+    a: "We currently serve Texas and North Carolina. Call (844) 928-0875 to confirm your city.",
   },
   {
     q: "Can I combine this with the HVAC Maintenance Plan?",
@@ -126,11 +126,11 @@ export default function HomeMaintenancePlanPage() {
                   <Calendar size={18} />
                   Enroll Now — From $389/Year
                 </Link>
-                <a href="tel:3466499353"
+                <a href="tel:+18449280875"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-base text-white transition-colors"
                   style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}>
                   <Phone size={16} />
-                  (346) 649-9353
+                  (844) 928-0875
                 </a>
               </div>
 
@@ -311,34 +311,43 @@ export default function HomeMaintenancePlanPage() {
             ))}
           </div>
 
-          {/* One-time + Custom */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="rounded-2xl p-6 border-2 border-slate-200 bg-[#F8FAFC] flex flex-col">
-              <span className="inline-block px-3 py-1 bg-slate-200 text-slate-600 text-xs font-bold rounded-full uppercase tracking-wider mb-3 self-start">One-Time Service</span>
-              <div className="flex items-baseline gap-2 mb-1">
-                <span className="text-5xl font-black text-[#0A1628]">$199</span>
-                <span className="text-slate-400">flat</span>
+          {/* One-time tiers */}
+          <div className="rounded-2xl border-2 border-slate-200 bg-[#F8FAFC] p-6 mb-5">
+            <div className="flex items-center justify-between mb-5">
+              <div>
+                <span className="inline-block px-3 py-1 bg-slate-200 text-slate-600 text-xs font-bold rounded-full uppercase tracking-wider mb-1">One-Time Service</span>
+                <p className="text-slate-500 text-sm">1 visit · No annual commitment · Same 5 services</p>
               </div>
-              <p className="text-slate-500 text-sm mb-4">1 visit · No commitment required</p>
-              <div className="space-y-2 mb-6 flex-1">
-                {["Home Exterior Cleaning", "Driveway Pressure Washing", "Gutter Cleaning"].map(s => (
-                  <div key={s} className="flex items-center gap-2 text-slate-700 text-sm">
-                    <CheckCircle size={14} className="text-slate-400 shrink-0" /> {s}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+              {[
+                { price: "$199", label: "Standard", desc: "1-story · ≤1,500 sq ft · 1-car driveway" },
+                { price: "$299", label: "Medium",   desc: "2-story · 1,500–2,500 sq ft · 2-car driveway" },
+                { price: "$399", label: "Large",    desc: "2-story · 2,500–3,500 sq ft · 2-car or more" },
+              ].map(t => (
+                <div key={t.label} className="bg-white rounded-xl border border-slate-200 p-4 text-center">
+                  <span className="inline-block px-2 py-0.5 bg-slate-100 text-slate-500 text-xs font-bold rounded-full uppercase tracking-wider mb-2">{t.label}</span>
+                  <div className="flex items-baseline justify-center gap-1 mb-1">
+                    <span className="text-3xl font-black text-[#0A1628]">{t.price}</span>
+                    <span className="text-slate-400 text-xs">flat</span>
                   </div>
-                ))}
-              </div>
-              <Link href="/exterior-cleaning-plan" className="inline-flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm text-[#0A1628] border-2 border-[#0A1628] hover:bg-[#0A1628] hover:text-white transition-colors">
-                Book $199 Plan <ArrowRight size={15} />
-              </Link>
+                  <p className="text-slate-500 text-xs">{t.desc}</p>
+                </div>
+              ))}
             </div>
-            <div className="rounded-2xl p-6 border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col justify-center text-center">
-              <p className="text-2xl mb-2">🏠</p>
-              <p className="font-black text-[#0A1628] mb-1">Larger Home?</p>
-              <p className="text-slate-500 text-sm mb-4">3+ floors or over 3,500 sq ft? We'll come out and give you a custom quote.</p>
-              <a href="tel:3466499353" className="inline-flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-sm bg-[#0A1628] text-white hover:bg-[#0D2550] transition-colors">
-                <Phone size={14} /> Call (346) 649-9353
-              </a>
-            </div>
+            <Link href="/exterior-cleaning-plan/enroll" className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm text-[#0A1628] border-2 border-[#0A1628] hover:bg-[#0A1628] hover:text-white transition-colors">
+              Book a One-Time Service <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          {/* Custom quote */}
+          <div className="rounded-2xl p-6 border-2 border-dashed border-slate-300 bg-slate-50 text-center">
+            <p className="text-2xl mb-2">🏠</p>
+            <p className="font-black text-[#0A1628] mb-1">Larger Home?</p>
+            <p className="text-slate-500 text-sm mb-4">3+ floors or over 3,500 sq ft? We'll come out and give you a custom quote.</p>
+            <a href="tel:+18449280875" className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-sm bg-[#0A1628] text-white hover:bg-[#0D2550] transition-colors">
+              <Phone size={14} /> Call (844) 928-0875
+            </a>
           </div>
         </div>
       </section>

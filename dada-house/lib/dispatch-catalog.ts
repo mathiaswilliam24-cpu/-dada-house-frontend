@@ -46,7 +46,9 @@ export const JOB_TYPES = {
       "Annual Plan Visit 2 — Medium",
       "Annual Plan Visit 1 — Large",
       "Annual Plan Visit 2 — Large",
-      "One-Time Exterior Clean",
+      "One-Time Exterior Clean — Standard",
+      "One-Time Exterior Clean — Medium",
+      "One-Time Exterior Clean — Large",
     ],
   },
   OTHER: {
