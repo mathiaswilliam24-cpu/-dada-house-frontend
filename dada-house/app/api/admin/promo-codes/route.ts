@@ -60,6 +60,12 @@ export async function POST(req: NextRequest) {
   const { code, name, type, amount, maxUses, expiresAt } = parsed.data;
   const stripe = getStripe();
 
+  // Convert YYYY-MM-DD date to end-of-day US Central time (UTC-6) so "Dec 23"
+  // doesn't become Dec 22 at 18:00 CST due to UTC midnight interpretation.
+  const expiryTs = expiresAt
+    ? Math.floor((new Date(`${expiresAt}T23:59:59-06:00`).getTime()) / 1000)
+    : null;
+
   try {
     const coupon = await stripe.coupons.create({
       name,
@@ -68,14 +74,14 @@ export async function POST(req: NextRequest) {
         : { amount_off: Math.round(amount * 100), currency: "usd" }),
       duration: "once",
       ...(maxUses ? { max_redemptions: maxUses } : {}),
-      ...(expiresAt ? { redeem_by: Math.floor(new Date(expiresAt).getTime() / 1000) } : {}),
+      ...(expiryTs ? { redeem_by: expiryTs } : {}),
     });
 
     const promoCode = await stripe.promotionCodes.create({
       promotion: { type: "coupon", coupon: coupon.id },
       code,
       ...(maxUses ? { max_redemptions: maxUses } : {}),
-      ...(expiresAt ? { expires_at: Math.floor(new Date(expiresAt).getTime() / 1000) } : {}),
+      ...(expiryTs ? { expires_at: expiryTs } : {}),
     });
 
     return NextResponse.json({
