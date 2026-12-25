@@ -6,7 +6,7 @@ import { nextCallNumber, autoAssignFromBooking } from "@/lib/dispatch";
 import { parseDateInput } from "@/lib/dates";
 import { resend, FROM_EMAIL } from "@/lib/resend";
 import { sendSMS } from "@/lib/twilio";
-import { sendOutboundSms } from "@/lib/messaging";
+import { sendOutboundSms, sendTransactionalSms } from "@/lib/messaging";
 import { appointmentConfirmationHtml, adminAppointmentAlertHtml } from "@/lib/email-templates";
 import crypto from "crypto";
 
@@ -174,7 +174,7 @@ export async function POST(req: NextRequest) {
           .catch(console.error),
 
         smsConsent && parsed.data.phone
-          ? sendSMS(
+          ? sendTransactionalSms(
               parsed.data.phone,
               `DADA HOUSE: Hi ${parsed.data.name}, your appointment #${appointmentNumber} for ${parsed.data.service} has been received!${parsed.data.preferredDate ? ` Requested: ${parsed.data.preferredDate}${parsed.data.preferredTime ? ` at ${parsed.data.preferredTime}` : ""}` : ""} Our team will contact you shortly to confirm. Questions? Call (844) 928-0875.`
             ).catch(console.error)

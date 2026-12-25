@@ -11,7 +11,7 @@ import { normalizePhone } from "@/lib/customers";
 import { createShortLink } from "@/lib/short-links";
 import { pointsForPaymentIntent, pointsForSubscriptionInvoice } from "@/lib/payment-points";
 import { portalInviteUrl } from "@/lib/portal-access";
-import { sendOutboundSms } from "@/lib/messaging";
+import { sendOutboundSms, sendTransactionalSms } from "@/lib/messaging";
 import { dollarToPoints } from "@/lib/loyalty";
 
 /**
@@ -108,7 +108,7 @@ async function sendConfirmationSMS(contract: Pick<ConfirmContract, "token" | "ph
   const phone = normalizePhone(contract.phone);
   const link = await createShortLink(signUrl(contract.token)).catch(() => signUrl(contract.token));
   const msg = `Hi ${contract.firstName}! 🏠 Your DADA HOUSE HVAC Maintenance Plan is active (Membership #${contract.membershipNumber}). ${contract.numberOfSystems} system${contract.numberOfSystems !== 1 ? "s" : ""} covered. Last step - sign your contract: ${link} . Call (844) 928-0875 for priority service. Reply STOP to opt out.`;
-  await sendSMS(phone, msg).catch(err => console.error("Confirmation SMS error:", err));
+  await sendTransactionalSms(phone, msg).catch(err => console.error("Confirmation SMS error:", err));
 }
 
 /** Home Maintenance Plan (exterior services) — agreement already signed in the wizard. */
@@ -184,7 +184,7 @@ async function sendHomePlanConfirmationSMS(contract: Pick<ConfirmContract, "phon
   if (!contract.phone) return;
   const phone = normalizePhone(contract.phone);
   const msg = `Hi ${contract.firstName}! 🏠 Your DADA HOUSE Home Maintenance Plan is active (Membership #${contract.membershipNumber}). 2 exterior service visits/year included. Our team will contact you within 24-48h to schedule your first visit. Priority line: (844) 928-0875. Reply STOP to opt out.`;
-  await sendSMS(phone, msg).catch(err => console.error("Home plan confirmation SMS error:", err));
+  await sendTransactionalSms(phone, msg).catch(err => console.error("Home plan confirmation SMS error:", err));
 }
 
 function buildExteriorCleanConfirmEmail({ name, appointmentNumber, address, subservice, price }: {

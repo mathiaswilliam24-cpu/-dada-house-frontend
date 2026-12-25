@@ -94,6 +94,19 @@ export async function sendOutboundSms(
   return dispatchSms(thread.id, phone, body, opts);
 }
 
+/**
+ * Sends a transactional SMS (appointment confirmation, schedule notification, cancellation, etc.)
+ * and logs it to the customer's MessageThread so it appears in /messages.
+ * Skips DNC check and opt-in preamble — transactional messages are TCPA-exempt.
+ */
+export async function sendTransactionalSms(to: string, body: string) {
+  const phone = normalizePhone(to);
+  if (!phone) return;
+  const customer = await findOrCreateCustomerByPhone(phone).catch(() => null);
+  const { thread } = await getOrCreateThread(phone, customer?.id ?? null);
+  return dispatchSms(thread.id, phone, body).catch(console.error);
+}
+
 /** Texts a caller whose call nobody took. At most once per 30 minutes per number (repeated tries). */
 export async function sendMissedCallSms(fromNumber: string, customerId?: string | null) {
   const phone = normalizePhone(fromNumber);

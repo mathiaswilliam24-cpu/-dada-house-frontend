@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { z } from "zod";
 import { resend, FROM_EMAIL } from "@/lib/resend";
 import { sendSMS } from "@/lib/twilio";
+import { sendTransactionalSms } from "@/lib/messaging";
 import { statusUpdateHtml } from "@/lib/email-templates";
 import { notifyCanceled } from "@/lib/dispatch-notify";
 import { logJobEvent } from "@/lib/dispatch";
@@ -135,9 +136,9 @@ export async function PATCH(
             )
           : Promise.resolve(),
 
-        // SMS → client
+        // SMS → client (logged to MessageThread)
         appt.phone
-          ? sendSMS(
+          ? sendTransactionalSms(
               appt.phone,
               `DADA HOUSE: Great news! A technician has been assigned to your appointment #${appt.appointmentNumber}.\n` +
               `Service: ${appt.service}\n` +
@@ -199,7 +200,7 @@ export async function PATCH(
           : Promise.resolve(),
 
         appt.phone
-          ? sendSMS(
+          ? sendTransactionalSms(
               appt.phone,
               `Hi ${appt.name.split(" ")[0]}! 👋\n\n` +
               `DADA HOUSE has confirmed your appointment:\n\n` +
@@ -240,7 +241,7 @@ export async function PATCH(
           .catch(console.error),
 
         updated.phone
-          ? sendSMS(
+          ? sendTransactionalSms(
               updated.phone,
               `DADA HOUSE: Your appointment #${updated.appointmentNumber} status: ${updated.status.replace("_", " ")}. ${updated.notes ? updated.notes : ""}`
             ).catch(console.error)
