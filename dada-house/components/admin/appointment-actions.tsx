@@ -18,12 +18,14 @@ const ARRIVAL_WINDOWS = [
   "Morning: 8 AM – 12 PM",
   "Afternoon: 12 PM – 4 PM",
   "Late Afternoon: 4 PM – 6 PM",
+  "8 AM – 10 AM",
   "9 AM – 11 AM",
   "10 AM – 12 PM",
   "11 AM – 1 PM",
   "1 PM – 3 PM",
   "2 PM – 4 PM",
   "3 PM – 5 PM",
+  "Custom...",
 ];
 
 interface Technician { id: string; name: string | null; }
@@ -60,6 +62,7 @@ export function AppointmentActions({
   const [notes, setNotes] = useState(currentNotes ?? "");
   const [technicianId, setTechnicianId] = useState(currentTechnicianId ?? "");
   const [arrivalWindow, setArrivalWindow] = useState(currentArrivalWindow ?? "");
+  const [customWindow, setCustomWindow] = useState(false);
   const [scheduledDate, setScheduledDate] = useState(
     currentScheduledDate ? new Date(currentScheduledDate).toISOString().split("T")[0] : ""
   );
@@ -297,8 +300,11 @@ export function AppointmentActions({
             <div>
               <label className="block text-xs font-medium text-gray-600 mb-1">Arrival Window</label>
               <select
-                value={arrivalWindow}
-                onChange={(e) => setArrivalWindow(e.target.value)}
+                value={customWindow ? "Custom..." : arrivalWindow}
+                onChange={(e) => {
+                  if (e.target.value === "Custom...") { setCustomWindow(true); setArrivalWindow(""); }
+                  else { setCustomWindow(false); setArrivalWindow(e.target.value); }
+                }}
                 className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 bg-white"
               >
                 <option value="">— Select window —</option>
@@ -306,6 +312,16 @@ export function AppointmentActions({
                   <option key={w} value={w}>{w}</option>
                 ))}
               </select>
+              {customWindow && (
+                <input
+                  type="text"
+                  placeholder="ex: 8 AM – 9 AM"
+                  value={arrivalWindow}
+                  onChange={(e) => setArrivalWindow(e.target.value)}
+                  autoFocus
+                  className="mt-1.5 w-full text-sm border border-blue-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400"
+                />
+              )}
             </div>
             <button
               onClick={handleNotifyClient}
