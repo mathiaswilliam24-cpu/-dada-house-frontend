@@ -169,6 +169,12 @@ export default async function AdminAppointmentDetailPage({
                 <Clock className="w-3.5 h-3.5" />
                 Created {formatDate(appt.createdAt.toISOString())}
               </div>
+              {appt.leadSource && (
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="text-gray-400">Lead source:</span>
+                  <span className="font-medium text-[#1B3FA8] bg-blue-50 px-2 py-0.5 rounded-full">{appt.leadSource}</span>
+                </div>
+              )}
               {appt.description && (
                 <div className="mt-3 p-3 bg-gray-50 rounded-lg">
                   <p className="text-xs font-medium text-gray-500 mb-1">Description</p>

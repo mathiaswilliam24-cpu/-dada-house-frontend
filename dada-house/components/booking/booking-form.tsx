@@ -210,7 +210,7 @@ function BookingFormInner() {
       const res = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, smsConsent, ...(isDiagnostic ? { diagnosticFee: 89 } : {}) }),
+        body: JSON.stringify({ ...data, smsConsent, ...(isDiagnostic ? { diagnosticFee: 89 } : {}), leadSource: (await import("@/components/analytics/UTMCapture")).getLeadSource() }),
       });
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || "Failed to submit");

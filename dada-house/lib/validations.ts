@@ -36,6 +36,7 @@ export const appointmentSchema = z.object({
   preferredDate: z.string().optional(),
   preferredTime: z.string().optional(),
   photos: z.array(z.string()).default([]),
+  leadSource: z.string().optional(),
 });
 
 // Booking submitted by the AI voice agent (Vapi) — looser than the website
