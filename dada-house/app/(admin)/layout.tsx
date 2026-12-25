@@ -294,10 +294,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </span>
         </Link>
         <AdminMobileNav
-          navGroups={visibleNavGroups}
           userName={session.user.name ?? session.user.email ?? ""}
           roleLabel={ROLE_LABEL[session.user.role] ?? "Administrator"}
           avatarLetter={(session.user.name?.trim() || session.user.email || "A")[0]?.toUpperCase() ?? "A"}
+          isSuperAdmin={session.user.role === "SUPER_ADMIN"}
           signOutAction={async () => { "use server"; await signOut({ redirectTo: "/" }); }}
         />
       </header>

@@ -67,7 +67,6 @@ export default async function DispatcherLayout({ children }: { children: React.R
         <div className="flex items-center gap-3">
           <AgentStatusControl compact />
           <DispatcherMobileNav
-            navItems={navItems}
             userName={session.user.name ?? session.user.email ?? ""}
             signOutAction={async () => { "use server"; await signOut({ redirectTo: "/" }); }}
           />
