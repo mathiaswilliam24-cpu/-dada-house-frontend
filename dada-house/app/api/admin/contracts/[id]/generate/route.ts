@@ -136,11 +136,16 @@ function buildFlooringPrompt(contract: {
   }, 0);
   const effectiveMaterialCost = Number(contract.materialCost) > 0 ? contract.materialCost : computedMatCost;
 
+  const total = Number(contract.total);
   const paymentSchedule = Array.isArray(contract.paymentSchedule) && (contract.paymentSchedule as unknown[]).length > 0
     ? (contract.paymentSchedule as Array<{ description: string; amount: number; dueDate?: string }>)
         .map((p) => `- ${p.description}: $${Number(p.amount).toFixed(2)}${p.dueDate ? ` (due ${p.dueDate})` : ""}`)
         .join("\n")
-    : "To be determined";
+    : `⚠ PAYMENT SCHEDULE REQUIRED BEFORE SIGNING — standard schedule below (adjust if agreed otherwise):
+- Deposit (30% upon contract signing): $${(total * 0.30).toFixed(2)}
+- Progress Payment (50% when materials delivered / work begins): $${(total * 0.50).toFixed(2)}
+- Final Payment (20% upon project completion and customer walk-through): $${(total * 0.20).toFixed(2)}
+NOTE: Customer must initial the payment schedule before this contract is considered executed.`;
 
   return `You are a professional Texas licensed contractor writing a legally structured flooring installation contract. Generate a complete, professional FLOORING INSTALLATION & REPLACEMENT AGREEMENT based on the following project details.
 
@@ -207,11 +212,11 @@ Write the full contract as plain text with these clearly labeled sections:
 6. PROJECT SCHEDULE
 7. CONTRACT PRICE AND PAYMENT TERMS (reference the exact payment amounts and trigger events)
 8. CHANGE ORDER POLICY (mandatory: any work beyond original scope, any additional damage discovered, any material substitution requires a written, signed Change Order before work proceeds; no verbal authorizations accepted)
-9. MATERIAL SUBSTITUTION POLICY (if specified material is unavailable, contractor will present Material Approval form for customer selection before ordering alternative)
-10. WORKMANSHIP WARRANTY (specify what is covered, duration, claim process)
+9. MATERIAL SUBSTITUTION POLICY (if specified material is unavailable, DADA HOUSE will present a Material Approval form for customer selection before ordering an alternative)
+10. WORKMANSHIP WARRANTY — USE EXACTLY the duration from the WARRANTY section above: ${contract.workmanshipWarrantyMonths ? `${contract.workmanshipWarrantyMonths} months` : "90 days"} — do NOT change this number under any circumstances
 11. MANUFACTURER WARRANTY (specify product warranty terms, who registers, who files claims)
 12. CUSTOMER RESPONSIBILITIES (furniture removal, pet/child access restriction, climate control, subfloor access)
-13. CONTRACTOR RESPONSIBILITIES (surface preparation, cleanup, disposal of old flooring if included)
+13. DADA HOUSE RESPONSIBILITIES (surface preparation, cleanup, disposal of old flooring if included)
 14. EXISTING CONDITIONS DISCLAIMER (subfloor condition, moisture levels, levelness — hidden damage triggers Change Order)
 15. CANCELLATION POLICY
 16. GOVERNING LAW AND DISPUTE RESOLUTION (${disputeResolution} first, then binding arbitration under the laws of ${stateForLaw})
@@ -224,13 +229,20 @@ Date: _____________________________
 **DADA HOUSE LLC:**
 Date: _____________________________
 
-(Note: "DADA HOUSE LLC" is already the company's legal signature — do NOT add a Signature line or the word "Contractor" on DADA HOUSE LLC's block. Only the customer signs; DADA HOUSE LLC countersigns with date only.)
+(Note: "DADA HOUSE LLC" is already the company's legal signature — do NOT add a Signature line on DADA HOUSE LLC's block. Only the customer signs; DADA HOUSE LLC countersigns with date only.)
+
+CRITICAL LANGUAGE RULE — STRICTLY ENFORCED:
+- NEVER use the word "contractor" or "Contractor" anywhere in the contract
+- Always write "DADA HOUSE" or "DADA HOUSE LLC" instead
+- Example: instead of "The contractor shall..." write "DADA HOUSE shall..."
+- Example: instead of "Contractor Responsibilities" write "DADA HOUSE Responsibilities"
+- This rule applies to every single sentence, section heading, and clause in the document
 
 IMPORTANT RULES:
 - Never invent prices, quantities, dimensions, or areas not provided above
 - Use ONLY the numbers from the pricing section above — do not calculate or modify them
 - Do not invent warranty terms beyond what is specified
-- ${stateForLaw} contractor law applies
+- ${stateForLaw} law applies
 - Include a note that work cannot begin until this contract is signed by all parties
 - Include a note that any modifications to scope require a signed Change Order
 - In Section 3, list EVERY material from the MATERIALS SPECIFIED section above with its full details
@@ -314,9 +326,13 @@ function buildGenericPrompt(contract: {
     ? (contract.paymentSchedule as Array<{ description: string; amount: number; dueDate?: string }>)
         .map((p) => `- ${p.description}: $${Number(p.amount).toFixed(2)}${p.dueDate ? ` (due ${p.dueDate})` : ""}`)
         .join("\n")
-    : "To be determined";
+    : `⚠ PAYMENT SCHEDULE REQUIRED BEFORE SIGNING — standard schedule below (adjust if agreed otherwise):
+- Deposit (30% upon contract signing): $${(Number(contract.total) * 0.30).toFixed(2)}
+- Progress Payment (50% when materials delivered / work begins): $${(Number(contract.total) * 0.50).toFixed(2)}
+- Final Payment (20% upon project completion and customer walk-through): $${(Number(contract.total) * 0.20).toFixed(2)}
+NOTE: Customer must initial the payment schedule before this contract is considered executed.`;
 
-  return `You are a professional contractor licensed in ${stateForLaw} writing a legally structured home-services contract. Generate a complete, professional contract document based on the following project details.
+  return `You are a professional DADA HOUSE LLC representative writing a legally structured home-services contract. Generate a complete, professional contract document based on the following project details.
 
 CONTRACT DETAILS:
 - Contract Number: ${contract.contractNumber}
@@ -373,10 +389,10 @@ Write the full contract as plain text with these clearly labeled sections:
 4. PROJECT SCHEDULE
 5. CONTRACT PRICE AND PAYMENT TERMS
 6. CHANGE ORDER POLICY (include: no work beyond original scope without signed Change Order, any additional work discovered during project requires written authorization before proceeding)
-7. WORKMANSHIP WARRANTY
+7. WORKMANSHIP WARRANTY — USE EXACTLY the duration from the WARRANTY section above: ${contract.workmanshipWarrantyMonths ? `${contract.workmanshipWarrantyMonths} months` : "1 year"} — do NOT change this number
 8. MANUFACTURER WARRANTY
 9. CUSTOMER RESPONSIBILITIES
-10. CONTRACTOR RESPONSIBILITIES
+10. DADA HOUSE RESPONSIBILITIES
 11. EXISTING CONDITIONS DISCLAIMER
 12. CANCELLATION POLICY
 13. LIMITATION OF LIABILITY
@@ -392,13 +408,20 @@ Date: _____________________________
 **DADA HOUSE LLC:**
 Date: _____________________________
 
-(Note: "DADA HOUSE LLC" is already the company's legal signature — do NOT add a Signature line or the word "Contractor" on DADA HOUSE LLC's block. Only the customer signs; DADA HOUSE LLC countersigns with date only.)
+(Note: "DADA HOUSE LLC" is already the company's legal signature — do NOT add a Signature line on DADA HOUSE LLC's block. Only the customer signs; DADA HOUSE LLC countersigns with date only.)
+
+CRITICAL LANGUAGE RULE — STRICTLY ENFORCED:
+- NEVER use the word "contractor" or "Contractor" anywhere in the contract
+- Always write "DADA HOUSE" or "DADA HOUSE LLC" instead
+- Example: instead of "The contractor shall..." write "DADA HOUSE shall..."
+- Example: instead of "Contractor Responsibilities" write "DADA HOUSE Responsibilities"
+- This rule applies to every single sentence, section heading, and clause in the document
 
 IMPORTANT RULES:
 - Never invent prices, quantities, or dimensions not provided above
 - Use only the numbers from the pricing section above — do not calculate or modify them
 - Do not invent warranty terms beyond what is specified
-- ${stateForLaw} contractor law applies
+- ${stateForLaw} law applies
 - In Section 3, list EVERY material from the MATERIALS section above with its full details
 - Include a note that work cannot begin until this contract is signed by all parties
 - Include a note that any modifications require a signed Change Order`;
