@@ -427,30 +427,17 @@ IMPORTANT RULES:
 - Include this exact note at the end of the contract (before signatures): "Note: Work cannot begin until this contract is signed. Any modifications to the scope require a signed Change Order."`;
 }
 
-export async function POST(_req: NextRequest, { params }: Params) {
-  const session = await auth();
-  if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const ADMIN_ROLES = ["ADMIN", "SUPER_ADMIN", "MANAGER", "DISPATCHER"];
-  if (!ADMIN_ROLES.includes(session.user.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-
-  const { id } = await params;
-
+async function runGeneration(id: string, userId: string, userName: string, userRole: string) {
   const contract = await db.smartContract.findUnique({
     where: { id },
     include: { lineItems: true, materials: true },
   });
-  if (!contract) return NextResponse.json({ error: "Not found" }, { status: 404 });
-
-  if (!process.env.OPENAI_API_KEY) {
-    return NextResponse.json({ error: "OpenAI API key not configured" }, { status: 500 });
-  }
+  if (!contract) return { error: "Not found" };
+  if (!process.env.OPENAI_API_KEY) return { error: "OpenAI API key not configured" };
 
   const categories = (contract.categories as string[]) || [];
   const flooring = isFlooringContract(categories);
-
-  const prompt = flooring
-    ? buildFlooringPrompt(contract)
-    : buildGenericPrompt(contract);
+  const prompt = flooring ? buildFlooringPrompt(contract) : buildGenericPrompt(contract);
 
   const openai = getOpenAI();
   const completion = await openai.chat.completions.create({
@@ -464,26 +451,35 @@ export async function POST(_req: NextRequest, { params }: Params) {
 
   await db.smartContract.update({
     where: { id },
-    data: {
-      contractText,
-      status: ContractStatus.AI_GENERATED,
-    },
+    data: { contractText, status: ContractStatus.AI_GENERATED },
   });
 
   await logContractEvent({
     contractId: id,
     eventType: "CONTRACT_AI_GENERATED",
     description: `Contract text generated using AI (GPT-4o) — ${flooring ? "Flooring Agreement" : "General Contract"}`,
-    userId: session.user.id,
-    userName: session.user.name ?? session.user.email ?? "Admin",
-    userRole: session.user.role,
+    userId,
+    userName,
+    userRole,
     metadata: { model: "gpt-4o", tokens: completion.usage?.total_tokens, type: flooring ? "flooring" : "generic" },
   });
 
-  return NextResponse.json({ success: true, contractText });
+  return { success: true, contractText };
 }
 
-// GET — allows triggering generation directly from browser URL (admin only)
+export async function POST(_req: NextRequest, { params }: Params) {
+  const session = await auth();
+  if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const ADMIN_ROLES = ["ADMIN", "SUPER_ADMIN", "MANAGER", "DISPATCHER"];
+  if (!ADMIN_ROLES.includes(session.user.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  const { id } = await params;
+  const result = await runGeneration(id, session.user.id, session.user.name ?? session.user.email ?? "Admin", session.user.role);
+  if (result.error) return NextResponse.json({ error: result.error }, { status: result.error === "Not found" ? 404 : 500 });
+  return NextResponse.json(result);
+}
+
+// GET — triggers regeneration directly from browser URL bar (admin only), then redirects back
 export async function GET(req: NextRequest, { params }: Params) {
   const session = await auth();
   if (!session?.user) return NextResponse.redirect(new URL("/auth/login", req.url));
@@ -491,12 +487,7 @@ export async function GET(req: NextRequest, { params }: Params) {
   if (!ADMIN_ROLES.includes(session.user.role)) return NextResponse.redirect(new URL("/admin", req.url));
 
   const { id } = await params;
-  // Run the same logic as POST then redirect back to contract page
-  const fakeReq = new NextRequest(req.url, { method: "POST" });
-  const result = await POST(fakeReq, { params });
-  const data = await result.json();
-  if (data.success) {
-    return NextResponse.redirect(new URL(`/admin/contracts/${id}`, req.url));
-  }
-  return NextResponse.json(data, { status: 500 });
+  const result = await runGeneration(id, session.user.id, session.user.name ?? session.user.email ?? "Admin", session.user.role);
+  if (result.error) return NextResponse.json({ error: result.error }, { status: 500 });
+  return NextResponse.redirect(new URL(`/admin/contracts/${id}`, req.url));
 }
