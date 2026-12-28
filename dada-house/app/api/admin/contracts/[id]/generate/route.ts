@@ -172,6 +172,8 @@ PROJECT:
 - Assigned Technician: ${contract.assignedTechName ?? "To be assigned"}
 - Projected Start: ${contract.estimatedStart ? new Date(contract.estimatedStart).toLocaleDateString() : "To be scheduled"}
 - Projected Completion: ${contract.estimatedEnd ? new Date(contract.estimatedEnd).toLocaleDateString() : "To be scheduled"}
+${fd.projectDescription ? `- Scope Overview: ${fd.projectDescription}` : ""}
+${fd.specialInstructions ? `- Special Access / Notes: ${fd.specialInstructions}` : ""}
 
 ROOM-BY-ROOM SCOPE:
 ${roomsBreakdown}
@@ -355,6 +357,8 @@ PROJECT:
 - Assigned Technician: ${contract.assignedTechName ?? "To be assigned"}
 - Projected Start: ${contract.estimatedStart ? new Date(contract.estimatedStart).toLocaleDateString() : "To be scheduled"}
 - Projected Completion: ${contract.estimatedEnd ? new Date(contract.estimatedEnd).toLocaleDateString() : "To be scheduled"}
+${fd.projectDescription ? `- Scope Overview: ${fd.projectDescription}` : ""}
+${fd.specialInstructions ? `- Special Access / Notes: ${fd.specialInstructions}` : ""}
 
 SCOPE OF WORK:
 ${JSON.stringify(fd.workSpecs ?? {}, null, 2)}

@@ -139,6 +139,8 @@ PROJECT: ${contract.projectName} | Services: ${categories.join(", ")}
 TECHNICIAN: ${contract.assignedTechName ?? "To be assigned"}
 START: ${contract.estimatedStart ? new Date(contract.estimatedStart).toLocaleDateString() : "To be scheduled"}
 END: ${contract.estimatedEnd ? new Date(contract.estimatedEnd).toLocaleDateString() : "To be scheduled"}
+${fd.projectDescription ? `SCOPE OVERVIEW: ${fd.projectDescription}` : ""}
+${fd.specialInstructions ? `SPECIAL ACCESS / NOTES: ${fd.specialInstructions}` : ""}
 
 ${isFlooringJob ? `ROOMS:\n${roomsBreakdown}` : `SCOPE:\n${JSON.stringify(fd.workSpecs ?? {}, null, 2)}`}
 

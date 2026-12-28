@@ -88,6 +88,8 @@ export async function POST(req: NextRequest) {
       cancellationTerms: body.cancellationPolicy ?? body.cancellationTerms ?? null,
       formData: {
         ...(body.formData ?? {}),
+        projectDescription: body.projectDescription ?? null,
+        specialInstructions: body.specialInstructions ?? null,
         workSpecs: body.workSpecs ?? {},
         rooms: body.rooms ?? [],
         materials: body.materials ?? [],
