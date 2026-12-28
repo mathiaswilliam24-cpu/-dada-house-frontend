@@ -6,22 +6,24 @@ export const dynamic = "force-dynamic";
 
 function mdToHtml(text: string): string {
   return text
+    // Collapse 3+ consecutive newlines → 2
+    .replace(/\n{3,}/g, "\n\n")
     // Horizontal rules
-    .replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0;">')
+    .replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid #e5e7eb;margin:12px 0;">')
     // Bold
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-    // Section headers: numbered "1. TITLE" or "**TITLE**" on its own line → h2
-    .replace(/^(\d{1,2})\.\s+([A-Z][A-Z &,/-]+)$/gm, '<h2 style="font-size:13px;font-weight:700;color:#1B3FA8;text-transform:uppercase;letter-spacing:.5px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #1B3FA8;">$1. $2</h2>')
+    // Section headers: numbered "1. TITLE"
+    .replace(/^(\d{1,2})\.\s+([A-Z][A-Z0-9 &,()/-]+)$/gm, '<h2 style="font-size:12.5px;font-weight:700;color:#1B3FA8;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #1B3FA8;">$1. $2</h2>')
     // Bullet items starting with -
-    .replace(/^- (.+)$/gm, '<li style="margin-bottom:5px;">$1</li>')
+    .replace(/^- (.+)$/gm, '<li style="margin-bottom:3px;">$1</li>')
     // Wrap consecutive <li> in <ul>
-    .replace(/(<li[^>]*>.*<\/li>\n?)+/g, (match) => `<ul style="padding-left:20px;margin:8px 0;">${match}</ul>`)
-    // Double newlines → paragraph break
-    .replace(/\n\n/g, '</p><p style="margin:0 0 10px;line-height:1.65;">')
+    .replace(/(<li[^>]*>.*<\/li>\n?)+/g, (match) => `<ul style="padding-left:18px;margin:4px 0;">${match}</ul>`)
+    // Double newlines → paragraph break (tight)
+    .replace(/\n\n/g, '</p><p style="margin:0 0 5px;line-height:1.55;">')
     // Single newlines → <br>
     .replace(/\n/g, "<br>")
     // Wrap in opening paragraph
-    .replace(/^/, '<p style="margin:0 0 10px;line-height:1.65;">')
+    .replace(/^/, '<p style="margin:0 0 5px;line-height:1.55;">')
     .replace(/$/, "</p>");
 }
 
@@ -60,16 +62,6 @@ export default async function PrintSmartContractPage({ params }: Params) {
 
   const fmtDate = (d: Date | null | undefined) =>
     d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "—";
-
-  const statusColor: Record<string, string> = {
-    DRAFT: "#6b7280",
-    AI_GENERATED: "#7c3aed",
-    PENDING_SIGNATURE: "#d97706",
-    SIGNED: "#059669",
-    ACTIVE: "#2563eb",
-    COMPLETED: "#059669",
-    CANCELLED: "#dc2626",
-  };
 
   return (
     <>
@@ -124,24 +116,6 @@ export default async function PrintSmartContractPage({ params }: Params) {
               </div>
               <div style={{ fontSize: "12px", color: "#6b7280", marginTop: "6px" }}>
                 Date: <strong style={{ color: "#111827" }}>{fmtDate(contract.createdAt)}</strong>
-              </div>
-              <div style={{ marginTop: "6px" }}>
-                <span
-                  style={{
-                    display: "inline-block",
-                    fontSize: "11px",
-                    fontWeight: "700",
-                    padding: "2px 10px",
-                    borderRadius: "12px",
-                    background: `${statusColor[contract.status] ?? "#6b7280"}15`,
-                    color: statusColor[contract.status] ?? "#6b7280",
-                    border: `1px solid ${statusColor[contract.status] ?? "#6b7280"}`,
-                    letterSpacing: "0.5px",
-                    textTransform: "uppercase" as const,
-                  }}
-                >
-                  {contract.status.replace(/_/g, " ")}
-                </span>
               </div>
             </div>
           </div>
