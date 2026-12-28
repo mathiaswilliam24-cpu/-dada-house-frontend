@@ -1,0 +1,118 @@
+import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/auth";
+import { db } from "@/lib/db";
+import { logContractEvent } from "@/lib/contracts";
+import { ContractStatus } from "@/lib/generated/prisma/client";
+import { randomBytes, createHash } from "crypto";
+import { resend, FROM_EMAIL } from "@/lib/resend";
+
+type Params = { params: Promise<{ id: string }> };
+
+export async function POST(req: NextRequest, { params }: Params) {
+  const session = await auth();
+  if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const ADMIN_ROLES = ["ADMIN", "SUPER_ADMIN", "MANAGER", "DISPATCHER"];
+  if (!ADMIN_ROLES.includes(session.user.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
+  const { id } = await params;
+  const body = await req.json().catch(() => ({}));
+
+  const contract = await db.smartContract.findUnique({
+    where: { id },
+    include: { signers: true },
+  });
+  if (!contract) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
+  if (!contract.contractText && !contract.contractHtml) {
+    return NextResponse.json({ error: "Contract has no text. Generate with AI first." }, { status: 400 });
+  }
+
+  // Determine recipients — from request body or fall back to contract customer
+  const recipients: Array<{ name: string; email: string; role: string }> = body.recipients ?? [
+    { name: contract.customerName, email: contract.customerEmail ?? "", role: "Customer" },
+  ];
+
+  const baseUrl = process.env.NEXTAUTH_URL ?? process.env.NEXT_PUBLIC_URL ?? "https://dada-house.vercel.app";
+  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
+
+  const tokenRecords = [];
+
+  for (const recipient of recipients) {
+    if (!recipient.email) continue;
+
+    // Generate a secure token
+    const rawToken = randomBytes(32).toString("hex");
+    const tokenHash = createHash("sha256").update(rawToken).digest("hex");
+
+    const tokenRecord = await db.contractSignatureToken.create({
+      data: {
+        contractId: id,
+        signerEmail: recipient.email,
+        signerName: recipient.name,
+        signerRole: recipient.role,
+        tokenHash,
+        expiresAt,
+        ipAddress: req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? null,
+      },
+    });
+
+    const signingUrl = `${baseUrl}/sign/${rawToken}`;
+
+    // Send email
+    try {
+      await resend.emails.send({
+        from: FROM_EMAIL,
+        to: recipient.email,
+        subject: `Action Required: Please sign your contract — ${contract.contractNumber}`,
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <div style="background: #0A1628; padding: 24px; text-align: center;">
+              <h1 style="color: white; margin: 0; font-size: 20px;">DADA HOUSE LLC</h1>
+              <p style="color: #93c5fd; margin: 4px 0 0; font-size: 13px;">Home Services Contractor</p>
+            </div>
+            <div style="padding: 32px 24px;">
+              <p style="color: #374151; font-size: 15px;">Hello ${recipient.name},</p>
+              <p style="color: #374151;">Your contract <strong>${contract.contractNumber}</strong> for <strong>${contract.projectName}</strong> at <strong>${contract.projectAddress}</strong> is ready for your electronic signature.</p>
+              <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin: 20px 0;">
+                <p style="margin: 0 0 8px; color: #6b7280; font-size: 13px;">Contract Summary</p>
+                <p style="margin: 0; font-size: 14px; color: #111827;"><strong>${contract.projectName}</strong></p>
+                <p style="margin: 4px 0 0; font-size: 13px; color: #374151;">Total: <strong>$${Number(contract.total).toFixed(2)}</strong></p>
+              </div>
+              <div style="text-align: center; margin: 32px 0;">
+                <a href="${signingUrl}" style="background: #F97316; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; display: inline-block;">
+                  Review & Sign Contract
+                </a>
+              </div>
+              <p style="color: #9ca3af; font-size: 12px; text-align: center;">This link expires in 7 days. Do not share it with others.</p>
+              <p style="color: #9ca3af; font-size: 12px; text-align: center;">If you did not request this, please contact us at <a href="mailto:info@dada-house.com" style="color: #1B3FA8;">info@dada-house.com</a></p>
+            </div>
+          </div>
+        `,
+      });
+    } catch (err) {
+      console.error("Failed to send signing email:", err);
+    }
+
+    tokenRecords.push({ tokenId: tokenRecord.id, email: recipient.email, signingUrl });
+  }
+
+  await db.smartContract.update({
+    where: { id },
+    data: {
+      status: ContractStatus.SENT,
+      sentAt: new Date(),
+      expiresAt,
+    },
+  });
+
+  await logContractEvent({
+    contractId: id,
+    eventType: "CONTRACT_SENT_FOR_SIGNATURE",
+    description: `Contract sent to ${recipients.map((r) => r.email).join(", ")} for signature`,
+    userId: session.user.id,
+    userName: session.user.name ?? session.user.email ?? "Admin",
+    userRole: session.user.role,
+  });
+
+  return NextResponse.json({ success: true, tokens: tokenRecords });
+}

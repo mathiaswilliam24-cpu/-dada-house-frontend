@@ -8,7 +8,8 @@ import {
   Package, Layers, TrendingUp, MessageCircle, Bell, Shield,
   FolderOpen, ReceiptText, ClipboardList, Monitor, BookOpen, Megaphone,
   PhoneCall, Phone, MessageSquare, Contact, ClipboardCheck, Wrench, Gauge,
-  DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt, Building2, Bot } from "lucide-react";
+  DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt, Building2, Bot,
+  FileSignature, FilePlus, PenTool, AlertTriangle, CheckSquare, History, Gavel } from "lucide-react";
 
 import { signOut } from "@/auth";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
@@ -91,6 +92,24 @@ const navGroups: NavGroup[] = [
       { href: "/admin/promo-codes", label: "Promo Codes", icon: TrendingUp },
       { href: "/admin/service-forms", label: "Service Forms", icon: ClipboardList, superAdminOnly: true },
       { href: "/admin/system-types", label: "System Types", icon: Settings, superAdminOnly: true },
+    ],
+  },
+  {
+    label: "CONTRACTS & AGREEMENTS",
+    items: [
+      { href: "/admin/contracts", label: "Overview", icon: FileSignature },
+      { href: "/admin/contracts/new", label: "Create Contract", icon: FilePlus },
+      { href: "/admin/contracts/all", label: "All Contracts", icon: FileText },
+      { href: "/admin/contracts/pending-signatures", label: "Pending Signatures", icon: PenTool },
+      { href: "/admin/contracts/signed", label: "Signed Contracts", icon: CheckSquare },
+      { href: "/admin/contracts/change-orders", label: "Change Orders", icon: AlertTriangle },
+      { href: "/admin/contracts/material-approvals", label: "Material Approvals", icon: CheckSquare },
+      { href: "/admin/contracts/conditions-reports", label: "Conditions Reports", icon: ClipboardCheck },
+      { href: "/admin/contracts/completion-certs", label: "Completion Certs", icon: CheckSquare },
+      { href: "/admin/contracts/templates", label: "Contract Templates", icon: BookOpen },
+      { href: "/admin/contracts/form-builder", label: "Form Builder", icon: Wrench },
+      { href: "/admin/contracts/audit", label: "Audit Logs", icon: History },
+      { href: "/admin/contracts/settings", label: "Contract Settings", icon: Settings },
     ],
   },
   {

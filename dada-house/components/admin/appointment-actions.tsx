@@ -40,6 +40,8 @@ interface Props {
   photos?: string[];
   invoiceAmount?: number | null;
   onUpdated?: () => void;
+  contractId?: string | null;
+  contractStatus?: string | null;
 }
 
 export function AppointmentActions({
@@ -52,6 +54,8 @@ export function AppointmentActions({
   photos = [],
   invoiceAmount,
   onUpdated,
+  contractId,
+  contractStatus,
 }: Props) {
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -75,6 +79,10 @@ export function AppointmentActions({
   const [saved, setSaved] = useState(false);
   const [notified, setNotified] = useState(false);
   const [open, setOpen] = useState(false);
+  const [contractError, setContractError] = useState(false);
+
+  const isSigned = contractStatus && ["SIGNED", "IN_PROGRESS", "COMPLETED"].includes(contractStatus);
+  const needsContractWarning = status === "IN_PROGRESS" && currentStatus !== "IN_PROGRESS" && !isSigned;
 
   // Completion report state
   const [reportOpen, setReportOpen] = useState(false);
@@ -106,9 +114,10 @@ export function AppointmentActions({
   }, [open, technicians.length]);
 
   const handleSave = async () => {
+    setContractError(false);
     setSaving(true);
     try {
-      await fetch(`/api/admin/appointments/${id}`, {
+      const res = await fetch(`/api/admin/appointments/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -119,6 +128,10 @@ export function AppointmentActions({
           scheduledDate: scheduledDate || null,
         }),
       });
+      if (res.status === 409) {
+        const data = await res.json();
+        if (data.requiresContract) { setContractError(true); return; }
+      }
       setSaved(true);
       setTimeout(() => setSaved(false), 2000);
       onUpdated?.();
@@ -255,7 +268,7 @@ export function AppointmentActions({
             </label>
             <select
               value={status}
-              onChange={(e) => setStatus(e.target.value)}
+              onChange={(e) => { setStatus(e.target.value); setContractError(false); }}
               className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#F7921A]/30 focus:border-[#F7921A]"
             >
               {STATUSES.map((s) => (
@@ -264,6 +277,18 @@ export function AppointmentActions({
                 </option>
               ))}
             </select>
+            {(needsContractWarning || contractError) && (
+              <div className="mt-2 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                <p className="text-xs font-semibold text-amber-800">Contract required</p>
+                <p className="text-xs text-amber-700 mt-0.5">A signed contract is needed before starting this job.</p>
+                <a
+                  href={`/admin/contracts/new?appointmentId=${id}`}
+                  className="inline-block mt-1.5 text-xs font-semibold text-[#1B3FA8] hover:underline"
+                >
+                  {contractId ? "View Contract →" : "Create Contract →"}
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Technician */}

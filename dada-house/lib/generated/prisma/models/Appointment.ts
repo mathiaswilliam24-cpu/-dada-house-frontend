@@ -631,6 +631,7 @@ export type AppointmentWhereInput = {
   timeLog?: Prisma.XOR<Prisma.JobTimeLogNullableScalarRelationFilter, Prisma.JobTimeLogWhereInput> | null
   parts?: Prisma.JobPartListRelationFilter
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionListRelationFilter
+  smartContracts?: Prisma.SmartContractListRelationFilter
 }
 
 export type AppointmentOrderByWithRelationInput = {
@@ -713,6 +714,7 @@ export type AppointmentOrderByWithRelationInput = {
   timeLog?: Prisma.JobTimeLogOrderByWithRelationInput
   parts?: Prisma.JobPartOrderByRelationAggregateInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionOrderByRelationAggregateInput
+  smartContracts?: Prisma.SmartContractOrderByRelationAggregateInput
 }
 
 export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
@@ -798,6 +800,7 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
   timeLog?: Prisma.XOR<Prisma.JobTimeLogNullableScalarRelationFilter, Prisma.JobTimeLogWhereInput> | null
   parts?: Prisma.JobPartListRelationFilter
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionListRelationFilter
+  smartContracts?: Prisma.SmartContractListRelationFilter
 }, "id" | "appointmentNumber" | "confirmationToken">
 
 export type AppointmentOrderByWithAggregationInput = {
@@ -993,6 +996,7 @@ export type AppointmentCreateInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateInput = {
@@ -1070,6 +1074,7 @@ export type AppointmentUncheckedCreateInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUpdateInput = {
@@ -1147,6 +1152,7 @@ export type AppointmentUpdateInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateInput = {
@@ -1224,6 +1230,7 @@ export type AppointmentUncheckedUpdateInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateManyInput = {
@@ -2134,6 +2141,22 @@ export type AppointmentUpdateOneRequiredWithoutDrivewayPressureWashNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutDrivewayPressureWashInput, Prisma.AppointmentUpdateWithoutDrivewayPressureWashInput>, Prisma.AppointmentUncheckedUpdateWithoutDrivewayPressureWashInput>
 }
 
+export type AppointmentCreateNestedOneWithoutSmartContractsInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutSmartContractsInput, Prisma.AppointmentUncheckedCreateWithoutSmartContractsInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutSmartContractsInput
+  connect?: Prisma.AppointmentWhereUniqueInput
+}
+
+export type AppointmentUpdateOneWithoutSmartContractsNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutSmartContractsInput, Prisma.AppointmentUncheckedCreateWithoutSmartContractsInput>
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutSmartContractsInput
+  upsert?: Prisma.AppointmentUpsertWithoutSmartContractsInput
+  disconnect?: Prisma.AppointmentWhereInput | boolean
+  delete?: Prisma.AppointmentWhereInput | boolean
+  connect?: Prisma.AppointmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AppointmentUpdateToOneWithWhereWithoutSmartContractsInput, Prisma.AppointmentUpdateWithoutSmartContractsInput>, Prisma.AppointmentUncheckedUpdateWithoutSmartContractsInput>
+}
+
 export type AppointmentCreateNestedOneWithoutAnnualMaintenanceFormInput = {
   create?: Prisma.XOR<Prisma.AppointmentCreateWithoutAnnualMaintenanceFormInput, Prisma.AppointmentUncheckedCreateWithoutAnnualMaintenanceFormInput>
   connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutAnnualMaintenanceFormInput
@@ -2222,6 +2245,7 @@ export type AppointmentCreateWithoutUserInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutUserInput = {
@@ -2298,6 +2322,7 @@ export type AppointmentUncheckedCreateWithoutUserInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutUserInput = {
@@ -2384,6 +2409,7 @@ export type AppointmentCreateWithoutDispatcherInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutDispatcherInput = {
@@ -2460,6 +2486,7 @@ export type AppointmentUncheckedCreateWithoutDispatcherInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutDispatcherInput = {
@@ -2546,6 +2573,7 @@ export type AppointmentCreateWithoutTechnicianInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutTechnicianInput = {
@@ -2622,6 +2650,7 @@ export type AppointmentUncheckedCreateWithoutTechnicianInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutTechnicianInput = {
@@ -2814,6 +2843,7 @@ export type AppointmentCreateWithoutInvoiceInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutInvoiceInput = {
@@ -2890,6 +2920,7 @@ export type AppointmentUncheckedCreateWithoutInvoiceInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutInvoiceInput = {
@@ -2982,6 +3013,7 @@ export type AppointmentUpdateWithoutInvoiceInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutInvoiceInput = {
@@ -3058,6 +3090,7 @@ export type AppointmentUncheckedUpdateWithoutInvoiceInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutNotificationsInput = {
@@ -3134,6 +3167,7 @@ export type AppointmentCreateWithoutNotificationsInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutNotificationsInput = {
@@ -3210,6 +3244,7 @@ export type AppointmentUncheckedCreateWithoutNotificationsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutNotificationsInput = {
@@ -3302,6 +3337,7 @@ export type AppointmentUpdateWithoutNotificationsInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutNotificationsInput = {
@@ -3378,6 +3414,7 @@ export type AppointmentUncheckedUpdateWithoutNotificationsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutMaintenanceLogsInput = {
@@ -3454,6 +3491,7 @@ export type AppointmentCreateWithoutMaintenanceLogsInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutMaintenanceLogsInput = {
@@ -3530,6 +3568,7 @@ export type AppointmentUncheckedCreateWithoutMaintenanceLogsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutMaintenanceLogsInput = {
@@ -3622,6 +3661,7 @@ export type AppointmentUpdateWithoutMaintenanceLogsInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutMaintenanceLogsInput = {
@@ -3698,6 +3738,7 @@ export type AppointmentUncheckedUpdateWithoutMaintenanceLogsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutDiagnosisFormInput = {
@@ -3774,6 +3815,7 @@ export type AppointmentCreateWithoutDiagnosisFormInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutDiagnosisFormInput = {
@@ -3850,6 +3892,7 @@ export type AppointmentUncheckedCreateWithoutDiagnosisFormInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutDiagnosisFormInput = {
@@ -3942,6 +3985,7 @@ export type AppointmentUpdateWithoutDiagnosisFormInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutDiagnosisFormInput = {
@@ -4018,6 +4062,7 @@ export type AppointmentUncheckedUpdateWithoutDiagnosisFormInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutServiceDiagnosticInput = {
@@ -4094,6 +4139,7 @@ export type AppointmentCreateWithoutServiceDiagnosticInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutServiceDiagnosticInput = {
@@ -4170,6 +4216,7 @@ export type AppointmentUncheckedCreateWithoutServiceDiagnosticInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutServiceDiagnosticInput = {
@@ -4262,6 +4309,7 @@ export type AppointmentUpdateWithoutServiceDiagnosticInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutServiceDiagnosticInput = {
@@ -4338,6 +4386,7 @@ export type AppointmentUncheckedUpdateWithoutServiceDiagnosticInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutSystemStartupInput = {
@@ -4414,6 +4463,7 @@ export type AppointmentCreateWithoutSystemStartupInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutSystemStartupInput = {
@@ -4490,6 +4540,7 @@ export type AppointmentUncheckedCreateWithoutSystemStartupInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutSystemStartupInput = {
@@ -4582,6 +4633,7 @@ export type AppointmentUpdateWithoutSystemStartupInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutSystemStartupInput = {
@@ -4658,6 +4710,7 @@ export type AppointmentUncheckedUpdateWithoutSystemStartupInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutVentCleaningInput = {
@@ -4734,6 +4787,7 @@ export type AppointmentCreateWithoutVentCleaningInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutVentCleaningInput = {
@@ -4810,6 +4864,7 @@ export type AppointmentUncheckedCreateWithoutVentCleaningInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutVentCleaningInput = {
@@ -4902,6 +4957,7 @@ export type AppointmentUpdateWithoutVentCleaningInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutVentCleaningInput = {
@@ -4978,6 +5034,7 @@ export type AppointmentUncheckedUpdateWithoutVentCleaningInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutDuctCleaningInput = {
@@ -5054,6 +5111,7 @@ export type AppointmentCreateWithoutDuctCleaningInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutDuctCleaningInput = {
@@ -5130,6 +5188,7 @@ export type AppointmentUncheckedCreateWithoutDuctCleaningInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutDuctCleaningInput = {
@@ -5222,6 +5281,7 @@ export type AppointmentUpdateWithoutDuctCleaningInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutDuctCleaningInput = {
@@ -5298,6 +5358,7 @@ export type AppointmentUncheckedUpdateWithoutDuctCleaningInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutJobPhotosInput = {
@@ -5374,6 +5435,7 @@ export type AppointmentCreateWithoutJobPhotosInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutJobPhotosInput = {
@@ -5450,6 +5512,7 @@ export type AppointmentUncheckedCreateWithoutJobPhotosInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutJobPhotosInput = {
@@ -5542,6 +5605,7 @@ export type AppointmentUpdateWithoutJobPhotosInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutJobPhotosInput = {
@@ -5618,6 +5682,7 @@ export type AppointmentUncheckedUpdateWithoutJobPhotosInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutPaymentsInput = {
@@ -5694,6 +5759,7 @@ export type AppointmentCreateWithoutPaymentsInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutPaymentsInput = {
@@ -5770,6 +5836,7 @@ export type AppointmentUncheckedCreateWithoutPaymentsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutPaymentsInput = {
@@ -5862,6 +5929,7 @@ export type AppointmentUpdateWithoutPaymentsInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutPaymentsInput = {
@@ -5938,6 +6006,7 @@ export type AppointmentUncheckedUpdateWithoutPaymentsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutChecklistInput = {
@@ -6014,6 +6083,7 @@ export type AppointmentCreateWithoutChecklistInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutChecklistInput = {
@@ -6090,6 +6160,7 @@ export type AppointmentUncheckedCreateWithoutChecklistInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutChecklistInput = {
@@ -6182,6 +6253,7 @@ export type AppointmentUpdateWithoutChecklistInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutChecklistInput = {
@@ -6258,6 +6330,7 @@ export type AppointmentUncheckedUpdateWithoutChecklistInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutTimeLogInput = {
@@ -6334,6 +6407,7 @@ export type AppointmentCreateWithoutTimeLogInput = {
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutTimeLogInput = {
@@ -6410,6 +6484,7 @@ export type AppointmentUncheckedCreateWithoutTimeLogInput = {
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutTimeLogInput = {
@@ -6502,6 +6577,7 @@ export type AppointmentUpdateWithoutTimeLogInput = {
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutTimeLogInput = {
@@ -6578,6 +6654,7 @@ export type AppointmentUncheckedUpdateWithoutTimeLogInput = {
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutPartsInput = {
@@ -6654,6 +6731,7 @@ export type AppointmentCreateWithoutPartsInput = {
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutPartsInput = {
@@ -6730,6 +6808,7 @@ export type AppointmentUncheckedCreateWithoutPartsInput = {
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutPartsInput = {
@@ -6822,6 +6901,7 @@ export type AppointmentUpdateWithoutPartsInput = {
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutPartsInput = {
@@ -6898,6 +6978,7 @@ export type AppointmentUncheckedUpdateWithoutPartsInput = {
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutCustomerInput = {
@@ -6974,6 +7055,7 @@ export type AppointmentCreateWithoutCustomerInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutCustomerInput = {
@@ -7050,6 +7132,7 @@ export type AppointmentUncheckedCreateWithoutCustomerInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutCustomerInput = {
@@ -7152,6 +7235,7 @@ export type AppointmentCreateWithoutProjectInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutProjectInput = {
@@ -7228,6 +7312,7 @@ export type AppointmentUncheckedCreateWithoutProjectInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutProjectInput = {
@@ -7330,6 +7415,7 @@ export type AppointmentCreateWithoutMaintenanceVisitInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutMaintenanceVisitInput = {
@@ -7406,6 +7492,7 @@ export type AppointmentUncheckedCreateWithoutMaintenanceVisitInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutMaintenanceVisitInput = {
@@ -7498,6 +7585,7 @@ export type AppointmentUpdateWithoutMaintenanceVisitInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutMaintenanceVisitInput = {
@@ -7574,6 +7662,7 @@ export type AppointmentUncheckedUpdateWithoutMaintenanceVisitInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutCallsInput = {
@@ -7650,6 +7739,7 @@ export type AppointmentCreateWithoutCallsInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutCallsInput = {
@@ -7726,6 +7816,7 @@ export type AppointmentUncheckedCreateWithoutCallsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutCallsInput = {
@@ -7818,6 +7909,7 @@ export type AppointmentUpdateWithoutCallsInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutCallsInput = {
@@ -7894,6 +7986,7 @@ export type AppointmentUncheckedUpdateWithoutCallsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutFormSubmissionsInput = {
@@ -7970,6 +8063,7 @@ export type AppointmentCreateWithoutFormSubmissionsInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutFormSubmissionsInput = {
@@ -8046,6 +8140,7 @@ export type AppointmentUncheckedCreateWithoutFormSubmissionsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutFormSubmissionsInput = {
@@ -8138,6 +8233,7 @@ export type AppointmentUpdateWithoutFormSubmissionsInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutFormSubmissionsInput = {
@@ -8214,6 +8310,7 @@ export type AppointmentUncheckedUpdateWithoutFormSubmissionsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutAssignmentsInput = {
@@ -8290,6 +8387,7 @@ export type AppointmentCreateWithoutAssignmentsInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutAssignmentsInput = {
@@ -8366,6 +8464,7 @@ export type AppointmentUncheckedCreateWithoutAssignmentsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutAssignmentsInput = {
@@ -8458,6 +8557,7 @@ export type AppointmentUpdateWithoutAssignmentsInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutAssignmentsInput = {
@@ -8534,6 +8634,7 @@ export type AppointmentUncheckedUpdateWithoutAssignmentsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutEventsInput = {
@@ -8610,6 +8711,7 @@ export type AppointmentCreateWithoutEventsInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutEventsInput = {
@@ -8686,6 +8788,7 @@ export type AppointmentUncheckedCreateWithoutEventsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutEventsInput = {
@@ -8778,6 +8881,7 @@ export type AppointmentUpdateWithoutEventsInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutEventsInput = {
@@ -8854,6 +8958,7 @@ export type AppointmentUncheckedUpdateWithoutEventsInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutHvacDiagnosticsInput = {
@@ -8930,6 +9035,7 @@ export type AppointmentCreateWithoutHvacDiagnosticsInput = {
   checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutHvacDiagnosticsInput = {
@@ -9006,6 +9112,7 @@ export type AppointmentUncheckedCreateWithoutHvacDiagnosticsInput = {
   checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutHvacDiagnosticsInput = {
@@ -9098,6 +9205,7 @@ export type AppointmentUpdateWithoutHvacDiagnosticsInput = {
   checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutHvacDiagnosticsInput = {
@@ -9174,6 +9282,7 @@ export type AppointmentUncheckedUpdateWithoutHvacDiagnosticsInput = {
   checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutGutterCleaningInput = {
@@ -9250,6 +9359,7 @@ export type AppointmentCreateWithoutGutterCleaningInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutGutterCleaningInput = {
@@ -9326,6 +9436,7 @@ export type AppointmentUncheckedCreateWithoutGutterCleaningInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutGutterCleaningInput = {
@@ -9418,6 +9529,7 @@ export type AppointmentUpdateWithoutGutterCleaningInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutGutterCleaningInput = {
@@ -9494,6 +9606,7 @@ export type AppointmentUncheckedUpdateWithoutGutterCleaningInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateWithoutDrivewayPressureWashInput = {
@@ -9570,6 +9683,7 @@ export type AppointmentCreateWithoutDrivewayPressureWashInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutDrivewayPressureWashInput = {
@@ -9646,6 +9760,7 @@ export type AppointmentUncheckedCreateWithoutDrivewayPressureWashInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutDrivewayPressureWashInput = {
@@ -9738,6 +9853,7 @@ export type AppointmentUpdateWithoutDrivewayPressureWashInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutDrivewayPressureWashInput = {
@@ -9807,6 +9923,331 @@ export type AppointmentUncheckedUpdateWithoutDrivewayPressureWashInput = {
   ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
   gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
+  payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
+  checklist?: Prisma.ServiceChecklistUncheckedUpdateOneWithoutAppointmentNestedInput
+  timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
+  parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentCreateWithoutSmartContractsInput = {
+  id?: string
+  appointmentNumber: string
+  service: string
+  subservice?: string | null
+  name: string
+  phone: string
+  email: string
+  address: string
+  city?: string
+  zipCode?: string
+  taxCounty?: string | null
+  description?: string | null
+  preferredDate?: Date | string | null
+  preferredTime?: string | null
+  status?: $Enums.AppointmentStatus
+  notes?: string | null
+  photos?: Prisma.AppointmentCreatephotosInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  eta?: Date | string | null
+  techStatus?: $Enums.TechStatus | null
+  propertyId?: string | null
+  stripePaymentIntentId?: string | null
+  signatureUrl?: string | null
+  totalAmount?: number | null
+  approvedAt?: Date | string | null
+  priority?: $Enums.JobPriority
+  isEmergency?: boolean
+  diagnosticFee?: number | null
+  diagnosticFeeStatus?: string | null
+  adminNotes?: string | null
+  source?: string
+  confirmationToken?: string | null
+  confirmedAt?: Date | string | null
+  jobType?: string | null
+  jobCategory?: string | null
+  customerType?: string | null
+  scheduledStart?: Date | string | null
+  scheduledEnd?: Date | string | null
+  estimatedMinutes?: number | null
+  arrivalWindow?: string | null
+  billingAddress?: string | null
+  equipmentId?: string | null
+  createdById?: string | null
+  leadSource?: string | null
+  lat?: number | null
+  lng?: number | null
+  assignments?: Prisma.JobAssignmentCreateNestedManyWithoutAppointmentInput
+  events?: Prisma.JobEventCreateNestedManyWithoutAppointmentInput
+  user?: Prisma.UserCreateNestedOneWithoutAppointmentsInput
+  technician?: Prisma.UserCreateNestedOneWithoutTechnicianAppointmentsInput
+  dispatcher?: Prisma.UserCreateNestedOneWithoutDispatchedAppointmentsInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutAppointmentsInput
+  project?: Prisma.ProjectCreateNestedOneWithoutAppointmentsInput
+  maintenanceVisit?: Prisma.MaintenanceVisitCreateNestedOneWithoutAppointmentInput
+  invoice?: Prisma.InvoiceCreateNestedOneWithoutAppointmentInput
+  notifications?: Prisma.NotificationLogCreateNestedManyWithoutAppointmentInput
+  maintenanceLogs?: Prisma.MaintenanceLogCreateNestedManyWithoutAppointmentInput
+  formSubmissions?: Prisma.FormSubmissionCreateNestedManyWithoutAppointmentInput
+  calls?: Prisma.CallCreateNestedManyWithoutAppointmentInput
+  diagnosisForm?: Prisma.DiagnosisFormCreateNestedOneWithoutAppointmentInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticCreateNestedOneWithoutAppointmentInput
+  systemStartup?: Prisma.SystemStartupCreateNestedOneWithoutAppointmentInput
+  ventCleaning?: Prisma.VentCleaningCreateNestedOneWithoutAppointmentInput
+  ductCleaning?: Prisma.DuctCleaningCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormCreateNestedOneWithoutAppointmentInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutAppointmentInput
+  payments?: Prisma.JobPaymentCreateNestedManyWithoutAppointmentInput
+  checklist?: Prisma.ServiceChecklistCreateNestedOneWithoutAppointmentInput
+  timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
+  parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentUncheckedCreateWithoutSmartContractsInput = {
+  id?: string
+  appointmentNumber: string
+  userId?: string | null
+  service: string
+  subservice?: string | null
+  name: string
+  phone: string
+  email: string
+  address: string
+  city?: string
+  zipCode?: string
+  taxCounty?: string | null
+  description?: string | null
+  preferredDate?: Date | string | null
+  preferredTime?: string | null
+  status?: $Enums.AppointmentStatus
+  notes?: string | null
+  photos?: Prisma.AppointmentCreatephotosInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  technicianId?: string | null
+  dispatcherId?: string | null
+  eta?: Date | string | null
+  techStatus?: $Enums.TechStatus | null
+  propertyId?: string | null
+  stripePaymentIntentId?: string | null
+  signatureUrl?: string | null
+  totalAmount?: number | null
+  approvedAt?: Date | string | null
+  priority?: $Enums.JobPriority
+  isEmergency?: boolean
+  diagnosticFee?: number | null
+  diagnosticFeeStatus?: string | null
+  adminNotes?: string | null
+  source?: string
+  confirmationToken?: string | null
+  confirmedAt?: Date | string | null
+  customerId?: string | null
+  projectId?: string | null
+  jobType?: string | null
+  jobCategory?: string | null
+  customerType?: string | null
+  scheduledStart?: Date | string | null
+  scheduledEnd?: Date | string | null
+  estimatedMinutes?: number | null
+  arrivalWindow?: string | null
+  billingAddress?: string | null
+  equipmentId?: string | null
+  createdById?: string | null
+  leadSource?: string | null
+  lat?: number | null
+  lng?: number | null
+  assignments?: Prisma.JobAssignmentUncheckedCreateNestedManyWithoutAppointmentInput
+  events?: Prisma.JobEventUncheckedCreateNestedManyWithoutAppointmentInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUncheckedCreateNestedOneWithoutAppointmentInput
+  invoice?: Prisma.InvoiceUncheckedCreateNestedOneWithoutAppointmentInput
+  notifications?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutAppointmentInput
+  maintenanceLogs?: Prisma.MaintenanceLogUncheckedCreateNestedManyWithoutAppointmentInput
+  formSubmissions?: Prisma.FormSubmissionUncheckedCreateNestedManyWithoutAppointmentInput
+  calls?: Prisma.CallUncheckedCreateNestedManyWithoutAppointmentInput
+  diagnosisForm?: Prisma.DiagnosisFormUncheckedCreateNestedOneWithoutAppointmentInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedCreateNestedOneWithoutAppointmentInput
+  systemStartup?: Prisma.SystemStartupUncheckedCreateNestedOneWithoutAppointmentInput
+  ventCleaning?: Prisma.VentCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  ductCleaning?: Prisma.DuctCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedCreateNestedOneWithoutAppointmentInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedCreateNestedOneWithoutAppointmentInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedCreateNestedOneWithoutAppointmentInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutAppointmentInput
+  payments?: Prisma.JobPaymentUncheckedCreateNestedManyWithoutAppointmentInput
+  checklist?: Prisma.ServiceChecklistUncheckedCreateNestedOneWithoutAppointmentInput
+  timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
+  parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+}
+
+export type AppointmentCreateOrConnectWithoutSmartContractsInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutSmartContractsInput, Prisma.AppointmentUncheckedCreateWithoutSmartContractsInput>
+}
+
+export type AppointmentUpsertWithoutSmartContractsInput = {
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutSmartContractsInput, Prisma.AppointmentUncheckedUpdateWithoutSmartContractsInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutSmartContractsInput, Prisma.AppointmentUncheckedCreateWithoutSmartContractsInput>
+  where?: Prisma.AppointmentWhereInput
+}
+
+export type AppointmentUpdateToOneWithWhereWithoutSmartContractsInput = {
+  where?: Prisma.AppointmentWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutSmartContractsInput, Prisma.AppointmentUncheckedUpdateWithoutSmartContractsInput>
+}
+
+export type AppointmentUpdateWithoutSmartContractsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  service?: Prisma.StringFieldUpdateOperationsInput | string
+  subservice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  taxCounty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photos?: Prisma.AppointmentUpdatephotosInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  eta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  techStatus?: Prisma.NullableEnumTechStatusFieldUpdateOperationsInput | $Enums.TechStatus | null
+  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signatureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumJobPriorityFieldUpdateOperationsInput | $Enums.JobPriority
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diagnosticFee?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  diagnosticFeeStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  arrivalWindow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  assignments?: Prisma.JobAssignmentUpdateManyWithoutAppointmentNestedInput
+  events?: Prisma.JobEventUpdateManyWithoutAppointmentNestedInput
+  user?: Prisma.UserUpdateOneWithoutAppointmentsNestedInput
+  technician?: Prisma.UserUpdateOneWithoutTechnicianAppointmentsNestedInput
+  dispatcher?: Prisma.UserUpdateOneWithoutDispatchedAppointmentsNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutAppointmentsNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutAppointmentsNestedInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUpdateOneWithoutAppointmentNestedInput
+  invoice?: Prisma.InvoiceUpdateOneWithoutAppointmentNestedInput
+  notifications?: Prisma.NotificationLogUpdateManyWithoutAppointmentNestedInput
+  maintenanceLogs?: Prisma.MaintenanceLogUpdateManyWithoutAppointmentNestedInput
+  formSubmissions?: Prisma.FormSubmissionUpdateManyWithoutAppointmentNestedInput
+  calls?: Prisma.CallUpdateManyWithoutAppointmentNestedInput
+  diagnosisForm?: Prisma.DiagnosisFormUpdateOneWithoutAppointmentNestedInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUpdateOneWithoutAppointmentNestedInput
+  systemStartup?: Prisma.SystemStartupUpdateOneWithoutAppointmentNestedInput
+  ventCleaning?: Prisma.VentCleaningUpdateOneWithoutAppointmentNestedInput
+  ductCleaning?: Prisma.DuctCleaningUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUpdateOneWithoutAppointmentNestedInput
+  annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUpdateOneWithoutAppointmentNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutAppointmentNestedInput
+  payments?: Prisma.JobPaymentUpdateManyWithoutAppointmentNestedInput
+  checklist?: Prisma.ServiceChecklistUpdateOneWithoutAppointmentNestedInput
+  timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
+  parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
+  hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutSmartContractsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  service?: Prisma.StringFieldUpdateOperationsInput | string
+  subservice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  taxCounty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photos?: Prisma.AppointmentUpdatephotosInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dispatcherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eta?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  techStatus?: Prisma.NullableEnumTechStatusFieldUpdateOperationsInput | $Enums.TechStatus | null
+  propertyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signatureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumJobPriorityFieldUpdateOperationsInput | $Enums.JobPriority
+  isEmergency?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  diagnosticFee?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  diagnosticFeeStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  confirmationToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobCategory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estimatedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  arrivalWindow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  assignments?: Prisma.JobAssignmentUncheckedUpdateManyWithoutAppointmentNestedInput
+  events?: Prisma.JobEventUncheckedUpdateManyWithoutAppointmentNestedInput
+  maintenanceVisit?: Prisma.MaintenanceVisitUncheckedUpdateOneWithoutAppointmentNestedInput
+  invoice?: Prisma.InvoiceUncheckedUpdateOneWithoutAppointmentNestedInput
+  notifications?: Prisma.NotificationLogUncheckedUpdateManyWithoutAppointmentNestedInput
+  maintenanceLogs?: Prisma.MaintenanceLogUncheckedUpdateManyWithoutAppointmentNestedInput
+  formSubmissions?: Prisma.FormSubmissionUncheckedUpdateManyWithoutAppointmentNestedInput
+  calls?: Prisma.CallUncheckedUpdateManyWithoutAppointmentNestedInput
+  diagnosisForm?: Prisma.DiagnosisFormUncheckedUpdateOneWithoutAppointmentNestedInput
+  serviceDiagnostic?: Prisma.ServiceDiagnosticUncheckedUpdateOneWithoutAppointmentNestedInput
+  systemStartup?: Prisma.SystemStartupUncheckedUpdateOneWithoutAppointmentNestedInput
+  ventCleaning?: Prisma.VentCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  ductCleaning?: Prisma.DuctCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  gutterCleaning?: Prisma.GutterCleaningUncheckedUpdateOneWithoutAppointmentNestedInput
+  drivewayPressureWash?: Prisma.DrivewayPressureWashUncheckedUpdateOneWithoutAppointmentNestedInput
   annualMaintenanceForm?: Prisma.AnnualMaintenanceFormUncheckedUpdateOneWithoutAppointmentNestedInput
   jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutAppointmentNestedInput
   payments?: Prisma.JobPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
@@ -9890,6 +10331,7 @@ export type AppointmentCreateWithoutAnnualMaintenanceFormInput = {
   timeLog?: Prisma.JobTimeLogCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentUncheckedCreateWithoutAnnualMaintenanceFormInput = {
@@ -9966,6 +10408,7 @@ export type AppointmentUncheckedCreateWithoutAnnualMaintenanceFormInput = {
   timeLog?: Prisma.JobTimeLogUncheckedCreateNestedOneWithoutAppointmentInput
   parts?: Prisma.JobPartUncheckedCreateNestedManyWithoutAppointmentInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedCreateNestedManyWithoutAppointmentInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutAppointmentInput
 }
 
 export type AppointmentCreateOrConnectWithoutAnnualMaintenanceFormInput = {
@@ -10058,6 +10501,7 @@ export type AppointmentUpdateWithoutAnnualMaintenanceFormInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutAnnualMaintenanceFormInput = {
@@ -10134,6 +10578,7 @@ export type AppointmentUncheckedUpdateWithoutAnnualMaintenanceFormInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentCreateManyUserInput = {
@@ -10372,6 +10817,7 @@ export type AppointmentUpdateWithoutUserInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutUserInput = {
@@ -10448,6 +10894,7 @@ export type AppointmentUncheckedUpdateWithoutUserInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateManyWithoutUserInput = {
@@ -10578,6 +11025,7 @@ export type AppointmentUpdateWithoutDispatcherInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutDispatcherInput = {
@@ -10654,6 +11102,7 @@ export type AppointmentUncheckedUpdateWithoutDispatcherInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateManyWithoutDispatcherInput = {
@@ -10784,6 +11233,7 @@ export type AppointmentUpdateWithoutTechnicianInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutTechnicianInput = {
@@ -10860,6 +11310,7 @@ export type AppointmentUncheckedUpdateWithoutTechnicianInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateManyWithoutTechnicianInput = {
@@ -11044,6 +11495,7 @@ export type AppointmentUpdateWithoutCustomerInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutCustomerInput = {
@@ -11120,6 +11572,7 @@ export type AppointmentUncheckedUpdateWithoutCustomerInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateManyWithoutCustomerInput = {
@@ -11304,6 +11757,7 @@ export type AppointmentUpdateWithoutProjectInput = {
   timeLog?: Prisma.JobTimeLogUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutProjectInput = {
@@ -11380,6 +11834,7 @@ export type AppointmentUncheckedUpdateWithoutProjectInput = {
   timeLog?: Prisma.JobTimeLogUncheckedUpdateOneWithoutAppointmentNestedInput
   parts?: Prisma.JobPartUncheckedUpdateManyWithoutAppointmentNestedInput
   hvacDiagnostics?: Prisma.HvacDiagnosticSessionUncheckedUpdateManyWithoutAppointmentNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutAppointmentNestedInput
 }
 
 export type AppointmentUncheckedUpdateManyWithoutProjectInput = {
@@ -11452,6 +11907,7 @@ export type AppointmentCountOutputType = {
   payments: number
   parts: number
   hvacDiagnostics: number
+  smartContracts: number
 }
 
 export type AppointmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11465,6 +11921,7 @@ export type AppointmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   payments?: boolean | AppointmentCountOutputTypeCountPaymentsArgs
   parts?: boolean | AppointmentCountOutputTypeCountPartsArgs
   hvacDiagnostics?: boolean | AppointmentCountOutputTypeCountHvacDiagnosticsArgs
+  smartContracts?: boolean | AppointmentCountOutputTypeCountSmartContractsArgs
 }
 
 /**
@@ -11545,6 +12002,13 @@ export type AppointmentCountOutputTypeCountPartsArgs<ExtArgs extends runtime.Typ
  */
 export type AppointmentCountOutputTypeCountHvacDiagnosticsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.HvacDiagnosticSessionWhereInput
+}
+
+/**
+ * AppointmentCountOutputType without action
+ */
+export type AppointmentCountOutputTypeCountSmartContractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SmartContractWhereInput
 }
 
 
@@ -11628,6 +12092,7 @@ export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   timeLog?: boolean | Prisma.Appointment$timeLogArgs<ExtArgs>
   parts?: boolean | Prisma.Appointment$partsArgs<ExtArgs>
   hvacDiagnostics?: boolean | Prisma.Appointment$hvacDiagnosticsArgs<ExtArgs>
+  smartContracts?: boolean | Prisma.Appointment$smartContractsArgs<ExtArgs>
   _count?: boolean | Prisma.AppointmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appointment"]>
 
@@ -11835,6 +12300,7 @@ export type AppointmentInclude<ExtArgs extends runtime.Types.Extensions.Internal
   timeLog?: boolean | Prisma.Appointment$timeLogArgs<ExtArgs>
   parts?: boolean | Prisma.Appointment$partsArgs<ExtArgs>
   hvacDiagnostics?: boolean | Prisma.Appointment$hvacDiagnosticsArgs<ExtArgs>
+  smartContracts?: boolean | Prisma.Appointment$smartContractsArgs<ExtArgs>
   _count?: boolean | Prisma.AppointmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AppointmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11882,6 +12348,7 @@ export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.Interna
     timeLog: Prisma.$JobTimeLogPayload<ExtArgs> | null
     parts: Prisma.$JobPartPayload<ExtArgs>[]
     hvacDiagnostics: Prisma.$HvacDiagnosticSessionPayload<ExtArgs>[]
+    smartContracts: Prisma.$SmartContractPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -12357,6 +12824,7 @@ export interface Prisma__AppointmentClient<T, Null = never, ExtArgs extends runt
   timeLog<T extends Prisma.Appointment$timeLogArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$timeLogArgs<ExtArgs>>): Prisma.Prisma__JobTimeLogClient<runtime.Types.Result.GetResult<Prisma.$JobTimeLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   parts<T extends Prisma.Appointment$partsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$partsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPartPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   hvacDiagnostics<T extends Prisma.Appointment$hvacDiagnosticsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$hvacDiagnosticsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HvacDiagnosticSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  smartContracts<T extends Prisma.Appointment$smartContractsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Appointment$smartContractsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SmartContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13399,6 +13867,30 @@ export type Appointment$hvacDiagnosticsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.HvacDiagnosticSessionScalarFieldEnum | Prisma.HvacDiagnosticSessionScalarFieldEnum[]
+}
+
+/**
+ * Appointment.smartContracts
+ */
+export type Appointment$smartContractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SmartContract
+   */
+  select?: Prisma.SmartContractSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SmartContract
+   */
+  omit?: Prisma.SmartContractOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SmartContractInclude<ExtArgs> | null
+  where?: Prisma.SmartContractWhereInput
+  orderBy?: Prisma.SmartContractOrderByWithRelationInput | Prisma.SmartContractOrderByWithRelationInput[]
+  cursor?: Prisma.SmartContractWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SmartContractScalarFieldEnum | Prisma.SmartContractScalarFieldEnum[]
 }
 
 /**

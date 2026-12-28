@@ -852,6 +852,101 @@ export type GutterCleaning = Prisma.GutterCleaningModel
  */
 export type DrivewayPressureWash = Prisma.DrivewayPressureWashModel
 /**
+ * Model SmartContract
+ * 
+ */
+export type SmartContract = Prisma.SmartContractModel
+/**
+ * Model ContractVersion
+ * 
+ */
+export type ContractVersion = Prisma.ContractVersionModel
+/**
+ * Model ContractRoom
+ * 
+ */
+export type ContractRoom = Prisma.ContractRoomModel
+/**
+ * Model ContractMaterial
+ * 
+ */
+export type ContractMaterial = Prisma.ContractMaterialModel
+/**
+ * Model ContractLineItem
+ * 
+ */
+export type ContractLineItem = Prisma.ContractLineItemModel
+/**
+ * Model ContractSigner
+ * 
+ */
+export type ContractSigner = Prisma.ContractSignerModel
+/**
+ * Model ContractSignatureRequest
+ * 
+ */
+export type ContractSignatureRequest = Prisma.ContractSignatureRequestModel
+/**
+ * Model ContractDocument
+ * 
+ */
+export type ContractDocument = Prisma.ContractDocumentModel
+/**
+ * Model ContractAuditEvent
+ * 
+ */
+export type ContractAuditEvent = Prisma.ContractAuditEventModel
+/**
+ * Model ContractWorkItem
+ * 
+ */
+export type ContractWorkItem = Prisma.ContractWorkItemModel
+/**
+ * Model ChangeOrder
+ * 
+ */
+export type ChangeOrder = Prisma.ChangeOrderModel
+/**
+ * Model ChangeOrderItem
+ * 
+ */
+export type ChangeOrderItem = Prisma.ChangeOrderItemModel
+/**
+ * Model ContractSignatureToken
+ * 
+ */
+export type ContractSignatureToken = Prisma.ContractSignatureTokenModel
+/**
+ * Model MaterialApproval
+ * 
+ */
+export type MaterialApproval = Prisma.MaterialApprovalModel
+/**
+ * Model MaterialApprovalItem
+ * 
+ */
+export type MaterialApprovalItem = Prisma.MaterialApprovalItemModel
+/**
+ * Model ExistingConditionsReport
+ * 
+ */
+export type ExistingConditionsReport = Prisma.ExistingConditionsReportModel
+/**
+ * Model ExistingConditionsItem
+ * 
+ */
+export type ExistingConditionsItem = Prisma.ExistingConditionsItemModel
+/**
+ * Model CompletionCertificate
+ * 
+ */
+export type CompletionCertificate = Prisma.CompletionCertificateModel
+/**
+ * Model CompletionPunchListItem
+ * 
+ */
+export type CompletionPunchListItem = Prisma.CompletionPunchListItemModel
+/**
  * Model AnnualMaintenanceForm
  * 
  */

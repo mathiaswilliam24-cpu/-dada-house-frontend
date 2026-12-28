@@ -293,6 +293,7 @@ export type CustomerWhereInput = {
   equipment?: Prisma.EquipmentListRelationFilter
   projects?: Prisma.ProjectListRelationFilter
   loyaltyAccount?: Prisma.XOR<Prisma.LoyaltyAccountNullableScalarRelationFilter, Prisma.LoyaltyAccountWhereInput> | null
+  smartContracts?: Prisma.SmartContractListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -325,6 +326,7 @@ export type CustomerOrderByWithRelationInput = {
   equipment?: Prisma.EquipmentOrderByRelationAggregateInput
   projects?: Prisma.ProjectOrderByRelationAggregateInput
   loyaltyAccount?: Prisma.LoyaltyAccountOrderByWithRelationInput
+  smartContracts?: Prisma.SmartContractOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -360,6 +362,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   equipment?: Prisma.EquipmentListRelationFilter
   projects?: Prisma.ProjectListRelationFilter
   loyaltyAccount?: Prisma.XOR<Prisma.LoyaltyAccountNullableScalarRelationFilter, Prisma.LoyaltyAccountWhereInput> | null
+  smartContracts?: Prisma.SmartContractListRelationFilter
 }, "id" | "phone" | "userId" | "stripeCustomerId">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -439,6 +442,7 @@ export type CustomerCreateInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -470,6 +474,7 @@ export type CustomerUncheckedCreateInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -501,6 +506,7 @@ export type CustomerUpdateInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -532,6 +538,7 @@ export type CustomerUncheckedUpdateInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -864,6 +871,22 @@ export type CustomerUpdateOneRequiredWithoutLoyaltyAccountNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutLoyaltyAccountInput, Prisma.CustomerUpdateWithoutLoyaltyAccountInput>, Prisma.CustomerUncheckedUpdateWithoutLoyaltyAccountInput>
 }
 
+export type CustomerCreateNestedOneWithoutSmartContractsInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutSmartContractsInput, Prisma.CustomerUncheckedCreateWithoutSmartContractsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutSmartContractsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneWithoutSmartContractsNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutSmartContractsInput, Prisma.CustomerUncheckedCreateWithoutSmartContractsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutSmartContractsInput
+  upsert?: Prisma.CustomerUpsertWithoutSmartContractsInput
+  disconnect?: Prisma.CustomerWhereInput | boolean
+  delete?: Prisma.CustomerWhereInput | boolean
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutSmartContractsInput, Prisma.CustomerUpdateWithoutSmartContractsInput>, Prisma.CustomerUncheckedUpdateWithoutSmartContractsInput>
+}
+
 export type CustomerCreateWithoutUserInput = {
   id?: string
   firstName: string
@@ -892,6 +915,7 @@ export type CustomerCreateWithoutUserInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutUserInput = {
@@ -922,6 +946,7 @@ export type CustomerUncheckedCreateWithoutUserInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutUserInput = {
@@ -968,6 +993,7 @@ export type CustomerUpdateWithoutUserInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutUserInput = {
@@ -998,6 +1024,7 @@ export type CustomerUncheckedUpdateWithoutUserInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutAppointmentsInput = {
@@ -1028,6 +1055,7 @@ export type CustomerCreateWithoutAppointmentsInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutAppointmentsInput = {
@@ -1058,6 +1086,7 @@ export type CustomerUncheckedCreateWithoutAppointmentsInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutAppointmentsInput = {
@@ -1104,6 +1133,7 @@ export type CustomerUpdateWithoutAppointmentsInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutAppointmentsInput = {
@@ -1134,6 +1164,7 @@ export type CustomerUncheckedUpdateWithoutAppointmentsInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutEquipmentInput = {
@@ -1164,6 +1195,7 @@ export type CustomerCreateWithoutEquipmentInput = {
   maintenanceContracts?: Prisma.MaintenanceContractCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutEquipmentInput = {
@@ -1194,6 +1226,7 @@ export type CustomerUncheckedCreateWithoutEquipmentInput = {
   maintenanceContracts?: Prisma.MaintenanceContractUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutEquipmentInput = {
@@ -1240,6 +1273,7 @@ export type CustomerUpdateWithoutEquipmentInput = {
   maintenanceContracts?: Prisma.MaintenanceContractUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutEquipmentInput = {
@@ -1270,6 +1304,7 @@ export type CustomerUncheckedUpdateWithoutEquipmentInput = {
   maintenanceContracts?: Prisma.MaintenanceContractUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutProjectsInput = {
@@ -1300,6 +1335,7 @@ export type CustomerCreateWithoutProjectsInput = {
   maintenanceContracts?: Prisma.MaintenanceContractCreateNestedManyWithoutCustomerInput
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutProjectsInput = {
@@ -1330,6 +1366,7 @@ export type CustomerUncheckedCreateWithoutProjectsInput = {
   maintenanceContracts?: Prisma.MaintenanceContractUncheckedCreateNestedManyWithoutCustomerInput
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutProjectsInput = {
@@ -1376,6 +1413,7 @@ export type CustomerUpdateWithoutProjectsInput = {
   maintenanceContracts?: Prisma.MaintenanceContractUpdateManyWithoutCustomerNestedInput
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutProjectsInput = {
@@ -1406,6 +1444,7 @@ export type CustomerUncheckedUpdateWithoutProjectsInput = {
   maintenanceContracts?: Prisma.MaintenanceContractUncheckedUpdateManyWithoutCustomerNestedInput
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutCallsInput = {
@@ -1436,6 +1475,7 @@ export type CustomerCreateWithoutCallsInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutCallsInput = {
@@ -1466,6 +1506,7 @@ export type CustomerUncheckedCreateWithoutCallsInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutCallsInput = {
@@ -1512,6 +1553,7 @@ export type CustomerUpdateWithoutCallsInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutCallsInput = {
@@ -1542,6 +1584,7 @@ export type CustomerUncheckedUpdateWithoutCallsInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutVoicemailsInput = {
@@ -1572,6 +1615,7 @@ export type CustomerCreateWithoutVoicemailsInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutVoicemailsInput = {
@@ -1602,6 +1646,7 @@ export type CustomerUncheckedCreateWithoutVoicemailsInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutVoicemailsInput = {
@@ -1648,6 +1693,7 @@ export type CustomerUpdateWithoutVoicemailsInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutVoicemailsInput = {
@@ -1678,6 +1724,7 @@ export type CustomerUncheckedUpdateWithoutVoicemailsInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutMessageThreadsInput = {
@@ -1708,6 +1755,7 @@ export type CustomerCreateWithoutMessageThreadsInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutMessageThreadsInput = {
@@ -1738,6 +1786,7 @@ export type CustomerUncheckedCreateWithoutMessageThreadsInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutMessageThreadsInput = {
@@ -1784,6 +1833,7 @@ export type CustomerUpdateWithoutMessageThreadsInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutMessageThreadsInput = {
@@ -1814,6 +1864,7 @@ export type CustomerUncheckedUpdateWithoutMessageThreadsInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutDoNotContactInput = {
@@ -1844,6 +1895,7 @@ export type CustomerCreateWithoutDoNotContactInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutDoNotContactInput = {
@@ -1874,6 +1926,7 @@ export type CustomerUncheckedCreateWithoutDoNotContactInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutDoNotContactInput = {
@@ -1920,6 +1973,7 @@ export type CustomerUpdateWithoutDoNotContactInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutDoNotContactInput = {
@@ -1950,6 +2004,7 @@ export type CustomerUncheckedUpdateWithoutDoNotContactInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutEmailThreadsInput = {
@@ -1980,6 +2035,7 @@ export type CustomerCreateWithoutEmailThreadsInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutEmailThreadsInput = {
@@ -2010,6 +2066,7 @@ export type CustomerUncheckedCreateWithoutEmailThreadsInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutEmailThreadsInput = {
@@ -2056,6 +2113,7 @@ export type CustomerUpdateWithoutEmailThreadsInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutEmailThreadsInput = {
@@ -2086,6 +2144,7 @@ export type CustomerUncheckedUpdateWithoutEmailThreadsInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutMaintenanceContractsInput = {
@@ -2116,6 +2175,7 @@ export type CustomerCreateWithoutMaintenanceContractsInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutMaintenanceContractsInput = {
@@ -2146,6 +2206,7 @@ export type CustomerUncheckedCreateWithoutMaintenanceContractsInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutMaintenanceContractsInput = {
@@ -2192,6 +2253,7 @@ export type CustomerUpdateWithoutMaintenanceContractsInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutMaintenanceContractsInput = {
@@ -2222,6 +2284,7 @@ export type CustomerUncheckedUpdateWithoutMaintenanceContractsInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutLoyaltyAccountInput = {
@@ -2252,6 +2315,7 @@ export type CustomerCreateWithoutLoyaltyAccountInput = {
   maintenanceContracts?: Prisma.MaintenanceContractCreateNestedManyWithoutCustomerInput
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutLoyaltyAccountInput = {
@@ -2282,6 +2346,7 @@ export type CustomerUncheckedCreateWithoutLoyaltyAccountInput = {
   maintenanceContracts?: Prisma.MaintenanceContractUncheckedCreateNestedManyWithoutCustomerInput
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutLoyaltyAccountInput = {
@@ -2328,6 +2393,7 @@ export type CustomerUpdateWithoutLoyaltyAccountInput = {
   maintenanceContracts?: Prisma.MaintenanceContractUpdateManyWithoutCustomerNestedInput
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutLoyaltyAccountInput = {
@@ -2358,6 +2424,147 @@ export type CustomerUncheckedUpdateWithoutLoyaltyAccountInput = {
   maintenanceContracts?: Prisma.MaintenanceContractUncheckedUpdateManyWithoutCustomerNestedInput
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutSmartContractsInput = {
+  id?: string
+  firstName: string
+  lastName?: string | null
+  phone: string
+  secondaryPhone?: string | null
+  email?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  customerType?: $Enums.CustomerType
+  preferredLanguage?: string | null
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  notes?: string | null
+  stripeCustomerId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutCustomerRecordInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutCustomerInput
+  calls?: Prisma.CallCreateNestedManyWithoutCustomerInput
+  voicemails?: Prisma.VoicemailCreateNestedManyWithoutCustomerInput
+  messageThreads?: Prisma.MessageThreadCreateNestedManyWithoutCustomerInput
+  emailThreads?: Prisma.EmailThreadCreateNestedManyWithoutCustomerInput
+  doNotContact?: Prisma.DoNotContactCreateNestedOneWithoutCustomerInput
+  maintenanceContracts?: Prisma.MaintenanceContractCreateNestedManyWithoutCustomerInput
+  equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
+  loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutSmartContractsInput = {
+  id?: string
+  firstName: string
+  lastName?: string | null
+  phone: string
+  secondaryPhone?: string | null
+  email?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  customerType?: $Enums.CustomerType
+  preferredLanguage?: string | null
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  notes?: string | null
+  userId?: string | null
+  stripeCustomerId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCustomerInput
+  calls?: Prisma.CallUncheckedCreateNestedManyWithoutCustomerInput
+  voicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutCustomerInput
+  messageThreads?: Prisma.MessageThreadUncheckedCreateNestedManyWithoutCustomerInput
+  emailThreads?: Prisma.EmailThreadUncheckedCreateNestedManyWithoutCustomerInput
+  doNotContact?: Prisma.DoNotContactUncheckedCreateNestedOneWithoutCustomerInput
+  maintenanceContracts?: Prisma.MaintenanceContractUncheckedCreateNestedManyWithoutCustomerInput
+  equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
+  loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutSmartContractsInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutSmartContractsInput, Prisma.CustomerUncheckedCreateWithoutSmartContractsInput>
+}
+
+export type CustomerUpsertWithoutSmartContractsInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutSmartContractsInput, Prisma.CustomerUncheckedUpdateWithoutSmartContractsInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutSmartContractsInput, Prisma.CustomerUncheckedCreateWithoutSmartContractsInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutSmartContractsInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutSmartContractsInput, Prisma.CustomerUncheckedUpdateWithoutSmartContractsInput>
+}
+
+export type CustomerUpdateWithoutSmartContractsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  secondaryPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+  preferredLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutCustomerRecordNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutCustomerNestedInput
+  calls?: Prisma.CallUpdateManyWithoutCustomerNestedInput
+  voicemails?: Prisma.VoicemailUpdateManyWithoutCustomerNestedInput
+  messageThreads?: Prisma.MessageThreadUpdateManyWithoutCustomerNestedInput
+  emailThreads?: Prisma.EmailThreadUpdateManyWithoutCustomerNestedInput
+  doNotContact?: Prisma.DoNotContactUpdateOneWithoutCustomerNestedInput
+  maintenanceContracts?: Prisma.MaintenanceContractUpdateManyWithoutCustomerNestedInput
+  equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
+  loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutSmartContractsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  secondaryPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+  preferredLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCustomerNestedInput
+  calls?: Prisma.CallUncheckedUpdateManyWithoutCustomerNestedInput
+  voicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutCustomerNestedInput
+  messageThreads?: Prisma.MessageThreadUncheckedUpdateManyWithoutCustomerNestedInput
+  emailThreads?: Prisma.EmailThreadUncheckedUpdateManyWithoutCustomerNestedInput
+  doNotContact?: Prisma.DoNotContactUncheckedUpdateOneWithoutCustomerNestedInput
+  maintenanceContracts?: Prisma.MaintenanceContractUncheckedUpdateManyWithoutCustomerNestedInput
+  equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
+  loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
 }
 
 
@@ -2374,6 +2581,7 @@ export type CustomerCountOutputType = {
   maintenanceContracts: number
   equipment: number
   projects: number
+  smartContracts: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2385,6 +2593,7 @@ export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   maintenanceContracts?: boolean | CustomerCountOutputTypeCountMaintenanceContractsArgs
   equipment?: boolean | CustomerCountOutputTypeCountEquipmentArgs
   projects?: boolean | CustomerCountOutputTypeCountProjectsArgs
+  smartContracts?: boolean | CustomerCountOutputTypeCountSmartContractsArgs
 }
 
 /**
@@ -2453,6 +2662,13 @@ export type CustomerCountOutputTypeCountProjectsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.ProjectWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountSmartContractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SmartContractWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2484,6 +2700,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   equipment?: boolean | Prisma.Customer$equipmentArgs<ExtArgs>
   projects?: boolean | Prisma.Customer$projectsArgs<ExtArgs>
   loyaltyAccount?: boolean | Prisma.Customer$loyaltyAccountArgs<ExtArgs>
+  smartContracts?: boolean | Prisma.Customer$smartContractsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -2565,6 +2782,7 @@ export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   equipment?: boolean | Prisma.Customer$equipmentArgs<ExtArgs>
   projects?: boolean | Prisma.Customer$projectsArgs<ExtArgs>
   loyaltyAccount?: boolean | Prisma.Customer$loyaltyAccountArgs<ExtArgs>
+  smartContracts?: boolean | Prisma.Customer$smartContractsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2588,6 +2806,7 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     equipment: Prisma.$EquipmentPayload<ExtArgs>[]
     projects: Prisma.$ProjectPayload<ExtArgs>[]
     loyaltyAccount: Prisma.$LoyaltyAccountPayload<ExtArgs> | null
+    smartContracts: Prisma.$SmartContractPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3013,6 +3232,7 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   equipment<T extends Prisma.Customer$equipmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$equipmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projects<T extends Prisma.Customer$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   loyaltyAccount<T extends Prisma.Customer$loyaltyAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$loyaltyAccountArgs<ExtArgs>>): Prisma.Prisma__LoyaltyAccountClient<runtime.Types.Result.GetResult<Prisma.$LoyaltyAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  smartContracts<T extends Prisma.Customer$smartContractsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$smartContractsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SmartContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3707,6 +3927,30 @@ export type Customer$loyaltyAccountArgs<ExtArgs extends runtime.Types.Extensions
    */
   include?: Prisma.LoyaltyAccountInclude<ExtArgs> | null
   where?: Prisma.LoyaltyAccountWhereInput
+}
+
+/**
+ * Customer.smartContracts
+ */
+export type Customer$smartContractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SmartContract
+   */
+  select?: Prisma.SmartContractSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SmartContract
+   */
+  omit?: Prisma.SmartContractOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SmartContractInclude<ExtArgs> | null
+  where?: Prisma.SmartContractWhereInput
+  orderBy?: Prisma.SmartContractOrderByWithRelationInput | Prisma.SmartContractOrderByWithRelationInput[]
+  cursor?: Prisma.SmartContractWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SmartContractScalarFieldEnum | Prisma.SmartContractScalarFieldEnum[]
 }
 
 /**

@@ -33,6 +33,12 @@ export default async function AdminAppointmentDetailPage({
     },
   });
 
+  const linkedContract = await db.smartContract.findFirst({
+    where: { appointmentId: id },
+    select: { id: true, contractNumber: true, status: true, total: true },
+    orderBy: { createdAt: "desc" },
+  });
+
   if (!appt) notFound();
 
   type ReportRow = { key: string; label: string; date: Date; sentAt: Date | null; url: string };
@@ -114,6 +120,8 @@ export default async function AdminAppointmentDetailPage({
             currentScheduledDate={appt.scheduledStart?.toISOString() ?? null}
             photos={appt.photos ?? []}
             invoiceAmount={appt.invoice?.amount}
+            contractId={linkedContract?.id ?? null}
+            contractStatus={linkedContract?.status ?? null}
           />
         </div>
       </div>
@@ -339,6 +347,54 @@ export default async function AdminAppointmentDetailPage({
               <p className="text-sm text-gray-600">{appt.dispatcher.name}</p>
             </div>
           )}
+
+          {/* Contract */}
+          <div className="bg-white rounded-xl border border-gray-200 p-5">
+            <h2 className="font-semibold text-gray-900 mb-3 flex items-center gap-2 text-sm">
+              <FileText className="w-4 h-4 text-[#1B3FA8]" /> Contract
+            </h2>
+            {linkedContract ? (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-[#1B3FA8]">{linkedContract.contractNumber}</span>
+                  <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                    linkedContract.status === "SIGNED"     ? "bg-green-50 text-green-700" :
+                    linkedContract.status === "AWAITING_SIGNATURE" || linkedContract.status === "PARTIALLY_SIGNED" ? "bg-yellow-50 text-yellow-700" :
+                    linkedContract.status === "SENT"       ? "bg-blue-50 text-blue-700" :
+                    "bg-gray-50 text-gray-600"
+                  }`}>
+                    {linkedContract.status.replace(/_/g, " ")}
+                  </span>
+                </div>
+                <p className="text-sm font-bold text-gray-900">
+                  ${Number(linkedContract.total).toFixed(2)}
+                </p>
+                {["SIGNED", "IN_PROGRESS", "COMPLETED"].includes(linkedContract.status) ? (
+                  <p className="text-xs text-green-600 font-medium">✓ Job authorized to start</p>
+                ) : (
+                  <p className="text-xs text-amber-600 font-medium">⚠ Awaiting signature before job can start</p>
+                )}
+                <Link
+                  href={`/admin/contracts/${linkedContract.id}`}
+                  className="block w-full text-center py-1.5 text-xs border border-[#1B3FA8]/30 rounded-lg hover:bg-blue-50 text-[#1B3FA8] font-medium mt-1"
+                >
+                  View Contract →
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <p className="text-sm text-gray-400">No contract linked yet.</p>
+                {appt.status !== "COMPLETED" && appt.status !== "CANCELLED" && (
+                  <Link
+                    href={`/admin/contracts/new?appointmentId=${appt.id}`}
+                    className="block w-full text-center py-1.5 text-xs bg-[#1B3FA8] text-white rounded-lg hover:bg-[#1535A0] font-medium transition-colors"
+                  >
+                    + Create Contract
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
 
           {/* Links */}
           <div className="space-y-2">

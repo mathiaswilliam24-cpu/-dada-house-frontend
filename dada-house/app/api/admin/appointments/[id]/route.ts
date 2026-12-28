@@ -77,6 +77,20 @@ export async function PATCH(
   const existing = await db.appointment.findUnique({ where: { id }, include: { assignments: { select: { technicianId: true } } } });
   if (!existing) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
+  // Block IN_PROGRESS transition unless a signed contract exists for this appointment
+  if (parsed.data.status === "IN_PROGRESS" && existing.status !== "IN_PROGRESS") {
+    const signedContract = await db.smartContract.findFirst({
+      where: { appointmentId: id, status: { in: ["SIGNED", "IN_PROGRESS", "COMPLETED"] } },
+      select: { id: true },
+    });
+    if (!signedContract) {
+      return NextResponse.json(
+        { error: "A signed contract is required before starting this job.", requiresContract: true },
+        { status: 409 }
+      );
+    }
+  }
+
   const d = parsed.data;
   const technicianChanging =
     "technicianId" in d &&

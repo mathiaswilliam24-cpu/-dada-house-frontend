@@ -24,6 +24,12 @@ const PUBLIC_PATHS = [
   "/print/invoice",
   "/print/contract",
   "/contract",
+  "/sign",
+  "/material-approval",
+  "/completion-cert",
+  "/api/sign",
+  "/api/material-approval",
+  "/api/completion-cert",
   "/sitemap.xml",
   "/robots.txt",
 ];

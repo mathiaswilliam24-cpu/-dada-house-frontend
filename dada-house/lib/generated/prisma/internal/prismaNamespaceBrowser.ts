@@ -211,6 +211,25 @@ export const ModelName = {
   MktSmsQueue: 'MktSmsQueue',
   GutterCleaning: 'GutterCleaning',
   DrivewayPressureWash: 'DrivewayPressureWash',
+  SmartContract: 'SmartContract',
+  ContractVersion: 'ContractVersion',
+  ContractRoom: 'ContractRoom',
+  ContractMaterial: 'ContractMaterial',
+  ContractLineItem: 'ContractLineItem',
+  ContractSigner: 'ContractSigner',
+  ContractSignatureRequest: 'ContractSignatureRequest',
+  ContractDocument: 'ContractDocument',
+  ContractAuditEvent: 'ContractAuditEvent',
+  ContractWorkItem: 'ContractWorkItem',
+  ChangeOrder: 'ChangeOrder',
+  ChangeOrderItem: 'ChangeOrderItem',
+  ContractSignatureToken: 'ContractSignatureToken',
+  MaterialApproval: 'MaterialApproval',
+  MaterialApprovalItem: 'MaterialApprovalItem',
+  ExistingConditionsReport: 'ExistingConditionsReport',
+  ExistingConditionsItem: 'ExistingConditionsItem',
+  CompletionCertificate: 'CompletionCertificate',
+  CompletionPunchListItem: 'CompletionPunchListItem',
   AnnualMaintenanceForm: 'AnnualMaintenanceForm'
 } as const
 
@@ -3397,6 +3416,457 @@ export const DrivewayPressureWashScalarFieldEnum = {
 } as const
 
 export type DrivewayPressureWashScalarFieldEnum = (typeof DrivewayPressureWashScalarFieldEnum)[keyof typeof DrivewayPressureWashScalarFieldEnum]
+
+
+export const SmartContractScalarFieldEnum = {
+  id: 'id',
+  contractNumber: 'contractNumber',
+  customerId: 'customerId',
+  customerName: 'customerName',
+  customerEmail: 'customerEmail',
+  customerPhone: 'customerPhone',
+  customerAddress: 'customerAddress',
+  signerRole: 'signerRole',
+  appointmentId: 'appointmentId',
+  projectId: 'projectId',
+  categories: 'categories',
+  projectName: 'projectName',
+  projectAddress: 'projectAddress',
+  propertyType: 'propertyType',
+  occupancyStatus: 'occupancyStatus',
+  estimatedStart: 'estimatedStart',
+  estimatedEnd: 'estimatedEnd',
+  technicianId: 'technicianId',
+  projectManagerId: 'projectManagerId',
+  assignedTechName: 'assignedTechName',
+  laborCost: 'laborCost',
+  materialCost: 'materialCost',
+  equipmentCost: 'equipmentCost',
+  disposalFee: 'disposalFee',
+  permitFee: 'permitFee',
+  transportFee: 'transportFee',
+  additionalServices: 'additionalServices',
+  discount: 'discount',
+  taxRate: 'taxRate',
+  taxAmount: 'taxAmount',
+  subtotal: 'subtotal',
+  total: 'total',
+  depositAmount: 'depositAmount',
+  pricingMethod: 'pricingMethod',
+  paymentSchedule: 'paymentSchedule',
+  status: 'status',
+  formData: 'formData',
+  contractHtml: 'contractHtml',
+  contractText: 'contractText',
+  workmanshipWarrantyMonths: 'workmanshipWarrantyMonths',
+  manufacturerWarranty: 'manufacturerWarranty',
+  warrantyExclusions: 'warrantyExclusions',
+  cancellationTerms: 'cancellationTerms',
+  stateCode: 'stateCode',
+  adminNotes: 'adminNotes',
+  version: 'version',
+  sentAt: 'sentAt',
+  expiresAt: 'expiresAt',
+  signedAt: 'signedAt',
+  contractorSignedAt: 'contractorSignedAt',
+  contractorSignedBy: 'contractorSignedBy',
+  pdfUrl: 'pdfUrl',
+  requireSignedContractBeforeStart: 'requireSignedContractBeforeStart',
+  requireExistingConditionsReport: 'requireExistingConditionsReport',
+  requireMaterialApproval: 'requireMaterialApproval',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SmartContractScalarFieldEnum = (typeof SmartContractScalarFieldEnum)[keyof typeof SmartContractScalarFieldEnum]
+
+
+export const ContractVersionScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  version: 'version',
+  contractHtml: 'contractHtml',
+  formData: 'formData',
+  status: 'status',
+  createdAt: 'createdAt',
+  createdById: 'createdById'
+} as const
+
+export type ContractVersionScalarFieldEnum = (typeof ContractVersionScalarFieldEnum)[keyof typeof ContractVersionScalarFieldEnum]
+
+
+export const ContractRoomScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  floorLevel: 'floorLevel',
+  roomName: 'roomName',
+  roomType: 'roomType',
+  length: 'length',
+  width: 'width',
+  sqft: 'sqft',
+  measurements: 'measurements',
+  excludedAreas: 'excludedAreas',
+  netSqft: 'netSqft',
+  existingFloor: 'existingFloor',
+  newFloorType: 'newFloorType',
+  materialRef: 'materialRef',
+  subfloorType: 'subfloorType',
+  subfloorCondition: 'subfloorCondition',
+  services: 'services',
+  notes: 'notes',
+  sortOrder: 'sortOrder'
+} as const
+
+export type ContractRoomScalarFieldEnum = (typeof ContractRoomScalarFieldEnum)[keyof typeof ContractRoomScalarFieldEnum]
+
+
+export const ContractMaterialScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  roomId: 'roomId',
+  category: 'category',
+  materialName: 'materialName',
+  manufacturer: 'manufacturer',
+  brand: 'brand',
+  productName: 'productName',
+  modelNumber: 'modelNumber',
+  sku: 'sku',
+  color: 'color',
+  colorCode: 'colorCode',
+  finish: 'finish',
+  dimensions: 'dimensions',
+  thickness: 'thickness',
+  grade: 'grade',
+  quantity: 'quantity',
+  unit: 'unit',
+  unitPrice: 'unitPrice',
+  totalPrice: 'totalPrice',
+  supplier: 'supplier',
+  productUrl: 'productUrl',
+  manufacturerWarranty: 'manufacturerWarranty',
+  providedBy: 'providedBy',
+  photos: 'photos',
+  notes: 'notes',
+  sortOrder: 'sortOrder',
+  approvalStatus: 'approvalStatus',
+  approvedAt: 'approvedAt',
+  approvalNotes: 'approvalNotes'
+} as const
+
+export type ContractMaterialScalarFieldEnum = (typeof ContractMaterialScalarFieldEnum)[keyof typeof ContractMaterialScalarFieldEnum]
+
+
+export const ContractLineItemScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  category: 'category',
+  description: 'description',
+  quantity: 'quantity',
+  unit: 'unit',
+  unitPrice: 'unitPrice',
+  total: 'total',
+  taxable: 'taxable',
+  notes: 'notes',
+  sortOrder: 'sortOrder'
+} as const
+
+export type ContractLineItemScalarFieldEnum = (typeof ContractLineItemScalarFieldEnum)[keyof typeof ContractLineItemScalarFieldEnum]
+
+
+export const ContractSignerScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  signerType: 'signerType',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  role: 'role',
+  required: 'required',
+  signedAt: 'signedAt',
+  signatureUrl: 'signatureUrl',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  consent: 'consent',
+  consentText: 'consentText'
+} as const
+
+export type ContractSignerScalarFieldEnum = (typeof ContractSignerScalarFieldEnum)[keyof typeof ContractSignerScalarFieldEnum]
+
+
+export const ContractSignatureRequestScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  signerId: 'signerId',
+  token: 'token',
+  method: 'method',
+  sentTo: 'sentTo',
+  sentAt: 'sentAt',
+  expiresAt: 'expiresAt',
+  viewedAt: 'viewedAt',
+  completedAt: 'completedAt',
+  revokedAt: 'revokedAt',
+  status: 'status'
+} as const
+
+export type ContractSignatureRequestScalarFieldEnum = (typeof ContractSignatureRequestScalarFieldEnum)[keyof typeof ContractSignatureRequestScalarFieldEnum]
+
+
+export const ContractDocumentScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  version: 'version',
+  type: 'type',
+  url: 'url',
+  hash: 'hash',
+  createdAt: 'createdAt'
+} as const
+
+export type ContractDocumentScalarFieldEnum = (typeof ContractDocumentScalarFieldEnum)[keyof typeof ContractDocumentScalarFieldEnum]
+
+
+export const ContractAuditEventScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  changeOrderId: 'changeOrderId',
+  eventType: 'eventType',
+  description: 'description',
+  userId: 'userId',
+  userName: 'userName',
+  userRole: 'userRole',
+  signerName: 'signerName',
+  documentVersion: 'documentVersion',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type ContractAuditEventScalarFieldEnum = (typeof ContractAuditEventScalarFieldEnum)[keyof typeof ContractAuditEventScalarFieldEnum]
+
+
+export const ContractWorkItemScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  changeOrderId: 'changeOrderId',
+  description: 'description',
+  category: 'category',
+  roomId: 'roomId',
+  status: 'status',
+  sortOrder: 'sortOrder'
+} as const
+
+export type ContractWorkItemScalarFieldEnum = (typeof ContractWorkItemScalarFieldEnum)[keyof typeof ContractWorkItemScalarFieldEnum]
+
+
+export const ChangeOrderScalarFieldEnum = {
+  id: 'id',
+  changeOrderNumber: 'changeOrderNumber',
+  contractId: 'contractId',
+  appointmentId: 'appointmentId',
+  requestedBy: 'requestedBy',
+  requestedByName: 'requestedByName',
+  requestDate: 'requestDate',
+  changeType: 'changeType',
+  reason: 'reason',
+  affectedRoom: 'affectedRoom',
+  affectedFloorLevel: 'affectedFloorLevel',
+  affectedWorkItem: 'affectedWorkItem',
+  originalSpec: 'originalSpec',
+  proposedSpec: 'proposedSpec',
+  additionalMaterialCost: 'additionalMaterialCost',
+  additionalLaborCost: 'additionalLaborCost',
+  additionalEquipCost: 'additionalEquipCost',
+  disposalCost: 'disposalCost',
+  restockingFee: 'restockingFee',
+  materialCredit: 'materialCredit',
+  laborCredit: 'laborCredit',
+  netAmount: 'netAmount',
+  taxAmount: 'taxAmount',
+  totalAmount: 'totalAmount',
+  additionalDays: 'additionalDays',
+  revisedCompletionDate: 'revisedCompletionDate',
+  status: 'status',
+  changeOrderHtml: 'changeOrderHtml',
+  pdfUrl: 'pdfUrl',
+  approvedByAdminId: 'approvedByAdminId',
+  approvedAt: 'approvedAt',
+  adminNotes: 'adminNotes',
+  customerSignedAt: 'customerSignedAt',
+  customerSignatureUrl: 'customerSignatureUrl',
+  customerIp: 'customerIp',
+  sentAt: 'sentAt',
+  expiresAt: 'expiresAt',
+  viewedAt: 'viewedAt',
+  photos: 'photos',
+  version: 'version',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChangeOrderScalarFieldEnum = (typeof ChangeOrderScalarFieldEnum)[keyof typeof ChangeOrderScalarFieldEnum]
+
+
+export const ChangeOrderItemScalarFieldEnum = {
+  id: 'id',
+  changeOrderId: 'changeOrderId',
+  type: 'type',
+  description: 'description',
+  originalValue: 'originalValue',
+  newValue: 'newValue',
+  quantity: 'quantity',
+  unit: 'unit',
+  unitPrice: 'unitPrice',
+  total: 'total',
+  notes: 'notes',
+  sortOrder: 'sortOrder'
+} as const
+
+export type ChangeOrderItemScalarFieldEnum = (typeof ChangeOrderItemScalarFieldEnum)[keyof typeof ChangeOrderItemScalarFieldEnum]
+
+
+export const ContractSignatureTokenScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  changeOrderId: 'changeOrderId',
+  tokenHash: 'tokenHash',
+  signerEmail: 'signerEmail',
+  signerName: 'signerName',
+  signerRole: 'signerRole',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  revokedAt: 'revokedAt',
+  typedName: 'typedName',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type ContractSignatureTokenScalarFieldEnum = (typeof ContractSignatureTokenScalarFieldEnum)[keyof typeof ContractSignatureTokenScalarFieldEnum]
+
+
+export const MaterialApprovalScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  customerId: 'customerId',
+  appointmentId: 'appointmentId',
+  status: 'status',
+  sentAt: 'sentAt',
+  respondedAt: 'respondedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MaterialApprovalScalarFieldEnum = (typeof MaterialApprovalScalarFieldEnum)[keyof typeof MaterialApprovalScalarFieldEnum]
+
+
+export const MaterialApprovalItemScalarFieldEnum = {
+  id: 'id',
+  approvalId: 'approvalId',
+  materialId: 'materialId',
+  productName: 'productName',
+  brand: 'brand',
+  model: 'model',
+  sku: 'sku',
+  color: 'color',
+  dimensions: 'dimensions',
+  thickness: 'thickness',
+  imageUrl: 'imageUrl',
+  installLocation: 'installLocation',
+  quantity: 'quantity',
+  unit: 'unit',
+  status: 'status',
+  customerComment: 'customerComment',
+  approvedAt: 'approvedAt'
+} as const
+
+export type MaterialApprovalItemScalarFieldEnum = (typeof MaterialApprovalItemScalarFieldEnum)[keyof typeof MaterialApprovalItemScalarFieldEnum]
+
+
+export const ExistingConditionsReportScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  appointmentId: 'appointmentId',
+  customerId: 'customerId',
+  technicianId: 'technicianId',
+  propertyAddress: 'propertyAddress',
+  reportToken: 'reportToken',
+  status: 'status',
+  customerSignatureUrl: 'customerSignatureUrl',
+  customerSignedAt: 'customerSignedAt',
+  technicianSignatureUrl: 'technicianSignatureUrl',
+  pdfUrl: 'pdfUrl',
+  sentAt: 'sentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExistingConditionsReportScalarFieldEnum = (typeof ExistingConditionsReportScalarFieldEnum)[keyof typeof ExistingConditionsReportScalarFieldEnum]
+
+
+export const ExistingConditionsItemScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  propertyArea: 'propertyArea',
+  roomName: 'roomName',
+  damageType: 'damageType',
+  description: 'description',
+  severity: 'severity',
+  photos: 'photos',
+  notes: 'notes',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type ExistingConditionsItemScalarFieldEnum = (typeof ExistingConditionsItemScalarFieldEnum)[keyof typeof ExistingConditionsItemScalarFieldEnum]
+
+
+export const CompletionCertificateScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  appointmentId: 'appointmentId',
+  technicianId: 'technicianId',
+  status: 'status',
+  completedWork: 'completedWork',
+  installedMaterials: 'installedMaterials',
+  beforePhotos: 'beforePhotos',
+  afterPhotos: 'afterPhotos',
+  technicianNotes: 'technicianNotes',
+  technicianSignatureUrl: 'technicianSignatureUrl',
+  technicianSignedAt: 'technicianSignedAt',
+  customerAcceptance: 'customerAcceptance',
+  customerNotes: 'customerNotes',
+  customerSignatureUrl: 'customerSignatureUrl',
+  customerSignedAt: 'customerSignedAt',
+  pdfUrl: 'pdfUrl',
+  reportToken: 'reportToken',
+  sentAt: 'sentAt',
+  finalContractAmount: 'finalContractAmount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CompletionCertificateScalarFieldEnum = (typeof CompletionCertificateScalarFieldEnum)[keyof typeof CompletionCertificateScalarFieldEnum]
+
+
+export const CompletionPunchListItemScalarFieldEnum = {
+  id: 'id',
+  certId: 'certId',
+  description: 'description',
+  location: 'location',
+  photos: 'photos',
+  assignedToId: 'assignedToId',
+  deadline: 'deadline',
+  status: 'status',
+  completedAt: 'completedAt',
+  customerConfirmedAt: 'customerConfirmedAt',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type CompletionPunchListItemScalarFieldEnum = (typeof CompletionPunchListItemScalarFieldEnum)[keyof typeof CompletionPunchListItemScalarFieldEnum]
 
 
 export const AnnualMaintenanceFormScalarFieldEnum = {

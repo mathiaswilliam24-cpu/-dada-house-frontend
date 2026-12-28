@@ -293,6 +293,7 @@ model Appointment {
   timeLog           JobTimeLog?
   parts             JobPart[]
   hvacDiagnostics   HvacDiagnosticSession[]
+  smartContracts    SmartContract[]
 
   @@index([scheduledStart])
   @@index([technicianId, scheduledStart])
@@ -1215,6 +1216,7 @@ model Customer {
   equipment            Equipment[]
   projects             Project[]
   loyaltyAccount       LoyaltyAccount?
+  smartContracts       SmartContract[]
 
   @@index([phone])
   @@index([email])
@@ -3961,6 +3963,600 @@ model DrivewayPressureWash {
   updatedAt            DateTime  @updatedAt
 
   appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+}
+
+// ─── SMART CONTRACTS & CHANGE ORDER SYSTEM ───────────────────────────────────
+
+enum ContractStatus {
+  DRAFT
+  AI_GENERATED
+  UNDER_REVIEW
+  APPROVED
+  SENT
+  DELIVERED
+  VIEWED
+  AWAITING_SIGNATURE
+  PARTIALLY_SIGNED
+  SIGNED
+  DECLINED
+  CHANGES_REQUESTED
+  EXPIRED
+  VOIDED
+  SUPERSEDED
+  IN_PROGRESS
+  COMPLETED
+  ARCHIVED
+}
+
+enum ChangeOrderStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED_FOR_SENDING
+  SENT
+  VIEWED
+  PENDING_SIGNATURE
+  PARTIALLY_SIGNED
+  SIGNED
+  DECLINED
+  CHANGES_REQUESTED
+  EXPIRED
+  VOIDED
+  SUPERSEDED
+}
+
+enum ChangeOrderType {
+  ADDITIONAL_WORK
+  MATERIAL_CHANGE
+  COLOR_CHANGE
+  PRODUCT_SUBSTITUTION
+  ADDITIONAL_ROOM
+  ROOM_REMOVAL
+  QUANTITY_ADJUSTMENT
+  MEASUREMENT_ADJUSTMENT
+  HIDDEN_DAMAGE
+  SUBFLOOR_REPAIR
+  SCOPE_REDUCTION
+  PRICE_ADJUSTMENT
+  SCHEDULE_ADJUSTMENT
+  DESIGN_MODIFICATION
+  EQUIPMENT_CHANGE
+  NO_COST_MODIFICATION
+  OTHER
+}
+
+enum WorkItemStatus {
+  AUTHORIZED
+  IN_PROGRESS
+  ON_HOLD_CHANGE_ORDER_REQUIRED
+  ON_HOLD_AWAITING_SIGNATURE
+  CHANGE_ORDER_APPROVED
+  COMPLETED
+}
+
+model SmartContract {
+  id             String         @id @default(cuid())
+  contractNumber String         @unique
+
+  customerId     String?
+  customerName   String
+  customerEmail  String?
+  customerPhone  String?
+  customerAddress String?
+  signerRole     String?
+
+  appointmentId  String?
+  projectId      String?
+
+  categories     String[]       @default([])
+
+  projectName    String
+  projectAddress String
+  propertyType   String?
+  occupancyStatus String?
+  estimatedStart DateTime?
+  estimatedEnd   DateTime?
+
+  technicianId   String?
+  projectManagerId String?
+  assignedTechName String?
+
+  laborCost      Float          @default(0)
+  materialCost   Float          @default(0)
+  equipmentCost  Float          @default(0)
+  disposalFee    Float          @default(0)
+  permitFee      Float          @default(0)
+  transportFee   Float          @default(0)
+  additionalServices Float      @default(0)
+  discount       Float          @default(0)
+  taxRate        Float          @default(0)
+  taxAmount      Float          @default(0)
+  subtotal       Float          @default(0)
+  total          Float          @default(0)
+  depositAmount  Float          @default(0)
+  pricingMethod  String?
+
+  paymentSchedule Json          @default("[]")
+
+  status         ContractStatus @default(DRAFT)
+  formData       Json           @default("{}")
+  contractHtml   String?        @db.Text
+  contractText   String?        @db.Text
+
+  workmanshipWarrantyMonths Int?
+  manufacturerWarranty      String?
+  warrantyExclusions        String?
+  cancellationTerms         String?
+
+  stateCode      String?        @default("NC")
+
+  adminNotes     String?
+  version        Int            @default(1)
+
+  sentAt         DateTime?
+  expiresAt      DateTime?
+  signedAt       DateTime?
+  contractorSignedAt DateTime?
+  contractorSignedBy String?
+
+  pdfUrl         String?
+
+  requireSignedContractBeforeStart Boolean @default(true)
+  requireExistingConditionsReport  Boolean @default(false)
+  requireMaterialApproval          Boolean @default(false)
+
+  createdById    String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  customer       Customer?      @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  appointment    Appointment?   @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  versions       ContractVersion[]
+  rooms          ContractRoom[]
+  materials      ContractMaterial[]
+  lineItems      ContractLineItem[]
+  signers        ContractSigner[]
+  signatureRequests ContractSignatureRequest[]
+  signingTokens  ContractSignatureToken[]
+  documents      ContractDocument[]
+  auditEvents    ContractAuditEvent[]
+  changeOrders   ChangeOrder[]
+  workItems      ContractWorkItem[]
+  materialApprovals MaterialApproval[]
+  conditionsReports ExistingConditionsReport[]
+  completionCert CompletionCertificate?
+
+  @@index([customerId])
+  @@index([status])
+  @@index([appointmentId])
+  @@index([createdAt])
+}
+
+model ContractVersion {
+  id           String   @id @default(cuid())
+  contractId   String
+  version      Int
+  contractHtml String?  @db.Text
+  formData     Json     @default("{}")
+  status       String?
+  createdAt    DateTime @default(now())
+  createdById  String?
+
+  contract SmartContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@unique([contractId, version])
+  @@index([contractId])
+}
+
+model ContractRoom {
+  id              String  @id @default(cuid())
+  contractId      String
+  floorLevel      String?
+  roomName        String
+  roomType        String?
+  length          Float?
+  width           Float?
+  sqft            Float?
+  measurements    Json    @default("[]")
+  excludedAreas   Json    @default("[]")
+  netSqft         Float?
+  existingFloor   String?
+  newFloorType    String?
+  materialRef     String?
+  subfloorType    String?
+  subfloorCondition String?
+  services        Json    @default("[]")
+  notes           String?
+  sortOrder       Int     @default(0)
+
+  contract SmartContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@index([contractId])
+}
+
+model ContractMaterial {
+  id              String   @id @default(cuid())
+  contractId      String
+  roomId          String?
+  category        String
+  materialName    String
+  manufacturer    String?
+  brand           String?
+  productName     String?
+  modelNumber     String?
+  sku             String?
+  color           String?
+  colorCode       String?
+  finish          String?
+  dimensions      String?
+  thickness       String?
+  grade           String?
+  quantity        Float    @default(0)
+  unit            String?
+  unitPrice       Float    @default(0)
+  totalPrice      Float    @default(0)
+  supplier        String?
+  productUrl      String?
+  manufacturerWarranty String?
+  providedBy      String?
+  photos          String[] @default([])
+  notes           String?
+  sortOrder       Int      @default(0)
+  approvalStatus  String?
+  approvedAt      DateTime?
+  approvalNotes   String?
+
+  contract SmartContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@index([contractId])
+}
+
+model ContractLineItem {
+  id          String  @id @default(cuid())
+  contractId  String
+  category    String
+  description String
+  quantity    Float   @default(1)
+  unit        String?
+  unitPrice   Float   @default(0)
+  total       Float   @default(0)
+  taxable     Boolean @default(true)
+  notes       String?
+  sortOrder   Int     @default(0)
+
+  contract SmartContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@index([contractId])
+}
+
+model ContractSigner {
+  id           String    @id @default(cuid())
+  contractId   String
+  signerType   String
+  name         String
+  email        String?
+  phone        String?
+  role         String?
+  required     Boolean   @default(true)
+  signedAt     DateTime?
+  signatureUrl String?
+  ipAddress    String?
+  userAgent    String?
+  consent      Boolean   @default(false)
+  consentText  String?
+
+  contract SmartContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@index([contractId])
+}
+
+model ContractSignatureRequest {
+  id          String    @id @default(cuid())
+  contractId  String
+  signerId    String?
+  token       String    @unique
+  method      String
+  sentTo      String?
+  sentAt      DateTime  @default(now())
+  expiresAt   DateTime
+  viewedAt    DateTime?
+  completedAt DateTime?
+  revokedAt   DateTime?
+  status      String    @default("PENDING")
+
+  contract SmartContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([contractId])
+}
+
+model ContractDocument {
+  id         String   @id @default(cuid())
+  contractId String
+  version    Int      @default(1)
+  type       String
+  url        String
+  hash       String?
+  createdAt  DateTime @default(now())
+
+  contract SmartContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@index([contractId])
+}
+
+model ContractAuditEvent {
+  id            String   @id @default(cuid())
+  contractId    String?
+  changeOrderId String?
+  eventType     String
+  description   String
+  userId        String?
+  userName      String?
+  userRole      String?
+  signerName    String?
+  documentVersion Int?
+  ipAddress     String?
+  userAgent     String?
+  metadata      Json?
+  createdAt     DateTime @default(now())
+
+  contract SmartContract? @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@index([contractId])
+  @@index([changeOrderId])
+  @@index([createdAt])
+}
+
+model ContractWorkItem {
+  id            String         @id @default(cuid())
+  contractId    String
+  changeOrderId String?
+  description   String
+  category      String?
+  roomId        String?
+  status        WorkItemStatus @default(AUTHORIZED)
+  sortOrder     Int            @default(0)
+
+  contract SmartContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  @@index([contractId])
+}
+
+model ChangeOrder {
+  id                String            @id @default(cuid())
+  changeOrderNumber String            @unique
+  contractId        String
+
+  appointmentId     String?
+  requestedBy       String
+  requestedByName   String?
+  requestDate       DateTime          @default(now())
+
+  changeType        ChangeOrderType
+  reason            String
+  affectedRoom      String?
+  affectedFloorLevel String?
+  affectedWorkItem  String?
+
+  originalSpec      Json              @default("{}")
+  proposedSpec      Json              @default("{}")
+
+  additionalMaterialCost Float        @default(0)
+  additionalLaborCost    Float        @default(0)
+  additionalEquipCost    Float        @default(0)
+  disposalCost           Float        @default(0)
+  restockingFee          Float        @default(0)
+  materialCredit         Float        @default(0)
+  laborCredit            Float        @default(0)
+  netAmount              Float        @default(0)
+  taxAmount              Float        @default(0)
+  totalAmount            Float        @default(0)
+
+  additionalDays         Int?
+  revisedCompletionDate  DateTime?
+
+  status            ChangeOrderStatus @default(DRAFT)
+  changeOrderHtml   String?           @db.Text
+  pdfUrl            String?
+
+  approvedByAdminId String?
+  approvedAt        DateTime?
+  adminNotes        String?
+
+  customerSignedAt     DateTime?
+  customerSignatureUrl String?
+  customerIp           String?
+
+  sentAt            DateTime?
+  expiresAt         DateTime?
+  viewedAt          DateTime?
+
+  photos            String[]          @default([])
+
+  version           Int               @default(1)
+  createdById       String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  contractRef SmartContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  items ChangeOrderItem[]
+
+  @@index([contractId])
+  @@index([status])
+}
+
+model ChangeOrderItem {
+  id            String  @id @default(cuid())
+  changeOrderId String
+  type          String
+  description   String
+  originalValue String?
+  newValue      String?
+  quantity      Float   @default(0)
+  unit          String?
+  unitPrice     Float   @default(0)
+  total         Float   @default(0)
+  notes         String?
+  sortOrder     Int     @default(0)
+
+  changeOrder ChangeOrder @relation(fields: [changeOrderId], references: [id], onDelete: Cascade)
+
+  @@index([changeOrderId])
+}
+
+model ContractSignatureToken {
+  id            String    @id @default(cuid())
+  contractId    String?
+  changeOrderId String?
+  tokenHash     String    @unique
+  signerEmail   String
+  signerName    String
+  signerRole    String?
+  expiresAt     DateTime
+  usedAt        DateTime?
+  revokedAt     DateTime?
+  typedName     String?
+  ipAddress     String?
+  userAgent     String?
+  status        String    @default("ACTIVE")
+  createdAt     DateTime  @default(now())
+
+  contract      SmartContract? @relation(fields: [contractId], references: [id], onDelete: SetNull)
+
+  @@index([tokenHash])
+  @@index([contractId])
+}
+
+model MaterialApproval {
+  id            String    @id @default(cuid())
+  contractId    String?
+  customerId    String?
+  appointmentId String?
+  status        String    @default("PENDING")
+  sentAt        DateTime?
+  respondedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  contract SmartContract? @relation(fields: [contractId], references: [id], onDelete: SetNull)
+  items    MaterialApprovalItem[]
+
+  @@index([contractId])
+}
+
+model MaterialApprovalItem {
+  id              String    @id @default(cuid())
+  approvalId      String
+  materialId      String?
+  productName     String
+  brand           String?
+  model           String?
+  sku             String?
+  color           String?
+  dimensions      String?
+  thickness       String?
+  imageUrl        String?
+  installLocation String?
+  quantity        Float     @default(0)
+  unit            String?
+  status          String    @default("PENDING")
+  customerComment String?
+  approvedAt      DateTime?
+
+  approval MaterialApproval @relation(fields: [approvalId], references: [id], onDelete: Cascade)
+
+  @@index([approvalId])
+}
+
+model ExistingConditionsReport {
+  id              String    @id @default(cuid())
+  contractId      String?
+  appointmentId   String?
+  customerId      String?
+  technicianId    String?
+  propertyAddress String?
+  reportToken     String?   @unique
+  status          String    @default("DRAFT")
+  customerSignatureUrl String?
+  customerSignedAt     DateTime?
+  technicianSignatureUrl String?
+  pdfUrl          String?
+  sentAt          DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  contract SmartContract? @relation(fields: [contractId], references: [id], onDelete: SetNull)
+  items    ExistingConditionsItem[]
+
+  @@index([contractId])
+}
+
+model ExistingConditionsItem {
+  id           String   @id @default(cuid())
+  reportId     String
+  propertyArea String?
+  roomName     String?
+  damageType   String
+  description  String
+  severity     String?
+  photos       String[] @default([])
+  notes        String?
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  report ExistingConditionsReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
+}
+
+model CompletionCertificate {
+  id              String    @id @default(cuid())
+  contractId      String?   @unique
+  appointmentId   String?
+  technicianId    String?
+  status          String    @default("DRAFT")
+  completedWork   Json      @default("[]")
+  installedMaterials Json   @default("[]")
+  beforePhotos    String[]  @default([])
+  afterPhotos     String[]  @default([])
+  technicianNotes String?
+  technicianSignatureUrl String?
+  technicianSignedAt     DateTime?
+  customerAcceptance String?
+  customerNotes   String?
+  customerSignatureUrl String?
+  customerSignedAt DateTime?
+  pdfUrl          String?
+  reportToken     String?   @unique
+  sentAt          DateTime?
+  finalContractAmount Float?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  contract SmartContract? @relation(fields: [contractId], references: [id], onDelete: SetNull)
+  punchListItems CompletionPunchListItem[]
+
+  @@index([contractId])
+}
+
+model CompletionPunchListItem {
+  id               String    @id @default(cuid())
+  certId           String
+  description      String
+  location         String?
+  photos           String[]  @default([])
+  assignedToId     String?
+  deadline         DateTime?
+  status           String    @default("OPEN")
+  completedAt      DateTime?
+  customerConfirmedAt DateTime?
+  notes            String?
+  createdAt        DateTime  @default(now())
+
+  certificate CompletionCertificate @relation(fields: [certId], references: [id], onDelete: Cascade)
+
+  @@index([certId])
 }
 
 model AnnualMaintenanceForm {
