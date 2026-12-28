@@ -83,7 +83,7 @@ export async function GET(req: NextRequest, { params }: Params) {
   const rooms = Array.isArray(fd.flooringRooms) ? fd.flooringRooms as Array<Record<string, unknown>> : [];
   const roomsBreakdown = rooms.length > 0
     ? rooms.map((r, i) => {
-        const roomName = (r.name || r.roomName || r.roomType || `Room ${i + 1}`) as string;
+        const roomName = (r.name || r.roomName || r.roomType || r.flooringType || `Room ${i + 1}`) as string;
         const lines = [`Room ${i + 1}: ${roomName}`];
         if (r.roomType) lines.push(`  Room Type: ${r.roomType}`);
         if (r.flooringType) lines.push(`  Flooring: ${r.flooringType}`);
@@ -188,6 +188,27 @@ CRITICAL RULES:
 - Include this note before signatures: "Note: Work cannot begin until this contract is signed. Any modifications to the scope require a signed Change Order."
 - Keep tone professional and plain-language`;
 
+  function postProcess(text: string): string {
+    return text
+      .replace(/\bThe [Cc]ontractor\b/g, "DADA HOUSE")
+      .replace(/\bthe [Cc]ontractor\b/g, "DADA HOUSE")
+      .replace(/\b[Cc]ontractor shall\b/g, "DADA HOUSE shall")
+      .replace(/\b[Cc]ontractor will\b/g, "DADA HOUSE will")
+      .replace(/\b[Cc]ontractor is\b/g, "DADA HOUSE is")
+      .replace(/\b[Cc]ontractor agrees\b/g, "DADA HOUSE agrees")
+      .replace(/\b[Cc]ontractor may\b/g, "DADA HOUSE may")
+      .replace(/\b[Cc]ontractor must\b/g, "DADA HOUSE must")
+      .replace(/\b[Cc]ontractor has\b/g, "DADA HOUSE has")
+      .replace(/\b[Cc]ontractor provides\b/g, "DADA HOUSE provides")
+      .replace(/\b[Cc]ontractor Responsibilities\b/g, "DADA HOUSE Responsibilities")
+      .replace(/\b[Cc]ontractor's [Rr]esponsibilities\b/g, "DADA HOUSE Responsibilities")
+      .replace(/\b[Cc]ontractor's\b/g, "DADA HOUSE's")
+      .replace(/\n+#{0,3}\s*\d{0,2}\.?\s*GOVERNING LAW[^\n]*\n[\s\S]*?(?=\n#{0,3}\s*\d{1,2}\.|$)/gi, "\n")
+      .replace(/\n+#{0,3}\s*\d{0,2}\.?\s*DISPUTE RESOLUTION[^\n]*\n[\s\S]*?(?=\n#{0,3}\s*\d{1,2}\.|$)/gi, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
   const openai = getOpenAI();
   const completion = await openai.chat.completions.create({
     model: "gpt-4o",
@@ -196,7 +217,7 @@ CRITICAL RULES:
     max_tokens: 4500,
   });
 
-  const contractText = completion.choices[0]?.message?.content ?? "";
+  const contractText = postProcess(completion.choices[0]?.message?.content ?? "");
 
   await db.smartContract.update({
     where: { id },

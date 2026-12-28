@@ -59,8 +59,9 @@ export async function POST(req: NextRequest, { params }: Params) {
     const signingUrl = `${baseUrl}/sign/${rawToken}`;
 
     // Send email
+    let emailError: string | null = null;
     try {
-      await resend.emails.send({
+      const emailResult = await resend.emails.send({
         from: FROM_EMAIL,
         to: recipient.email,
         subject: `Action Required: Please sign your contract — ${contract.contractNumber}`,
@@ -89,8 +90,17 @@ export async function POST(req: NextRequest, { params }: Params) {
           </div>
         `,
       });
+      if (emailResult.error) {
+        emailError = `Resend error: ${emailResult.error.message ?? JSON.stringify(emailResult.error)}`;
+        console.error("Resend returned error:", emailResult.error);
+      }
     } catch (err) {
+      emailError = err instanceof Error ? err.message : String(err);
       console.error("Failed to send signing email:", err);
+    }
+
+    if (emailError) {
+      return NextResponse.json({ error: `Email failed: ${emailError}. Check RESEND_API_KEY and that the FROM domain is verified in Resend.` }, { status: 500 });
     }
 
     tokenRecords.push({ tokenId: tokenRecord.id, email: recipient.email, signingUrl });
