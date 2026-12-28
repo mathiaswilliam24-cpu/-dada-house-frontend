@@ -242,8 +242,7 @@ IMPORTANT RULES:
 - Use ONLY the numbers from the pricing section above — do not calculate or modify them
 - Do not invent warranty terms beyond what is specified
 - ${stateForLaw} law applies
-- Include a note that work cannot begin until this contract is signed by all parties
-- Include a note that any modifications to scope require a signed Change Order
+- Include this exact note at the end of the contract (before signatures): "Note: Work cannot begin until this contract is signed. Any modifications to the scope require a signed Change Order."
 - In Section 3, list EVERY material from the MATERIALS SPECIFIED section above with its full details
 - In Section 5, explicitly list each excluded service so the customer cannot later claim it was implied
 - Keep the tone professional but plain-language (avoid excessive legalese)`;
@@ -420,8 +419,7 @@ IMPORTANT RULES:
 - Do not invent warranty terms beyond what is specified
 - ${stateForLaw} law applies
 - In Section 3, list EVERY material from the MATERIALS section above with its full details
-- Include a note that work cannot begin until this contract is signed by all parties
-- Include a note that any modifications require a signed Change Order`;
+- Include this exact note at the end of the contract (before signatures): "Note: Work cannot begin until this contract is signed. Any modifications to the scope require a signed Change Order."`;
 }
 
 export async function POST(_req: NextRequest, { params }: Params) {
