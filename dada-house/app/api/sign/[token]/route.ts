@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { createHash } from "crypto";
+import { createHash, randomBytes } from "crypto";
 import { ContractStatus } from "@/lib/generated/prisma/client";
 import { resend, FROM_EMAIL } from "@/lib/resend";
+import { sendSMS } from "@/lib/twilio";
+import { nextCallNumber } from "@/lib/dispatch";
 
 type Params = { params: Promise<{ token: string }> };
 
@@ -159,6 +161,93 @@ export async function POST(req: NextRequest, { params }: Params) {
       });
     } catch (err) {
       console.error("Failed to send admin notification:", err);
+    }
+
+    // Auto-create a job appointment and notify the assigned technician
+    try {
+      const fullContract = await db.smartContract.findUnique({
+        where: { id: contractId },
+        select: {
+          technicianId: true, customerPhone: true, customerEmail: true,
+          projectAddress: true, categories: true, customerId: true,
+          projectName: true, contractNumber: true, customerName: true,
+        },
+      });
+
+      if (fullContract?.technicianId) {
+        const tech = await db.user.findUnique({
+          where: { id: fullContract.technicianId },
+          select: { name: true, email: true, phone: true },
+        });
+
+        const jobNumber = await nextCallNumber();
+        const cats = Array.isArray(fullContract.categories) ? (fullContract.categories as string[]) : [];
+        const serviceLabel = cats.length > 0 ? cats[0] : fullContract.projectName;
+
+        const newAppt = await db.appointment.create({
+          data: {
+            appointmentNumber: jobNumber,
+            name: fullContract.customerName,
+            phone: fullContract.customerPhone ?? "",
+            email: fullContract.customerEmail ?? "",
+            address: fullContract.projectAddress,
+            service: serviceLabel,
+            description: `${fullContract.projectName} — from signed contract ${fullContract.contractNumber}`,
+            technicianId: fullContract.technicianId,
+            customerId: fullContract.customerId ?? null,
+            source: "contract",
+            status: "CONFIRMED",
+            notes: `Auto-created from signed contract ${fullContract.contractNumber}`,
+            confirmationToken: randomBytes(32).toString("hex"),
+          },
+        });
+
+        // Link contract → new appointment
+        await db.smartContract.update({
+          where: { id: contractId },
+          data: { appointmentId: newAppt.id },
+        });
+
+        // Notify technician by SMS
+        if (tech?.phone) {
+          await sendSMS(
+            tech.phone,
+            `New Job Assigned!\nContract ${fullContract.contractNumber} has been signed.\nCustomer: ${fullContract.customerName}\nAddress: ${fullContract.projectAddress}\nJob #${jobNumber}`
+          );
+        }
+
+        // Notify technician by email
+        if (tech?.email) {
+          await resend.emails.send({
+            from: FROM_EMAIL,
+            to: tech.email,
+            subject: `New Job Assignment — ${fullContract.contractNumber} · Job #${jobNumber}`,
+            html: `
+              <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
+                <div style="background:#0A1628;padding:20px 24px;">
+                  <h2 style="color:white;margin:0;font-size:18px;">New Job Assignment</h2>
+                  <p style="color:#93c5fd;margin:4px 0 0;font-size:13px;">DADA HOUSE LLC</p>
+                </div>
+                <div style="padding:24px;">
+                  <p>Hi <strong>${tech.name ?? "Technician"}</strong>,</p>
+                  <p>A contract has been signed and a new job has been assigned to you.</p>
+                  <table style="width:100%;border-collapse:collapse;font-size:14px;margin:16px 0;">
+                    <tr style="background:#f9fafb;"><td style="padding:8px 12px;color:#6b7280;width:40%">Job #</td><td style="padding:8px 12px;font-weight:bold;">${jobNumber}</td></tr>
+                    <tr><td style="padding:8px 12px;color:#6b7280;">Contract</td><td style="padding:8px 12px;font-weight:bold;">${fullContract.contractNumber}</td></tr>
+                    <tr style="background:#f9fafb;"><td style="padding:8px 12px;color:#6b7280;">Customer</td><td style="padding:8px 12px;">${fullContract.customerName}</td></tr>
+                    <tr><td style="padding:8px 12px;color:#6b7280;">Service</td><td style="padding:8px 12px;">${serviceLabel}</td></tr>
+                    <tr style="background:#f9fafb;"><td style="padding:8px 12px;color:#6b7280;">Address</td><td style="padding:8px 12px;">${fullContract.projectAddress}</td></tr>
+                  </table>
+                  <p style="color:#166534;background:#f0fdf4;padding:12px;border-radius:6px;font-weight:bold;">The contract is fully signed. Work is now authorized to begin.</p>
+                  <p style="color:#6b7280;font-size:12px;margin-top:16px;">Log in to your DADA HOUSE dashboard to view the full job details.</p>
+                </div>
+              </div>
+            `,
+          });
+        }
+      }
+    } catch (err) {
+      console.error("Failed to create job from signed contract:", err);
     }
   }
 
