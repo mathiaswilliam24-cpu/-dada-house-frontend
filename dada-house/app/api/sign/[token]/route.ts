@@ -87,10 +87,11 @@ export async function POST(req: NextRequest, { params }: Params) {
   // Send confirmation email to signer
   const baseUrl = process.env.NEXTAUTH_URL ?? process.env.NEXT_PUBLIC_URL ?? "https://dada-house.vercel.app";
   const printUrl = `${baseUrl}/print/smart-contract/${contractId}`;
-  try {
+  const confirmationEmail = tokenRecord.signerEmail || contract.customerEmail || "";
+  if (confirmationEmail) try {
     await resend.emails.send({
       from: FROM_EMAIL,
-      to: tokenRecord.signerEmail,
+      to: confirmationEmail,
       subject: `✅ Contract Signed — ${contract.contractNumber}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">

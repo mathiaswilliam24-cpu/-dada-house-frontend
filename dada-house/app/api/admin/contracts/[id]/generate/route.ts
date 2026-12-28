@@ -429,6 +429,22 @@ IMPORTANT RULES:
 - Include this exact note at the end of the contract (before signatures): "Note: Work cannot begin until this contract is signed. Any modifications to the scope require a signed Change Order."`;
 }
 
+function fixWarrantyDuration(text: string, warrantyMonths: number | null): string {
+  if (!warrantyMonths || warrantyMonths === 12) return text;
+  const correct = `${warrantyMonths} months`;
+  // Target only the WORKMANSHIP WARRANTY section to avoid touching manufacturer warranty
+  return text.replace(
+    /(\bWORKMANSHIP WARRANTY\b[\s\S]*?)(?=\n\d+\.\s+[A-Z]|\n##|\n###|$)/gi,
+    (section) =>
+      section
+        .replace(/\b12[\s-]?months?\b/gi, correct)
+        .replace(/\bone[\s-]?\(?1\)?[\s-]?year\b/gi, correct)
+        .replace(/\b1[\s-]?year\b/gi, correct)
+        .replace(/\btwelve[\s-]?months?\b/gi, correct)
+        .replace(/\b12-month\b/gi, `${warrantyMonths}-month`)
+  );
+}
+
 function postProcessContract(text: string): string {
   return text
     // Replace "contractor" / "Contractor" but NOT "subcontractor" / "general contractor" compound words
@@ -473,7 +489,10 @@ async function runGeneration(id: string, userId: string, userName: string, userR
     max_tokens: 4500,
   });
 
-  const contractText = postProcessContract(completion.choices[0]?.message?.content ?? "");
+  const contractText = fixWarrantyDuration(
+    postProcessContract(completion.choices[0]?.message?.content ?? ""),
+    contract.workmanshipWarrantyMonths
+  );
 
   await db.smartContract.update({
     where: { id },

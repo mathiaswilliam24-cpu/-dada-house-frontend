@@ -16,8 +16,7 @@ export default async function NewContractPage({ searchParams }: { searchParams: 
 
   const [customers, technicians, appointment] = await Promise.all([
     db.customer.findMany({
-      orderBy: { firstName: "asc" },
-      take: 200,
+      orderBy: [{ firstName: "asc" }, { lastName: "asc" }],
       select: { id: true, firstName: true, lastName: true, email: true, phone: true, address: true, city: true, state: true, zipCode: true },
     }),
     db.user.findMany({

@@ -89,6 +89,7 @@ export async function GET(req: NextRequest, { params }: Params) {
         const roomName = (r.name || r.roomName || r.roomType || r.flooringType || `Room ${i + 1}`) as string;
         const lines = [`Room ${i + 1}: ${roomName}`];
         if (r.roomType) lines.push(`  Room Type: ${r.roomType}`);
+        if (r.floorLevel) lines.push(`  Floor Level: ${r.floorLevel}`);
         if (r.flooringType) lines.push(`  Flooring: ${r.flooringType}`);
         if (r.sqft) lines.push(`  Area: ${r.sqft} sq ft`);
         if (r.existingFlooring) lines.push(`  Existing: ${r.existingFlooring}${r.removalIncluded ? " (removal included)" : ""}`);
@@ -191,6 +192,22 @@ CRITICAL RULES:
 - Include this note before signatures: "Note: Work cannot begin until this contract is signed. Any modifications to the scope require a signed Change Order."
 - Keep tone professional and plain-language`;
 
+  function fixWarranty(text: string): string {
+    const warrantyMonths = contract?.workmanshipWarrantyMonths ?? null;
+    if (!warrantyMonths || warrantyMonths === 12) return text;
+    const correct = `${warrantyMonths} months`;
+    return text.replace(
+      /(\bWORKMANSHIP WARRANTY\b[\s\S]*?)(?=\n\d+\.\s+[A-Z]|\n##|\n###|$)/gi,
+      (section) =>
+        section
+          .replace(/\b12[\s-]?months?\b/gi, correct)
+          .replace(/\bone[\s-]?\(?1\)?[\s-]?year\b/gi, correct)
+          .replace(/\b1[\s-]?year\b/gi, correct)
+          .replace(/\btwelve[\s-]?months?\b/gi, correct)
+          .replace(/\b12-month\b/gi, `${warrantyMonths}-month`)
+    );
+  }
+
   function postProcess(text: string): string {
     return text
       .replace(/\bThe [Cc]ontractor\b/g, "DADA HOUSE")
@@ -220,7 +237,7 @@ CRITICAL RULES:
     max_tokens: 4500,
   });
 
-  const contractText = postProcess(completion.choices[0]?.message?.content ?? "");
+  const contractText = fixWarranty(postProcess(completion.choices[0]?.message?.content ?? ""));
 
   await db.smartContract.update({
     where: { id },
