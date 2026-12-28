@@ -1,8 +1,7 @@
 "use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { ArrowLeft, Send, Mail, Phone, CheckCircle, AlertCircle, User } from "lucide-react";
 import Link from "next/link";
+import { ArrowLeft, Send, Mail, Phone, CheckCircle, AlertCircle, MessageSquare } from "lucide-react";
 
 type Contract = {
   id: string;
@@ -17,18 +16,29 @@ type Contract = {
 };
 
 export function SendContractClient({ contract }: { contract: Contract }) {
-  const router = useRouter();
   const [email, setEmail] = useState(contract.customerEmail);
+  const [phone, setPhone] = useState(contract.customerPhone);
+  const [sendEmail, setSendEmail] = useState(true);
+  const [sendSms, setSendSms] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [channels, setChannels] = useState<string[]>([]);
   const [error, setError] = useState("");
 
   const fmt = (n: number) =>
     new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
 
   const handleSend = async () => {
-    if (!email.trim()) {
-      setError("Please enter a valid email address.");
+    if (sendEmail && !email.trim()) {
+      setError("Please enter an email address.");
+      return;
+    }
+    if (sendSms && !phone.trim()) {
+      setError("Please enter a phone number for SMS.");
+      return;
+    }
+    if (!sendEmail && !sendSms) {
+      setError("Select at least one delivery method (email or text).");
       return;
     }
     setSending(true);
@@ -40,16 +50,21 @@ export function SendContractClient({ contract }: { contract: Contract }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           recipients: [
-            { name: contract.customerName, email: email.trim(), role: "Customer" },
+            {
+              name: contract.customerName,
+              email: sendEmail ? email.trim() : "",
+              phone: phone.trim(),
+              role: "Customer",
+              sendSms,
+            },
           ],
         }),
       });
 
-      if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.error ?? "Failed to send");
-      }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Failed to send");
 
+      setChannels(data.channels ?? []);
       setSent(true);
     } catch (e) {
       setError(e instanceof Error ? e.message : "An error occurred");
@@ -66,7 +81,14 @@ export function SendContractClient({ contract }: { contract: Contract }) {
           </div>
           <h1 className="text-2xl font-bold text-gray-900">Contract Sent!</h1>
           <p className="text-gray-500 mt-2">
-            The signing link has been sent to <strong>{email}</strong>.
+            Signing link delivered via{" "}
+            <strong>
+              {channels.length > 0
+                ? channels.map((c) => c === "sms" || c === "whatsapp" ? "text message" : "email").join(" + ")
+                : "email"}
+            </strong>
+            {sendEmail && email && <> to <strong>{email}</strong></>}
+            {sendSms && phone && <>{sendEmail ? " and" : " to"} <strong>{phone}</strong></>}.
           </p>
           <div className="bg-gray-50 rounded-xl p-4 mt-6 text-left space-y-2">
             <div className="flex justify-between text-sm">
@@ -106,7 +128,7 @@ export function SendContractClient({ contract }: { contract: Contract }) {
         </Link>
         <h1 className="text-2xl font-bold text-gray-900">Send for Signature</h1>
         <p className="text-gray-500 mt-1 text-sm">
-          The customer will receive an email with a secure link to review and sign the contract on their phone or computer.
+          The customer will receive a secure link to review and sign the contract on their phone or computer.
         </p>
       </div>
 
@@ -130,36 +152,68 @@ export function SendContractClient({ contract }: { contract: Contract }) {
         </div>
       </div>
 
-      {/* Recipient */}
-      <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4">
-        <h2 className="font-semibold text-gray-800">Recipient</h2>
+      {/* Customer info */}
+      <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-5">
+        <h2 className="font-semibold text-gray-800">Customer</h2>
 
         <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
           <div className="bg-[#1B3FA8] text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
             {contract.customerName.charAt(0).toUpperCase()}
           </div>
-          <div>
-            <div className="font-medium text-gray-900">{contract.customerName}</div>
-            {contract.customerPhone && (
-              <div className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">
-                <Phone className="w-3 h-3" /> {contract.customerPhone}
-              </div>
-            )}
-          </div>
+          <div className="font-medium text-gray-900">{contract.customerName}</div>
         </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">
-            <Mail className="w-4 h-4 inline mr-1" /> Email address *
+        {/* Delivery method toggles */}
+        <div className="space-y-3">
+          <p className="text-sm font-medium text-gray-700">Delivery method</p>
+
+          {/* Email toggle */}
+          <label className="flex items-start gap-3 p-3 border rounded-xl cursor-pointer hover:bg-gray-50 transition-colors" style={{ borderColor: sendEmail ? "#1B3FA8" : "#e5e7eb" }}>
+            <input
+              type="checkbox"
+              checked={sendEmail}
+              onChange={(e) => setSendEmail(e.target.checked)}
+              className="mt-0.5 accent-[#1B3FA8]"
+            />
+            <div className="flex-1">
+              <div className="flex items-center gap-1.5 font-medium text-sm text-gray-800">
+                <Mail className="w-4 h-4 text-[#1B3FA8]" /> Email
+              </div>
+              {sendEmail && (
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="customer@example.com"
+                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]"
+                />
+              )}
+            </div>
           </label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="customer@example.com"
-            className="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8] focus:border-transparent"
-          />
-          <p className="text-xs text-gray-400 mt-1">The signing link and a copy of the signed contract will be sent to this address.</p>
+
+          {/* SMS toggle */}
+          <label className="flex items-start gap-3 p-3 border rounded-xl cursor-pointer hover:bg-gray-50 transition-colors" style={{ borderColor: sendSms ? "#F97316" : "#e5e7eb" }}>
+            <input
+              type="checkbox"
+              checked={sendSms}
+              onChange={(e) => setSendSms(e.target.checked)}
+              className="mt-0.5 accent-[#F97316]"
+            />
+            <div className="flex-1">
+              <div className="flex items-center gap-1.5 font-medium text-sm text-gray-800">
+                <MessageSquare className="w-4 h-4 text-[#F97316]" /> Text Message (SMS)
+              </div>
+              {sendSms && (
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+1 (832) 555-0100"
+                  className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]"
+                />
+              )}
+            </div>
+          </label>
         </div>
       </div>
 
@@ -167,10 +221,10 @@ export function SendContractClient({ contract }: { contract: Contract }) {
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-2">
         <h3 className="text-sm font-semibold text-blue-900">What happens next</h3>
         <ol className="space-y-1.5 text-sm text-blue-800">
-          <li className="flex items-start gap-2"><span className="font-bold w-4 shrink-0">1.</span> Customer receives an email with a secure link</li>
+          <li className="flex items-start gap-2"><span className="font-bold w-4 shrink-0">1.</span> Customer receives a secure signing link {sendEmail && sendSms ? "by email and text" : sendSms ? "by text message" : "by email"}</li>
           <li className="flex items-start gap-2"><span className="font-bold w-4 shrink-0">2.</span> They read the full contract on their phone or computer</li>
-          <li className="flex items-start gap-2"><span className="font-bold w-4 shrink-0">3.</span> They type their name to sign electronically</li>
-          <li className="flex items-start gap-2"><span className="font-bold w-4 shrink-0">4.</span> They receive a confirmation email with their signed contract</li>
+          <li className="flex items-start gap-2"><span className="font-bold w-4 shrink-0">3.</span> They type their name to sign electronically (ESIGN Act)</li>
+          <li className="flex items-start gap-2"><span className="font-bold w-4 shrink-0">4.</span> They receive a confirmation with their signed contract</li>
           <li className="flex items-start gap-2"><span className="font-bold w-4 shrink-0">5.</span> You receive a notification and the contract is marked SIGNED</li>
         </ol>
         <p className="text-xs text-blue-600 pt-1">The link expires in 7 days.</p>
@@ -184,7 +238,7 @@ export function SendContractClient({ contract }: { contract: Contract }) {
 
       <button
         onClick={handleSend}
-        disabled={sending || !email.trim()}
+        disabled={sending || (!sendEmail && !sendSms)}
         className="w-full py-3.5 bg-[#F97316] text-white font-bold rounded-xl text-base disabled:opacity-40 disabled:cursor-not-allowed hover:bg-orange-600 transition-colors flex items-center justify-center gap-2"
       >
         {sending ? (
