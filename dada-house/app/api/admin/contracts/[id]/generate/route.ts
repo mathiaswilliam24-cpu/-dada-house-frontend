@@ -4,6 +4,8 @@ import { db } from "@/lib/db";
 import { logContractEvent } from "@/lib/contracts";
 import { ContractStatus } from "@/lib/generated/prisma/client";
 
+export const maxDuration = 60;
+
 function getOpenAI() {
   const OpenAI = require("openai");
   return new OpenAI.default({ apiKey: process.env.OPENAI_API_KEY });

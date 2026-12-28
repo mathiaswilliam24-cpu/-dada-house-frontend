@@ -4,6 +4,8 @@ import { db } from "@/lib/db";
 import { logContractEvent } from "@/lib/contracts";
 import { ContractStatus } from "@/lib/generated/prisma/client";
 
+export const maxDuration = 60;
+
 function getOpenAI() {
   const OpenAI = require("openai");
   return new OpenAI.default({ apiKey: process.env.OPENAI_API_KEY });
@@ -25,6 +27,7 @@ export async function GET(req: NextRequest, { params }: Params) {
 
   const { id } = await params;
 
+  try {
   const contract = await db.smartContract.findUnique({
     where: { id },
     include: { lineItems: true, materials: true },
@@ -234,4 +237,9 @@ CRITICAL RULES:
   });
 
   return NextResponse.redirect(new URL(`/admin/contracts/${id}`, req.url));
+  } catch (err) {
+    console.error("Regenerate error:", err);
+    const msg = err instanceof Error ? err.message : "Unknown error";
+    return NextResponse.redirect(new URL(`/admin/contracts/${id}?error=${encodeURIComponent(msg)}`, req.url));
+  }
 }
