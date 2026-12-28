@@ -74,10 +74,10 @@ export default async function ContractDetailPage({ params }: { params: Promise<{
               <FilePen className="w-4 h-4 mr-1.5" /> Edit
             </Link>
           )}
-          {contract.status === "DRAFT" && !contract.contractText && (
+          {!["SIGNED", "COMPLETED", "VOIDED", "DECLINED", "EXPIRED", "ARCHIVED"].includes(contract.status) && (
             <form action={`/api/admin/contracts/${id}/generate`} method="POST">
               <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-600 text-white rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors">
-                <Sparkles className="w-4 h-4" /> Generate with AI
+                <Sparkles className="w-4 h-4" /> {contract.contractText ? "Regenerate with AI" : "Generate with AI"}
               </button>
             </form>
           )}
