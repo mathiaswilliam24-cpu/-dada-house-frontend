@@ -219,8 +219,7 @@ Write the full contract as plain text with these clearly labeled sections:
 13. DADA HOUSE RESPONSIBILITIES (surface preparation, cleanup, disposal of old flooring if included)
 14. EXISTING CONDITIONS DISCLAIMER (subfloor condition, moisture levels, levelness — hidden damage triggers Change Order)
 15. CANCELLATION POLICY — USE EXACTLY this text: "${contract.cancellationTerms ?? "Customer may cancel within 3 business days of signing for a full refund of any deposit. After 3 days, a cancellation fee of 20% of the contract total applies to cover preparation costs including material ordering and scheduling."}"
-16. GOVERNING LAW AND DISPUTE RESOLUTION (${disputeResolution} first, then binding arbitration under the laws of ${stateForLaw})
-17. SIGNATURE BLOCKS — format EXACTLY as follows, two blocks separated by a blank line:
+16. SIGNATURE BLOCKS — format EXACTLY as follows, two blocks separated by a blank line:
 
 **Customer / Property Owner:**
 Signature: _________________________
@@ -396,10 +395,8 @@ Write the full contract as plain text with these clearly labeled sections:
 11. EXISTING CONDITIONS DISCLAIMER
 12. CANCELLATION POLICY — USE EXACTLY this text: "${contract.cancellationTerms ?? "Customer may cancel within 3 business days of signing for a full refund of any deposit. After 3 days, a cancellation fee of 20% of the contract total applies to cover preparation costs."}"
 13. LIMITATION OF LIABILITY
-14. DISPUTE RESOLUTION (${disputeResolution} first, then binding arbitration under the laws of ${stateForLaw})
-15. GOVERNING LAW (${stateForLaw})
-16. ENTIRE AGREEMENT
-17. SIGNATURE BLOCKS — format EXACTLY as follows, two blocks separated by a blank line:
+14. ENTIRE AGREEMENT
+15. SIGNATURE BLOCKS — format EXACTLY as follows, two blocks separated by a blank line:
 
 **Customer / Property Owner:**
 Signature: _________________________
