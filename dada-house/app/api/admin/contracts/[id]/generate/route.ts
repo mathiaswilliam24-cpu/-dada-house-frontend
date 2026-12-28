@@ -482,3 +482,21 @@ export async function POST(_req: NextRequest, { params }: Params) {
 
   return NextResponse.json({ success: true, contractText });
 }
+
+// GET — allows triggering generation directly from browser URL (admin only)
+export async function GET(req: NextRequest, { params }: Params) {
+  const session = await auth();
+  if (!session?.user) return NextResponse.redirect(new URL("/auth/login", req.url));
+  const ADMIN_ROLES = ["ADMIN", "SUPER_ADMIN", "MANAGER", "DISPATCHER"];
+  if (!ADMIN_ROLES.includes(session.user.role)) return NextResponse.redirect(new URL("/admin", req.url));
+
+  const { id } = await params;
+  // Run the same logic as POST then redirect back to contract page
+  const fakeReq = new NextRequest(req.url, { method: "POST" });
+  const result = await POST(fakeReq, { params });
+  const data = await result.json();
+  if (data.success) {
+    return NextResponse.redirect(new URL(`/admin/contracts/${id}`, req.url));
+  }
+  return NextResponse.json(data, { status: 500 });
+}
