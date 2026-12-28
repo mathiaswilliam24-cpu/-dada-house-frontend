@@ -33,6 +33,7 @@ function buildFlooringPrompt(contract: {
   estimatedStart: Date | null;
   estimatedEnd: Date | null;
   formData: unknown;
+  stateCode: string | null;
   materials: Array<{ materialName: string; color: string | null; quantity: number; unit: string | null; unitPrice: unknown }>;
   laborCost: unknown;
   materialCost: unknown;
@@ -51,6 +52,10 @@ function buildFlooringPrompt(contract: {
   cancellationTerms: string | null;
 }): string {
   const fd = (contract.formData ?? {}) as Record<string, unknown>;
+  const governingLaw = (fd.governingLaw as string) || (contract.stateCode === "NC" ? "North Carolina" : "Texas");
+  const disputeResolution = (fd.disputeResolution as string) || "Mediation";
+  const stateForLaw = governingLaw.includes(" ") ? governingLaw : `the state of ${governingLaw}`;
+  const pricingDisplay = (fd.pricingDisplay as string) || "separate";
   const rooms = Array.isArray(fd.flooringRooms) ? fd.flooringRooms as Array<Record<string, unknown>> : [];
   const includedServices = Array.isArray(fd.includedServices) ? (fd.includedServices as string[]).join("\n- ") : "Standard installation";
   const excludedServices = Array.isArray(fd.excludedServices) ? (fd.excludedServices as string[]).join("\n- ") : "None specified";
@@ -67,11 +72,45 @@ function buildFlooringPrompt(contract: {
         if (r.installNotes) lines.push(`  Notes: ${r.installNotes}`);
         return lines.join("\n");
       }).join("\n\n")
-    : "Room details not specified";
+    : "Room details not specified. Flooring type and area will be determined per Change Order or Material Approval.";
 
-  const materialsList = contract.materials.length > 0
-    ? contract.materials.map((m) => `- ${m.materialName}${m.color ? ` (${m.color})` : ""}: qty ${m.quantity} ${m.unit ?? "each"} @ $${Number(m.unitPrice).toFixed(2)} each`).join("\n")
-    : "Materials to be specified per Change Order or Material Approval";
+  // Read materials from formData.materials (Step 5 wizard data) first; fall back to ContractMaterial table
+  const fmMaterials = Array.isArray(fd.materials) ? fd.materials as Array<Record<string, unknown>> : [];
+  const activeMaterials: Array<Record<string, unknown>> = fmMaterials.length > 0
+    ? fmMaterials
+    : contract.materials.map((m) => ({
+        name: m.materialName, manufacturer: null, brand: null, model: null, sku: null,
+        color: m.color, dimensions: null, thickness: null, quantity: m.quantity,
+        unit: m.unit, unitPrice: m.unitPrice, totalPrice: null, notes: null, providedBy: null,
+      }));
+
+  const materialsList = activeMaterials.length > 0
+    ? activeMaterials.map((m) => {
+        const name = ((m.name || m.materialName || "Unknown Material") as string);
+        const parts: string[] = [`- ${name}`];
+        if (m.manufacturer || m.brand) parts[0] += ` (${[m.brand, m.manufacturer].filter(Boolean).join(" / ")})`;
+        if (m.color) parts.push(`  Color: ${m.color}`);
+        if (m.model || m.sku) parts.push(`  Model/SKU: ${[m.model, m.sku].filter(Boolean).join(" | ")}`);
+        if (m.dimensions) parts.push(`  Dimensions: ${m.dimensions}`);
+        if (m.thickness) parts.push(`  Thickness: ${m.thickness}`);
+        const qty = Number(m.quantity) || 1;
+        const unit = (m.unit as string) || "each";
+        const price = Number(m.unitPrice) || 0;
+        const total = m.totalPrice ? Number(m.totalPrice) : qty * price;
+        parts.push(`  Qty: ${qty} ${unit} @ $${price.toFixed(2)} each = $${total.toFixed(2)}`);
+        if (m.providedBy) parts.push(`  Provided by: ${m.providedBy}`);
+        if (m.notes) parts.push(`  Notes: ${m.notes}`);
+        return parts.join("\n");
+      }).join("\n\n")
+    : "Materials to be specified per Change Order or Material Approval. No specific products provided at this time.";
+
+  // Use effective material cost from formData materials if DB field is 0
+  const computedMatCost = activeMaterials.reduce((s, m) => {
+    const qty = Number(m.quantity) || 1;
+    const price = Number(m.unitPrice) || 0;
+    return s + (m.totalPrice ? Number(m.totalPrice) : qty * price);
+  }, 0);
+  const effectiveMaterialCost = Number(contract.materialCost) > 0 ? contract.materialCost : computedMatCost;
 
   const paymentSchedule = Array.isArray(contract.paymentSchedule) && (contract.paymentSchedule as unknown[]).length > 0
     ? (contract.paymentSchedule as Array<{ description: string; amount: number; dueDate?: string }>)
@@ -110,9 +149,12 @@ INCLUDED SERVICES:
 EXCLUDED SERVICES (explicitly NOT included in this contract):
 - ${excludedServices}
 
+PRICING DISPLAY MODE: ${pricingDisplay === "combined" ? "COMBINED — show Labor and Materials as one single line item called 'Labor & Materials'" : "SEPARATE — show Labor and Materials as two distinct line items"}
+
 PRICING:
-- Labor: $${Number(contract.laborCost).toFixed(2)}
-- Materials: $${Number(contract.materialCost).toFixed(2)}
+${pricingDisplay === "combined"
+  ? `- Labor & Materials: $${(Number(contract.laborCost) + Number(effectiveMaterialCost)).toFixed(2)}`
+  : `- Labor: $${Number(contract.laborCost).toFixed(2)}\n- Materials: $${Number(effectiveMaterialCost).toFixed(2)}`}
 - Equipment: $${Number(contract.equipmentCost).toFixed(2)}
 - Disposal: $${Number(contract.disposalFee).toFixed(2)}
 - Permit Fees: $${Number(contract.permitFee).toFixed(2)}
@@ -135,7 +177,7 @@ ${contract.cancellationTerms ?? "Customer may cancel within 3 business days of s
 Write the full contract as plain text with these clearly labeled sections:
 1. PARTIES AND PROPERTY
 2. SCOPE OF WORK (include the room-by-room breakdown with flooring type and area for each room)
-3. MATERIALS AND PRODUCTS (list all specified products with dimensions, brand, model if provided)
+3. MATERIALS AND PRODUCTS (list ALL specified products with brand, model, SKU, dimensions, color, quantity and unit price — do not omit any material that was provided above)
 4. INCLUDED SERVICES (list every included service explicitly)
 5. EXCLUDED SERVICES (list every excluded service explicitly — this protects both parties)
 6. PROJECT SCHEDULE
@@ -148,16 +190,26 @@ Write the full contract as plain text with these clearly labeled sections:
 13. CONTRACTOR RESPONSIBILITIES (surface preparation, cleanup, disposal of old flooring if included)
 14. EXISTING CONDITIONS DISCLAIMER (subfloor condition, moisture levels, levelness — hidden damage triggers Change Order)
 15. CANCELLATION POLICY
-16. GOVERNING LAW AND DISPUTE RESOLUTION (Mediation first, then binding arbitration in Harris County, Texas)
-17. SIGNATURE BLOCKS (Customer / Property Owner and Contractor / DADA HOUSE LLC, with date lines)
+16. GOVERNING LAW AND DISPUTE RESOLUTION (${disputeResolution} first, then binding arbitration under the laws of ${stateForLaw})
+17. SIGNATURE BLOCKS — format EXACTLY as follows, two blocks separated by a blank line:
+
+**Customer / Property Owner:**
+Signature: _________________________
+Date: _____________________________
+
+**DADA HOUSE LLC:**
+Date: _____________________________
+
+(Note: "DADA HOUSE LLC" is already the company's legal signature — do NOT add a Signature line or the word "Contractor" on DADA HOUSE LLC's block. Only the customer signs; DADA HOUSE LLC countersigns with date only.)
 
 IMPORTANT RULES:
 - Never invent prices, quantities, dimensions, or areas not provided above
 - Use ONLY the numbers from the pricing section above — do not calculate or modify them
 - Do not invent warranty terms beyond what is specified
-- Texas contractor law applies
+- ${stateForLaw} contractor law applies
 - Include a note that work cannot begin until this contract is signed by all parties
 - Include a note that any modifications to scope require a signed Change Order
+- In Section 3, list EVERY material from the MATERIALS SPECIFIED section above with its full details
 - In Section 5, explicitly list each excluded service so the customer cannot later claim it was implied
 - Keep the tone professional but plain-language (avoid excessive legalese)`;
 }
@@ -176,6 +228,7 @@ function buildGenericPrompt(contract: {
   estimatedStart: Date | null;
   estimatedEnd: Date | null;
   formData: unknown;
+  stateCode: string | null;
   materials: Array<{ materialName: string; color: string | null; quantity: number; unit: string | null; unitPrice: unknown }>;
   laborCost: unknown;
   materialCost: unknown;
@@ -193,9 +246,45 @@ function buildGenericPrompt(contract: {
   warrantyExclusions: string | null;
   cancellationTerms: string | null;
 }): string {
-  const materialsList = contract.materials.length > 0
-    ? contract.materials.map((m) => `- ${m.materialName}${m.color ? ` (${m.color})` : ""}: qty ${m.quantity} ${m.unit ?? "each"} @ $${Number(m.unitPrice).toFixed(2)} each`).join("\n")
+  const fd = (contract.formData ?? {}) as Record<string, unknown>;
+  const governingLaw = (fd.governingLaw as string) || (contract.stateCode === "NC" ? "North Carolina" : "Texas");
+  const disputeResolution = (fd.disputeResolution as string) || "Mediation";
+  const stateForLaw = governingLaw.includes(" ") ? governingLaw : `the state of ${governingLaw}`;
+  const pricingDisplay = (fd.pricingDisplay as string) || "separate";
+
+  const fmMaterials = Array.isArray(fd.materials) ? fd.materials as Array<Record<string, unknown>> : [];
+  const activeMaterials: Array<Record<string, unknown>> = fmMaterials.length > 0
+    ? fmMaterials
+    : contract.materials.map((m) => ({
+        name: m.materialName, manufacturer: null, brand: null, model: null, sku: null,
+        color: m.color, dimensions: null, thickness: null, quantity: m.quantity,
+        unit: m.unit, unitPrice: m.unitPrice, totalPrice: null, notes: null, providedBy: null,
+      }));
+
+  const materialsList = activeMaterials.length > 0
+    ? activeMaterials.map((m) => {
+        const name = ((m.name || m.materialName || "Unknown Material") as string);
+        const parts: string[] = [`- ${name}`];
+        if (m.manufacturer || m.brand) parts[0] += ` (${[m.brand, m.manufacturer].filter(Boolean).join(" / ")})`;
+        if (m.color) parts.push(`  Color: ${m.color}`);
+        if (m.model || m.sku) parts.push(`  Model/SKU: ${[m.model, m.sku].filter(Boolean).join(" | ")}`);
+        if (m.dimensions) parts.push(`  Dimensions: ${m.dimensions}`);
+        const qty = Number(m.quantity) || 1;
+        const unit = (m.unit as string) || "each";
+        const price = Number(m.unitPrice) || 0;
+        const total = m.totalPrice ? Number(m.totalPrice) : qty * price;
+        parts.push(`  Qty: ${qty} ${unit} @ $${price.toFixed(2)} each = $${total.toFixed(2)}`);
+        if (m.notes) parts.push(`  Notes: ${m.notes}`);
+        return parts.join("\n");
+      }).join("\n\n")
     : "No materials specified";
+
+  const computedMatCost = activeMaterials.reduce((s, m) => {
+    const qty = Number(m.quantity) || 1;
+    const price = Number(m.unitPrice) || 0;
+    return s + (m.totalPrice ? Number(m.totalPrice) : qty * price);
+  }, 0);
+  const effectiveMaterialCost = Number(contract.materialCost) > 0 ? contract.materialCost : computedMatCost;
 
   const paymentSchedule = Array.isArray(contract.paymentSchedule) && (contract.paymentSchedule as unknown[]).length > 0
     ? (contract.paymentSchedule as Array<{ description: string; amount: number; dueDate?: string }>)
@@ -203,7 +292,7 @@ function buildGenericPrompt(contract: {
         .join("\n")
     : "To be determined";
 
-  return `You are a professional Texas contractor writing a legally structured home-services contract. Generate a complete, professional contract document based on the following project details.
+  return `You are a professional contractor licensed in ${stateForLaw} writing a legally structured home-services contract. Generate a complete, professional contract document based on the following project details.
 
 CONTRACT DETAILS:
 - Contract Number: ${contract.contractNumber}
@@ -223,14 +312,17 @@ PROJECT:
 - Projected Completion: ${contract.estimatedEnd ? new Date(contract.estimatedEnd).toLocaleDateString() : "To be scheduled"}
 
 SCOPE OF WORK:
-${JSON.stringify(contract.formData, null, 2)}
+${JSON.stringify(fd.workSpecs ?? {}, null, 2)}
 
 MATERIALS:
 ${materialsList}
 
+PRICING DISPLAY MODE: ${pricingDisplay === "combined" ? "COMBINED — show Labor and Materials as one single line item called 'Labor & Materials'" : "SEPARATE — show Labor and Materials as two distinct line items"}
+
 PRICING:
-- Labor: $${Number(contract.laborCost).toFixed(2)}
-- Materials: $${Number(contract.materialCost).toFixed(2)}
+${pricingDisplay === "combined"
+  ? `- Labor & Materials: $${(Number(contract.laborCost) + Number(effectiveMaterialCost)).toFixed(2)}`
+  : `- Labor: $${Number(contract.laborCost).toFixed(2)}\n- Materials: $${Number(effectiveMaterialCost).toFixed(2)}`}
 - Equipment: $${Number(contract.equipmentCost).toFixed(2)}
 - Disposal: $${Number(contract.disposalFee).toFixed(2)}
 - Permit Fees: $${Number(contract.permitFee).toFixed(2)}
@@ -253,7 +345,7 @@ ${contract.cancellationTerms ?? "Customer may cancel within 3 business days of s
 Write the full contract as plain text with these clearly labeled sections:
 1. PARTIES AND PROPERTY
 2. SCOPE OF WORK
-3. MATERIALS AND PRODUCTS
+3. MATERIALS AND PRODUCTS (list ALL materials with brand, model, color, dimensions, quantity and unit price)
 4. PROJECT SCHEDULE
 5. CONTRACT PRICE AND PAYMENT TERMS
 6. CHANGE ORDER POLICY (include: no work beyond original scope without signed Change Order, any additional work discovered during project requires written authorization before proceeding)
@@ -264,16 +356,26 @@ Write the full contract as plain text with these clearly labeled sections:
 11. EXISTING CONDITIONS DISCLAIMER
 12. CANCELLATION POLICY
 13. LIMITATION OF LIABILITY
-14. DISPUTE RESOLUTION (Mediation first, then binding arbitration in Texas)
-15. GOVERNING LAW (State of Texas)
+14. DISPUTE RESOLUTION (${disputeResolution} first, then binding arbitration under the laws of ${stateForLaw})
+15. GOVERNING LAW (${stateForLaw})
 16. ENTIRE AGREEMENT
-17. SIGNATURE BLOCKS (Customer / Property Owner and Contractor / DADA HOUSE LLC)
+17. SIGNATURE BLOCKS — format EXACTLY as follows, two blocks separated by a blank line:
+
+**Customer / Property Owner:**
+Signature: _________________________
+Date: _____________________________
+
+**DADA HOUSE LLC:**
+Date: _____________________________
+
+(Note: "DADA HOUSE LLC" is already the company's legal signature — do NOT add a Signature line or the word "Contractor" on DADA HOUSE LLC's block. Only the customer signs; DADA HOUSE LLC countersigns with date only.)
 
 IMPORTANT RULES:
 - Never invent prices, quantities, or dimensions not provided above
 - Use only the numbers from the pricing section above — do not calculate or modify them
 - Do not invent warranty terms beyond what is specified
-- Texas contractor law applies
+- ${stateForLaw} contractor law applies
+- In Section 3, list EVERY material from the MATERIALS section above with its full details
 - Include a note that work cannot begin until this contract is signed by all parties
 - Include a note that any modifications require a signed Change Order`;
 }

@@ -55,6 +55,7 @@ export type WizardData = {
   // Step 5
   materials: MaterialData[];
   // Step 6
+  pricingDisplay: "separate" | "combined";
   laborCost: number;
   materialCost: number;
   equipmentCost: number;
@@ -173,6 +174,7 @@ const DEFAULT_DATA: WizardData = {
   formData: {}, workSpecs: {}, rooms: [], flooringRooms: [],
   includedServices: DEFAULT_INCLUDED, excludedServices: DEFAULT_EXCLUDED,
   materials: [],
+  pricingDisplay: "separate",
   laborCost: 0, materialCost: 0, equipmentCost: 0,
   disposalCost: 0, disposalFee: 0, permitCost: 0, permitFee: 0,
   transportCost: 0, transportFee: 0, otherCost: 0,
@@ -221,6 +223,7 @@ export function ContractWizard({ customers, technicians, linkedAppointmentId, li
         body: JSON.stringify({
           ...data,
           customerName,
+          materialCost: matCost,
           taxAmount,
           subtotal,
           total,

@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { CONTRACT_STATUS_LABELS, CONTRACT_STATUS_COLORS } from "@/lib/contracts/constants";
-import { FilePen, Send, CheckCircle, XCircle, FileText, Clock, ArrowLeft, Sparkles } from "lucide-react";
+import { FilePen, Send, CheckCircle, XCircle, FileText, Clock, ArrowLeft, Sparkles, Printer } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -80,6 +80,15 @@ export default async function ContractDetailPage({ params }: { params: Promise<{
                 <Sparkles className="w-4 h-4" /> Generate with AI
               </button>
             </form>
+          )}
+          {contract.contractText && (
+            <Link
+              href={`/print/smart-contract/${id}`}
+              target="_blank"
+              className="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-300 bg-white text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors"
+            >
+              <Printer className="w-4 h-4" /> View / Print
+            </Link>
           )}
           {["DRAFT", "AI_GENERATED", "UNDER_REVIEW", "APPROVED"].includes(contract.status) && (
             <Link href={`/admin/contracts/${id}/send`} className={buttonVariants({ variant: "default" })}>

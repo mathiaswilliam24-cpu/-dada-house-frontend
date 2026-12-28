@@ -59,14 +59,40 @@ export function Step6Pricing({ data, update }: Props) {
         <p className="text-gray-500 mt-1 text-sm">Set the costs, taxes, and payment schedule for this contract.</p>
       </div>
 
+      {/* Pricing display mode toggle */}
+      <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
+        <p className="text-xs font-semibold text-gray-700 mb-2 uppercase tracking-wide">How to show price breakdown on the contract</p>
+        <div className="flex gap-3">
+          <button
+            type="button"
+            onClick={() => update({ pricingDisplay: "separate" })}
+            className={`flex-1 py-2.5 px-3 rounded-lg border-2 text-sm font-medium transition-colors text-left ${data.pricingDisplay !== "combined" ? "border-[#1B3FA8] bg-[#1B3FA8]/5 text-[#1B3FA8]" : "border-gray-200 text-gray-500 hover:border-gray-300"}`}
+          >
+            <span className="block font-semibold">Separate</span>
+            <span className="text-xs opacity-70">Labor: $X — Materials: $Y</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => update({ pricingDisplay: "combined" })}
+            className={`flex-1 py-2.5 px-3 rounded-lg border-2 text-sm font-medium transition-colors text-left ${data.pricingDisplay === "combined" ? "border-[#F97316] bg-orange-50 text-orange-700" : "border-gray-200 text-gray-500 hover:border-gray-300"}`}
+          >
+            <span className="block font-semibold">Combined</span>
+            <span className="text-xs opacity-70">Labor &amp; Materials: $X+Y</span>
+          </button>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {field("Labor Cost", "laborCost")}
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Materials Cost (auto-calculated)</label>
+          <label className="block text-xs font-medium text-gray-600 mb-1">Materials Cost (auto-calculated from Step 5)</label>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">$</span>
             <div className="pl-7 pr-3 py-2 border border-gray-200 rounded-lg bg-gray-50 text-sm font-medium text-gray-700">{materialsCost.toFixed(2)}</div>
           </div>
+          {data.pricingDisplay === "combined" && (
+            <p className="text-xs text-orange-600 mt-1">Will be combined with Labor on the contract: <strong>${(laborCost + materialsCost).toFixed(2)}</strong></p>
+          )}
         </div>
         {field("Equipment / Tool Rental", "equipmentCost")}
         {field("Disposal / Hauling", "disposalCost")}
