@@ -57,8 +57,32 @@ function buildFlooringPrompt(contract: {
   const stateForLaw = governingLaw.includes(" ") ? governingLaw : `the state of ${governingLaw}`;
   const pricingDisplay = (fd.pricingDisplay as string) || "separate";
   const rooms = Array.isArray(fd.flooringRooms) ? fd.flooringRooms as Array<Record<string, unknown>> : [];
-  const includedServices = Array.isArray(fd.includedServices) ? (fd.includedServices as string[]).join("\n- ") : "Standard installation";
-  const excludedServices = Array.isArray(fd.excludedServices) ? (fd.excludedServices as string[]).join("\n- ") : "None specified";
+
+  const DEFAULT_INCLUDED = [
+    "Existing floor/carpet removal (as specified per room)",
+    "Carpet padding and tack strip removal where applicable",
+    "Ordinary subfloor preparation and cleaning",
+    "Flooring material installation per manufacturer specifications",
+    "Transition strips between rooms where needed",
+    "Debris removal and final work area cleanup",
+    "Labor",
+  ];
+  const DEFAULT_EXCLUDED = [
+    "Baseboard installation, painting, or replacement",
+    "Stair riser covering (unless explicitly listed in scope)",
+    "Structural subfloor repairs or replacement",
+    "Major floor leveling or self-leveling compound (triggers Change Order if discovered)",
+    "Mold, mildew, or moisture damage remediation",
+    "Electrical or plumbing work of any kind",
+    "Furniture moving or storage",
+    "Installation in areas not listed in this contract",
+    "Any work outside the agreed scope without a signed Change Order",
+  ];
+
+  const rawIncluded = Array.isArray(fd.includedServices) ? fd.includedServices as string[] : [];
+  const rawExcluded = Array.isArray(fd.excludedServices) ? fd.excludedServices as string[] : [];
+  const includedServices = (rawIncluded.length > 0 ? rawIncluded : DEFAULT_INCLUDED).join("\n- ");
+  const excludedServices = (rawExcluded.length > 0 ? rawExcluded : DEFAULT_EXCLUDED).join("\n- ");
 
   const roomsBreakdown = rooms.length > 0
     ? rooms.map((r, i) => {
@@ -72,7 +96,7 @@ function buildFlooringPrompt(contract: {
         if (r.installNotes) lines.push(`  Notes: ${r.installNotes}`);
         return lines.join("\n");
       }).join("\n\n")
-    : "Room details not specified. Flooring type and area will be determined per Change Order or Material Approval.";
+    : `Room-by-room details to be documented on the job work order prior to installation start. Customer and contractor shall confirm each room's flooring type, dimensions, and specifications before work begins. Any deviation from verbal agreements or unspecified rooms shall require a signed Change Order before proceeding.`;
 
   // Read materials from formData.materials (Step 5 wizard data) first; fall back to ContractMaterial table
   const fmMaterials = Array.isArray(fd.materials) ? fd.materials as Array<Record<string, unknown>> : [];

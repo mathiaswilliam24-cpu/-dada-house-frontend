@@ -26,6 +26,10 @@ export function Step8Generate({ data, onSave, saving }: Props) {
 
   const catLabels = (data.categories || []).map((s) => CONTRACT_CATEGORIES.find((c) => c.slug === s)?.label || s).join(", ");
 
+  const FLOORING_CATS = ["flooring", "vinyl", "lvp", "tile", "ceramic", "hardwood", "laminate", "carpet", "staircase", "gym floor"];
+  const isFlooring = (data.categories || []).some((c) => FLOORING_CATS.some((f) => c.toLowerCase().includes(f)));
+  const hasRooms = (data.flooringRooms || []).length > 0;
+
   const checks = [
     { label: "Service Categories", value: catLabels || "", ok: (data.categories || []).length > 0 },
     { label: "Customer Name", value: `${data.customerFirstName || ""} ${data.customerLastName || ""}`.trim(), ok: !!(data.customerFirstName && data.customerLastName) },
@@ -35,6 +39,7 @@ export function Step8Generate({ data, onSave, saving }: Props) {
     { label: "Assigned Technician", value: data.technicianId ? "Assigned" : "", ok: !!data.technicianId },
     { label: "Total Value", value: total > 0 ? `$${total.toFixed(2)}` : "", ok: total > 0 },
     { label: "Workmanship Warranty", value: data.workmanshipWarranty || "", ok: !!data.workmanshipWarranty },
+    ...(isFlooring ? [{ label: "Rooms Measured", value: hasRooms ? `${data.flooringRooms.length} room(s)` : "0 rooms — go back to Step 4", ok: hasRooms }] : []),
   ];
 
   const incomplete = checks.filter((c) => !c.ok).length;
