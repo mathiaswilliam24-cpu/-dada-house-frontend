@@ -49,10 +49,19 @@ export default async function PrintSmartContractPage({ params }: Params) {
       contractHtml: true,
       createdAt: true,
       signedAt: true,
+      sentAt: true,
+      signingTokens: {
+        where: { usedAt: { not: null } },
+        select: { typedName: true, signerName: true, signerRole: true, usedAt: true },
+        orderBy: { usedAt: "asc" },
+      },
     },
   });
 
   if (!contract) notFound();
+
+  // Find the customer's signature (first used token for Customer role)
+  const customerSig = contract.signingTokens.find((t) => t.signerRole === "Customer" || !t.signerRole) ?? contract.signingTokens[0] ?? null;
 
   const bodyHtml = contract.contractHtml
     ? contract.contractHtml
@@ -62,6 +71,8 @@ export default async function PrintSmartContractPage({ params }: Params) {
 
   const fmtDate = (d: Date | null | undefined) =>
     d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "—";
+  const fmtDateTime = (d: Date | null | undefined) =>
+    d ? new Date(d).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
 
   return (
     <>
@@ -152,8 +163,21 @@ export default async function PrintSmartContractPage({ params }: Params) {
               <div style={{ fontSize: "10px", fontWeight: "700", color: "#6b7280", letterSpacing: "1px", textTransform: "uppercase" as const, marginBottom: "8px" }}>
                 Customer / Property Owner
               </div>
-              {contract.signedAt ? (
-                <div style={{ fontSize: "13px", color: "#059669", fontWeight: "700" }}>✓ Signed — {fmtDate(contract.signedAt)}</div>
+              {customerSig?.usedAt ? (
+                <>
+                  <div style={{ fontSize: "15px", fontStyle: "italic", color: "#111827", borderBottom: "1px solid #111", paddingBottom: "4px", width: "220px" }}>
+                    {customerSig.typedName || customerSig.signerName}
+                  </div>
+                  <div style={{ fontSize: "11px", color: "#059669", fontWeight: "700", marginTop: "6px" }}>
+                    ✓ Electronically Signed
+                  </div>
+                  <div style={{ fontSize: "10px", color: "#6b7280", marginTop: "2px" }}>
+                    {fmtDateTime(customerSig.usedAt)}
+                  </div>
+                  <div style={{ fontSize: "10px", color: "#9ca3af", marginTop: "2px" }}>
+                    Valid under the U.S. ESIGN Act
+                  </div>
+                </>
               ) : (
                 <>
                   <div style={{ borderBottom: "1px solid #111", width: "220px", height: "36px" }} />
@@ -169,10 +193,29 @@ export default async function PrintSmartContractPage({ params }: Params) {
               <div style={{ fontSize: "10px", fontWeight: "700", color: "#6b7280", letterSpacing: "1px", textTransform: "uppercase" as const, marginBottom: "8px" }}>
                 DADA HOUSE LLC
               </div>
-              <div style={{ fontSize: "15px", fontWeight: "800", color: "#1B3FA8", fontStyle: "italic" }}>DADA HOUSE LLC</div>
-              <div style={{ fontSize: "11px", color: "#374151", marginTop: "6px" }}>
-                Date: _______________
-              </div>
+              {contract.sentAt ? (
+                <>
+                  <div style={{ fontSize: "15px", fontWeight: "800", color: "#1B3FA8", fontStyle: "italic", borderBottom: "1px solid #1B3FA8", paddingBottom: "4px", width: "220px" }}>
+                    DADA HOUSE LLC
+                  </div>
+                  <div style={{ fontSize: "11px", color: "#059669", fontWeight: "700", marginTop: "6px" }}>
+                    ✓ Signed &amp; Authorized
+                  </div>
+                  <div style={{ fontSize: "10px", color: "#6b7280", marginTop: "2px" }}>
+                    {fmtDateTime(contract.sentAt)}
+                  </div>
+                  <div style={{ fontSize: "10px", color: "#9ca3af", marginTop: "2px" }}>
+                    Authorized Representative, DADA HOUSE LLC
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div style={{ fontSize: "15px", fontWeight: "800", color: "#1B3FA8", fontStyle: "italic" }}>DADA HOUSE LLC</div>
+                  <div style={{ fontSize: "11px", color: "#374151", marginTop: "6px" }}>
+                    Date: _______________
+                  </div>
+                </>
+              )}
             </div>
           </div>
 

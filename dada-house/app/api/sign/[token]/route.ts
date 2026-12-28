@@ -85,26 +85,47 @@ export async function POST(req: NextRequest, { params }: Params) {
   });
 
   // Send confirmation email to signer
+  const baseUrl = process.env.NEXTAUTH_URL ?? process.env.NEXT_PUBLIC_URL ?? "https://dada-house.vercel.app";
+  const printUrl = `${baseUrl}/print/smart-contract/${contractId}`;
   try {
     await resend.emails.send({
       from: FROM_EMAIL,
       to: tokenRecord.signerEmail,
-      subject: `Contract Signed — ${contract.contractNumber}`,
+      subject: `✅ Contract Signed — ${contract.contractNumber}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: #0A1628; padding: 24px; text-align: center;">
             <h1 style="color: white; margin: 0; font-size: 20px;">DADA HOUSE LLC</h1>
+            <p style="color: #93c5fd; margin: 4px 0 0; font-size: 13px;">Home Services Contractor</p>
           </div>
           <div style="padding: 32px 24px;">
-            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 16px; text-align: center; margin-bottom: 24px;">
-              <p style="color: #166534; font-weight: bold; font-size: 16px; margin: 0;">✅ Your signature has been recorded</p>
+            <div style="background: #f0fdf4; border: 2px solid #86efac; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 24px;">
+              <p style="color: #166534; font-weight: bold; font-size: 18px; margin: 0;">✅ Contract Signed Successfully</p>
             </div>
-            <p>Hello ${tokenRecord.signerName},</p>
-            <p>Thank you for signing contract <strong>${contract.contractNumber}</strong> for <strong>${contract.projectName}</strong>.</p>
-            <p><strong>Signed on:</strong> ${signedAt.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })}</p>
-            <p><strong>Contract Total:</strong> $${Number(contract.total).toFixed(2)}</p>
-            ${allSigned ? `<p style="color: #166534; font-weight: bold;">All parties have signed. Work can now be authorized to begin.</p>` : `<p>We are waiting for the remaining parties to sign.</p>`}
-            <p style="color: #9ca3af; font-size: 12px; margin-top: 32px;">If you did not sign this contract, please contact us immediately at info@dada-house.com</p>
+            <p style="color: #374151;">Hello <strong>${tokenRecord.signerName}</strong>,</p>
+            <p style="color: #374151;">Thank you for signing contract <strong>${contract.contractNumber}</strong> for <strong>${contract.projectName}</strong> at ${contract.projectAddress}.</p>
+            <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin: 20px 0;">
+              <table style="width:100%; font-size:13px; color:#374151; border-collapse:collapse;">
+                <tr><td style="padding:4px 0; color:#6b7280;">Contract</td><td style="padding:4px 0; font-weight:bold; text-align:right;">${contract.contractNumber}</td></tr>
+                <tr><td style="padding:4px 0; color:#6b7280;">Project</td><td style="padding:4px 0; font-weight:bold; text-align:right;">${contract.projectName}</td></tr>
+                <tr><td style="padding:4px 0; color:#6b7280;">Signed by</td><td style="padding:4px 0; font-weight:bold; text-align:right;">${typedName || tokenRecord.signerName}</td></tr>
+                <tr><td style="padding:4px 0; color:#6b7280;">Date &amp; Time</td><td style="padding:4px 0; font-weight:bold; text-align:right;">${signedAt.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })}</td></tr>
+                <tr style="border-top:1px solid #e5e7eb;"><td style="padding:8px 0 4px; color:#6b7280; font-weight:bold;">Total Amount</td><td style="padding:8px 0 4px; font-weight:bold; color:#F97316; font-size:15px; text-align:right;">$${Number(contract.total).toFixed(2)}</td></tr>
+              </table>
+            </div>
+            ${allSigned
+              ? `<p style="color:#166534; font-weight:bold; background:#f0fdf4; padding:12px; border-radius:6px;">All parties have signed. Work can now be scheduled to begin.</p>`
+              : `<p style="color:#92400e; background:#fffbeb; padding:12px; border-radius:6px;">We are waiting for the remaining parties to sign before work can begin.</p>`}
+            <div style="text-align:center; margin: 28px 0;">
+              <a href="${printUrl}" style="background:#1B3FA8; color:white; padding:14px 32px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:15px; display:inline-block;">
+                📄 View &amp; Download Your Signed Contract
+              </a>
+              <p style="color:#9ca3af; font-size:12px; margin-top:10px;">Opens the contract — use your browser's Print → Save as PDF to save a copy.</p>
+            </div>
+            <p style="color:#9ca3af; font-size:12px; margin-top:24px; border-top:1px solid #f3f4f6; padding-top:16px;">
+              Questions? Contact DADA HOUSE at <a href="mailto:info@dada-house.com" style="color:#1B3FA8;">info@dada-house.com</a> or (844) 928-0875.<br>
+              If you did not sign this contract, please contact us immediately.
+            </p>
           </div>
         </div>
       `,
@@ -122,10 +143,17 @@ export async function POST(req: NextRequest, { params }: Params) {
         to: adminEmail,
         subject: `🎉 Contract Fully Signed — ${contract.contractNumber}`,
         html: `
-          <p>Contract <strong>${contract.contractNumber}</strong> for <strong>${contract.projectName}</strong> has been fully signed by all parties.</p>
-          <p>Customer: ${contract.customerName}</p>
-          <p>Total: $${Number(contract.total).toFixed(2)}</p>
-          <p>Work authorization status: AUTHORIZED — work can begin.</p>
+          <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
+            <div style="background:#0A1628;padding:20px 24px;"><h2 style="color:white;margin:0;font-size:18px;">🎉 Contract Fully Signed — ${contract.contractNumber}</h2></div>
+            <div style="padding:24px;">
+              <p>Contract <strong>${contract.contractNumber}</strong> for <strong>${contract.projectName}</strong> has been fully signed by all parties.</p>
+              <p><strong>Customer:</strong> ${contract.customerName}</p>
+              <p><strong>Total:</strong> $${Number(contract.total).toFixed(2)}</p>
+              <p><strong>Signed:</strong> ${signedAt.toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric", hour:"2-digit", minute:"2-digit" })}</p>
+              <p style="color:#166534;font-weight:bold;">Work is now authorized to begin.</p>
+              <a href="${printUrl}" style="display:inline-block;margin-top:12px;background:#1B3FA8;color:white;padding:10px 24px;border-radius:6px;text-decoration:none;font-weight:bold;">View Signed Contract</a>
+            </div>
+          </div>
         `,
       });
     } catch (err) {
