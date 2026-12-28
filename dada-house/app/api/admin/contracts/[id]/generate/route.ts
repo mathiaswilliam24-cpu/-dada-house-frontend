@@ -86,14 +86,19 @@ function buildFlooringPrompt(contract: {
 
   const roomsBreakdown = rooms.length > 0
     ? rooms.map((r, i) => {
-        const lines: string[] = [`Room ${i + 1}: ${r.roomName ?? "Unnamed"}`];
+        const roomName = (r.name || r.roomName || r.roomType || `Room ${i + 1}`) as string;
+        const lines: string[] = [`Room ${i + 1}: ${roomName}`];
+        if (r.roomType) lines.push(`  Room Type: ${r.roomType}`);
+        if (r.floorLevel) lines.push(`  Floor Level: ${r.floorLevel}`);
         lines.push(`  Flooring Type: ${r.flooringType ?? "Not specified"}`);
         if (r.sqft) lines.push(`  Area: ${r.sqft} sq ft`);
+        if (r.existingFlooring) lines.push(`  Existing Flooring: ${r.existingFlooring}${r.removalIncluded ? " (removal included)" : " (removal NOT included)"}`);
         if (r.numSteps) lines.push(`  Steps: ${r.numSteps}`);
-        if (r.plankWidth) lines.push(`  Plank: ${r.plankWidth}" W × ${r.plankLength}" L × ${r.thickness}mm thick, ${r.wearLayer} wear layer`);
-        if (r.tileDimensions) lines.push(`  Tile Size: ${r.tileDimensions}, Grout: ${r.groutType ?? ""} ${r.groutColor ?? ""}`);
-        if (r.gymTileW) lines.push(`  Gym Tile: ${r.gymTileW}"×${r.gymTileL}", ${r.gymThickness}mm, interlocking: ${r.gymInterlocking ? "yes" : "no"}`);
-        if (r.installNotes) lines.push(`  Notes: ${r.installNotes}`);
+        if (r.vpPlankWidth) lines.push(`  Plank: ${r.vpPlankWidth}" W × ${r.vpPlankLength}" L × ${r.vpThickness} thick, ${r.vpWearLayer} wear layer, ${r.vpCoreType ?? ""} core, ${r.vpInstallMethod ?? ""}`);
+        if (r.tileWidth) lines.push(`  Tile Size: ${r.tileWidth}"×${r.tileLength}", Grout: ${r.groutType ?? ""} ${r.groutColor ?? ""}, Pattern: ${r.pattern ?? ""}`);
+        if (r.gymTileW) lines.push(`  Gym Tile: ${r.gymTileW}"×${r.gymTileL}", ${r.gymThickness} thick, interlocking: ${r.gymInterlocking ? "yes" : "no"}, surface: ${r.gymInstallSurface ?? ""}`);
+        if (r.subfloorType) lines.push(`  Subfloor: ${r.subfloorType} — ${r.subfloorCondition ?? ""}`);
+        if (r.specialInstructions || r.installNotes) lines.push(`  Notes: ${r.specialInstructions || r.installNotes}`);
         return lines.join("\n");
       }).join("\n\n")
     : `Room-by-room details to be documented on the job work order prior to installation start. Customer and contractor shall confirm each room's flooring type, dimensions, and specifications before work begins. Any deviation from verbal agreements or unspecified rooms shall require a signed Change Order before proceeding.`;
