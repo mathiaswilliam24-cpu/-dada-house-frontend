@@ -26,156 +26,147 @@ type Invoice = {
   sentByName: string | null;
 };
 
-// ── Loyalty Points Section ────────────────────────────────────────────────────
+// ── Rewards Bar (auto-loads, zero input required) ─────────────────────────────
 
-type LoyaltyStep = "idle" | "checking" | "ready" | "redeeming" | "done";
+type Perks = { loyaltyPoints: number; loyaltyDollarValue: number; walletCredit: number };
+type RewardStatus = "idle" | "loading" | "none" | "ready";
 
-function LoyaltySection({ token, onApplied }: { token: string; onApplied: () => void }) {
-  const [expanded, setExpanded] = useState(false);
-  const [step, setStep] = useState<LoyaltyStep>("idle");
-  const [email, setEmail] = useState("");
-  const [balance, setBalance] = useState(0);
-  const [dollarValue, setDollarValue] = useState(0);
+function RewardsBar({ token, onApplied }: { token: string; onApplied: () => void }) {
+  const [status, setStatus]       = useState<RewardStatus>("loading");
+  const [perks, setPerks]         = useState<Perks>({ loyaltyPoints: 0, loyaltyDollarValue: 0, walletCredit: 0 });
   const [pointsInput, setPointsInput] = useState("");
-  const [error, setError] = useState("");
-  const [appliedPoints, setAppliedPoints] = useState(0);
-  const [appliedDiscount, setAppliedDiscount] = useState(0);
+  const [walletInput, setWalletInput] = useState("");
+  const [applying, setApplying]   = useState<"points" | "wallet" | null>(null);
+  const [error, setError]         = useState("");
+  const [appliedMsg, setAppliedMsg] = useState("");
 
-  const handleCheck = async () => {
-    if (!email.trim()) { setError("Please enter your email address."); return; }
-    setStep("checking");
-    setError("");
-    const res = await fetch(`/api/pay/${token}/loyalty`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "check", email: email.trim() }),
-    });
-    const data = await res.json();
-    if (!res.ok) { setError(data.error ?? "Could not verify email."); setStep("idle"); return; }
-    if (data.balance === 0) {
-      setError("No reward points on this account yet.");
-      setStep("idle");
-      return;
-    }
-    setBalance(data.balance);
-    setDollarValue(data.dollarValue);
-    setPointsInput(String(data.balance));
-    setStep("ready");
-  };
+  useEffect(() => {
+    fetch(`/api/pay/${token}/perks`)
+      .then((r) => r.json())
+      .then((d: Perks) => {
+        if (d.loyaltyPoints === 0 && d.walletCredit === 0) { setStatus("none"); return; }
+        setPerks(d);
+        setPointsInput(String(d.loyaltyPoints));
+        setWalletInput(d.walletCredit > 0 ? d.walletCredit.toFixed(2) : "");
+        setStatus("ready");
+      })
+      .catch(() => setStatus("none"));
+  }, [token]);
 
-  const handleRedeem = async () => {
+  const applyPoints = async () => {
     const pts = parseInt(pointsInput, 10);
     if (!pts || pts <= 0) { setError("Enter a valid number of points."); return; }
-    if (pts > balance) { setError(`You only have ${balance} points.`); return; }
-    setStep("redeeming");
-    setError("");
+    setApplying("points"); setError("");
     const res = await fetch(`/api/pay/${token}/loyalty`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "redeem", email: email.trim(), points: pts }),
+      body: JSON.stringify({ points: pts }),
     });
     const data = await res.json();
-    if (!res.ok) { setError(data.error ?? "Could not apply points."); setStep("ready"); return; }
-    setAppliedPoints(pts);
-    setAppliedDiscount(data.discount);
-    setStep("done");
+    setApplying(null);
+    if (!res.ok) { setError(data.error ?? "Could not apply points."); return; }
+    setAppliedMsg(`✓ ${pts.toLocaleString()} pts (${formatCurrency(data.discount)}) applied!`);
+    setPerks((p) => ({ ...p, loyaltyPoints: data.remainingPoints ?? 0, loyaltyDollarValue: data.remainingDollarValue ?? 0 }));
+    setPointsInput(String(data.remainingPoints ?? 0));
     onApplied();
   };
 
-  if (step === "done") {
-    return (
-      <div className="bg-green-50 border border-green-200 rounded-2xl px-4 py-3 flex items-center gap-3">
-        <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0" />
-        <div>
-          <p className="text-sm font-bold text-green-800">{appliedPoints.toLocaleString()} reward points applied — {formatCurrency(appliedDiscount)} off!</p>
-          <p className="text-xs text-green-600">Your new total is shown above.</p>
-        </div>
-      </div>
-    );
-  }
+  const applyWallet = async () => {
+    const amt = parseFloat(walletInput);
+    if (!amt || amt <= 0) { setError("Enter a valid amount."); return; }
+    setApplying("wallet"); setError("");
+    const res = await fetch(`/api/pay/${token}/wallet`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount: amt }),
+    });
+    const data = await res.json();
+    setApplying(null);
+    if (!res.ok) { setError(data.error ?? "Could not apply credit."); return; }
+    setAppliedMsg((prev) => prev + (prev ? "  •  " : "") + `✓ ${formatCurrency(data.discount)} wallet applied!`);
+    setPerks((p) => ({ ...p, walletCredit: data.newWalletBalance ?? 0 }));
+    setWalletInput(data.newWalletBalance > 0 ? String(data.newWalletBalance) : "");
+    onApplied();
+  };
+
+  if (status === "loading") return (
+    <div className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex items-center gap-2 text-xs text-amber-700">
+      <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />Checking your DADA HOUSE rewards…
+    </div>
+  );
+  if (status === "none") return null;
 
   return (
-    <div className="bg-purple-50 border border-purple-200 rounded-2xl overflow-hidden">
-      <button
-        onClick={() => setExpanded((p) => !p)}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left"
-      >
-        <span className="flex items-center gap-2 text-sm font-bold text-purple-800">
-          <Star className="w-4 h-4 text-purple-500" />
-          Have DADA HOUSE reward points? Apply them here
-        </span>
-        {expanded ? <ChevronUp className="w-4 h-4 text-purple-500" /> : <ChevronDown className="w-4 h-4 text-purple-500" />}
-      </button>
+    <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-orange-200 rounded-2xl overflow-hidden">
+      {/* Header */}
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-orange-100">
+        <Star className="w-4 h-4 text-orange-500 shrink-0" />
+        <p className="text-sm font-black text-orange-900">Your DADA HOUSE Rewards</p>
+        {appliedMsg && <span className="ml-auto text-xs font-semibold text-green-700 bg-green-100 rounded-full px-2 py-0.5">{appliedMsg}</span>}
+      </div>
 
-      {expanded && (
-        <div className="px-4 pb-4 space-y-3 border-t border-purple-200 pt-3">
-          {step === "idle" || step === "checking" ? (
-            <>
-              <p className="text-xs text-purple-700">Enter the email address used when booking to see your points balance.</p>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleCheck()}
-                  placeholder="your@email.com"
-                  className="flex-1 border border-purple-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-purple-500"
-                />
+      <div className="p-4 space-y-3">
+        {/* Wallet credit row */}
+        {perks.walletCredit > 0 && (
+          <div className="bg-white rounded-xl border border-orange-200 p-3 flex items-center gap-3">
+            <Wallet className="w-8 h-8 text-orange-400 shrink-0" />
+            <div className="flex-1 min-w-0">
+              <p className="text-xs text-gray-500 font-medium">Wallet Credit</p>
+              <p className="text-lg font-black text-orange-700">{formatCurrency(perks.walletCredit)}</p>
+              <div className="flex items-center gap-2 mt-1">
+                <div className="relative flex-1">
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 text-xs">$</span>
+                  <input
+                    type="number" min="0.01" step="0.01" max={perks.walletCredit}
+                    value={walletInput}
+                    onChange={(e) => setWalletInput(e.target.value)}
+                    className="w-full pl-5 pr-2 py-1.5 border border-orange-200 rounded-lg text-xs focus:outline-none focus:border-orange-400"
+                  />
+                </div>
                 <button
-                  onClick={handleCheck}
-                  disabled={step === "checking"}
-                  className="px-4 py-2.5 bg-purple-600 text-white rounded-xl text-sm font-bold hover:bg-purple-700 disabled:opacity-50 transition-colors flex items-center gap-1.5"
+                  onClick={applyWallet}
+                  disabled={!!applying}
+                  className="shrink-0 px-3 py-1.5 bg-orange-500 text-white rounded-lg text-xs font-bold hover:bg-orange-600 disabled:opacity-50 transition-colors flex items-center gap-1"
                 >
-                  {step === "checking" ? <Loader2 className="w-4 h-4 animate-spin" /> : "Check"}
+                  {applying === "wallet" ? <Loader2 className="w-3 h-3 animate-spin" /> : "Apply"}
                 </button>
               </div>
-            </>
-          ) : (
-            <>
-              <div className="bg-purple-100 rounded-xl px-4 py-3">
-                <p className="text-xs text-purple-600 font-medium">Your balance</p>
-                <p className="text-2xl font-black text-purple-800">{balance.toLocaleString()} pts</p>
-                <p className="text-sm text-purple-600">= {formatCurrency(dollarValue)} discount</p>
+            </div>
+          </div>
+        )}
+
+        {/* Loyalty points row */}
+        {perks.loyaltyPoints > 0 && (
+          <div className="bg-white rounded-xl border border-purple-200 p-3 flex items-center gap-3">
+            <Star className="w-8 h-8 text-purple-400 shrink-0" />
+            <div className="flex-1 min-w-0">
+              <p className="text-xs text-gray-500 font-medium">Reward Points</p>
+              <p className="text-lg font-black text-purple-700">{perks.loyaltyPoints.toLocaleString()} pts <span className="text-sm font-semibold text-purple-500">= {formatCurrency(perks.loyaltyDollarValue)}</span></p>
+              <div className="flex items-center gap-2 mt-1">
+                <input
+                  type="number" min={1} max={perks.loyaltyPoints}
+                  value={pointsInput}
+                  onChange={(e) => setPointsInput(e.target.value)}
+                  placeholder="pts"
+                  className="flex-1 px-2 py-1.5 border border-purple-200 rounded-lg text-xs focus:outline-none focus:border-purple-400"
+                />
+                <button
+                  onClick={applyPoints}
+                  disabled={!!applying}
+                  className="shrink-0 px-3 py-1.5 bg-purple-600 text-white rounded-lg text-xs font-bold hover:bg-purple-700 disabled:opacity-50 transition-colors flex items-center gap-1"
+                >
+                  {applying === "points" ? <Loader2 className="w-3 h-3 animate-spin" /> : "Apply"}
+                </button>
               </div>
-              <div>
-                <label className="text-xs text-purple-700 font-medium mb-1 block">Points to apply (max {balance.toLocaleString()})</label>
-                <div className="flex gap-2">
-                  <input
-                    type="number"
-                    min={1}
-                    max={balance}
-                    value={pointsInput}
-                    onChange={(e) => setPointsInput(e.target.value)}
-                    className="flex-1 border border-purple-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-purple-500"
-                  />
-                  <button
-                    onClick={() => setPointsInput(String(balance))}
-                    className="text-xs font-semibold text-purple-600 border border-purple-300 rounded-xl px-3 hover:bg-purple-100 transition-colors"
-                  >
-                    All
-                  </button>
-                </div>
-                {pointsInput && !isNaN(parseInt(pointsInput)) && (
-                  <p className="text-xs text-purple-600 mt-1">
-                    = {formatCurrency(parseInt(pointsInput) / 100)} discount on this invoice
-                  </p>
-                )}
-              </div>
-              {error && <p className="text-xs text-red-600">{error}</p>}
-              <button
-                onClick={handleRedeem}
-                disabled={step === "redeeming"}
-                className="w-full py-2.5 bg-purple-600 text-white rounded-xl font-bold text-sm hover:bg-purple-700 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
-              >
-                {step === "redeeming"
-                  ? <><Loader2 className="w-4 h-4 animate-spin" />Applying…</>
-                  : `Apply ${pointsInput ? parseInt(pointsInput).toLocaleString() : "0"} points`}
-              </button>
-            </>
-          )}
-          {error && step !== "ready" && <p className="text-xs text-red-600">{error}</p>}
-        </div>
-      )}
+              {pointsInput && !isNaN(parseInt(pointsInput)) && parseInt(pointsInput) > 0 && (
+                <p className="text-xs text-purple-500 mt-1">= {formatCurrency(parseInt(pointsInput) / 100)} off</p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {error && <p className="text-xs text-red-600">{error}</p>}
+      </div>
     </div>
   );
 }
@@ -297,9 +288,9 @@ function PayPage() {
           </div>
         </div>
 
-        {/* Loyalty points — apply before paying */}
+        {/* Rewards bar — auto-detects points & wallet, zero input required */}
         {!paid && invoice.total > 0 && (
-          <LoyaltySection token={token} onApplied={reloadInvoice} />
+          <RewardsBar token={token} onApplied={reloadInvoice} />
         )}
 
         {/* Payment method selection */}
