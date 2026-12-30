@@ -10,7 +10,7 @@ import {
   PhoneCall, Phone, MessageSquare, Contact, ClipboardCheck, Wrench, Gauge,
   DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt, Building2, Bot,
   FileSignature, FilePlus, PenTool, AlertTriangle, CheckSquare, History, Gavel,
-  CreditCard, RefreshCcw, BadgeDollarSign, Hourglass } from "lucide-react";
+  CreditCard, RefreshCcw, BadgeDollarSign, Hourglass, Gift } from "lucide-react";
 
 import { signOut } from "@/auth";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
@@ -182,6 +182,7 @@ const navGroups: NavGroup[] = [
       { href: "/admin/accounting/credits/decisions", label: "Pending Decisions", icon: Hourglass },
       { href: "/admin/accounting/credits/refunds", label: "Refund Requests", icon: RefreshCcw },
       { href: "/admin/accounting/credits/history", label: "Transaction History", icon: History },
+      { href: "/admin/accounting/credits/promo-points", label: "Promo Points", icon: Gift },
     ],
   },
   {

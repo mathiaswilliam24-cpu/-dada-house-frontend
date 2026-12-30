@@ -14782,6 +14782,7 @@ export const InvoiceScalarFieldEnum = {
   paidAt: 'paidAt',
   loyaltyDiscount: 'loyaltyDiscount',
   loyaltyPointsUsed: 'loyaltyPointsUsed',
+  walletCredit: 'walletCredit',
   paymentToken: 'paymentToken',
   paymentMethod: 'paymentMethod',
   technicianId: 'technicianId',
@@ -15161,6 +15162,7 @@ export const EstimateScalarFieldEnum = {
   sentByName: 'sentByName',
   loyaltyDiscount: 'loyaltyDiscount',
   loyaltyPointsUsed: 'loyaltyPointsUsed',
+  walletCredit: 'walletCredit',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

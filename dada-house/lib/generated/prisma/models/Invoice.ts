@@ -30,12 +30,14 @@ export type InvoiceAvgAggregateOutputType = {
   amount: number | null
   loyaltyDiscount: number | null
   loyaltyPointsUsed: number | null
+  walletCredit: number | null
 }
 
 export type InvoiceSumAggregateOutputType = {
   amount: number | null
   loyaltyDiscount: number | null
   loyaltyPointsUsed: number | null
+  walletCredit: number | null
 }
 
 export type InvoiceMinAggregateOutputType = {
@@ -53,6 +55,7 @@ export type InvoiceMinAggregateOutputType = {
   paidAt: Date | null
   loyaltyDiscount: number | null
   loyaltyPointsUsed: number | null
+  walletCredit: number | null
   paymentToken: string | null
   paymentMethod: string | null
   technicianId: string | null
@@ -74,6 +77,7 @@ export type InvoiceMaxAggregateOutputType = {
   paidAt: Date | null
   loyaltyDiscount: number | null
   loyaltyPointsUsed: number | null
+  walletCredit: number | null
   paymentToken: string | null
   paymentMethod: string | null
   technicianId: string | null
@@ -96,6 +100,7 @@ export type InvoiceCountAggregateOutputType = {
   paidAt: number
   loyaltyDiscount: number
   loyaltyPointsUsed: number
+  walletCredit: number
   paymentToken: number
   paymentMethod: number
   technicianId: number
@@ -108,12 +113,14 @@ export type InvoiceAvgAggregateInputType = {
   amount?: true
   loyaltyDiscount?: true
   loyaltyPointsUsed?: true
+  walletCredit?: true
 }
 
 export type InvoiceSumAggregateInputType = {
   amount?: true
   loyaltyDiscount?: true
   loyaltyPointsUsed?: true
+  walletCredit?: true
 }
 
 export type InvoiceMinAggregateInputType = {
@@ -131,6 +138,7 @@ export type InvoiceMinAggregateInputType = {
   paidAt?: true
   loyaltyDiscount?: true
   loyaltyPointsUsed?: true
+  walletCredit?: true
   paymentToken?: true
   paymentMethod?: true
   technicianId?: true
@@ -152,6 +160,7 @@ export type InvoiceMaxAggregateInputType = {
   paidAt?: true
   loyaltyDiscount?: true
   loyaltyPointsUsed?: true
+  walletCredit?: true
   paymentToken?: true
   paymentMethod?: true
   technicianId?: true
@@ -174,6 +183,7 @@ export type InvoiceCountAggregateInputType = {
   paidAt?: true
   loyaltyDiscount?: true
   loyaltyPointsUsed?: true
+  walletCredit?: true
   paymentToken?: true
   paymentMethod?: true
   technicianId?: true
@@ -283,6 +293,7 @@ export type InvoiceGroupByOutputType = {
   paidAt: Date | null
   loyaltyDiscount: number
   loyaltyPointsUsed: number
+  walletCredit: number
   paymentToken: string | null
   paymentMethod: string | null
   technicianId: string | null
@@ -328,6 +339,7 @@ export type InvoiceWhereInput = {
   paidAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   loyaltyDiscount?: Prisma.FloatFilter<"Invoice"> | number
   loyaltyPointsUsed?: Prisma.IntFilter<"Invoice"> | number
+  walletCredit?: Prisma.FloatFilter<"Invoice"> | number
   paymentToken?: Prisma.StringNullableFilter<"Invoice"> | string | null
   paymentMethod?: Prisma.StringNullableFilter<"Invoice"> | string | null
   technicianId?: Prisma.StringNullableFilter<"Invoice"> | string | null
@@ -351,6 +363,7 @@ export type InvoiceOrderByWithRelationInput = {
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
   paymentToken?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   technicianId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -378,6 +391,7 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   paidAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   loyaltyDiscount?: Prisma.FloatFilter<"Invoice"> | number
   loyaltyPointsUsed?: Prisma.IntFilter<"Invoice"> | number
+  walletCredit?: Prisma.FloatFilter<"Invoice"> | number
   paymentMethod?: Prisma.StringNullableFilter<"Invoice"> | string | null
   technicianId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   sentByName?: Prisma.StringNullableFilter<"Invoice"> | string | null
@@ -400,6 +414,7 @@ export type InvoiceOrderByWithAggregationInput = {
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
   paymentToken?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   technicianId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -430,6 +445,7 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
   loyaltyDiscount?: Prisma.FloatWithAggregatesFilter<"Invoice"> | number
   loyaltyPointsUsed?: Prisma.IntWithAggregatesFilter<"Invoice"> | number
+  walletCredit?: Prisma.FloatWithAggregatesFilter<"Invoice"> | number
   paymentToken?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   paymentMethod?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   technicianId?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
@@ -451,6 +467,7 @@ export type InvoiceCreateInput = {
   paidAt?: Date | string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   paymentToken?: string | null
   paymentMethod?: string | null
   technicianId?: string | null
@@ -474,6 +491,7 @@ export type InvoiceUncheckedCreateInput = {
   paidAt?: Date | string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   paymentToken?: string | null
   paymentMethod?: string | null
   technicianId?: string | null
@@ -495,6 +513,7 @@ export type InvoiceUpdateInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   paymentToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -518,6 +537,7 @@ export type InvoiceUncheckedUpdateInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   paymentToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -540,6 +560,7 @@ export type InvoiceCreateManyInput = {
   paidAt?: Date | string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   paymentToken?: string | null
   paymentMethod?: string | null
   technicianId?: string | null
@@ -561,6 +582,7 @@ export type InvoiceUpdateManyMutationInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   paymentToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -583,6 +605,7 @@ export type InvoiceUncheckedUpdateManyInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   paymentToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -610,6 +633,7 @@ export type InvoiceCountOrderByAggregateInput = {
   paidAt?: Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
   paymentToken?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
@@ -620,6 +644,7 @@ export type InvoiceAvgOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
 }
 
 export type InvoiceMaxOrderByAggregateInput = {
@@ -637,6 +662,7 @@ export type InvoiceMaxOrderByAggregateInput = {
   paidAt?: Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
   paymentToken?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
@@ -658,6 +684,7 @@ export type InvoiceMinOrderByAggregateInput = {
   paidAt?: Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
   paymentToken?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
@@ -668,6 +695,7 @@ export type InvoiceSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
 }
 
 export type InvoiceCreateNestedOneWithoutAppointmentInput = {
@@ -729,6 +757,7 @@ export type InvoiceCreateWithoutAppointmentInput = {
   paidAt?: Date | string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   paymentToken?: string | null
   paymentMethod?: string | null
   technicianId?: string | null
@@ -750,6 +779,7 @@ export type InvoiceUncheckedCreateWithoutAppointmentInput = {
   paidAt?: Date | string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   paymentToken?: string | null
   paymentMethod?: string | null
   technicianId?: string | null
@@ -787,6 +817,7 @@ export type InvoiceUpdateWithoutAppointmentInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   paymentToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -808,6 +839,7 @@ export type InvoiceUncheckedUpdateWithoutAppointmentInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   paymentToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -832,6 +864,7 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   paidAt?: boolean
   loyaltyDiscount?: boolean
   loyaltyPointsUsed?: boolean
+  walletCredit?: boolean
   paymentToken?: boolean
   paymentMethod?: boolean
   technicianId?: boolean
@@ -855,6 +888,7 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   paidAt?: boolean
   loyaltyDiscount?: boolean
   loyaltyPointsUsed?: boolean
+  walletCredit?: boolean
   paymentToken?: boolean
   paymentMethod?: boolean
   technicianId?: boolean
@@ -878,6 +912,7 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   paidAt?: boolean
   loyaltyDiscount?: boolean
   loyaltyPointsUsed?: boolean
+  walletCredit?: boolean
   paymentToken?: boolean
   paymentMethod?: boolean
   technicianId?: boolean
@@ -901,13 +936,14 @@ export type InvoiceSelectScalar = {
   paidAt?: boolean
   loyaltyDiscount?: boolean
   loyaltyPointsUsed?: boolean
+  walletCredit?: boolean
   paymentToken?: boolean
   paymentMethod?: boolean
   technicianId?: boolean
   sentByName?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "appointmentId" | "amount" | "status" | "pdfUrl" | "notes" | "createdAt" | "updatedAt" | "signatureUrl" | "stripePaymentIntentId" | "dueDate" | "lineItems" | "paidAt" | "loyaltyDiscount" | "loyaltyPointsUsed" | "paymentToken" | "paymentMethod" | "technicianId" | "sentByName", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "appointmentId" | "amount" | "status" | "pdfUrl" | "notes" | "createdAt" | "updatedAt" | "signatureUrl" | "stripePaymentIntentId" | "dueDate" | "lineItems" | "paidAt" | "loyaltyDiscount" | "loyaltyPointsUsed" | "walletCredit" | "paymentToken" | "paymentMethod" | "technicianId" | "sentByName", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
 }
@@ -939,6 +975,7 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     paidAt: Date | null
     loyaltyDiscount: number
     loyaltyPointsUsed: number
+    walletCredit: number
     paymentToken: string | null
     paymentMethod: string | null
     technicianId: string | null
@@ -1382,6 +1419,7 @@ export interface InvoiceFieldRefs {
   readonly paidAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly loyaltyDiscount: Prisma.FieldRef<"Invoice", 'Float'>
   readonly loyaltyPointsUsed: Prisma.FieldRef<"Invoice", 'Int'>
+  readonly walletCredit: Prisma.FieldRef<"Invoice", 'Float'>
   readonly paymentToken: Prisma.FieldRef<"Invoice", 'String'>
   readonly paymentMethod: Prisma.FieldRef<"Invoice", 'String'>
   readonly technicianId: Prisma.FieldRef<"Invoice", 'String'>

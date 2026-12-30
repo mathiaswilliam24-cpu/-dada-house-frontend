@@ -33,6 +33,7 @@ export type EstimateAvgAggregateOutputType = {
   total: number | null
   loyaltyDiscount: number | null
   loyaltyPointsUsed: number | null
+  walletCredit: number | null
 }
 
 export type EstimateSumAggregateOutputType = {
@@ -42,6 +43,7 @@ export type EstimateSumAggregateOutputType = {
   total: number | null
   loyaltyDiscount: number | null
   loyaltyPointsUsed: number | null
+  walletCredit: number | null
 }
 
 export type EstimateMinAggregateOutputType = {
@@ -82,6 +84,7 @@ export type EstimateMinAggregateOutputType = {
   sentByName: string | null
   loyaltyDiscount: number | null
   loyaltyPointsUsed: number | null
+  walletCredit: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -124,6 +127,7 @@ export type EstimateMaxAggregateOutputType = {
   sentByName: string | null
   loyaltyDiscount: number | null
   loyaltyPointsUsed: number | null
+  walletCredit: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -167,6 +171,7 @@ export type EstimateCountAggregateOutputType = {
   sentByName: number
   loyaltyDiscount: number
   loyaltyPointsUsed: number
+  walletCredit: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -180,6 +185,7 @@ export type EstimateAvgAggregateInputType = {
   total?: true
   loyaltyDiscount?: true
   loyaltyPointsUsed?: true
+  walletCredit?: true
 }
 
 export type EstimateSumAggregateInputType = {
@@ -189,6 +195,7 @@ export type EstimateSumAggregateInputType = {
   total?: true
   loyaltyDiscount?: true
   loyaltyPointsUsed?: true
+  walletCredit?: true
 }
 
 export type EstimateMinAggregateInputType = {
@@ -229,6 +236,7 @@ export type EstimateMinAggregateInputType = {
   sentByName?: true
   loyaltyDiscount?: true
   loyaltyPointsUsed?: true
+  walletCredit?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -271,6 +279,7 @@ export type EstimateMaxAggregateInputType = {
   sentByName?: true
   loyaltyDiscount?: true
   loyaltyPointsUsed?: true
+  walletCredit?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -314,6 +323,7 @@ export type EstimateCountAggregateInputType = {
   sentByName?: true
   loyaltyDiscount?: true
   loyaltyPointsUsed?: true
+  walletCredit?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -444,6 +454,7 @@ export type EstimateGroupByOutputType = {
   sentByName: string | null
   loyaltyDiscount: number
   loyaltyPointsUsed: number
+  walletCredit: number
   createdAt: Date
   updatedAt: Date
   _count: EstimateCountAggregateOutputType | null
@@ -510,6 +521,7 @@ export type EstimateWhereInput = {
   sentByName?: Prisma.StringNullableFilter<"Estimate"> | string | null
   loyaltyDiscount?: Prisma.FloatFilter<"Estimate"> | number
   loyaltyPointsUsed?: Prisma.IntFilter<"Estimate"> | number
+  walletCredit?: Prisma.FloatFilter<"Estimate"> | number
   createdAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
   technician?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -554,6 +566,7 @@ export type EstimateOrderByWithRelationInput = {
   sentByName?: Prisma.SortOrderInput | Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   technician?: Prisma.UserOrderByWithRelationInput
@@ -601,6 +614,7 @@ export type EstimateWhereUniqueInput = Prisma.AtLeast<{
   sentByName?: Prisma.StringNullableFilter<"Estimate"> | string | null
   loyaltyDiscount?: Prisma.FloatFilter<"Estimate"> | number
   loyaltyPointsUsed?: Prisma.IntFilter<"Estimate"> | number
+  walletCredit?: Prisma.FloatFilter<"Estimate"> | number
   createdAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
   technician?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -645,6 +659,7 @@ export type EstimateOrderByWithAggregationInput = {
   sentByName?: Prisma.SortOrderInput | Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.EstimateCountOrderByAggregateInput
@@ -696,6 +711,7 @@ export type EstimateScalarWhereWithAggregatesInput = {
   sentByName?: Prisma.StringNullableWithAggregatesFilter<"Estimate"> | string | null
   loyaltyDiscount?: Prisma.FloatWithAggregatesFilter<"Estimate"> | number
   loyaltyPointsUsed?: Prisma.IntWithAggregatesFilter<"Estimate"> | number
+  walletCredit?: Prisma.FloatWithAggregatesFilter<"Estimate"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Estimate"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Estimate"> | Date | string
 }
@@ -738,6 +754,7 @@ export type EstimateCreateInput = {
   sentByName?: string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   technician?: Prisma.UserCreateNestedOneWithoutEstimatesInput
@@ -782,6 +799,7 @@ export type EstimateUncheckedCreateInput = {
   sentByName?: string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -824,6 +842,7 @@ export type EstimateUpdateInput = {
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   technician?: Prisma.UserUpdateOneWithoutEstimatesNestedInput
@@ -868,6 +887,7 @@ export type EstimateUncheckedUpdateInput = {
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -911,6 +931,7 @@ export type EstimateCreateManyInput = {
   sentByName?: string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -953,6 +974,7 @@ export type EstimateUpdateManyMutationInput = {
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -996,6 +1018,7 @@ export type EstimateUncheckedUpdateManyInput = {
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1049,6 +1072,7 @@ export type EstimateCountOrderByAggregateInput = {
   sentByName?: Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -1060,6 +1084,7 @@ export type EstimateAvgOrderByAggregateInput = {
   total?: Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
 }
 
 export type EstimateMaxOrderByAggregateInput = {
@@ -1100,6 +1125,7 @@ export type EstimateMaxOrderByAggregateInput = {
   sentByName?: Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -1142,6 +1168,7 @@ export type EstimateMinOrderByAggregateInput = {
   sentByName?: Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -1153,6 +1180,7 @@ export type EstimateSumOrderByAggregateInput = {
   total?: Prisma.SortOrder
   loyaltyDiscount?: Prisma.SortOrder
   loyaltyPointsUsed?: Prisma.SortOrder
+  walletCredit?: Prisma.SortOrder
 }
 
 export type EstimateCreateNestedManyWithoutTechnicianInput = {
@@ -1235,6 +1263,7 @@ export type EstimateCreateWithoutTechnicianInput = {
   sentByName?: string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1277,6 +1306,7 @@ export type EstimateUncheckedCreateWithoutTechnicianInput = {
   sentByName?: string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1349,6 +1379,7 @@ export type EstimateScalarWhereInput = {
   sentByName?: Prisma.StringNullableFilter<"Estimate"> | string | null
   loyaltyDiscount?: Prisma.FloatFilter<"Estimate"> | number
   loyaltyPointsUsed?: Prisma.IntFilter<"Estimate"> | number
+  walletCredit?: Prisma.FloatFilter<"Estimate"> | number
   createdAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Estimate"> | Date | string
 }
@@ -1391,6 +1422,7 @@ export type EstimateCreateManyTechnicianInput = {
   sentByName?: string | null
   loyaltyDiscount?: number
   loyaltyPointsUsed?: number
+  walletCredit?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1433,6 +1465,7 @@ export type EstimateUpdateWithoutTechnicianInput = {
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1475,6 +1508,7 @@ export type EstimateUncheckedUpdateWithoutTechnicianInput = {
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1517,6 +1551,7 @@ export type EstimateUncheckedUpdateManyWithoutTechnicianInput = {
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   loyaltyDiscount?: Prisma.FloatFieldUpdateOperationsInput | number
   loyaltyPointsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  walletCredit?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1562,6 +1597,7 @@ export type EstimateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   sentByName?: boolean
   loyaltyDiscount?: boolean
   loyaltyPointsUsed?: boolean
+  walletCredit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   technician?: boolean | Prisma.Estimate$technicianArgs<ExtArgs>
@@ -1606,6 +1642,7 @@ export type EstimateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   sentByName?: boolean
   loyaltyDiscount?: boolean
   loyaltyPointsUsed?: boolean
+  walletCredit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   technician?: boolean | Prisma.Estimate$technicianArgs<ExtArgs>
@@ -1650,6 +1687,7 @@ export type EstimateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   sentByName?: boolean
   loyaltyDiscount?: boolean
   loyaltyPointsUsed?: boolean
+  walletCredit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   technician?: boolean | Prisma.Estimate$technicianArgs<ExtArgs>
@@ -1694,11 +1732,12 @@ export type EstimateSelectScalar = {
   sentByName?: boolean
   loyaltyDiscount?: boolean
   loyaltyPointsUsed?: boolean
+  walletCredit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EstimateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "estimateNumber" | "technicianId" | "appointmentId" | "clientName" | "clientEmail" | "clientPhone" | "clientMobile" | "clientFax" | "clientAddress" | "clientCity" | "clientState" | "clientZip" | "lineItems" | "additionalDetails" | "subtotal" | "taxType" | "taxLabel" | "taxRate" | "taxInclusive" | "discountType" | "discountValue" | "total" | "status" | "templateColor" | "showFinancing" | "requestSignature" | "signatureUrl" | "sentAt" | "convertedAt" | "invoiceId" | "isInvoice" | "paymentToken" | "paymentMethod" | "paidAt" | "sentByName" | "loyaltyDiscount" | "loyaltyPointsUsed" | "createdAt" | "updatedAt", ExtArgs["result"]["estimate"]>
+export type EstimateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "estimateNumber" | "technicianId" | "appointmentId" | "clientName" | "clientEmail" | "clientPhone" | "clientMobile" | "clientFax" | "clientAddress" | "clientCity" | "clientState" | "clientZip" | "lineItems" | "additionalDetails" | "subtotal" | "taxType" | "taxLabel" | "taxRate" | "taxInclusive" | "discountType" | "discountValue" | "total" | "status" | "templateColor" | "showFinancing" | "requestSignature" | "signatureUrl" | "sentAt" | "convertedAt" | "invoiceId" | "isInvoice" | "paymentToken" | "paymentMethod" | "paidAt" | "sentByName" | "loyaltyDiscount" | "loyaltyPointsUsed" | "walletCredit" | "createdAt" | "updatedAt", ExtArgs["result"]["estimate"]>
 export type EstimateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   technician?: boolean | Prisma.Estimate$technicianArgs<ExtArgs>
 }
@@ -1753,6 +1792,7 @@ export type $EstimatePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     sentByName: string | null
     loyaltyDiscount: number
     loyaltyPointsUsed: number
+    walletCredit: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["estimate"]>
@@ -2217,6 +2257,7 @@ export interface EstimateFieldRefs {
   readonly sentByName: Prisma.FieldRef<"Estimate", 'String'>
   readonly loyaltyDiscount: Prisma.FieldRef<"Estimate", 'Float'>
   readonly loyaltyPointsUsed: Prisma.FieldRef<"Estimate", 'Int'>
+  readonly walletCredit: Prisma.FieldRef<"Estimate", 'Float'>
   readonly createdAt: Prisma.FieldRef<"Estimate", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Estimate", 'DateTime'>
 }
