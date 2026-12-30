@@ -293,8 +293,13 @@ function PayPage() {
           <RewardsBar token={token} onApplied={reloadInvoice} />
         )}
 
+        {/* Fully covered by wallet/points — no card needed */}
+        {!paid && invoice.total <= 0 && (
+          <WalletCoveredButton token={token} onPaid={() => setPaid(true)} />
+        )}
+
         {/* Payment method selection */}
-        {!method && (
+        {!paid && invoice.total > 0 && !method && (
           <div className="space-y-3">
             <p className="text-sm font-bold text-gray-600 text-center">Choose how you'd like to pay</p>
             <button
@@ -657,6 +662,45 @@ function CashAppForm({ token, total, onSuccess }: { token: string; total: number
         {processing ? <><Loader2 className="w-4 h-4 animate-spin inline mr-2" />Processing…</> : `Pay ${formatCurrency(total)} with Cash App`}
       </button>
     </form>
+  );
+}
+
+function WalletCoveredButton({ token, onPaid }: { token: string; onPaid: () => void }) {
+  const [loading, setLoading] = useState(false);
+
+  const complete = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/pay/${token}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "complete-with-wallet" }),
+      });
+      if (!res.ok) throw new Error(await res.text());
+      onPaid();
+    } catch (e) {
+      alert(e instanceof Error ? e.message : "Error completing payment");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="bg-green-50 border border-green-200 rounded-2xl p-6 text-center space-y-4">
+      <CheckCircle2 className="w-10 h-10 text-green-600 mx-auto" />
+      <div>
+        <p className="font-bold text-green-900 text-lg">Fully Covered!</p>
+        <p className="text-green-700 text-sm mt-1">Your wallet credit covers this invoice completely — no card needed.</p>
+      </div>
+      <button
+        onClick={complete}
+        disabled={loading}
+        className="w-full py-3.5 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 disabled:opacity-50 flex items-center justify-center gap-2"
+      >
+        {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle2 className="w-5 h-5" />}
+        {loading ? "Processing…" : "Complete — $0.00 Due"}
+      </button>
+    </div>
   );
 }
 

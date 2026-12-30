@@ -222,6 +222,25 @@ async function handleEstimatePayment(invoice: EstimateRow, action: string, body:
     return NextResponse.json({ success: true });
   }
 
+  // Wallet (or loyalty points) covered 100% — no card charge needed
+  if (action === "complete-with-wallet") {
+    if (due > 0.009) return NextResponse.json({ error: "Balance still due: " + due.toFixed(2) }, { status: 400 });
+    await db.estimate.update({
+      where: { id: invoice.id },
+      data: { paidAt: new Date(), status: "CLOSED", paymentMethod: "WALLET" },
+    });
+    if (invoice.clientEmail) {
+      const lineItems = (invoice.lineItems as Array<{ desc: string; rate: number; qty: number; amount: number }>) ?? [];
+      const clientEmail = invoice.clientEmail;
+      after(() => sendEstimateReceiptEmail({ ...invoice, total: 0, clientEmail }, lineItems, 0).catch(console.error));
+    }
+    if (invoice.clientPhone) {
+      after(() => sendPaymentReceiptSms(invoice.clientPhone!, invoice.estimateNumber, 0, 0).catch(console.error));
+    }
+    after(() => notifyAdminPayment(invoice.clientName, invoice.estimateNumber, 0, 0, "Wallet Credit"));
+    return NextResponse.json({ status: "succeeded" });
+  }
+
   if (action === "create-cashapp-intent") {
     const intent = await createCashAppIntent(
       due,
@@ -358,6 +377,25 @@ async function handleAdminInvoicePayment(invoice: InvoiceWithAppt, action: strin
     after(() => notifyAdminPayment(invoice.appointment.name, `INV${invoice.id.slice(-6).toUpperCase()}`, total, cardFee, "Credit Card"));
 
     return NextResponse.json({ success: true });
+  }
+
+  // Wallet (or loyalty points) covered 100% — no card charge needed
+  if (action === "complete-with-wallet") {
+    if (total > 0.009) return NextResponse.json({ error: "Balance still due: " + total.toFixed(2) }, { status: 400 });
+    await db.invoice.update({
+      where: { id: invoice.id },
+      data: { paidAt: new Date(), status: "PAID", paymentMethod: "WALLET" },
+    });
+    await triggerDiagnosticPaid(invoice);
+    if (invoice.appointment.email) {
+      const email = invoice.appointment.email;
+      after(() => sendAdminInvoiceReceiptEmail({ invoiceNum: `INV${invoice.id.slice(-6).toUpperCase()}`, clientName: invoice.appointment.name, clientEmail: email, total: 0, cardFee: 0 }).catch(console.error));
+    }
+    if (invoice.appointment.phone) {
+      after(() => sendPaymentReceiptSms(invoice.appointment.phone, `INV${invoice.id.slice(-6).toUpperCase()}`, 0, 0).catch(console.error));
+    }
+    after(() => notifyAdminPayment(invoice.appointment.name, `INV${invoice.id.slice(-6).toUpperCase()}`, 0, 0, "Wallet Credit"));
+    return NextResponse.json({ status: "succeeded" });
   }
 
   if (action === "create-cashapp-intent") {
