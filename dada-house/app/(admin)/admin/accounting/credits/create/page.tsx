@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Plus, Trash2, Calculator, ChevronDown } from "lucide-react";
 
-type Customer = { id: string; name?: string; firstName?: string; lastName?: string | null; phone: string; email: string | null };
+type Customer = { id: string | null; name?: string; firstName?: string; lastName?: string | null; phone?: string; email: string | null };
 type Project = { id: string; name: string; address: string | null };
 type LineItem = { description: string; originalQty: number; completedQty: number; unitPrice: number; total: number; notes: string };
 
@@ -157,14 +157,26 @@ export default function CreateAdjustmentPage() {
               <div className="absolute z-10 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-48 overflow-y-auto">
                 {customers.map((c) => (
                   <button
-                    key={c.id}
+                    key={c.id ?? `${c.email}-${c.phone}`}
                     type="button"
                     className="w-full text-left px-4 py-2.5 hover:bg-gray-50 text-sm"
-                    onClick={() => {
+                    onClick={async () => {
                       const displayName = c.name ?? `${c.firstName ?? ""} ${c.lastName ?? ""}`.trim();
-                      setForm((p) => ({ ...p, customerId: c.id, customerName: displayName }));
                       setCustomerSearch("");
                       setShowCustomerList(false);
+                      let customerId = c.id;
+                      if (!customerId) {
+                        // Client exists in User/AppointmentClient but not Customer — create on the fly
+                        const res = await fetch("/api/admin/customers/resolve", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ firstName: c.firstName, lastName: c.lastName, email: c.email, phone: c.phone }),
+                        });
+                        const data = await res.json();
+                        customerId = data.customerId ?? null;
+                      }
+                      if (!customerId) return;
+                      setForm((p) => ({ ...p, customerId, customerName: displayName }));
                     }}
                   >
                     <span className="font-medium">{c.name ?? `${c.firstName ?? ""} ${c.lastName ?? ""}`.trim()}</span>
