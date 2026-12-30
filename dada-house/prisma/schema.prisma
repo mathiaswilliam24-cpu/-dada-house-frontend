@@ -334,6 +334,9 @@ model Invoice {
   loyaltyDiscount   Float @default(0)
   loyaltyPointsUsed Int   @default(0)
 
+  // Wallet credit (from CustomerWallet) applied to this invoice
+  walletCredit Float @default(0)
+
   // Payment flow
   paymentToken  String? @unique
   paymentMethod String? // ZELLE | CARD | CASH
@@ -708,6 +711,9 @@ model Estimate {
   // Loyalty points the customer applied to this invoice (deducted from the amount due)
   loyaltyDiscount   Float @default(0)
   loyaltyPointsUsed Int   @default(0)
+
+  // Wallet credit (from CustomerWallet) applied to this invoice
+  walletCredit Float @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

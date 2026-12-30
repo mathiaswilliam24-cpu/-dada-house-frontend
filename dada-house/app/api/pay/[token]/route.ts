@@ -89,13 +89,14 @@ export async function GET(
     select: {
       id: true, estimateNumber: true, clientName: true, clientEmail: true,
       total: true, subtotal: true, taxType: true, taxRate: true, taxLabel: true,
-      taxInclusive: true, discountType: true, discountValue: true, lineItems: true, loyaltyDiscount: true,
+      taxInclusive: true, discountType: true, discountValue: true, lineItems: true, loyaltyDiscount: true, walletCredit: true,
       additionalDetails: true, templateColor: true, paidAt: true, paymentMethod: true,
       sentByName: true, isInvoice: true,
     },
   });
   if (estimate && estimate.isInvoice) {
-    return NextResponse.json({ invoice: { ...estimate, total: Math.round((estimate.total - estimate.loyaltyDiscount) * 100) / 100 } });
+    const netTotal = Math.round((estimate.total - estimate.loyaltyDiscount - estimate.walletCredit) * 100) / 100;
+    return NextResponse.json({ invoice: { ...estimate, total: netTotal, walletCredit: estimate.walletCredit } });
   }
 
   const invoice = await db.invoice.findUnique({
@@ -104,14 +105,16 @@ export async function GET(
   });
   if (invoice) {
     const { items, total } = computeInvoiceTotal(invoice.lineItems, invoice.appointment.service, invoice.amount);
+    const netTotal = Math.round((total - invoice.loyaltyDiscount - invoice.walletCredit) * 100) / 100;
     return NextResponse.json({
       invoice: {
         id: invoice.id,
         estimateNumber: `INV${invoice.id.slice(-6).toUpperCase()}`,
         clientName: invoice.appointment.name,
         clientEmail: invoice.appointment.email,
-        total: Math.round((total - invoice.loyaltyDiscount) * 100) / 100,
+        total: netTotal,
         loyaltyDiscount: invoice.loyaltyDiscount,
+        walletCredit: invoice.walletCredit,
         lineItems: items.map((i) => ({ desc: i.description ?? invoice.appointment.service, rate: i.rate, qty: i.qty, amount: i.rate * i.qty })),
         additionalDetails: invoice.notes,
         templateColor: null,
@@ -155,8 +158,8 @@ type EstimateRow = NonNullable<Awaited<ReturnType<typeof db.estimate.findUnique>
 
 async function handleEstimatePayment(invoice: EstimateRow, action: string, body: Record<string, unknown>) {
   if (invoice.paidAt) return NextResponse.json({ error: "Invoice already paid" }, { status: 400 });
-  // Reward points the customer applied are deducted from what is charged.
-  const due = Math.round((invoice.total - invoice.loyaltyDiscount) * 100) / 100;
+  // Loyalty points + wallet credit already applied are deducted from what is charged.
+  const due = Math.round((invoice.total - invoice.loyaltyDiscount - (invoice.walletCredit ?? 0)) * 100) / 100;
 
   if (action === "charge-card") {
     const paymentMethodId = body.paymentMethodId as string;
@@ -278,8 +281,8 @@ async function handleAdminInvoicePayment(invoice: InvoiceWithAppt, action: strin
   if (invoice.paidAt) return NextResponse.json({ error: "Invoice already paid" }, { status: 400 });
 
   const { total: gross } = computeInvoiceTotal(invoice.lineItems, invoice.appointment.service, invoice.amount);
-  // Reward points the customer applied are deducted from what is charged.
-  const total = Math.round((gross - invoice.loyaltyDiscount) * 100) / 100;
+  // Loyalty points + wallet credit already applied are deducted from what is charged.
+  const total = Math.round((gross - invoice.loyaltyDiscount - (invoice.walletCredit ?? 0)) * 100) / 100;
 
   if (action === "charge-card") {
     const paymentMethodId = body.paymentMethodId as string;
