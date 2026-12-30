@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Plus, Trash2, Calculator, ChevronDown } from "lucide-react";
 
-type Customer = { id: string; firstName: string; lastName: string | null; phone: string; email: string | null };
+type Customer = { id: string; name?: string; firstName?: string; lastName?: string | null; phone: string; email: string | null };
 type Project = { id: string; name: string; address: string | null };
 type LineItem = { description: string; originalQty: number; completedQty: number; unitPrice: number; total: number; notes: string };
 
@@ -57,9 +57,9 @@ export default function CreateAdjustmentPage() {
 
   useEffect(() => {
     if (customerSearch.length < 2) { setCustomers([]); return; }
-    fetch(`/api/admin/customers?q=${encodeURIComponent(customerSearch)}&limit=10`)
+    fetch(`/api/admin/customers/search?q=${encodeURIComponent(customerSearch)}`)
       .then((r) => r.json())
-      .then((data) => setCustomers(Array.isArray(data) ? data : data.customers ?? []))
+      .then((data) => setCustomers(Array.isArray(data) ? data : []))
       .catch(() => setCustomers([]));
   }, [customerSearch]);
 
@@ -161,12 +161,13 @@ export default function CreateAdjustmentPage() {
                     type="button"
                     className="w-full text-left px-4 py-2.5 hover:bg-gray-50 text-sm"
                     onClick={() => {
-                      setForm((p) => ({ ...p, customerId: c.id, customerName: `${c.firstName} ${c.lastName ?? ""}`.trim() }));
+                      const displayName = c.name ?? `${c.firstName ?? ""} ${c.lastName ?? ""}`.trim();
+                      setForm((p) => ({ ...p, customerId: c.id, customerName: displayName }));
                       setCustomerSearch("");
                       setShowCustomerList(false);
                     }}
                   >
-                    <span className="font-medium">{c.firstName} {c.lastName}</span>
+                    <span className="font-medium">{c.name ?? `${c.firstName ?? ""} ${c.lastName ?? ""}`.trim()}</span>
                     <span className="text-gray-400 ml-2">{c.phone}</span>
                   </button>
                 ))}
