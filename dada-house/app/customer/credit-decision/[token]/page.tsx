@@ -3,8 +3,8 @@
 import { useEffect, useState, use } from "react";
 import Image from "next/image";
 import {
-  CheckCircle2, RefreshCcw, Wallet, ArrowRightLeft,
-  AlertCircle, Loader2, ChevronRight,
+  CheckCircle2, RefreshCcw, Wallet,
+  AlertCircle, Loader2,
 } from "lucide-react";
 
 type AdjustmentData = {
@@ -23,20 +23,18 @@ type AdjustmentData = {
   availableCredit: number;
 };
 
-type Project = { id: string; name: string; address: string | null; contractAmount: number | null };
 type Customer = { firstName: string; lastName: string | null };
 type PageData = {
   request: { id: string; expiresAt: string };
   adjustment: AdjustmentData;
   customer: Customer;
-  projects: Project[];
 };
 
 function fmt(n: number) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
 }
 
-type DecisionType = "REFUND" | "KEEP_WALLET" | "APPLY_TO_PROJECT" | "SPLIT" | null;
+type DecisionType = "REFUND" | "KEEP_WALLET" | null;
 
 export default function CreditDecisionPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = use(params);
@@ -50,11 +48,6 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  // Split mode amounts
-  const [refundSplit, setRefundSplit] = useState(0);
-  const [walletSplit, setWalletSplit] = useState(0);
-  const [applySplit, setApplySplit] = useState(0);
-  const [selectedProject, setSelectedProject] = useState("");
 
   useEffect(() => {
     fetch(`/api/customer/credit-decision/${token}`)
@@ -72,16 +65,9 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
       });
   }, [token]);
 
-  const totalSplit = refundSplit + walletSplit + applySplit;
   const availableCredit = data?.adjustment.availableCredit ?? 0;
-  const splitValid = decisionType === "SPLIT" && totalSplit > 0 && Math.abs(totalSplit - availableCredit) < 0.01;
 
-  const canSubmit = (() => {
-    if (!customerName.trim() || !agreed || !decisionType) return false;
-    if (decisionType === "APPLY_TO_PROJECT" && !selectedProject) return false;
-    if (decisionType === "SPLIT" && !splitValid) return false;
-    return true;
-  })();
+  const canSubmit = !!(customerName.trim() && agreed && decisionType);
 
   const handleSubmit = async () => {
     if (!canSubmit || !data) return;
@@ -90,16 +76,6 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
       const payload: Record<string, unknown> = { decisionType, customerName };
       if (decisionType === "REFUND") payload.refundAmount = availableCredit;
       if (decisionType === "KEEP_WALLET") payload.walletAmount = availableCredit;
-      if (decisionType === "APPLY_TO_PROJECT") {
-        payload.applyAmount = availableCredit;
-        payload.targetProjectId = selectedProject;
-      }
-      if (decisionType === "SPLIT") {
-        payload.refundAmount = refundSplit;
-        payload.walletAmount = walletSplit;
-        payload.applyAmount = applySplit;
-        payload.targetProjectId = selectedProject || undefined;
-      }
 
       const res = await fetch(`/api/customer/credit-decision/${token}`, {
         method: "POST",
@@ -148,14 +124,9 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
   }
 
   if (status === "done") {
-    const isInstant = decisionType === "KEEP_WALLET" || decisionType === "APPLY_TO_PROJECT";
     const doneMessage = decisionType === "KEEP_WALLET"
       ? "Your credit has been added to your DADA HOUSE wallet instantly. You can use it on your next service — no waiting."
-      : decisionType === "APPLY_TO_PROJECT"
-      ? "Your credit has been added to your DADA HOUSE wallet and designated for your project. It will automatically reduce the balance on your next invoice — no action needed."
-      : decisionType === "REFUND"
-      ? "Your refund request has been received. Processing typically takes 5–10 business days depending on your payment method."
-      : "Your credit has been split and processed accordingly. Refund portion may take 5–10 business days.";
+      : "Your refund request has been received. Processing typically takes 5–10 business days depending on your payment method.";
 
     return (
       <div className="min-h-screen bg-[#0A1628] flex items-center justify-center p-6">
@@ -249,95 +220,6 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
             onClick={() => setDecisionType("KEEP_WALLET")}
           />
 
-          {/* Option C — Apply to Project */}
-          {data.projects.length > 0 && (
-            <OptionCard
-              letter="C"
-              title="Apply Credit to Current Project"
-              desc="Apply your credit to reduce the balance on an open project."
-              icon={<CheckCircle2 size={20} />}
-              selected={decisionType === "APPLY_TO_PROJECT"}
-              onClick={() => setDecisionType("APPLY_TO_PROJECT")}
-            >
-              {decisionType === "APPLY_TO_PROJECT" && (
-                <div className="mt-3 space-y-2">
-                  {data.projects.map((p) => (
-                    <label
-                      key={p.id}
-                      className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${selectedProject === p.id ? "border-[#F97316] bg-[#F97316]/10" : "border-white/20"}`}
-                    >
-                      <input
-                        type="radio"
-                        name="project"
-                        value={p.id}
-                        checked={selectedProject === p.id}
-                        onChange={() => setSelectedProject(p.id)}
-                        className="hidden"
-                      />
-                      <div className="flex-1">
-                        <p className="font-medium text-white text-sm">{p.name}</p>
-                        {p.address && <p className="text-white/60 text-xs">{p.address}</p>}
-                      </div>
-                      {selectedProject === p.id && <CheckCircle2 size={16} className="text-[#F97316]" />}
-                    </label>
-                  ))}
-                </div>
-              )}
-            </OptionCard>
-          )}
-
-          {/* Option D — Split */}
-          <OptionCard
-            letter="D"
-            title="Split My Credit"
-            desc="Divide your credit between multiple options."
-            icon={<ArrowRightLeft size={20} />}
-            selected={decisionType === "SPLIT"}
-            onClick={() => setDecisionType("SPLIT")}
-          >
-            {decisionType === "SPLIT" && (
-              <div className="mt-4 space-y-3">
-                <p className="text-white/60 text-xs">Total must equal {fmt(adj.availableCredit)}</p>
-                {[
-                  { label: "Refund", state: refundSplit, setState: setRefundSplit },
-                  { label: "Keep in wallet", state: walletSplit, setState: setWalletSplit },
-                  { label: "Apply to project", state: applySplit, setState: setApplySplit },
-                ].map(({ label, state, setState }) => (
-                  <div key={label} className="flex items-center gap-3">
-                    <span className="text-white/70 text-sm w-36">{label}</span>
-                    <div className="relative flex-1">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50 text-sm">$</span>
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        max={adj.availableCredit}
-                        value={state}
-                        onChange={(e) => setState(parseFloat(e.target.value) || 0)}
-                        className="w-full bg-white/10 border border-white/20 rounded-lg pl-7 pr-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]"
-                      />
-                    </div>
-                  </div>
-                ))}
-                {applySplit > 0 && data.projects.length > 0 && (
-                  <select
-                    value={selectedProject}
-                    onChange={(e) => setSelectedProject(e.target.value)}
-                    className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#F97316]"
-                  >
-                    <option value="">Select a project…</option>
-                    {data.projects.map((p) => (
-                      <option key={p.id} value={p.id}>{p.name}</option>
-                    ))}
-                  </select>
-                )}
-                <div className={`text-sm font-medium ${splitValid ? "text-green-400" : "text-red-400"}`}>
-                  Total: {fmt(totalSplit)} / {fmt(adj.availableCredit)}
-                  {splitValid ? " ✓" : " — must equal total"}
-                </div>
-              </div>
-            )}
-          </OptionCard>
         </div>
 
         {/* Confirmation */}
