@@ -161,7 +161,10 @@ export default function CreateAdjustmentPage() {
                     type="button"
                     className="w-full text-left px-4 py-2.5 hover:bg-gray-50 text-sm"
                     onClick={async () => {
-                      const displayName = c.name ?? `${c.firstName ?? ""} ${c.lastName ?? ""}`.trim();
+                      const displayName =
+                        (c.name && c.name !== "(No name)")
+                          ? c.name
+                          : (`${c.firstName ?? ""} ${c.lastName ?? ""}`.trim() || c.email || c.phone || "(No name)");
                       setCustomerSearch("");
                       setShowCustomerList(false);
                       let customerId = c.id;
@@ -179,8 +182,14 @@ export default function CreateAdjustmentPage() {
                       setForm((p) => ({ ...p, customerId, customerName: displayName }));
                     }}
                   >
-                    <span className="font-medium">{c.name ?? `${c.firstName ?? ""} ${c.lastName ?? ""}`.trim()}</span>
-                    <span className="text-gray-400 ml-2">{c.phone}</span>
+                    <div className="flex flex-col">
+                      <span className="font-medium text-gray-900">
+                        {(c.name && c.name !== "(No name)")
+                          ? c.name
+                          : (`${c.firstName ?? ""} ${c.lastName ?? ""}`.trim() || c.email || c.phone || "(No name)")}
+                      </span>
+                      <span className="text-gray-400 text-xs">{c.phone}{c.email ? ` · ${c.email}` : ""}</span>
+                    </div>
                   </button>
                 ))}
               </div>
