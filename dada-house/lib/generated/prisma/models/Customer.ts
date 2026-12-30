@@ -294,6 +294,8 @@ export type CustomerWhereInput = {
   projects?: Prisma.ProjectListRelationFilter
   loyaltyAccount?: Prisma.XOR<Prisma.LoyaltyAccountNullableScalarRelationFilter, Prisma.LoyaltyAccountWhereInput> | null
   smartContracts?: Prisma.SmartContractListRelationFilter
+  wallet?: Prisma.XOR<Prisma.CustomerWalletNullableScalarRelationFilter, Prisma.CustomerWalletWhereInput> | null
+  financialAdjustments?: Prisma.FinancialAdjustmentListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -327,6 +329,8 @@ export type CustomerOrderByWithRelationInput = {
   projects?: Prisma.ProjectOrderByRelationAggregateInput
   loyaltyAccount?: Prisma.LoyaltyAccountOrderByWithRelationInput
   smartContracts?: Prisma.SmartContractOrderByRelationAggregateInput
+  wallet?: Prisma.CustomerWalletOrderByWithRelationInput
+  financialAdjustments?: Prisma.FinancialAdjustmentOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -363,6 +367,8 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   projects?: Prisma.ProjectListRelationFilter
   loyaltyAccount?: Prisma.XOR<Prisma.LoyaltyAccountNullableScalarRelationFilter, Prisma.LoyaltyAccountWhereInput> | null
   smartContracts?: Prisma.SmartContractListRelationFilter
+  wallet?: Prisma.XOR<Prisma.CustomerWalletNullableScalarRelationFilter, Prisma.CustomerWalletWhereInput> | null
+  financialAdjustments?: Prisma.FinancialAdjustmentListRelationFilter
 }, "id" | "phone" | "userId" | "stripeCustomerId">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -443,6 +449,8 @@ export type CustomerCreateInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -475,6 +483,8 @@ export type CustomerUncheckedCreateInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -507,6 +517,8 @@ export type CustomerUpdateInput = {
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -539,6 +551,8 @@ export type CustomerUncheckedUpdateInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -887,6 +901,34 @@ export type CustomerUpdateOneWithoutSmartContractsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutSmartContractsInput, Prisma.CustomerUpdateWithoutSmartContractsInput>, Prisma.CustomerUncheckedUpdateWithoutSmartContractsInput>
 }
 
+export type CustomerCreateNestedOneWithoutFinancialAdjustmentsInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutFinancialAdjustmentsInput, Prisma.CustomerUncheckedCreateWithoutFinancialAdjustmentsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutFinancialAdjustmentsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutFinancialAdjustmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutFinancialAdjustmentsInput, Prisma.CustomerUncheckedCreateWithoutFinancialAdjustmentsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutFinancialAdjustmentsInput
+  upsert?: Prisma.CustomerUpsertWithoutFinancialAdjustmentsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutFinancialAdjustmentsInput, Prisma.CustomerUpdateWithoutFinancialAdjustmentsInput>, Prisma.CustomerUncheckedUpdateWithoutFinancialAdjustmentsInput>
+}
+
+export type CustomerCreateNestedOneWithoutWalletInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutWalletInput, Prisma.CustomerUncheckedCreateWithoutWalletInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutWalletInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutWalletNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutWalletInput, Prisma.CustomerUncheckedCreateWithoutWalletInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutWalletInput
+  upsert?: Prisma.CustomerUpsertWithoutWalletInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutWalletInput, Prisma.CustomerUpdateWithoutWalletInput>, Prisma.CustomerUncheckedUpdateWithoutWalletInput>
+}
+
 export type CustomerCreateWithoutUserInput = {
   id?: string
   firstName: string
@@ -916,6 +958,8 @@ export type CustomerCreateWithoutUserInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutUserInput = {
@@ -947,6 +991,8 @@ export type CustomerUncheckedCreateWithoutUserInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutUserInput = {
@@ -994,6 +1040,8 @@ export type CustomerUpdateWithoutUserInput = {
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutUserInput = {
@@ -1025,6 +1073,8 @@ export type CustomerUncheckedUpdateWithoutUserInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutAppointmentsInput = {
@@ -1056,6 +1106,8 @@ export type CustomerCreateWithoutAppointmentsInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutAppointmentsInput = {
@@ -1087,6 +1139,8 @@ export type CustomerUncheckedCreateWithoutAppointmentsInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutAppointmentsInput = {
@@ -1134,6 +1188,8 @@ export type CustomerUpdateWithoutAppointmentsInput = {
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutAppointmentsInput = {
@@ -1165,6 +1221,8 @@ export type CustomerUncheckedUpdateWithoutAppointmentsInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutEquipmentInput = {
@@ -1196,6 +1254,8 @@ export type CustomerCreateWithoutEquipmentInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutEquipmentInput = {
@@ -1227,6 +1287,8 @@ export type CustomerUncheckedCreateWithoutEquipmentInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutEquipmentInput = {
@@ -1274,6 +1336,8 @@ export type CustomerUpdateWithoutEquipmentInput = {
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutEquipmentInput = {
@@ -1305,6 +1369,8 @@ export type CustomerUncheckedUpdateWithoutEquipmentInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutProjectsInput = {
@@ -1336,6 +1402,8 @@ export type CustomerCreateWithoutProjectsInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutProjectsInput = {
@@ -1367,6 +1435,8 @@ export type CustomerUncheckedCreateWithoutProjectsInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutProjectsInput = {
@@ -1414,6 +1484,8 @@ export type CustomerUpdateWithoutProjectsInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutProjectsInput = {
@@ -1445,6 +1517,8 @@ export type CustomerUncheckedUpdateWithoutProjectsInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutCallsInput = {
@@ -1476,6 +1550,8 @@ export type CustomerCreateWithoutCallsInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutCallsInput = {
@@ -1507,6 +1583,8 @@ export type CustomerUncheckedCreateWithoutCallsInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutCallsInput = {
@@ -1554,6 +1632,8 @@ export type CustomerUpdateWithoutCallsInput = {
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutCallsInput = {
@@ -1585,6 +1665,8 @@ export type CustomerUncheckedUpdateWithoutCallsInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutVoicemailsInput = {
@@ -1616,6 +1698,8 @@ export type CustomerCreateWithoutVoicemailsInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutVoicemailsInput = {
@@ -1647,6 +1731,8 @@ export type CustomerUncheckedCreateWithoutVoicemailsInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutVoicemailsInput = {
@@ -1694,6 +1780,8 @@ export type CustomerUpdateWithoutVoicemailsInput = {
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutVoicemailsInput = {
@@ -1725,6 +1813,8 @@ export type CustomerUncheckedUpdateWithoutVoicemailsInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutMessageThreadsInput = {
@@ -1756,6 +1846,8 @@ export type CustomerCreateWithoutMessageThreadsInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutMessageThreadsInput = {
@@ -1787,6 +1879,8 @@ export type CustomerUncheckedCreateWithoutMessageThreadsInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutMessageThreadsInput = {
@@ -1834,6 +1928,8 @@ export type CustomerUpdateWithoutMessageThreadsInput = {
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutMessageThreadsInput = {
@@ -1865,6 +1961,8 @@ export type CustomerUncheckedUpdateWithoutMessageThreadsInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutDoNotContactInput = {
@@ -1896,6 +1994,8 @@ export type CustomerCreateWithoutDoNotContactInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutDoNotContactInput = {
@@ -1927,6 +2027,8 @@ export type CustomerUncheckedCreateWithoutDoNotContactInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutDoNotContactInput = {
@@ -1974,6 +2076,8 @@ export type CustomerUpdateWithoutDoNotContactInput = {
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutDoNotContactInput = {
@@ -2005,6 +2109,8 @@ export type CustomerUncheckedUpdateWithoutDoNotContactInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutEmailThreadsInput = {
@@ -2036,6 +2142,8 @@ export type CustomerCreateWithoutEmailThreadsInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutEmailThreadsInput = {
@@ -2067,6 +2175,8 @@ export type CustomerUncheckedCreateWithoutEmailThreadsInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutEmailThreadsInput = {
@@ -2114,6 +2224,8 @@ export type CustomerUpdateWithoutEmailThreadsInput = {
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutEmailThreadsInput = {
@@ -2145,6 +2257,8 @@ export type CustomerUncheckedUpdateWithoutEmailThreadsInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutMaintenanceContractsInput = {
@@ -2176,6 +2290,8 @@ export type CustomerCreateWithoutMaintenanceContractsInput = {
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutMaintenanceContractsInput = {
@@ -2207,6 +2323,8 @@ export type CustomerUncheckedCreateWithoutMaintenanceContractsInput = {
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutMaintenanceContractsInput = {
@@ -2254,6 +2372,8 @@ export type CustomerUpdateWithoutMaintenanceContractsInput = {
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutMaintenanceContractsInput = {
@@ -2285,6 +2405,8 @@ export type CustomerUncheckedUpdateWithoutMaintenanceContractsInput = {
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutLoyaltyAccountInput = {
@@ -2316,6 +2438,8 @@ export type CustomerCreateWithoutLoyaltyAccountInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutLoyaltyAccountInput = {
@@ -2347,6 +2471,8 @@ export type CustomerUncheckedCreateWithoutLoyaltyAccountInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutLoyaltyAccountInput = {
@@ -2394,6 +2520,8 @@ export type CustomerUpdateWithoutLoyaltyAccountInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutLoyaltyAccountInput = {
@@ -2425,6 +2553,8 @@ export type CustomerUncheckedUpdateWithoutLoyaltyAccountInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutSmartContractsInput = {
@@ -2456,6 +2586,8 @@ export type CustomerCreateWithoutSmartContractsInput = {
   equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutSmartContractsInput = {
@@ -2487,6 +2619,8 @@ export type CustomerUncheckedCreateWithoutSmartContractsInput = {
   equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutSmartContractsInput = {
@@ -2534,6 +2668,8 @@ export type CustomerUpdateWithoutSmartContractsInput = {
   equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutSmartContractsInput = {
@@ -2565,6 +2701,304 @@ export type CustomerUncheckedUpdateWithoutSmartContractsInput = {
   equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutFinancialAdjustmentsInput = {
+  id?: string
+  firstName: string
+  lastName?: string | null
+  phone: string
+  secondaryPhone?: string | null
+  email?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  customerType?: $Enums.CustomerType
+  preferredLanguage?: string | null
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  notes?: string | null
+  stripeCustomerId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutCustomerRecordInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutCustomerInput
+  calls?: Prisma.CallCreateNestedManyWithoutCustomerInput
+  voicemails?: Prisma.VoicemailCreateNestedManyWithoutCustomerInput
+  messageThreads?: Prisma.MessageThreadCreateNestedManyWithoutCustomerInput
+  emailThreads?: Prisma.EmailThreadCreateNestedManyWithoutCustomerInput
+  doNotContact?: Prisma.DoNotContactCreateNestedOneWithoutCustomerInput
+  maintenanceContracts?: Prisma.MaintenanceContractCreateNestedManyWithoutCustomerInput
+  equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
+  loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletCreateNestedOneWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutFinancialAdjustmentsInput = {
+  id?: string
+  firstName: string
+  lastName?: string | null
+  phone: string
+  secondaryPhone?: string | null
+  email?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  customerType?: $Enums.CustomerType
+  preferredLanguage?: string | null
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  notes?: string | null
+  userId?: string | null
+  stripeCustomerId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCustomerInput
+  calls?: Prisma.CallUncheckedCreateNestedManyWithoutCustomerInput
+  voicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutCustomerInput
+  messageThreads?: Prisma.MessageThreadUncheckedCreateNestedManyWithoutCustomerInput
+  emailThreads?: Prisma.EmailThreadUncheckedCreateNestedManyWithoutCustomerInput
+  doNotContact?: Prisma.DoNotContactUncheckedCreateNestedOneWithoutCustomerInput
+  maintenanceContracts?: Prisma.MaintenanceContractUncheckedCreateNestedManyWithoutCustomerInput
+  equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
+  loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  wallet?: Prisma.CustomerWalletUncheckedCreateNestedOneWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutFinancialAdjustmentsInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutFinancialAdjustmentsInput, Prisma.CustomerUncheckedCreateWithoutFinancialAdjustmentsInput>
+}
+
+export type CustomerUpsertWithoutFinancialAdjustmentsInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutFinancialAdjustmentsInput, Prisma.CustomerUncheckedUpdateWithoutFinancialAdjustmentsInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutFinancialAdjustmentsInput, Prisma.CustomerUncheckedCreateWithoutFinancialAdjustmentsInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutFinancialAdjustmentsInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutFinancialAdjustmentsInput, Prisma.CustomerUncheckedUpdateWithoutFinancialAdjustmentsInput>
+}
+
+export type CustomerUpdateWithoutFinancialAdjustmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  secondaryPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+  preferredLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutCustomerRecordNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutCustomerNestedInput
+  calls?: Prisma.CallUpdateManyWithoutCustomerNestedInput
+  voicemails?: Prisma.VoicemailUpdateManyWithoutCustomerNestedInput
+  messageThreads?: Prisma.MessageThreadUpdateManyWithoutCustomerNestedInput
+  emailThreads?: Prisma.EmailThreadUpdateManyWithoutCustomerNestedInput
+  doNotContact?: Prisma.DoNotContactUpdateOneWithoutCustomerNestedInput
+  maintenanceContracts?: Prisma.MaintenanceContractUpdateManyWithoutCustomerNestedInput
+  equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
+  loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUpdateOneWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutFinancialAdjustmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  secondaryPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+  preferredLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCustomerNestedInput
+  calls?: Prisma.CallUncheckedUpdateManyWithoutCustomerNestedInput
+  voicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutCustomerNestedInput
+  messageThreads?: Prisma.MessageThreadUncheckedUpdateManyWithoutCustomerNestedInput
+  emailThreads?: Prisma.EmailThreadUncheckedUpdateManyWithoutCustomerNestedInput
+  doNotContact?: Prisma.DoNotContactUncheckedUpdateOneWithoutCustomerNestedInput
+  maintenanceContracts?: Prisma.MaintenanceContractUncheckedUpdateManyWithoutCustomerNestedInput
+  equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
+  loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  wallet?: Prisma.CustomerWalletUncheckedUpdateOneWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutWalletInput = {
+  id?: string
+  firstName: string
+  lastName?: string | null
+  phone: string
+  secondaryPhone?: string | null
+  email?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  customerType?: $Enums.CustomerType
+  preferredLanguage?: string | null
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  notes?: string | null
+  stripeCustomerId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutCustomerRecordInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutCustomerInput
+  calls?: Prisma.CallCreateNestedManyWithoutCustomerInput
+  voicemails?: Prisma.VoicemailCreateNestedManyWithoutCustomerInput
+  messageThreads?: Prisma.MessageThreadCreateNestedManyWithoutCustomerInput
+  emailThreads?: Prisma.EmailThreadCreateNestedManyWithoutCustomerInput
+  doNotContact?: Prisma.DoNotContactCreateNestedOneWithoutCustomerInput
+  maintenanceContracts?: Prisma.MaintenanceContractCreateNestedManyWithoutCustomerInput
+  equipment?: Prisma.EquipmentCreateNestedManyWithoutCustomerInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutCustomerInput
+  loyaltyAccount?: Prisma.LoyaltyAccountCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractCreateNestedManyWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutWalletInput = {
+  id?: string
+  firstName: string
+  lastName?: string | null
+  phone: string
+  secondaryPhone?: string | null
+  email?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  zipCode?: string | null
+  customerType?: $Enums.CustomerType
+  preferredLanguage?: string | null
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  notes?: string | null
+  userId?: string | null
+  stripeCustomerId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCustomerInput
+  calls?: Prisma.CallUncheckedCreateNestedManyWithoutCustomerInput
+  voicemails?: Prisma.VoicemailUncheckedCreateNestedManyWithoutCustomerInput
+  messageThreads?: Prisma.MessageThreadUncheckedCreateNestedManyWithoutCustomerInput
+  emailThreads?: Prisma.EmailThreadUncheckedCreateNestedManyWithoutCustomerInput
+  doNotContact?: Prisma.DoNotContactUncheckedCreateNestedOneWithoutCustomerInput
+  maintenanceContracts?: Prisma.MaintenanceContractUncheckedCreateNestedManyWithoutCustomerInput
+  equipment?: Prisma.EquipmentUncheckedCreateNestedManyWithoutCustomerInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutCustomerInput
+  loyaltyAccount?: Prisma.LoyaltyAccountUncheckedCreateNestedOneWithoutCustomerInput
+  smartContracts?: Prisma.SmartContractUncheckedCreateNestedManyWithoutCustomerInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutWalletInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutWalletInput, Prisma.CustomerUncheckedCreateWithoutWalletInput>
+}
+
+export type CustomerUpsertWithoutWalletInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutWalletInput, Prisma.CustomerUncheckedUpdateWithoutWalletInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutWalletInput, Prisma.CustomerUncheckedCreateWithoutWalletInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutWalletInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutWalletInput, Prisma.CustomerUncheckedUpdateWithoutWalletInput>
+}
+
+export type CustomerUpdateWithoutWalletInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  secondaryPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+  preferredLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutCustomerRecordNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutCustomerNestedInput
+  calls?: Prisma.CallUpdateManyWithoutCustomerNestedInput
+  voicemails?: Prisma.VoicemailUpdateManyWithoutCustomerNestedInput
+  messageThreads?: Prisma.MessageThreadUpdateManyWithoutCustomerNestedInput
+  emailThreads?: Prisma.EmailThreadUpdateManyWithoutCustomerNestedInput
+  doNotContact?: Prisma.DoNotContactUpdateOneWithoutCustomerNestedInput
+  maintenanceContracts?: Prisma.MaintenanceContractUpdateManyWithoutCustomerNestedInput
+  equipment?: Prisma.EquipmentUpdateManyWithoutCustomerNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutCustomerNestedInput
+  loyaltyAccount?: Prisma.LoyaltyAccountUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUpdateManyWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutWalletInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  secondaryPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zipCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerType?: Prisma.EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+  preferredLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCustomerNestedInput
+  calls?: Prisma.CallUncheckedUpdateManyWithoutCustomerNestedInput
+  voicemails?: Prisma.VoicemailUncheckedUpdateManyWithoutCustomerNestedInput
+  messageThreads?: Prisma.MessageThreadUncheckedUpdateManyWithoutCustomerNestedInput
+  emailThreads?: Prisma.EmailThreadUncheckedUpdateManyWithoutCustomerNestedInput
+  doNotContact?: Prisma.DoNotContactUncheckedUpdateOneWithoutCustomerNestedInput
+  maintenanceContracts?: Prisma.MaintenanceContractUncheckedUpdateManyWithoutCustomerNestedInput
+  equipment?: Prisma.EquipmentUncheckedUpdateManyWithoutCustomerNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutCustomerNestedInput
+  loyaltyAccount?: Prisma.LoyaltyAccountUncheckedUpdateOneWithoutCustomerNestedInput
+  smartContracts?: Prisma.SmartContractUncheckedUpdateManyWithoutCustomerNestedInput
+  financialAdjustments?: Prisma.FinancialAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 
@@ -2582,6 +3016,7 @@ export type CustomerCountOutputType = {
   equipment: number
   projects: number
   smartContracts: number
+  financialAdjustments: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2594,6 +3029,7 @@ export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   equipment?: boolean | CustomerCountOutputTypeCountEquipmentArgs
   projects?: boolean | CustomerCountOutputTypeCountProjectsArgs
   smartContracts?: boolean | CustomerCountOutputTypeCountSmartContractsArgs
+  financialAdjustments?: boolean | CustomerCountOutputTypeCountFinancialAdjustmentsArgs
 }
 
 /**
@@ -2669,6 +3105,13 @@ export type CustomerCountOutputTypeCountSmartContractsArgs<ExtArgs extends runti
   where?: Prisma.SmartContractWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountFinancialAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FinancialAdjustmentWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2701,6 +3144,8 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   projects?: boolean | Prisma.Customer$projectsArgs<ExtArgs>
   loyaltyAccount?: boolean | Prisma.Customer$loyaltyAccountArgs<ExtArgs>
   smartContracts?: boolean | Prisma.Customer$smartContractsArgs<ExtArgs>
+  wallet?: boolean | Prisma.Customer$walletArgs<ExtArgs>
+  financialAdjustments?: boolean | Prisma.Customer$financialAdjustmentsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -2783,6 +3228,8 @@ export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   projects?: boolean | Prisma.Customer$projectsArgs<ExtArgs>
   loyaltyAccount?: boolean | Prisma.Customer$loyaltyAccountArgs<ExtArgs>
   smartContracts?: boolean | Prisma.Customer$smartContractsArgs<ExtArgs>
+  wallet?: boolean | Prisma.Customer$walletArgs<ExtArgs>
+  financialAdjustments?: boolean | Prisma.Customer$financialAdjustmentsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2807,6 +3254,8 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     projects: Prisma.$ProjectPayload<ExtArgs>[]
     loyaltyAccount: Prisma.$LoyaltyAccountPayload<ExtArgs> | null
     smartContracts: Prisma.$SmartContractPayload<ExtArgs>[]
+    wallet: Prisma.$CustomerWalletPayload<ExtArgs> | null
+    financialAdjustments: Prisma.$FinancialAdjustmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3233,6 +3682,8 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   projects<T extends Prisma.Customer$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   loyaltyAccount<T extends Prisma.Customer$loyaltyAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$loyaltyAccountArgs<ExtArgs>>): Prisma.Prisma__LoyaltyAccountClient<runtime.Types.Result.GetResult<Prisma.$LoyaltyAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   smartContracts<T extends Prisma.Customer$smartContractsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$smartContractsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SmartContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wallet<T extends Prisma.Customer$walletArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$walletArgs<ExtArgs>>): Prisma.Prisma__CustomerWalletClient<runtime.Types.Result.GetResult<Prisma.$CustomerWalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  financialAdjustments<T extends Prisma.Customer$financialAdjustmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$financialAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinancialAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3951,6 +4402,49 @@ export type Customer$smartContractsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.SmartContractScalarFieldEnum | Prisma.SmartContractScalarFieldEnum[]
+}
+
+/**
+ * Customer.wallet
+ */
+export type Customer$walletArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerWallet
+   */
+  select?: Prisma.CustomerWalletSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerWallet
+   */
+  omit?: Prisma.CustomerWalletOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerWalletInclude<ExtArgs> | null
+  where?: Prisma.CustomerWalletWhereInput
+}
+
+/**
+ * Customer.financialAdjustments
+ */
+export type Customer$financialAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FinancialAdjustment
+   */
+  select?: Prisma.FinancialAdjustmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FinancialAdjustment
+   */
+  omit?: Prisma.FinancialAdjustmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinancialAdjustmentInclude<ExtArgs> | null
+  where?: Prisma.FinancialAdjustmentWhereInput
+  orderBy?: Prisma.FinancialAdjustmentOrderByWithRelationInput | Prisma.FinancialAdjustmentOrderByWithRelationInput[]
+  cursor?: Prisma.FinancialAdjustmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FinancialAdjustmentScalarFieldEnum | Prisma.FinancialAdjustmentScalarFieldEnum[]
 }
 
 /**

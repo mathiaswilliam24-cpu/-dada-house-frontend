@@ -394,3 +394,69 @@ export const WorkItemStatus = {
 } as const
 
 export type WorkItemStatus = (typeof WorkItemStatus)[keyof typeof WorkItemStatus]
+
+
+export const AdjustmentReason = {
+  PARTIAL_SERVICE_COMPLETION: 'PARTIAL_SERVICE_COMPLETION',
+  SERVICE_CANCELLATION: 'SERVICE_CANCELLATION',
+  CUSTOMER_OVERPAYMENT: 'CUSTOMER_OVERPAYMENT',
+  SCOPE_MODIFICATION: 'SCOPE_MODIFICATION',
+  MATERIAL_ADJUSTMENT: 'MATERIAL_ADJUSTMENT',
+  DUPLICATE_PAYMENT: 'DUPLICATE_PAYMENT',
+  BILLING_CORRECTION: 'BILLING_CORRECTION',
+  GOODWILL_CREDIT: 'GOODWILL_CREDIT',
+  OTHER: 'OTHER'
+} as const
+
+export type AdjustmentReason = (typeof AdjustmentReason)[keyof typeof AdjustmentReason]
+
+
+export const AdjustmentStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  DECISION_REQUESTED: 'DECISION_REQUESTED',
+  DECISION_RECEIVED: 'DECISION_RECEIVED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  VOIDED: 'VOIDED'
+} as const
+
+export type AdjustmentStatus = (typeof AdjustmentStatus)[keyof typeof AdjustmentStatus]
+
+
+export const RefundStatus = {
+  REQUESTED: 'REQUESTED',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus]
+
+
+export const CreditDecisionType = {
+  REFUND: 'REFUND',
+  KEEP_WALLET: 'KEEP_WALLET',
+  APPLY_TO_PROJECT: 'APPLY_TO_PROJECT',
+  SPLIT: 'SPLIT'
+} as const
+
+export type CreditDecisionType = (typeof CreditDecisionType)[keyof typeof CreditDecisionType]
+
+
+export const CreditTxType = {
+  CREDIT_ADDED: 'CREDIT_ADDED',
+  CREDIT_APPLIED: 'CREDIT_APPLIED',
+  REFUND_ISSUED: 'REFUND_ISSUED',
+  REFUND_REVERSED: 'REFUND_REVERSED',
+  ADJUSTMENT: 'ADJUSTMENT',
+  RESERVED: 'RESERVED',
+  RESERVATION_RELEASED: 'RESERVATION_RELEASED'
+} as const
+
+export type CreditTxType = (typeof CreditTxType)[keyof typeof CreditTxType]

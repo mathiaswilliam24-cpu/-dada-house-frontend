@@ -951,3 +951,48 @@ export type CompletionPunchListItem = Prisma.CompletionPunchListItemModel
  * 
  */
 export type AnnualMaintenanceForm = Prisma.AnnualMaintenanceFormModel
+/**
+ * Model FinancialAdjustment
+ * 
+ */
+export type FinancialAdjustment = Prisma.FinancialAdjustmentModel
+/**
+ * Model FinancialAdjustmentItem
+ * 
+ */
+export type FinancialAdjustmentItem = Prisma.FinancialAdjustmentItemModel
+/**
+ * Model CustomerWallet
+ * 
+ */
+export type CustomerWallet = Prisma.CustomerWalletModel
+/**
+ * Model CustomerCreditTransaction
+ * 
+ */
+export type CustomerCreditTransaction = Prisma.CustomerCreditTransactionModel
+/**
+ * Model CreditDecisionRequest
+ * 
+ */
+export type CreditDecisionRequest = Prisma.CreditDecisionRequestModel
+/**
+ * Model CreditDecision
+ * 
+ */
+export type CreditDecision = Prisma.CreditDecisionModel
+/**
+ * Model RefundRequest
+ * 
+ */
+export type RefundRequest = Prisma.RefundRequestModel
+/**
+ * Model CreditApplication
+ * 
+ */
+export type CreditApplication = Prisma.CreditApplicationModel
+/**
+ * Model FinancialAuditLog
+ * 
+ */
+export type FinancialAuditLog = Prisma.FinancialAuditLogModel

@@ -52,6 +52,7 @@ export type MaterialApprovalItemMinAggregateOutputType = {
   status: string | null
   customerComment: string | null
   approvedAt: Date | null
+  chosenOptionId: string | null
 }
 
 export type MaterialApprovalItemMaxAggregateOutputType = {
@@ -72,6 +73,7 @@ export type MaterialApprovalItemMaxAggregateOutputType = {
   status: string | null
   customerComment: string | null
   approvedAt: Date | null
+  chosenOptionId: string | null
 }
 
 export type MaterialApprovalItemCountAggregateOutputType = {
@@ -92,6 +94,8 @@ export type MaterialApprovalItemCountAggregateOutputType = {
   status: number
   customerComment: number
   approvedAt: number
+  options: number
+  chosenOptionId: number
   _all: number
 }
 
@@ -122,6 +126,7 @@ export type MaterialApprovalItemMinAggregateInputType = {
   status?: true
   customerComment?: true
   approvedAt?: true
+  chosenOptionId?: true
 }
 
 export type MaterialApprovalItemMaxAggregateInputType = {
@@ -142,6 +147,7 @@ export type MaterialApprovalItemMaxAggregateInputType = {
   status?: true
   customerComment?: true
   approvedAt?: true
+  chosenOptionId?: true
 }
 
 export type MaterialApprovalItemCountAggregateInputType = {
@@ -162,6 +168,8 @@ export type MaterialApprovalItemCountAggregateInputType = {
   status?: true
   customerComment?: true
   approvedAt?: true
+  options?: true
+  chosenOptionId?: true
   _all?: true
 }
 
@@ -269,6 +277,8 @@ export type MaterialApprovalItemGroupByOutputType = {
   status: string
   customerComment: string | null
   approvedAt: Date | null
+  options: runtime.JsonValue
+  chosenOptionId: string | null
   _count: MaterialApprovalItemCountAggregateOutputType | null
   _avg: MaterialApprovalItemAvgAggregateOutputType | null
   _sum: MaterialApprovalItemSumAggregateOutputType | null
@@ -312,6 +322,8 @@ export type MaterialApprovalItemWhereInput = {
   status?: Prisma.StringFilter<"MaterialApprovalItem"> | string
   customerComment?: Prisma.StringNullableFilter<"MaterialApprovalItem"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"MaterialApprovalItem"> | Date | string | null
+  options?: Prisma.JsonFilter<"MaterialApprovalItem">
+  chosenOptionId?: Prisma.StringNullableFilter<"MaterialApprovalItem"> | string | null
   approval?: Prisma.XOR<Prisma.MaterialApprovalScalarRelationFilter, Prisma.MaterialApprovalWhereInput>
 }
 
@@ -333,6 +345,8 @@ export type MaterialApprovalItemOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   customerComment?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  options?: Prisma.SortOrder
+  chosenOptionId?: Prisma.SortOrderInput | Prisma.SortOrder
   approval?: Prisma.MaterialApprovalOrderByWithRelationInput
 }
 
@@ -357,6 +371,8 @@ export type MaterialApprovalItemWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringFilter<"MaterialApprovalItem"> | string
   customerComment?: Prisma.StringNullableFilter<"MaterialApprovalItem"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"MaterialApprovalItem"> | Date | string | null
+  options?: Prisma.JsonFilter<"MaterialApprovalItem">
+  chosenOptionId?: Prisma.StringNullableFilter<"MaterialApprovalItem"> | string | null
   approval?: Prisma.XOR<Prisma.MaterialApprovalScalarRelationFilter, Prisma.MaterialApprovalWhereInput>
 }, "id">
 
@@ -378,6 +394,8 @@ export type MaterialApprovalItemOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   customerComment?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  options?: Prisma.SortOrder
+  chosenOptionId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.MaterialApprovalItemCountOrderByAggregateInput
   _avg?: Prisma.MaterialApprovalItemAvgOrderByAggregateInput
   _max?: Prisma.MaterialApprovalItemMaxOrderByAggregateInput
@@ -406,6 +424,8 @@ export type MaterialApprovalItemScalarWhereWithAggregatesInput = {
   status?: Prisma.StringWithAggregatesFilter<"MaterialApprovalItem"> | string
   customerComment?: Prisma.StringNullableWithAggregatesFilter<"MaterialApprovalItem"> | string | null
   approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MaterialApprovalItem"> | Date | string | null
+  options?: Prisma.JsonWithAggregatesFilter<"MaterialApprovalItem">
+  chosenOptionId?: Prisma.StringNullableWithAggregatesFilter<"MaterialApprovalItem"> | string | null
 }
 
 export type MaterialApprovalItemCreateInput = {
@@ -425,6 +445,8 @@ export type MaterialApprovalItemCreateInput = {
   status?: string
   customerComment?: string | null
   approvedAt?: Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: string | null
   approval: Prisma.MaterialApprovalCreateNestedOneWithoutItemsInput
 }
 
@@ -446,6 +468,8 @@ export type MaterialApprovalItemUncheckedCreateInput = {
   status?: string
   customerComment?: string | null
   approvedAt?: Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: string | null
 }
 
 export type MaterialApprovalItemUpdateInput = {
@@ -465,6 +489,8 @@ export type MaterialApprovalItemUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   customerComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approval?: Prisma.MaterialApprovalUpdateOneRequiredWithoutItemsNestedInput
 }
 
@@ -486,6 +512,8 @@ export type MaterialApprovalItemUncheckedUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   customerComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MaterialApprovalItemCreateManyInput = {
@@ -506,6 +534,8 @@ export type MaterialApprovalItemCreateManyInput = {
   status?: string
   customerComment?: string | null
   approvedAt?: Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: string | null
 }
 
 export type MaterialApprovalItemUpdateManyMutationInput = {
@@ -525,6 +555,8 @@ export type MaterialApprovalItemUpdateManyMutationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   customerComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MaterialApprovalItemUncheckedUpdateManyInput = {
@@ -545,6 +577,8 @@ export type MaterialApprovalItemUncheckedUpdateManyInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   customerComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MaterialApprovalItemListRelationFilter = {
@@ -575,6 +609,8 @@ export type MaterialApprovalItemCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   customerComment?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  options?: Prisma.SortOrder
+  chosenOptionId?: Prisma.SortOrder
 }
 
 export type MaterialApprovalItemAvgOrderByAggregateInput = {
@@ -599,6 +635,7 @@ export type MaterialApprovalItemMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   customerComment?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  chosenOptionId?: Prisma.SortOrder
 }
 
 export type MaterialApprovalItemMinOrderByAggregateInput = {
@@ -619,6 +656,7 @@ export type MaterialApprovalItemMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   customerComment?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  chosenOptionId?: Prisma.SortOrder
 }
 
 export type MaterialApprovalItemSumOrderByAggregateInput = {
@@ -684,6 +722,8 @@ export type MaterialApprovalItemCreateWithoutApprovalInput = {
   status?: string
   customerComment?: string | null
   approvedAt?: Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: string | null
 }
 
 export type MaterialApprovalItemUncheckedCreateWithoutApprovalInput = {
@@ -703,6 +743,8 @@ export type MaterialApprovalItemUncheckedCreateWithoutApprovalInput = {
   status?: string
   customerComment?: string | null
   approvedAt?: Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: string | null
 }
 
 export type MaterialApprovalItemCreateOrConnectWithoutApprovalInput = {
@@ -752,6 +794,8 @@ export type MaterialApprovalItemScalarWhereInput = {
   status?: Prisma.StringFilter<"MaterialApprovalItem"> | string
   customerComment?: Prisma.StringNullableFilter<"MaterialApprovalItem"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"MaterialApprovalItem"> | Date | string | null
+  options?: Prisma.JsonFilter<"MaterialApprovalItem">
+  chosenOptionId?: Prisma.StringNullableFilter<"MaterialApprovalItem"> | string | null
 }
 
 export type MaterialApprovalItemCreateManyApprovalInput = {
@@ -771,6 +815,8 @@ export type MaterialApprovalItemCreateManyApprovalInput = {
   status?: string
   customerComment?: string | null
   approvedAt?: Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: string | null
 }
 
 export type MaterialApprovalItemUpdateWithoutApprovalInput = {
@@ -790,6 +836,8 @@ export type MaterialApprovalItemUpdateWithoutApprovalInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   customerComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MaterialApprovalItemUncheckedUpdateWithoutApprovalInput = {
@@ -809,6 +857,8 @@ export type MaterialApprovalItemUncheckedUpdateWithoutApprovalInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   customerComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MaterialApprovalItemUncheckedUpdateManyWithoutApprovalInput = {
@@ -828,6 +878,8 @@ export type MaterialApprovalItemUncheckedUpdateManyWithoutApprovalInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   customerComment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  options?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  chosenOptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -850,6 +902,8 @@ export type MaterialApprovalItemSelect<ExtArgs extends runtime.Types.Extensions.
   status?: boolean
   customerComment?: boolean
   approvedAt?: boolean
+  options?: boolean
+  chosenOptionId?: boolean
   approval?: boolean | Prisma.MaterialApprovalDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["materialApprovalItem"]>
 
@@ -871,6 +925,8 @@ export type MaterialApprovalItemSelectCreateManyAndReturn<ExtArgs extends runtim
   status?: boolean
   customerComment?: boolean
   approvedAt?: boolean
+  options?: boolean
+  chosenOptionId?: boolean
   approval?: boolean | Prisma.MaterialApprovalDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["materialApprovalItem"]>
 
@@ -892,6 +948,8 @@ export type MaterialApprovalItemSelectUpdateManyAndReturn<ExtArgs extends runtim
   status?: boolean
   customerComment?: boolean
   approvedAt?: boolean
+  options?: boolean
+  chosenOptionId?: boolean
   approval?: boolean | Prisma.MaterialApprovalDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["materialApprovalItem"]>
 
@@ -913,9 +971,11 @@ export type MaterialApprovalItemSelectScalar = {
   status?: boolean
   customerComment?: boolean
   approvedAt?: boolean
+  options?: boolean
+  chosenOptionId?: boolean
 }
 
-export type MaterialApprovalItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "approvalId" | "materialId" | "productName" | "brand" | "model" | "sku" | "color" | "dimensions" | "thickness" | "imageUrl" | "installLocation" | "quantity" | "unit" | "status" | "customerComment" | "approvedAt", ExtArgs["result"]["materialApprovalItem"]>
+export type MaterialApprovalItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "approvalId" | "materialId" | "productName" | "brand" | "model" | "sku" | "color" | "dimensions" | "thickness" | "imageUrl" | "installLocation" | "quantity" | "unit" | "status" | "customerComment" | "approvedAt" | "options" | "chosenOptionId", ExtArgs["result"]["materialApprovalItem"]>
 export type MaterialApprovalItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   approval?: boolean | Prisma.MaterialApprovalDefaultArgs<ExtArgs>
 }
@@ -949,6 +1009,8 @@ export type $MaterialApprovalItemPayload<ExtArgs extends runtime.Types.Extension
     status: string
     customerComment: string | null
     approvedAt: Date | null
+    options: runtime.JsonValue
+    chosenOptionId: string | null
   }, ExtArgs["result"]["materialApprovalItem"]>
   composites: {}
 }
@@ -1390,6 +1452,8 @@ export interface MaterialApprovalItemFieldRefs {
   readonly status: Prisma.FieldRef<"MaterialApprovalItem", 'String'>
   readonly customerComment: Prisma.FieldRef<"MaterialApprovalItem", 'String'>
   readonly approvedAt: Prisma.FieldRef<"MaterialApprovalItem", 'DateTime'>
+  readonly options: Prisma.FieldRef<"MaterialApprovalItem", 'Json'>
+  readonly chosenOptionId: Prisma.FieldRef<"MaterialApprovalItem", 'String'>
 }
     
 

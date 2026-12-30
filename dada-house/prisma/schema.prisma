@@ -1217,6 +1217,8 @@ model Customer {
   projects             Project[]
   loyaltyAccount       LoyaltyAccount?
   smartContracts       SmartContract[]
+  wallet               CustomerWallet?
+  financialAdjustments FinancialAdjustment[]
 
   @@index([phone])
   @@index([email])
@@ -4584,4 +4586,282 @@ model AnnualMaintenanceForm {
   updatedAt   DateTime  @updatedAt
 
   appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+}
+
+// ─── Credits & Refunds Module ─────────────────────────────────────────────────
+
+enum AdjustmentReason {
+  PARTIAL_SERVICE_COMPLETION
+  SERVICE_CANCELLATION
+  CUSTOMER_OVERPAYMENT
+  SCOPE_MODIFICATION
+  MATERIAL_ADJUSTMENT
+  DUPLICATE_PAYMENT
+  BILLING_CORRECTION
+  GOODWILL_CREDIT
+  OTHER
+}
+
+enum AdjustmentStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  DECISION_REQUESTED
+  DECISION_RECEIVED
+  COMPLETED
+  CANCELLED
+  VOIDED
+}
+
+enum RefundStatus {
+  REQUESTED
+  PENDING_APPROVAL
+  APPROVED
+  PROCESSING
+  COMPLETED
+  FAILED
+  REJECTED
+  CANCELLED
+}
+
+enum CreditDecisionType {
+  REFUND
+  KEEP_WALLET
+  APPLY_TO_PROJECT
+  SPLIT
+}
+
+enum CreditTxType {
+  CREDIT_ADDED
+  CREDIT_APPLIED
+  REFUND_ISSUED
+  REFUND_REVERSED
+  ADJUSTMENT
+  RESERVED
+  RESERVATION_RELEASED
+}
+
+model FinancialAdjustment {
+  id               String           @id @default(cuid())
+  adjustmentNumber String           @unique
+  customerId       String
+  projectId        String?
+  appointmentId    String?
+  estimateId       String?
+  invoiceRef       String?
+
+  serviceName         String?
+  propertyAddress     String?
+  reason              AdjustmentReason
+  reasonOther         String?
+  internalNotes       String?
+  customerExplanation String?
+
+  originalContractAmount      Float @default(0)
+  totalAlreadyPaid            Float @default(0)
+  completedWorkAmount         Float @default(0)
+  additionalMaterialsApproved Float @default(0)
+  additionalLaborApproved     Float @default(0)
+  discounts                   Float @default(0)
+  applicableTaxes             Float @default(0)
+  previousAdjustments         Float @default(0)
+  revisedInvoiceTotal         Float @default(0)
+  availableCredit             Float @default(0)
+
+  documents        String[] @default([])
+  materialReceipts String[] @default([])
+  beforePhotos     String[] @default([])
+  afterPhotos      String[] @default([])
+
+  status         AdjustmentStatus @default(DRAFT)
+  createdById    String?
+  createdByName  String?
+  approvedById   String?
+  approvedByName String?
+  approvedAt     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customer         Customer                    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  items            FinancialAdjustmentItem[]
+  decisionRequests CreditDecisionRequest[]
+  walletTx         CustomerCreditTransaction[]
+
+  @@index([customerId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model FinancialAdjustmentItem {
+  id           String   @id @default(cuid())
+  adjustmentId String
+  description  String
+  originalQty  Float    @default(0)
+  completedQty Float    @default(0)
+  unitPrice    Float    @default(0)
+  total        Float    @default(0)
+  notes        String?
+  createdAt    DateTime @default(now())
+
+  adjustment FinancialAdjustment @relation(fields: [adjustmentId], references: [id], onDelete: Cascade)
+
+  @@index([adjustmentId])
+}
+
+model CustomerWallet {
+  id         String @id @default(cuid())
+  customerId String @unique
+
+  availableCredit Float @default(0)
+  pendingCredit   Float @default(0)
+  reservedCredit  Float @default(0)
+  totalReceived   Float @default(0)
+  totalUsed       Float @default(0)
+  totalRefunded   Float @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customer     Customer                    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  transactions CustomerCreditTransaction[]
+}
+
+model CustomerCreditTransaction {
+  id            String       @id @default(cuid())
+  walletId      String
+  adjustmentId  String?
+  type          CreditTxType
+  amount        Float
+  balanceBefore Float
+  balanceAfter  Float
+  description   String
+  reference     String?
+  createdById   String?
+  createdByName String?
+  createdAt     DateTime @default(now())
+
+  wallet     CustomerWallet       @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  adjustment FinancialAdjustment? @relation(fields: [adjustmentId], references: [id], onDelete: SetNull)
+
+  @@index([walletId, createdAt])
+  @@index([adjustmentId])
+}
+
+model CreditDecisionRequest {
+  id             String    @id @default(cuid())
+  adjustmentId   String
+  token          String    @unique
+  expiresAt      DateTime
+  sentVia        String[]  @default([])
+  sentAt         DateTime?
+  viewedAt       DateTime?
+  confirmedAt    DateTime?
+  revokedAt      DateTime?
+  remindersSent  Int       @default(0)
+  lastReminderAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  adjustment FinancialAdjustment @relation(fields: [adjustmentId], references: [id], onDelete: Cascade)
+  decision   CreditDecision?
+
+  @@index([token])
+  @@index([adjustmentId])
+}
+
+model CreditDecision {
+  id           String             @id @default(cuid())
+  requestId    String             @unique
+  customerId   String
+
+  decisionType    CreditDecisionType
+  refundAmount    Float @default(0)
+  walletAmount    Float @default(0)
+  applyAmount     Float @default(0)
+  targetProjectId String?
+  targetInvoiceId String?
+
+  customerName String?
+  confirmedAt  DateTime @default(now())
+  ipAddress    String?
+  termsVersion String?
+  createdAt    DateTime @default(now())
+
+  request CreditDecisionRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  refunds RefundRequest[]
+
+  @@index([customerId])
+}
+
+model RefundRequest {
+  id           String       @id @default(cuid())
+  refundNumber String       @unique
+  customerId   String
+  adjustmentId String?
+  decisionId   String?
+
+  amount Float
+  method String?
+  status RefundStatus @default(REQUESTED)
+
+  requestedAt    DateTime  @default(now())
+  approvedAt     DateTime?
+  approvedById   String?
+  approvedByName String?
+  processedAt    DateTime?
+  completedAt    DateTime?
+  failedAt       DateTime?
+
+  adminNotes      String?
+  failureReason   String?
+  rejectionReason String?
+
+  proofUrl       String?
+  transactionRef String?
+  idempotencyKey String? @unique
+  stripeRefundId String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  decision CreditDecision? @relation(fields: [decisionId], references: [id], onDelete: SetNull)
+
+  @@index([customerId])
+  @@index([status])
+  @@index([requestedAt])
+}
+
+model CreditApplication {
+  id            String   @id @default(cuid())
+  customerId    String
+  walletId      String
+  adjustmentId  String?
+  decisionId    String?
+  projectId     String?
+  invoiceRef    String?
+  amount        Float
+  appliedAt     DateTime @default(now())
+  appliedById   String?
+  appliedByName String?
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  @@index([customerId])
+  @@index([walletId])
+}
+
+model FinancialAuditLog {
+  id          String   @id @default(cuid())
+  entity      String
+  entityId    String
+  action      String
+  description String
+  userId      String?
+  userName    String?
+  ipAddress   String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
 }

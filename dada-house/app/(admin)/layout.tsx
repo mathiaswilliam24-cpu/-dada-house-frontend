@@ -9,7 +9,8 @@ import {
   FolderOpen, ReceiptText, ClipboardList, Monitor, BookOpen, Megaphone,
   PhoneCall, Phone, MessageSquare, Contact, ClipboardCheck, Wrench, Gauge,
   DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt, Building2, Bot,
-  FileSignature, FilePlus, PenTool, AlertTriangle, CheckSquare, History, Gavel } from "lucide-react";
+  FileSignature, FilePlus, PenTool, AlertTriangle, CheckSquare, History, Gavel,
+  CreditCard, RefreshCcw, BadgeDollarSign, Hourglass } from "lucide-react";
 
 import { signOut } from "@/auth";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
@@ -170,6 +171,17 @@ const navGroups: NavGroup[] = [
       { href: "/admin/accounting/reports", label: "Reports", icon: FileBarChart },
       { href: "/admin/accounting/pnl", label: "P&L Statement", icon: BarChart2 },
       { href: "/admin/accounting/year-end", label: "Year-End Reports", icon: Archive },
+    ],
+  },
+  {
+    label: "CREDITS & REFUNDS",
+    items: [
+      { href: "/admin/accounting/credits", label: "Credits Overview", icon: BadgeDollarSign },
+      { href: "/admin/accounting/credits/create", label: "Create Adjustment", icon: FilePlus },
+      { href: "/admin/accounting/credits/wallets", label: "Customer Wallets", icon: Wallet },
+      { href: "/admin/accounting/credits/decisions", label: "Pending Decisions", icon: Hourglass },
+      { href: "/admin/accounting/credits/refunds", label: "Refund Requests", icon: RefreshCcw },
+      { href: "/admin/accounting/credits/history", label: "Transaction History", icon: History },
     ],
   },
   {
