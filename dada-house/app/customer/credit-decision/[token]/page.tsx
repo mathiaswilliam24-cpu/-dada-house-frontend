@@ -148,6 +148,15 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
   }
 
   if (status === "done") {
+    const isInstant = decisionType === "KEEP_WALLET" || decisionType === "APPLY_TO_PROJECT";
+    const doneMessage = decisionType === "KEEP_WALLET"
+      ? "Your credit has been added to your DADA HOUSE wallet instantly. You can use it on your next service — no waiting."
+      : decisionType === "APPLY_TO_PROJECT"
+      ? "Your credit has been applied to your project balance immediately. The updated amount will reflect on your next invoice."
+      : decisionType === "REFUND"
+      ? "Your refund request has been received. Processing typically takes 5–10 business days depending on your payment method."
+      : "Your credit has been split and processed accordingly. Refund portion may take 5–10 business days.";
+
     return (
       <div className="min-h-screen bg-[#0A1628] flex items-center justify-center p-6">
         <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center">
@@ -155,16 +164,13 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
             <CheckCircle2 size={32} className="text-green-600" />
           </div>
           <h1 className="text-2xl font-bold text-gray-900 mb-2">Thank You!</h1>
-          <p className="text-gray-600 mb-6">
-            Your credit decision has been confirmed. We will process your request within 3–5 business days.
-            You will receive a confirmation by email or SMS.
-          </p>
+          <p className="text-gray-600 mb-6">{doneMessage}</p>
           <div className="bg-gray-50 rounded-xl p-4 text-left space-y-1 text-sm mb-6">
             <p><span className="text-gray-500">Adjustment:</span> <span className="font-medium">{data?.adjustment.adjustmentNumber}</span></p>
             <p><span className="text-gray-500">Amount:</span> <span className="font-medium text-green-700">{fmt(availableCredit)}</span></p>
             <p><span className="text-gray-500">Decision:</span> <span className="font-medium">{decisionType?.replace(/_/g, " ")}</span></p>
           </div>
-          <p className="text-xs text-gray-400">DADA HOUSE · Houston, TX · (281) 740-2650</p>
+          <p className="text-xs text-gray-400">DADA HOUSE · TX &amp; NC · (844) 928-0875</p>
         </div>
       </div>
     );
@@ -382,7 +388,7 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
         )}
 
         <p className="text-center text-white/40 text-xs pb-8">
-          DADA HOUSE · Houston, TX · This link expires on {data ? new Date(data.request.expiresAt).toLocaleDateString() : ""}
+          DADA HOUSE · TX &amp; NC · (844) 928-0875 · This link expires on {data ? new Date(data.request.expiresAt).toLocaleDateString() : ""}
         </p>
       </main>
     </div>
@@ -433,7 +439,7 @@ function ErrorPage({ title, message, success = false }: { title: string; message
         </div>
         <h1 className="text-2xl font-bold text-gray-900 mb-2">{title}</h1>
         <p className="text-gray-600 mb-6">{message}</p>
-        <p className="text-xs text-gray-400">DADA HOUSE · (281) 740-2650</p>
+        <p className="text-xs text-gray-400">DADA HOUSE · TX &amp; NC · (844) 928-0875</p>
       </div>
     </div>
   );
