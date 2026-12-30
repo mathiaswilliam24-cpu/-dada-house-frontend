@@ -50,18 +50,62 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   }
 
   if (body.action === "approve") {
-    const updated = await db.financialAdjustment.update({
+    await db.financialAdjustment.update({
       where: { id },
       data: { status: "APPROVED", approvedById: session.user.id, approvedByName: session.user.name ?? session.user.email, approvedAt: new Date() },
     });
     await db.financialAuditLog.create({
       data: { entity: "ADJUSTMENT", entityId: id, action: "APPROVED", description: "Adjustment approved", userId: session.user.id, userName: session.user.name ?? session.user.email },
     });
-    return NextResponse.json(updated);
+
+    // Automatically send decision request to customer right after approval
+    if (adjustment.availableCredit > 0) {
+      const token = crypto.randomBytes(32).toString("hex");
+      const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+      const hasPhone = !!adjustment.customer.phone && !adjustment.customer.phone.startsWith("+1_prospect_");
+      const hasEmail = !!adjustment.customer.email;
+      const sentVia: string[] = [...(hasPhone ? ["SMS"] : []), ...(hasEmail ? ["EMAIL"] : [])];
+
+      if (sentVia.length > 0) {
+        const request = await db.creditDecisionRequest.create({
+          data: { adjustmentId: id, token, expiresAt, sentVia },
+        });
+        const decisionUrl = `${process.env.NEXTAUTH_URL ?? "https://dada-house.com"}/customer/credit-decision/${token}`;
+        const customerName = `${adjustment.customer.firstName} ${adjustment.customer.lastName ?? ""}`.trim();
+
+        if (hasPhone) {
+          try {
+            await sendSMS(
+              adjustment.customer.phone!,
+              `Hi ${adjustment.customer.firstName}, DADA HOUSE has a credit of $${adjustment.availableCredit.toFixed(2)} for you. Click to choose how to use it: ${decisionUrl}`
+            );
+          } catch (e) { console.error("SMS send failed", e); }
+        }
+        if (hasEmail) {
+          try {
+            await resend.emails.send({
+              from: FROM_EMAIL,
+              to: adjustment.customer.email!,
+              subject: `Your DADA HOUSE Credit: $${adjustment.availableCredit.toFixed(2)} Available`,
+              html: `<p>Hi ${customerName},</p><p>Your adjustment has been approved. You have a credit of <strong>$${adjustment.availableCredit.toFixed(2)}</strong> available.</p><p><a href="${decisionUrl}" style="background:#0A1628;color:white;padding:12px 24px;border-radius:6px;text-decoration:none;display:inline-block;">View My Credit Options</a></p><p>This link expires in 7 days.</p><p>DADA HOUSE Team</p>`,
+            });
+          } catch (e) { console.error("Email send failed", e); }
+        }
+
+        await db.financialAdjustment.update({ where: { id }, data: { status: "DECISION_REQUESTED" } });
+        await db.creditDecisionRequest.update({ where: { id: request.id }, data: { sentAt: new Date() } });
+        await db.financialAuditLog.create({
+          data: { entity: "ADJUSTMENT", entityId: id, action: "DECISION_REQUESTED", description: `Auto-sent after approval via ${sentVia.join(", ")}`, userId: session.user.id, userName: session.user.name ?? session.user.email },
+        });
+        return NextResponse.json({ status: "DECISION_REQUESTED", token, sentVia });
+      }
+    }
+
+    return NextResponse.json({ status: "APPROVED" });
   }
 
   if (body.action === "send_decision_request") {
-    if (adjustment.status !== "APPROVED") {
+    if (!["APPROVED", "DECISION_REQUESTED"].includes(adjustment.status)) {
       return NextResponse.json({ error: "Adjustment must be approved first" }, { status: 400 });
     }
 
