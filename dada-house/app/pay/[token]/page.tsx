@@ -690,7 +690,7 @@ function WalletCoveredButton({ token, onPaid }: { token: string; onPaid: () => v
       <CheckCircle2 className="w-10 h-10 text-green-600 mx-auto" />
       <div>
         <p className="font-bold text-green-900 text-lg">Fully Covered!</p>
-        <p className="text-green-700 text-sm mt-1">Your wallet credit covers this invoice completely — no card needed.</p>
+        <p className="text-green-700 text-sm mt-1">Your rewards (points and/or wallet credit) cover this invoice completely — no card needed.</p>
       </div>
       <button
         onClick={complete}
