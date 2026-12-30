@@ -4449,6 +4449,7 @@ model MaterialApprovalItem {
   id              String    @id @default(cuid())
   approvalId      String
   materialId      String?
+  // Legacy single-option fields (kept for backward compat)
   productName     String
   brand           String?
   model           String?
@@ -4463,6 +4464,9 @@ model MaterialApprovalItem {
   status          String    @default("PENDING")
   customerComment String?
   approvedAt      DateTime?
+  // Multi-option fields: options is [{id,productName,brand,model,sku,color,dimensions,thickness,imageUrl,unitPrice,notes}]
+  options         Json      @default("[]")
+  chosenOptionId  String?
 
   approval MaterialApproval @relation(fields: [approvalId], references: [id], onDelete: Cascade)
 

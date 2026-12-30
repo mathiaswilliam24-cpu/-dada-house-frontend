@@ -30,6 +30,19 @@ export async function POST(req: NextRequest, { params }: Params) {
   });
   if (!contract) return NextResponse.json({ error: "Contract not found" }, { status: 404 });
 
+  type OptionInput = {
+    id?: string;
+    productName: string;
+    brand?: string;
+    model?: string;
+    sku?: string;
+    color?: string;
+    dimensions?: string;
+    thickness?: string;
+    imageUrl?: string;
+    unitPrice?: number;
+    notes?: string;
+  };
   type ItemInput = {
     productName: string;
     brand?: string;
@@ -43,6 +56,7 @@ export async function POST(req: NextRequest, { params }: Params) {
     quantity?: number;
     unit?: string;
     materialId?: string;
+    options?: OptionInput[];
   };
 
   const approval = await db.materialApproval.create({
@@ -66,6 +80,7 @@ export async function POST(req: NextRequest, { params }: Params) {
           unit: item.unit ?? "Each",
           materialId: item.materialId ?? null,
           status: "PENDING",
+          options: item.options ?? [],
         })),
       },
     },

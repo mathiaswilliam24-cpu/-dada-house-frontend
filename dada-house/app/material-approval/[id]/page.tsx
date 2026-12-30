@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
-type Item = {
+type MaterialOption = {
   id: string;
   productName: string;
   brand: string | null;
@@ -13,11 +13,24 @@ type Item = {
   dimensions: string | null;
   thickness: string | null;
   imageUrl: string | null;
+  unitPrice: number | null;
+  notes: string | null;
+};
+
+type Item = {
+  id: string;
+  productName: string;
+  brand: string | null;
+  color: string | null;
+  dimensions: string | null;
+  imageUrl: string | null;
   installLocation: string | null;
   quantity: number;
   unit: string | null;
   status: string;
   customerComment: string | null;
+  options: MaterialOption[];
+  chosenOptionId: string | null;
 };
 
 type Approval = {
@@ -27,25 +40,16 @@ type Approval = {
   contract: { contractNumber: string; projectName: string; customerName: string } | null;
 };
 
-type ItemResponse = {
-  itemId: string;
-  status: "APPROVED" | "REJECTED" | "SUBSTITUTION_REQUESTED";
-  comment: string;
-};
-
-const STATUS_STYLES: Record<string, string> = {
-  APPROVED:                "bg-green-100 text-green-700 border-green-200",
-  REJECTED:                "bg-red-100 text-red-700 border-red-200",
-  SUBSTITUTION_REQUESTED:  "bg-amber-100 text-amber-700 border-amber-200",
-  PENDING:                 "bg-gray-100 text-gray-600 border-gray-200",
-};
-
 export default function MaterialApprovalPage() {
   const { id } = useParams<{ id: string }>();
   const [approval, setApproval] = useState<Approval | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [responses, setResponses] = useState<Record<string, ItemResponse>>({});
+  // chosenOptionId per item (for multi-option mode)
+  const [choices, setChoices] = useState<Record<string, string>>({});
+  // comment per item (for single-option mode: reject/substitution)
+  const [comments, setComments] = useState<Record<string, string>>({});
+  const [singleDecisions, setSingleDecisions] = useState<Record<string, "APPROVED" | "REJECTED" | "SUBSTITUTION_REQUESTED">>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -55,32 +59,43 @@ export default function MaterialApprovalPage() {
       .then((d) => {
         if (d.error) { setError(d.error); return; }
         setApproval(d.approval);
-        // Initialize all items as pending
-        const init: Record<string, ItemResponse> = {};
+        // Pre-init single decisions
+        const init: Record<string, "APPROVED" | "REJECTED" | "SUBSTITUTION_REQUESTED"> = {};
         for (const item of d.approval.items) {
-          init[item.id] = { itemId: item.id, status: "APPROVED", comment: "" };
+          init[item.id] = "APPROVED";
         }
-        setResponses(init);
+        setSingleDecisions(init);
       })
       .catch(() => setError("Failed to load. Please try again."))
       .finally(() => setLoading(false));
   }, [id]);
 
-  function setItemStatus(itemId: string, status: ItemResponse["status"]) {
-    setResponses((prev) => ({ ...prev, [itemId]: { ...prev[itemId], status } }));
-  }
-
-  function setItemComment(itemId: string, comment: string) {
-    setResponses((prev) => ({ ...prev, [itemId]: { ...prev[itemId], comment } }));
-  }
-
   async function handleSubmit() {
+    if (!approval) return;
     setSubmitting(true);
     try {
+      const responses = approval.items.map((item) => {
+        const hasOptions = Array.isArray(item.options) && item.options.length > 1;
+        if (hasOptions) {
+          return {
+            itemId: item.id,
+            chosenOptionId: choices[item.id] ?? null,
+            status: choices[item.id] ? "APPROVED" : "PENDING",
+            comment: comments[item.id] ?? null,
+          };
+        }
+        return {
+          itemId: item.id,
+          status: singleDecisions[item.id] ?? "APPROVED",
+          comment: comments[item.id] ?? null,
+          chosenOptionId: null,
+        };
+      });
+
       const res = await fetch(`/api/material-approval/${id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ responses: Object.values(responses) }),
+        body: JSON.stringify({ responses }),
       });
       if (!res.ok) { setError("Failed to submit. Please try again."); return; }
       setSubmitted(true);
@@ -118,7 +133,7 @@ export default function MaterialApprovalPage() {
         <div className="bg-white rounded-2xl shadow-lg p-8 max-w-md w-full text-center">
           <div className="text-5xl mb-4">✅</div>
           <h1 className="text-xl font-bold text-gray-900">Thank You!</h1>
-          <p className="text-gray-600 mt-2">Your material selections have been submitted. Our team will review your responses and be in touch shortly.</p>
+          <p className="text-gray-600 mt-2">Your material selections have been submitted. Our team will review your choices and be in touch shortly.</p>
           <p className="mt-6 text-sm text-gray-400">Questions? Call us: <strong>(713) 820-1442</strong></p>
         </div>
       </div>
@@ -127,7 +142,12 @@ export default function MaterialApprovalPage() {
 
   if (!approval) return null;
 
-  const allResponded = approval.items.length > 0 && approval.items.every((item) => responses[item.id]);
+  // Check if all items have been responded to
+  const allAnswered = approval.items.every((item) => {
+    const hasOptions = Array.isArray(item.options) && item.options.length > 1;
+    if (hasOptions) return !!choices[item.id];
+    return !!singleDecisions[item.id];
+  });
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -142,18 +162,21 @@ export default function MaterialApprovalPage() {
         </div>
       </div>
 
-      <div className="max-w-2xl mx-auto px-4 py-6 space-y-4">
+      <div className="max-w-2xl mx-auto px-4 py-6 space-y-5">
         <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-blue-800">
-          <strong>Hi {approval.contract?.customerName ?? "there"}!</strong> Please review each material below and let us know if you approve, would like a different option, or have any comments. We cannot proceed without your approval.
+          <strong>Hi {approval.contract?.customerName ?? "there"}!</strong> Please review each material below and make your selection. We cannot proceed without your approval.
         </div>
 
         {approval.items.map((item, idx) => {
-          const resp = responses[item.id];
+          const hasOptions = Array.isArray(item.options) && item.options.length > 1;
+
           return (
             <div key={item.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden">
               {/* Item header */}
               <div className="bg-gray-50 border-b border-gray-100 px-5 py-3 flex items-center justify-between">
-                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Item {idx + 1}</span>
+                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                  {hasOptions ? `Selection ${idx + 1}` : `Item ${idx + 1}`}
+                </span>
                 {item.installLocation && (
                   <span className="text-xs text-gray-500 bg-white border border-gray-200 px-2 py-0.5 rounded-full">
                     📍 {item.installLocation}
@@ -161,71 +184,139 @@ export default function MaterialApprovalPage() {
                 )}
               </div>
 
-              <div className="p-5 space-y-4">
-                {/* Product info */}
-                <div className="flex gap-4">
-                  {item.imageUrl && (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.productName}
-                      className="w-24 h-24 object-cover rounded-lg border border-gray-200 shrink-0"
-                    />
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-gray-900">{item.productName}</h3>
-                    {item.brand && <p className="text-sm text-gray-600">{item.brand}{item.model ? ` — ${item.model}` : ""}</p>}
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
-                      {item.color && (
-                        <span className="text-xs text-gray-500">🎨 {item.color}</span>
-                      )}
-                      {item.dimensions && (
-                        <span className="text-xs text-gray-500">📐 {item.dimensions}{item.thickness ? ` · ${item.thickness}` : ""}</span>
-                      )}
-                      {item.sku && (
-                        <span className="text-xs text-gray-400">SKU: {item.sku}</span>
-                      )}
-                      <span className="text-xs text-gray-500">Qty: {item.quantity} {item.unit ?? ""}</span>
+              <div className="p-5">
+                {hasOptions ? (
+                  /* Multi-option: pick one */
+                  <div className="space-y-3">
+                    <p className="text-sm text-gray-700 font-medium mb-3">
+                      Choose your preferred option for{item.installLocation ? ` ${item.installLocation}` : " this area"}
+                      {item.quantity > 0 && <span className="text-gray-400 font-normal"> ({item.quantity} {item.unit})</span>}:
+                    </p>
+                    {item.options.map((opt, optIdx) => {
+                      const isChosen = choices[item.id] === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setChoices((prev) => ({ ...prev, [item.id]: opt.id }))}
+                          className={`w-full text-left border-2 rounded-xl p-4 transition-all ${
+                            isChosen
+                              ? "border-[#1B3FA8] bg-blue-50"
+                              : "border-gray-200 hover:border-gray-300 bg-white"
+                          }`}
+                        >
+                          <div className="flex items-start gap-3">
+                            {/* Option label */}
+                            <div className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 mt-0.5 ${
+                              isChosen ? "border-[#1B3FA8] bg-[#1B3FA8] text-white" : "border-gray-300 text-gray-500"
+                            }`}>
+                              {String.fromCharCode(65 + optIdx)}
+                            </div>
+
+                            {/* Image */}
+                            {opt.imageUrl && (
+                              <img
+                                src={opt.imageUrl}
+                                alt={opt.productName}
+                                className="w-16 h-16 object-cover rounded-lg border border-gray-200 shrink-0"
+                                onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                              />
+                            )}
+
+                            {/* Info */}
+                            <div className="flex-1 min-w-0">
+                              <div className="font-semibold text-gray-900">{opt.productName}</div>
+                              {opt.brand && (
+                                <div className="text-sm text-gray-600">{opt.brand}{opt.model ? ` — ${opt.model}` : ""}</div>
+                              )}
+                              <div className="flex flex-wrap gap-x-3 mt-1">
+                                {opt.color && <span className="text-xs text-gray-500">🎨 {opt.color}</span>}
+                                {opt.dimensions && <span className="text-xs text-gray-500">📐 {opt.dimensions}{opt.thickness ? ` · ${opt.thickness}` : ""}</span>}
+                                {opt.sku && <span className="text-xs text-gray-400">SKU: {opt.sku}</span>}
+                                {opt.unitPrice != null && (
+                                  <span className="text-xs font-semibold text-[#1B3FA8]">${opt.unitPrice.toFixed(2)}/unit</span>
+                                )}
+                              </div>
+                              {opt.notes && (
+                                <div className="mt-1.5 text-xs text-gray-500 italic">{opt.notes}</div>
+                              )}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+
+                    {/* Comment for multi-option */}
+                    <div className="mt-2">
+                      <label className="block text-xs font-medium text-gray-600 mb-1">Comments (optional)</label>
+                      <textarea
+                        rows={2}
+                        value={comments[item.id] ?? ""}
+                        onChange={(e) => setComments((prev) => ({ ...prev, [item.id]: e.target.value }))}
+                        placeholder="Any questions or preferences…"
+                        className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
+                      />
                     </div>
                   </div>
-                </div>
+                ) : (
+                  /* Single option: approve / reject */
+                  <div className="space-y-4">
+                    <div className="flex gap-4">
+                      {item.imageUrl && (
+                        <img
+                          src={item.imageUrl}
+                          alt={item.productName}
+                          className="w-24 h-24 object-cover rounded-lg border border-gray-200 shrink-0"
+                        />
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-gray-900">{item.productName}</h3>
+                        {item.brand && <p className="text-sm text-gray-600">{item.brand}</p>}
+                        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">
+                          {item.color && <span className="text-xs text-gray-500">🎨 {item.color}</span>}
+                          {item.dimensions && <span className="text-xs text-gray-500">📐 {item.dimensions}</span>}
+                          <span className="text-xs text-gray-500">Qty: {item.quantity} {item.unit ?? ""}</span>
+                        </div>
+                      </div>
+                    </div>
 
-                {/* Response buttons */}
-                <div>
-                  <p className="text-xs font-semibold text-gray-600 mb-2">Your Decision:</p>
-                  <div className="flex flex-wrap gap-2">
-                    {(["APPROVED", "REJECTED", "SUBSTITUTION_REQUESTED"] as const).map((s) => (
-                      <button
-                        key={s}
-                        type="button"
-                        onClick={() => setItemStatus(item.id, s)}
-                        className={`px-4 py-2 rounded-lg text-xs font-semibold border-2 transition-all ${
-                          resp?.status === s
-                            ? STATUS_STYLES[s]
-                            : "border-gray-200 text-gray-500 hover:border-gray-300"
-                        }`}
-                      >
-                        {s === "APPROVED"               ? "✓ Approve" :
-                         s === "REJECTED"               ? "✗ Reject" :
-                         "⇄ Request Substitution"}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                    <div>
+                      <p className="text-xs font-semibold text-gray-600 mb-2">Your Decision:</p>
+                      <div className="flex flex-wrap gap-2">
+                        {(["APPROVED", "REJECTED", "SUBSTITUTION_REQUESTED"] as const).map((s) => (
+                          <button
+                            key={s}
+                            type="button"
+                            onClick={() => setSingleDecisions((prev) => ({ ...prev, [item.id]: s }))}
+                            className={`px-4 py-2 rounded-lg text-xs font-semibold border-2 transition-all ${
+                              singleDecisions[item.id] === s
+                                ? s === "APPROVED" ? "border-green-500 bg-green-50 text-green-700"
+                                  : s === "REJECTED" ? "border-red-500 bg-red-50 text-red-700"
+                                  : "border-amber-500 bg-amber-50 text-amber-700"
+                                : "border-gray-200 text-gray-500 hover:border-gray-300"
+                            }`}
+                          >
+                            {s === "APPROVED" ? "✓ Approve" : s === "REJECTED" ? "✗ Reject" : "⇄ Request Substitution"}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
-                {/* Comment box — shown when not simply approving */}
-                {resp?.status && resp.status !== "APPROVED" && (
-                  <div>
-                    <label className="block text-xs font-medium text-gray-600 mb-1">
-                      {resp.status === "REJECTED" ? "Why are you rejecting this?" : "What would you like instead?"}
-                      <span className="text-red-500 ml-0.5">*</span>
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={resp.comment}
-                      onChange={(e) => setItemComment(item.id, e.target.value)}
-                      placeholder="Please explain your preference…"
-                      className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
-                    />
+                    {singleDecisions[item.id] && singleDecisions[item.id] !== "APPROVED" && (
+                      <div>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">
+                          {singleDecisions[item.id] === "REJECTED" ? "Why are you rejecting this?" : "What would you like instead?"}
+                          <span className="text-red-500 ml-0.5">*</span>
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={comments[item.id] ?? ""}
+                          onChange={(e) => setComments((prev) => ({ ...prev, [item.id]: e.target.value }))}
+                          placeholder="Please explain your preference…"
+                          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
+                        />
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -233,21 +324,22 @@ export default function MaterialApprovalPage() {
           );
         })}
 
-        {/* Error */}
         {error && (
           <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-sm text-red-700">{error}</div>
         )}
 
-        {/* Submit */}
         <div className="pb-8">
           <button
             type="button"
             onClick={handleSubmit}
-            disabled={submitting || !allResponded}
+            disabled={submitting || !allAnswered}
             className="w-full py-3 bg-[#1B3FA8] text-white rounded-xl text-sm font-bold hover:bg-[#1535A0] disabled:opacity-60 transition-colors"
           >
-            {submitting ? "Submitting…" : "Submit My Approvals"}
+            {submitting ? "Submitting…" : "Submit My Selections"}
           </button>
+          {!allAnswered && (
+            <p className="text-center text-xs text-amber-600 mt-2">Please respond to all items above.</p>
+          )}
           <p className="text-center text-xs text-gray-400 mt-3">
             By submitting, you confirm your material selections for this project.
           </p>

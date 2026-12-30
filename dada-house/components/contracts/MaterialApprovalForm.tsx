@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 const UNITS = ["Each", "Sq Ft", "Lin Ft", "Box", "Bag", "Sheet", "Roll", "Gallon", "Set"];
 
-type ItemDraft = {
+type OptionDraft = {
   id: string;
   productName: string;
   brand: string;
@@ -15,12 +15,19 @@ type ItemDraft = {
   dimensions: string;
   thickness: string;
   imageUrl: string;
+  unitPrice: string;
+  notes: string;
+};
+
+type ItemDraft = {
+  id: string;
   installLocation: string;
   quantity: string;
   unit: string;
+  options: OptionDraft[];
 };
 
-function newItem(): ItemDraft {
+function newOption(): OptionDraft {
   return {
     id: Math.random().toString(36).slice(2),
     productName: "",
@@ -31,9 +38,18 @@ function newItem(): ItemDraft {
     dimensions: "",
     thickness: "",
     imageUrl: "",
+    unitPrice: "",
+    notes: "",
+  };
+}
+
+function newItem(): ItemDraft {
+  return {
+    id: Math.random().toString(36).slice(2),
     installLocation: "",
     quantity: "1",
-    unit: "Each",
+    unit: "Sq Ft",
+    options: [newOption()],
   };
 }
 
@@ -51,34 +67,71 @@ export default function MaterialApprovalForm({ contractId, contractNumber, proje
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
-  function update(id: string, field: keyof ItemDraft, value: string) {
-    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, [field]: value } : it)));
+  function updateItem(itemId: string, field: keyof Omit<ItemDraft, "options">, value: string) {
+    setItems((prev) => prev.map((it) => (it.id === itemId ? { ...it, [field]: value } : it)));
+  }
+
+  function addOption(itemId: string) {
+    setItems((prev) =>
+      prev.map((it) => it.id === itemId ? { ...it, options: [...it.options, newOption()] } : it)
+    );
+  }
+
+  function removeOption(itemId: string, optId: string) {
+    setItems((prev) =>
+      prev.map((it) =>
+        it.id === itemId
+          ? { ...it, options: it.options.filter((o) => o.id !== optId) }
+          : it
+      )
+    );
+  }
+
+  function updateOption(itemId: string, optId: string, field: keyof OptionDraft, value: string) {
+    setItems((prev) =>
+      prev.map((it) =>
+        it.id === itemId
+          ? {
+              ...it,
+              options: it.options.map((o) => (o.id === optId ? { ...o, [field]: value } : o)),
+            }
+          : it
+      )
+    );
   }
 
   async function handleSubmit(andSend: boolean) {
-    const valid = items.filter((it) => it.productName.trim());
-    if (valid.length === 0) { setError("Add at least one material item."); return; }
+    const valid = items.filter((it) => it.options.some((o) => o.productName.trim()));
+    if (valid.length === 0) { setError("Add at least one material option."); return; }
     setError("");
     andSend ? setSending(true) : setSaving(true);
 
     try {
-      // Create approval
       const res = await fetch(`/api/admin/contracts/${contractId}/material-approvals`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           items: valid.map((it) => ({
-            productName: it.productName,
-            brand:    it.brand    || null,
-            model:    it.model    || null,
-            sku:      it.sku      || null,
-            color:    it.color    || null,
-            dimensions: it.dimensions || null,
-            thickness:  it.thickness  || null,
-            imageUrl:   it.imageUrl   || null,
+            // Use first option's name as legacy productName field
+            productName: it.options[0]?.productName ?? "Material",
             installLocation: it.installLocation || null,
             quantity: parseFloat(it.quantity) || 1,
             unit: it.unit,
+            options: it.options
+              .filter((o) => o.productName.trim())
+              .map((o) => ({
+                id: o.id,
+                productName: o.productName,
+                brand:      o.brand      || null,
+                model:      o.model      || null,
+                sku:        o.sku        || null,
+                color:      o.color      || null,
+                dimensions: o.dimensions || null,
+                thickness:  o.thickness  || null,
+                imageUrl:   o.imageUrl   || null,
+                unitPrice:  o.unitPrice ? parseFloat(o.unitPrice) : null,
+                notes:      o.notes      || null,
+              })),
           })),
         }),
       });
@@ -116,116 +169,41 @@ export default function MaterialApprovalForm({ contractId, contractNumber, proje
         {customerEmail && <div className="text-sm text-blue-300">📧 {customerEmail}</div>}
       </div>
 
+      <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-blue-800">
+        <strong>Tip:</strong> For each material position, you can propose multiple options. The customer will choose one per position.
+      </div>
+
       {/* Items */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <div className="flex items-center justify-between mb-5">
-          <h2 className="text-base font-semibold text-gray-900">Materials for Customer Approval</h2>
-          <button
-            type="button"
-            onClick={() => setItems((prev) => [...prev, newItem()])}
-            className="text-sm text-[#1B3FA8] font-medium hover:underline"
-          >
-            + Add Material
-          </button>
-        </div>
+      <div className="space-y-6">
+        {items.map((item, itemIdx) => (
+          <div key={item.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+            {/* Item header */}
+            <div className="bg-gray-50 border-b border-gray-200 px-5 py-3 flex items-center justify-between">
+              <span className="text-sm font-semibold text-gray-700">
+                Position {itemIdx + 1}
+                {item.installLocation && <span className="ml-2 text-gray-400 font-normal">— {item.installLocation}</span>}
+              </span>
+              {items.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setItems((prev) => prev.filter((i) => i.id !== item.id))}
+                  className="text-red-500 text-xs hover:underline"
+                >
+                  Remove position
+                </button>
+              )}
+            </div>
 
-        <div className="space-y-6">
-          {items.map((item, idx) => (
-            <div key={item.id} className="border border-gray-200 rounded-xl p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                  Material {idx + 1}
-                </span>
-                {items.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => setItems((prev) => prev.filter((i) => i.id !== item.id))}
-                    className="text-red-500 text-xs hover:underline"
-                  >
-                    Remove
-                  </button>
-                )}
-              </div>
-
-              {/* Row 1: Product name + brand */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">
-                    Product Name <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={item.productName}
-                    onChange={(e) => update(item.id, "productName", e.target.value)}
-                    placeholder="e.g. Luxury Vinyl Plank Flooring"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Brand</label>
-                  <input
-                    type="text"
-                    value={item.brand}
-                    onChange={(e) => update(item.id, "brand", e.target.value)}
-                    placeholder="e.g. LifeProof, Shaw, Armstrong"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
-                  />
-                </div>
-              </div>
-
-              {/* Row 2: Model + SKU + Color */}
+            <div className="p-5 space-y-5">
+              {/* Position-level fields */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Model / Style</label>
+                <div className="sm:col-span-1">
+                  <label className="block text-xs font-medium text-gray-600 mb-1">Install Location</label>
                   <input
                     type="text"
-                    value={item.model}
-                    onChange={(e) => update(item.id, "model", e.target.value)}
-                    placeholder="Model name or number"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">SKU / Item #</label>
-                  <input
-                    type="text"
-                    value={item.sku}
-                    onChange={(e) => update(item.id, "sku", e.target.value)}
-                    placeholder="SKU or catalog number"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Color / Finish</label>
-                  <input
-                    type="text"
-                    value={item.color}
-                    onChange={(e) => update(item.id, "color", e.target.value)}
-                    placeholder="e.g. Dark Oak, Griege"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
-                  />
-                </div>
-              </div>
-
-              {/* Row 3: Dimensions + Thickness + Qty + Unit */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Dimensions</label>
-                  <input
-                    type="text"
-                    value={item.dimensions}
-                    onChange={(e) => update(item.id, "dimensions", e.target.value)}
-                    placeholder='e.g. 7"×48"'
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Thickness</label>
-                  <input
-                    type="text"
-                    value={item.thickness}
-                    onChange={(e) => update(item.id, "thickness", e.target.value)}
-                    placeholder='e.g. 12 mil, 5/8"'
+                    value={item.installLocation}
+                    onChange={(e) => updateItem(item.id, "installLocation", e.target.value)}
+                    placeholder="e.g. Master Bedroom"
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
                   />
                 </div>
@@ -236,7 +214,7 @@ export default function MaterialApprovalForm({ contractId, contractNumber, proje
                     min="0"
                     step="0.01"
                     value={item.quantity}
-                    onChange={(e) => update(item.id, "quantity", e.target.value)}
+                    onChange={(e) => updateItem(item.id, "quantity", e.target.value)}
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
                   />
                 </div>
@@ -244,7 +222,7 @@ export default function MaterialApprovalForm({ contractId, contractNumber, proje
                   <label className="block text-xs font-medium text-gray-600 mb-1">Unit</label>
                   <select
                     value={item.unit}
-                    onChange={(e) => update(item.id, "unit", e.target.value)}
+                    onChange={(e) => updateItem(item.id, "unit", e.target.value)}
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
                   >
                     {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
@@ -252,51 +230,169 @@ export default function MaterialApprovalForm({ contractId, contractNumber, proje
                 </div>
               </div>
 
-              {/* Row 4: Install location + Image URL */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Install Location</label>
-                  <input
-                    type="text"
-                    value={item.installLocation}
-                    onChange={(e) => update(item.id, "installLocation", e.target.value)}
-                    placeholder="e.g. Master Bedroom, Kitchen"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
-                  />
+              {/* Options */}
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <p className="text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                    Options ({item.options.length}) — customer picks one
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => addOption(item.id)}
+                    className="text-xs text-[#1B3FA8] font-medium hover:underline"
+                  >
+                    + Add Option
+                  </button>
                 </div>
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Product Image URL</label>
-                  <input
-                    type="url"
-                    value={item.imageUrl}
-                    onChange={(e) => update(item.id, "imageUrl", e.target.value)}
-                    placeholder="https://…"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8]"
-                  />
+
+                <div className="space-y-4">
+                  {item.options.map((opt, optIdx) => (
+                    <div key={opt.id} className="border border-gray-200 rounded-xl p-4 space-y-3 bg-gray-50">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-[#1B3FA8] uppercase tracking-wider">
+                          Option {String.fromCharCode(65 + optIdx)}
+                        </span>
+                        {item.options.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => removeOption(item.id, opt.id)}
+                            className="text-red-400 text-xs hover:underline"
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Product name + brand */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-xs font-medium text-gray-600 mb-1">
+                            Product Name <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            value={opt.productName}
+                            onChange={(e) => updateOption(item.id, opt.id, "productName", e.target.value)}
+                            placeholder="e.g. Luxury Vinyl Plank"
+                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8] bg-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Brand</label>
+                          <input
+                            type="text"
+                            value={opt.brand}
+                            onChange={(e) => updateOption(item.id, opt.id, "brand", e.target.value)}
+                            placeholder="e.g. LifeProof, Shaw"
+                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8] bg-white"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Model + Color + Price */}
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div>
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Model / Style</label>
+                          <input
+                            type="text"
+                            value={opt.model}
+                            onChange={(e) => updateOption(item.id, opt.id, "model", e.target.value)}
+                            placeholder="Model #"
+                            className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8] bg-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Color / Finish</label>
+                          <input
+                            type="text"
+                            value={opt.color}
+                            onChange={(e) => updateOption(item.id, opt.id, "color", e.target.value)}
+                            placeholder="e.g. Dark Oak"
+                            className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8] bg-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Dimensions</label>
+                          <input
+                            type="text"
+                            value={opt.dimensions}
+                            onChange={(e) => updateOption(item.id, opt.id, "dimensions", e.target.value)}
+                            placeholder='7"×48"'
+                            className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8] bg-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Unit Price ($)</label>
+                          <input
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            value={opt.unitPrice}
+                            onChange={(e) => updateOption(item.id, opt.id, "unitPrice", e.target.value)}
+                            placeholder="0.00"
+                            className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8] bg-white"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Image URL + Notes */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Product Image URL</label>
+                          <input
+                            type="url"
+                            value={opt.imageUrl}
+                            onChange={(e) => updateOption(item.id, opt.id, "imageUrl", e.target.value)}
+                            placeholder="https://…"
+                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8] bg-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-gray-600 mb-1">Notes for Customer</label>
+                          <input
+                            type="text"
+                            value={opt.notes}
+                            onChange={(e) => updateOption(item.id, opt.id, "notes", e.target.value)}
+                            placeholder="e.g. Best value, eco-friendly…"
+                            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3FA8]/30 focus:border-[#1B3FA8] bg-white"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Image preview */}
+                      {opt.imageUrl && (
+                        <div className="flex items-start gap-3 p-3 bg-white rounded-lg border border-gray-200">
+                          <img
+                            src={opt.imageUrl}
+                            alt={opt.productName}
+                            className="w-16 h-16 object-cover rounded-lg border border-gray-200 shrink-0"
+                            onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                          />
+                          <div className="text-xs text-gray-500">
+                            <p className="font-medium text-gray-700">{opt.productName || "Preview"}</p>
+                            {opt.brand && <p>{opt.brand}{opt.model ? ` · ${opt.model}` : ""}</p>}
+                            {opt.color && <p>Color: {opt.color}</p>}
+                            {opt.unitPrice && <p className="text-[#1B3FA8] font-semibold">${parseFloat(opt.unitPrice).toFixed(2)}/unit</p>}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
-
-              {/* Preview image if URL set */}
-              {item.imageUrl && (
-                <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                  <img
-                    src={item.imageUrl}
-                    alt={item.productName}
-                    className="w-20 h-20 object-cover rounded-lg border border-gray-200 shrink-0"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                  />
-                  <div className="text-xs text-gray-500">
-                    <p className="font-medium text-gray-700">{item.productName || "Product preview"}</p>
-                    {item.brand && <p>{item.brand}{item.model ? ` · ${item.model}` : ""}</p>}
-                    {item.color && <p>Color: {item.color}</p>}
-                    {item.dimensions && <p>Size: {item.dimensions}{item.thickness ? ` · ${item.thickness}` : ""}</p>}
-                  </div>
-                </div>
-              )}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
+
+      {/* Add position */}
+      <button
+        type="button"
+        onClick={() => setItems((prev) => [...prev, newItem()])}
+        className="w-full py-3 border-2 border-dashed border-gray-300 rounded-xl text-sm font-medium text-gray-500 hover:border-[#1B3FA8] hover:text-[#1B3FA8] transition-colors"
+      >
+        + Add Another Material Position
+      </button>
 
       {/* Error */}
       {error && (

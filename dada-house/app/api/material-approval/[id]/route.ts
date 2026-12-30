@@ -40,8 +40,7 @@ export async function POST(req: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "This approval is not active" }, { status: 410 });
   }
 
-  // body.responses: Array<{ itemId: string; status: "APPROVED" | "REJECTED" | "SUBSTITUTION_REQUESTED"; comment?: string }>
-  type Response = { itemId: string; status: string; comment?: string };
+  type Response = { itemId: string; status: string; comment?: string; chosenOptionId?: string | null };
   const responses: Response[] = body.responses ?? [];
 
   await Promise.all(
@@ -51,6 +50,7 @@ export async function POST(req: NextRequest, { params }: Params) {
         data: {
           status: r.status,
           customerComment: r.comment ?? null,
+          chosenOptionId: r.chosenOptionId ?? null,
           approvedAt: r.status === "APPROVED" ? new Date() : null,
         },
       })
