@@ -152,7 +152,7 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
     const doneMessage = decisionType === "KEEP_WALLET"
       ? "Your credit has been added to your DADA HOUSE wallet instantly. You can use it on your next service — no waiting."
       : decisionType === "APPLY_TO_PROJECT"
-      ? "Your credit has been applied to your project balance immediately. The updated amount will reflect on your next invoice."
+      ? "Your credit has been added to your DADA HOUSE wallet and designated for your project. It will automatically reduce the balance on your next invoice — no action needed."
       : decisionType === "REFUND"
       ? "Your refund request has been received. Processing typically takes 5–10 business days depending on your payment method."
       : "Your credit has been split and processed accordingly. Refund portion may take 5–10 business days.";

@@ -143,8 +143,19 @@ export async function POST(req: Request, { params }: { params: Promise<{ token: 
       data: { status: "DECISION_RECEIVED" },
     });
 
+    // For APPLY_TO_PROJECT: credit goes to wallet tagged with the project
+    let projectName: string | null = null;
+    if (d.decisionType === "APPLY_TO_PROJECT" || (d.decisionType === "SPLIT" && ("applyAmount" in d ? (d.applyAmount ?? 0) : 0) > 0)) {
+      const projectId = "targetProjectId" in d ? d.targetProjectId : undefined;
+      if (projectId) {
+        const proj = await tx.project.findUnique({ where: { id: projectId }, select: { name: true } });
+        projectName = proj?.name ?? null;
+      }
+    }
+
     // Create or update wallet
-    const walletAmountToAdd = ("walletAmount" in d ? d.walletAmount : 0) ?? 0;
+    const applyAmt = "applyAmount" in d ? (d.applyAmount ?? 0) : 0;
+    const walletAmountToAdd = (("walletAmount" in d ? d.walletAmount : 0) ?? 0) + applyAmt;
     if (walletAmountToAdd > 0) {
       const existing = await tx.customerWallet.findUnique({
         where: { customerId: request.adjustment.customerId },
@@ -159,6 +170,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ token: 
             totalReceived: { increment: walletAmountToAdd },
           },
         });
+        const walletDesc = projectName
+          ? `Credit from adjustment ${request.adjustment.adjustmentNumber} — designated for project: ${projectName}`
+          : `Credit added from adjustment ${request.adjustment.adjustmentNumber}`;
         await tx.customerCreditTransaction.create({
           data: {
             walletId: existing.id,
@@ -167,7 +181,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ token: 
             amount: walletAmountToAdd,
             balanceBefore: before,
             balanceAfter: before + walletAmountToAdd,
-            description: `Credit added from adjustment ${request.adjustment.adjustmentNumber}`,
+            description: walletDesc,
           },
         });
       } else {
@@ -178,6 +192,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ token: 
             totalReceived: walletAmountToAdd,
           },
         });
+        const walletDesc = projectName
+          ? `Credit from adjustment ${request.adjustment.adjustmentNumber} — designated for project: ${projectName}`
+          : `Credit added from adjustment ${request.adjustment.adjustmentNumber}`;
         await tx.customerCreditTransaction.create({
           data: {
             walletId: wallet.id,
@@ -186,7 +203,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ token: 
             amount: walletAmountToAdd,
             balanceBefore: 0,
             balanceAfter: walletAmountToAdd,
-            description: `Credit added from adjustment ${request.adjustment.adjustmentNumber}`,
+            description: walletDesc,
           },
         });
       }
