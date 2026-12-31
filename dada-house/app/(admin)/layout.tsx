@@ -165,6 +165,7 @@ const navGroups: NavGroup[] = [
     label: "AMBASSADOR PROGRAM",
     items: [
       { href: "/admin/ambassador", label: "Overview", icon: Award },
+      { href: "/admin/ambassador/applications", label: "Applications", icon: ClipboardList },
       { href: "/admin/ambassador/ambassadors", label: "Ambassadors", icon: UserCheck },
       { href: "/admin/ambassador/campaigns", label: "Reward Campaigns", icon: Megaphone },
       { href: "/admin/ambassador/links", label: "Referral Links", icon: Link2 },

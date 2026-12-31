@@ -4966,17 +4966,23 @@ model Ambassador {
   inviteToken        String?   @unique
   inviteExpiresAt    DateTime?
   invitedAt          DateTime?
+  applicationId      String?   @unique // back-link to source application
+  qrCodeUrl          String?           // pre-generated QR data URL
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
-  referralLinks      ReferralLink[]
-  attributions       ReferralAttribution[]
-  commissions        AmbassadorCommission[]
-  ledger             AmbassadorLedger[]
-  payoutRequests     PayoutRequest[]
-  notifications      AmbassadorNotification[]
-  auditLogs          AmbassadorAuditLog[]
-  rateHistory        CommissionRateHistory[]
+  referralLinks         ReferralLink[]
+  attributions          ReferralAttribution[]
+  commissions           AmbassadorCommission[]
+  ledger                AmbassadorLedger[]
+  payoutRequests        PayoutRequest[]
+  notifications         AmbassadorNotification[]
+  auditLogs             AmbassadorAuditLog[]
+  rateHistory           CommissionRateHistory[]
+  application           AmbassadorApplication?          @relation("AmbassadorFromApplication", fields: [applicationId], references: [id], onDelete: SetNull)
+  applicationReferrals  AmbassadorApplication[]         @relation("AmbassadorApplicationReferrals")
+  mentorRelationship    AmbassadorMentorRelationship?   @relation("MenteeOf")
+  menteeRelationships   AmbassadorMentorRelationship[]  @relation("MentorOf")
 
   @@index([status])
   @@index([email])
@@ -5103,6 +5109,9 @@ model AmbassadorCommission {
   commissionAmount   Float
   status             String     @default("PENDING") // PENDING|ON_HOLD|APPROVED|AVAILABLE|RESERVED|PAID|REVERSED|CANCELLED
   idempotencyKey     String     @unique // paymentType:paymentId:ambassadorId
+  type               String     @default("DIRECT") // DIRECT|MENTOR
+  parentCommissionId String?    // for MENTOR type: id of the sibling DIRECT commission
+  mentorAmbassadorId String?    // which mentor earns this (populated on MENTOR rows)
   validationDeadline DateTime?
   paidAt             DateTime?
   reversedAt         DateTime?
@@ -5114,6 +5123,7 @@ model AmbassadorCommission {
   @@index([ambassadorId])
   @@index([status])
   @@index([paymentType, paymentId])
+  @@index([parentCommissionId])
 }
 
 /// Append-only financial ledger for each ambassador.
@@ -5197,4 +5207,55 @@ model AmbassadorAuditLog {
 
   @@index([ambassadorId])
   @@index([createdAt])
+}
+
+/// An application submitted via the public /become-an-ambassador form.
+model AmbassadorApplication {
+  id                    String    @id @default(cuid())
+  firstName             String
+  lastName              String
+  email                 String
+  phone                 String
+  state                 String
+  city                  String
+  zipCode               String
+  status                String    @default("PENDING_APPROVAL") // PENDING_APPROVAL|ADDITIONAL_INFO_REQUIRED|APPROVED|REJECTED
+  source                String    @default("web") // web|customer_invitation|admin
+  inviteToken           String?   @unique // for customer invitation flow
+  referringAmbassadorId String?   // if referred by an existing ambassador
+  existingCustomerId    String?   // linked customer record if one exists
+  existingUserId        String?   // linked user if one exists
+  termsAcceptedAt       DateTime?
+  reviewedBy            String?   // admin userId
+  reviewedAt            DateTime?
+  rejectionReason       String?
+  additionalInfoRequest String?   // what info was requested
+  adminNotes            String?
+  ipAddress             String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  ambassador            Ambassador?  @relation("AmbassadorFromApplication")
+  referringAmbassador   Ambassador?  @relation("AmbassadorApplicationReferrals", fields: [referringAmbassadorId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([email])
+  @@index([inviteToken])
+}
+
+/// Tracks the mentor-mentee relationship between ambassadors.
+model AmbassadorMentorRelationship {
+  id                   String    @id @default(cuid())
+  ambassadorId         String    @unique // the mentee (each ambassador has at most one mentor)
+  mentorId             String    // the mentor
+  sourceAttributionId  String?   // the referral attribution that created this link
+  status               String    @default("ACTIVE") // ACTIVE|INACTIVE
+  startedAt            DateTime  @default(now())
+  createdAt            DateTime  @default(now())
+
+  ambassador           Ambassador @relation("MenteeOf", fields: [ambassadorId], references: [id], onDelete: Cascade)
+  mentor               Ambassador @relation("MentorOf", fields: [mentorId], references: [id], onDelete: Cascade)
+
+  @@index([mentorId])
+  @@index([status])
 }

@@ -1061,3 +1061,13 @@ export type AmbassadorNotification = Prisma.AmbassadorNotificationModel
  * Audit log for all ambassador-related administrative actions.
  */
 export type AmbassadorAuditLog = Prisma.AmbassadorAuditLogModel
+/**
+ * Model AmbassadorApplication
+ * An application submitted via the public /become-an-ambassador form.
+ */
+export type AmbassadorApplication = Prisma.AmbassadorApplicationModel
+/**
+ * Model AmbassadorMentorRelationship
+ * Tracks the mentor-mentee relationship between ambassadors.
+ */
+export type AmbassadorMentorRelationship = Prisma.AmbassadorMentorRelationshipModel

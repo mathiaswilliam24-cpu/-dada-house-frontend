@@ -585,7 +585,9 @@ export const ModelName = {
   PayoutRequest: 'PayoutRequest',
   CommissionRateHistory: 'CommissionRateHistory',
   AmbassadorNotification: 'AmbassadorNotification',
-  AmbassadorAuditLog: 'AmbassadorAuditLog'
+  AmbassadorAuditLog: 'AmbassadorAuditLog',
+  AmbassadorApplication: 'AmbassadorApplication',
+  AmbassadorMentorRelationship: 'AmbassadorMentorRelationship'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -601,7 +603,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialAlert" | "financialDailySnapshot" | "expenseRecord" | "yearEndReport" | "pMCompany" | "pMCompanyMember" | "pMProperty" | "pMTenant" | "pMPropertyUnit" | "pMAccessCredential" | "pMServicePackage" | "pMPackageItem" | "pMAdditionalService" | "pMServiceArea" | "pMBooking" | "pMBookingAddon" | "pMBookingStatusHistory" | "pMWorkOrder" | "pMWorkOrderTask" | "pMWorkOrderPhoto" | "pMAdditionalWorkRequest" | "pMQualityInspection" | "pMCompletionReport" | "pMInvoice" | "pMPayment" | "pMNotification" | "pMAuditLog" | "pMMarketingCampaign" | "pMMarketingLead" | "pMPromoCode" | "pMPartnerProgram" | "pricingSettings" | "mktCompany" | "mktContact" | "mktList" | "mktListMember" | "mktTemplate" | "mktSequence" | "mktSequenceStep" | "mktCampaign" | "mktEnrollment" | "mktEmailQueue" | "mktEmailDelivery" | "mktEmailEvent" | "mktTrackingLink" | "mktClickEvent" | "mktWebsiteEvent" | "mktConversion" | "mktRevenueAttribution" | "mktSuppression" | "mktPreference" | "mktImportLog" | "mktCampaignCost" | "mktAbTest" | "mktAuditLog" | "smsConsent" | "smsCampaign" | "smsDelivery" | "callbackRequest" | "smsTrackingLink" | "smsClickEvent" | "pointsCampaign" | "pointsCampaignDelivery" | "smsInboxMessage" | "mktSmsQueue" | "gutterCleaning" | "drivewayPressureWash" | "smartContract" | "contractVersion" | "contractRoom" | "contractMaterial" | "contractLineItem" | "contractSigner" | "contractSignatureRequest" | "contractDocument" | "contractAuditEvent" | "contractWorkItem" | "changeOrder" | "changeOrderItem" | "contractSignatureToken" | "materialApproval" | "materialApprovalItem" | "existingConditionsReport" | "existingConditionsItem" | "completionCertificate" | "completionPunchListItem" | "annualMaintenanceForm" | "financialAdjustment" | "financialAdjustmentItem" | "customerWallet" | "customerCreditTransaction" | "creditDecisionRequest" | "creditDecision" | "refundRequest" | "creditApplication" | "financialAuditLog" | "ambassador" | "referralCampaign" | "referralLink" | "referralClick" | "referralAttribution" | "ambassadorCommission" | "ambassadorLedger" | "payoutRequest" | "commissionRateHistory" | "ambassadorNotification" | "ambassadorAuditLog"
+    modelProps: "user" | "technicianClient" | "account" | "session" | "verificationToken" | "appointment" | "review" | "invoice" | "notificationLog" | "setting" | "galleryProject" | "technician" | "technicianProfile" | "technicianLocation" | "technicianClockEntry" | "property" | "servicePlan" | "customerServicePlan" | "warranty" | "maintenanceLog" | "aIConversation" | "product" | "order" | "orderItem" | "cart" | "payment" | "pushSubscription" | "estimate" | "priceBookItem" | "diagnosisForm" | "serviceDiagnostic" | "systemStartup" | "ventCleaning" | "ductCleaning" | "jobPhoto" | "jobPayment" | "serviceChecklist" | "jobTimeLog" | "jobPart" | "inventoryItem" | "inventoryRequest" | "expense" | "expenseSubscription" | "campaign" | "campaignRecipient" | "customer" | "equipment" | "project" | "projectEvent" | "maintenanceVisit" | "call" | "callRecording" | "voicemail" | "messageThread" | "message" | "messageTemplate" | "doNotContact" | "emailThread" | "emailMessage" | "shortLink" | "systemType" | "formTemplate" | "formSubmission" | "maintenancePlanType" | "maintenanceContract" | "contractProperty" | "contractHvacSystem" | "loyaltyAccount" | "loyaltyTransaction" | "customerSignature" | "jobAssignment" | "jobEvent" | "counter" | "stockLocation" | "stockLevel" | "stockMovement" | "hvacDiagnosticSession" | "hvacMeasurement" | "hvacSafetyEvent" | "hvacScan" | "hvacModelSpec" | "hvacTechnicianFeedback" | "hvacAssistantReview" | "hvacValidationCase" | "hvacEvaluationRun" | "businessExpense" | "laborProfile" | "billableHoursConfig" | "servicePricingConfig" | "serviceLaborRequirement" | "serviceMaterialItem" | "pricingHistory" | "financialPayrollConfig" | "payrollRecord" | "financialReserve" | "financialAlert" | "financialDailySnapshot" | "expenseRecord" | "yearEndReport" | "pMCompany" | "pMCompanyMember" | "pMProperty" | "pMTenant" | "pMPropertyUnit" | "pMAccessCredential" | "pMServicePackage" | "pMPackageItem" | "pMAdditionalService" | "pMServiceArea" | "pMBooking" | "pMBookingAddon" | "pMBookingStatusHistory" | "pMWorkOrder" | "pMWorkOrderTask" | "pMWorkOrderPhoto" | "pMAdditionalWorkRequest" | "pMQualityInspection" | "pMCompletionReport" | "pMInvoice" | "pMPayment" | "pMNotification" | "pMAuditLog" | "pMMarketingCampaign" | "pMMarketingLead" | "pMPromoCode" | "pMPartnerProgram" | "pricingSettings" | "mktCompany" | "mktContact" | "mktList" | "mktListMember" | "mktTemplate" | "mktSequence" | "mktSequenceStep" | "mktCampaign" | "mktEnrollment" | "mktEmailQueue" | "mktEmailDelivery" | "mktEmailEvent" | "mktTrackingLink" | "mktClickEvent" | "mktWebsiteEvent" | "mktConversion" | "mktRevenueAttribution" | "mktSuppression" | "mktPreference" | "mktImportLog" | "mktCampaignCost" | "mktAbTest" | "mktAuditLog" | "smsConsent" | "smsCampaign" | "smsDelivery" | "callbackRequest" | "smsTrackingLink" | "smsClickEvent" | "pointsCampaign" | "pointsCampaignDelivery" | "smsInboxMessage" | "mktSmsQueue" | "gutterCleaning" | "drivewayPressureWash" | "smartContract" | "contractVersion" | "contractRoom" | "contractMaterial" | "contractLineItem" | "contractSigner" | "contractSignatureRequest" | "contractDocument" | "contractAuditEvent" | "contractWorkItem" | "changeOrder" | "changeOrderItem" | "contractSignatureToken" | "materialApproval" | "materialApprovalItem" | "existingConditionsReport" | "existingConditionsItem" | "completionCertificate" | "completionPunchListItem" | "annualMaintenanceForm" | "financialAdjustment" | "financialAdjustmentItem" | "customerWallet" | "customerCreditTransaction" | "creditDecisionRequest" | "creditDecision" | "refundRequest" | "creditApplication" | "financialAuditLog" | "ambassador" | "referralCampaign" | "referralLink" | "referralClick" | "referralAttribution" | "ambassadorCommission" | "ambassadorLedger" | "payoutRequest" | "commissionRateHistory" | "ambassadorNotification" | "ambassadorAuditLog" | "ambassadorApplication" | "ambassadorMentorRelationship"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -15553,6 +15555,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AmbassadorApplication: {
+      payload: Prisma.$AmbassadorApplicationPayload<ExtArgs>
+      fields: Prisma.AmbassadorApplicationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AmbassadorApplicationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AmbassadorApplicationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload>
+        }
+        findFirst: {
+          args: Prisma.AmbassadorApplicationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AmbassadorApplicationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload>
+        }
+        findMany: {
+          args: Prisma.AmbassadorApplicationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload>[]
+        }
+        create: {
+          args: Prisma.AmbassadorApplicationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload>
+        }
+        createMany: {
+          args: Prisma.AmbassadorApplicationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AmbassadorApplicationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload>[]
+        }
+        delete: {
+          args: Prisma.AmbassadorApplicationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload>
+        }
+        update: {
+          args: Prisma.AmbassadorApplicationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload>
+        }
+        deleteMany: {
+          args: Prisma.AmbassadorApplicationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AmbassadorApplicationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AmbassadorApplicationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload>[]
+        }
+        upsert: {
+          args: Prisma.AmbassadorApplicationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorApplicationPayload>
+        }
+        aggregate: {
+          args: Prisma.AmbassadorApplicationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAmbassadorApplication>
+        }
+        groupBy: {
+          args: Prisma.AmbassadorApplicationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AmbassadorApplicationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AmbassadorApplicationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AmbassadorApplicationCountAggregateOutputType> | number
+        }
+      }
+    }
+    AmbassadorMentorRelationship: {
+      payload: Prisma.$AmbassadorMentorRelationshipPayload<ExtArgs>
+      fields: Prisma.AmbassadorMentorRelationshipFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AmbassadorMentorRelationshipFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AmbassadorMentorRelationshipFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload>
+        }
+        findFirst: {
+          args: Prisma.AmbassadorMentorRelationshipFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AmbassadorMentorRelationshipFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload>
+        }
+        findMany: {
+          args: Prisma.AmbassadorMentorRelationshipFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload>[]
+        }
+        create: {
+          args: Prisma.AmbassadorMentorRelationshipCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload>
+        }
+        createMany: {
+          args: Prisma.AmbassadorMentorRelationshipCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AmbassadorMentorRelationshipCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload>[]
+        }
+        delete: {
+          args: Prisma.AmbassadorMentorRelationshipDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload>
+        }
+        update: {
+          args: Prisma.AmbassadorMentorRelationshipUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload>
+        }
+        deleteMany: {
+          args: Prisma.AmbassadorMentorRelationshipDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AmbassadorMentorRelationshipUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AmbassadorMentorRelationshipUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload>[]
+        }
+        upsert: {
+          args: Prisma.AmbassadorMentorRelationshipUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AmbassadorMentorRelationshipPayload>
+        }
+        aggregate: {
+          args: Prisma.AmbassadorMentorRelationshipAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAmbassadorMentorRelationship>
+        }
+        groupBy: {
+          args: Prisma.AmbassadorMentorRelationshipGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AmbassadorMentorRelationshipGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AmbassadorMentorRelationshipCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AmbassadorMentorRelationshipCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -19503,6 +19653,8 @@ export const AmbassadorScalarFieldEnum = {
   inviteToken: 'inviteToken',
   inviteExpiresAt: 'inviteExpiresAt',
   invitedAt: 'invitedAt',
+  applicationId: 'applicationId',
+  qrCodeUrl: 'qrCodeUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -19611,6 +19763,9 @@ export const AmbassadorCommissionScalarFieldEnum = {
   commissionAmount: 'commissionAmount',
   status: 'status',
   idempotencyKey: 'idempotencyKey',
+  type: 'type',
+  parentCommissionId: 'parentCommissionId',
+  mentorAmbassadorId: 'mentorAmbassadorId',
   validationDeadline: 'validationDeadline',
   paidAt: 'paidAt',
   reversedAt: 'reversedAt',
@@ -19696,6 +19851,48 @@ export const AmbassadorAuditLogScalarFieldEnum = {
 } as const
 
 export type AmbassadorAuditLogScalarFieldEnum = (typeof AmbassadorAuditLogScalarFieldEnum)[keyof typeof AmbassadorAuditLogScalarFieldEnum]
+
+
+export const AmbassadorApplicationScalarFieldEnum = {
+  id: 'id',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  phone: 'phone',
+  state: 'state',
+  city: 'city',
+  zipCode: 'zipCode',
+  status: 'status',
+  source: 'source',
+  inviteToken: 'inviteToken',
+  referringAmbassadorId: 'referringAmbassadorId',
+  existingCustomerId: 'existingCustomerId',
+  existingUserId: 'existingUserId',
+  termsAcceptedAt: 'termsAcceptedAt',
+  reviewedBy: 'reviewedBy',
+  reviewedAt: 'reviewedAt',
+  rejectionReason: 'rejectionReason',
+  additionalInfoRequest: 'additionalInfoRequest',
+  adminNotes: 'adminNotes',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AmbassadorApplicationScalarFieldEnum = (typeof AmbassadorApplicationScalarFieldEnum)[keyof typeof AmbassadorApplicationScalarFieldEnum]
+
+
+export const AmbassadorMentorRelationshipScalarFieldEnum = {
+  id: 'id',
+  ambassadorId: 'ambassadorId',
+  mentorId: 'mentorId',
+  sourceAttributionId: 'sourceAttributionId',
+  status: 'status',
+  startedAt: 'startedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AmbassadorMentorRelationshipScalarFieldEnum = (typeof AmbassadorMentorRelationshipScalarFieldEnum)[keyof typeof AmbassadorMentorRelationshipScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -20630,6 +20827,8 @@ export type GlobalOmitConfig = {
   commissionRateHistory?: Prisma.CommissionRateHistoryOmit
   ambassadorNotification?: Prisma.AmbassadorNotificationOmit
   ambassadorAuditLog?: Prisma.AmbassadorAuditLogOmit
+  ambassadorApplication?: Prisma.AmbassadorApplicationOmit
+  ambassadorMentorRelationship?: Prisma.AmbassadorMentorRelationshipOmit
 }
 
 /* Types for Logging */

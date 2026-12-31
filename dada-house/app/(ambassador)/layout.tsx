@@ -2,12 +2,14 @@ import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import Link from "next/link";
-import { Home, Link2, TrendingUp, Banknote, LogOut } from "lucide-react";
+import { Home, Link2, TrendingUp, Banknote, LogOut, Share2, Users } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 const NAV = [
   { href: "/ambassador/dashboard", label: "Dashboard", icon: Home },
+  { href: "/ambassador/share", label: "Share & Earn", icon: Share2 },
+  { href: "/ambassador/network", label: "My Network", icon: Users },
   { href: "/ambassador/links", label: "My Links", icon: Link2 },
   { href: "/ambassador/commissions", label: "Commissions", icon: TrendingUp },
   { href: "/ambassador/payout", label: "Request Payout", icon: Banknote },

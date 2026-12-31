@@ -38,6 +38,10 @@ const PUBLIC_PATHS = [
   "/api/rewards",
   "/ambassador/activate",
   "/api/ambassador/activate",
+  "/become-an-ambassador",
+  "/api/ambassador/apply",
+  "/api/ambassador/apply-settings",
+  "/ambassador/invite",
 ];
 
 const PROTECTED_PATHS = [

@@ -13,6 +13,10 @@ type Settings = {
   "ambassador.selfReferralPrevention": string;
   "ambassador.newCustomersOnly": string;
   "ambassador.maxPayoutPerMonth": string;
+  "ambassador.autoApproval": string;
+  "ambassador.mentorEnabled": string;
+  "ambassador.directShare": string;
+  "ambassador.mentorShare": string;
 };
 
 const ATTRIBUTION_OPTIONS = [
@@ -264,6 +268,73 @@ export default function AmbassadorSettingsPage() {
               </div>
             </label>
           </div>
+        </div>
+
+        {/* Applications */}
+        <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
+          <h2 className="text-sm font-semibold text-gray-700">Applications</h2>
+          <label className="flex items-start gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              className="mt-0.5"
+              checked={settings["ambassador.autoApproval"] === "true"}
+              onChange={(e) => update("ambassador.autoApproval", e.target.checked ? "true" : "false")}
+            />
+            <div>
+              <p className="text-sm font-medium text-gray-900">Auto-Approve Applications</p>
+              <p className="text-xs text-gray-500">
+                Automatically approve and activate new ambassador applications without manual review.
+              </p>
+            </div>
+          </label>
+        </div>
+
+        {/* Mentor Commissions */}
+        <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-5">
+          <div className="flex items-start justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-gray-700">Mentor Commissions (2-Level)</h2>
+              <p className="text-xs text-gray-500 mt-0.5">
+                When enabled, ambassadors who recruited another ambassador earn a share of that recruit&apos;s commissions.
+              </p>
+            </div>
+            <div
+              onClick={() => update("ambassador.mentorEnabled", settings["ambassador.mentorEnabled"] === "true" ? "false" : "true")}
+              className={`w-11 h-6 rounded-full cursor-pointer transition-colors flex-shrink-0 ${
+                settings["ambassador.mentorEnabled"] === "true" ? "bg-green-500" : "bg-gray-300"
+              }`}
+            >
+              <div className={`w-5 h-5 bg-white rounded-full shadow mt-0.5 transition-transform ${
+                settings["ambassador.mentorEnabled"] === "true" ? "translate-x-5.5" : "translate-x-0.5"
+              }`} />
+            </div>
+          </div>
+
+          {settings["ambassador.mentorEnabled"] === "true" && (
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1">Direct Ambassador Share (%)</label>
+                <input
+                  type="number" min="1" max="99" step="1"
+                  value={settings["ambassador.directShare"]}
+                  onChange={(e) => update("ambassador.directShare", e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1">Mentor Share (%)</label>
+                <input
+                  type="number" min="1" max="99" step="1"
+                  value={settings["ambassador.mentorShare"]}
+                  onChange={(e) => update("ambassador.mentorShare", e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <p className="text-xs text-gray-400 col-span-2">
+                Both shares must add up to 100%. Direct = {settings["ambassador.directShare"]}%, Mentor = {settings["ambassador.mentorShare"]}%, Total = {Number(settings["ambassador.directShare"]) + Number(settings["ambassador.mentorShare"])}%
+              </p>
+            </div>
+          )}
         </div>
 
         {error && (

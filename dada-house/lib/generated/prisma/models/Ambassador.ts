@@ -70,6 +70,8 @@ export type AmbassadorMinAggregateOutputType = {
   inviteToken: string | null
   inviteExpiresAt: Date | null
   invitedAt: Date | null
+  applicationId: string | null
+  qrCodeUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -102,6 +104,8 @@ export type AmbassadorMaxAggregateOutputType = {
   inviteToken: string | null
   inviteExpiresAt: Date | null
   invitedAt: Date | null
+  applicationId: string | null
+  qrCodeUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -134,6 +138,8 @@ export type AmbassadorCountAggregateOutputType = {
   inviteToken: number
   inviteExpiresAt: number
   invitedAt: number
+  applicationId: number
+  qrCodeUrl: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -184,6 +190,8 @@ export type AmbassadorMinAggregateInputType = {
   inviteToken?: true
   inviteExpiresAt?: true
   invitedAt?: true
+  applicationId?: true
+  qrCodeUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -216,6 +224,8 @@ export type AmbassadorMaxAggregateInputType = {
   inviteToken?: true
   inviteExpiresAt?: true
   invitedAt?: true
+  applicationId?: true
+  qrCodeUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -248,6 +258,8 @@ export type AmbassadorCountAggregateInputType = {
   inviteToken?: true
   inviteExpiresAt?: true
   invitedAt?: true
+  applicationId?: true
+  qrCodeUrl?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -367,6 +379,8 @@ export type AmbassadorGroupByOutputType = {
   inviteToken: string | null
   inviteExpiresAt: Date | null
   invitedAt: Date | null
+  applicationId: string | null
+  qrCodeUrl: string | null
   createdAt: Date
   updatedAt: Date
   _count: AmbassadorCountAggregateOutputType | null
@@ -422,6 +436,8 @@ export type AmbassadorWhereInput = {
   inviteToken?: Prisma.StringNullableFilter<"Ambassador"> | string | null
   inviteExpiresAt?: Prisma.DateTimeNullableFilter<"Ambassador"> | Date | string | null
   invitedAt?: Prisma.DateTimeNullableFilter<"Ambassador"> | Date | string | null
+  applicationId?: Prisma.StringNullableFilter<"Ambassador"> | string | null
+  qrCodeUrl?: Prisma.StringNullableFilter<"Ambassador"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Ambassador"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Ambassador"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -433,6 +449,10 @@ export type AmbassadorWhereInput = {
   notifications?: Prisma.AmbassadorNotificationListRelationFilter
   auditLogs?: Prisma.AmbassadorAuditLogListRelationFilter
   rateHistory?: Prisma.CommissionRateHistoryListRelationFilter
+  application?: Prisma.XOR<Prisma.AmbassadorApplicationNullableScalarRelationFilter, Prisma.AmbassadorApplicationWhereInput> | null
+  applicationReferrals?: Prisma.AmbassadorApplicationListRelationFilter
+  mentorRelationship?: Prisma.XOR<Prisma.AmbassadorMentorRelationshipNullableScalarRelationFilter, Prisma.AmbassadorMentorRelationshipWhereInput> | null
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipListRelationFilter
 }
 
 export type AmbassadorOrderByWithRelationInput = {
@@ -463,6 +483,8 @@ export type AmbassadorOrderByWithRelationInput = {
   inviteToken?: Prisma.SortOrderInput | Prisma.SortOrder
   inviteExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   invitedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  applicationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  qrCodeUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -474,6 +496,10 @@ export type AmbassadorOrderByWithRelationInput = {
   notifications?: Prisma.AmbassadorNotificationOrderByRelationAggregateInput
   auditLogs?: Prisma.AmbassadorAuditLogOrderByRelationAggregateInput
   rateHistory?: Prisma.CommissionRateHistoryOrderByRelationAggregateInput
+  application?: Prisma.AmbassadorApplicationOrderByWithRelationInput
+  applicationReferrals?: Prisma.AmbassadorApplicationOrderByRelationAggregateInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipOrderByWithRelationInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipOrderByRelationAggregateInput
 }
 
 export type AmbassadorWhereUniqueInput = Prisma.AtLeast<{
@@ -481,6 +507,7 @@ export type AmbassadorWhereUniqueInput = Prisma.AtLeast<{
   userId?: string
   email?: string
   inviteToken?: string
+  applicationId?: string
   AND?: Prisma.AmbassadorWhereInput | Prisma.AmbassadorWhereInput[]
   OR?: Prisma.AmbassadorWhereInput[]
   NOT?: Prisma.AmbassadorWhereInput | Prisma.AmbassadorWhereInput[]
@@ -507,6 +534,7 @@ export type AmbassadorWhereUniqueInput = Prisma.AtLeast<{
   termsVersion?: Prisma.StringNullableFilter<"Ambassador"> | string | null
   inviteExpiresAt?: Prisma.DateTimeNullableFilter<"Ambassador"> | Date | string | null
   invitedAt?: Prisma.DateTimeNullableFilter<"Ambassador"> | Date | string | null
+  qrCodeUrl?: Prisma.StringNullableFilter<"Ambassador"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Ambassador"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Ambassador"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -518,7 +546,11 @@ export type AmbassadorWhereUniqueInput = Prisma.AtLeast<{
   notifications?: Prisma.AmbassadorNotificationListRelationFilter
   auditLogs?: Prisma.AmbassadorAuditLogListRelationFilter
   rateHistory?: Prisma.CommissionRateHistoryListRelationFilter
-}, "id" | "userId" | "email" | "inviteToken">
+  application?: Prisma.XOR<Prisma.AmbassadorApplicationNullableScalarRelationFilter, Prisma.AmbassadorApplicationWhereInput> | null
+  applicationReferrals?: Prisma.AmbassadorApplicationListRelationFilter
+  mentorRelationship?: Prisma.XOR<Prisma.AmbassadorMentorRelationshipNullableScalarRelationFilter, Prisma.AmbassadorMentorRelationshipWhereInput> | null
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipListRelationFilter
+}, "id" | "userId" | "email" | "inviteToken" | "applicationId">
 
 export type AmbassadorOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -548,6 +580,8 @@ export type AmbassadorOrderByWithAggregationInput = {
   inviteToken?: Prisma.SortOrderInput | Prisma.SortOrder
   inviteExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   invitedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  applicationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  qrCodeUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AmbassadorCountOrderByAggregateInput
@@ -588,6 +622,8 @@ export type AmbassadorScalarWhereWithAggregatesInput = {
   inviteToken?: Prisma.StringNullableWithAggregatesFilter<"Ambassador"> | string | null
   inviteExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Ambassador"> | Date | string | null
   invitedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Ambassador"> | Date | string | null
+  applicationId?: Prisma.StringNullableWithAggregatesFilter<"Ambassador"> | string | null
+  qrCodeUrl?: Prisma.StringNullableWithAggregatesFilter<"Ambassador"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Ambassador"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Ambassador"> | Date | string
 }
@@ -619,6 +655,7 @@ export type AmbassadorCreateInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
@@ -630,6 +667,10 @@ export type AmbassadorCreateInput = {
   notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUncheckedCreateInput = {
@@ -660,6 +701,8 @@ export type AmbassadorUncheckedCreateInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
@@ -670,6 +713,9 @@ export type AmbassadorUncheckedCreateInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUpdateInput = {
@@ -699,6 +745,7 @@ export type AmbassadorUpdateInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
@@ -710,6 +757,10 @@ export type AmbassadorUpdateInput = {
   notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorUncheckedUpdateInput = {
@@ -740,6 +791,8 @@ export type AmbassadorUncheckedUpdateInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
@@ -750,6 +803,9 @@ export type AmbassadorUncheckedUpdateInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorCreateManyInput = {
@@ -780,6 +836,8 @@ export type AmbassadorCreateManyInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -811,6 +869,7 @@ export type AmbassadorUpdateManyMutationInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -843,6 +902,8 @@ export type AmbassadorUncheckedUpdateManyInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -880,6 +941,8 @@ export type AmbassadorCountOrderByAggregateInput = {
   inviteToken?: Prisma.SortOrder
   inviteExpiresAt?: Prisma.SortOrder
   invitedAt?: Prisma.SortOrder
+  applicationId?: Prisma.SortOrder
+  qrCodeUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -920,6 +983,8 @@ export type AmbassadorMaxOrderByAggregateInput = {
   inviteToken?: Prisma.SortOrder
   inviteExpiresAt?: Prisma.SortOrder
   invitedAt?: Prisma.SortOrder
+  applicationId?: Prisma.SortOrder
+  qrCodeUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -952,6 +1017,8 @@ export type AmbassadorMinOrderByAggregateInput = {
   inviteToken?: Prisma.SortOrder
   inviteExpiresAt?: Prisma.SortOrder
   invitedAt?: Prisma.SortOrder
+  applicationId?: Prisma.SortOrder
+  qrCodeUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -1119,6 +1186,82 @@ export type AmbassadorUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AmbassadorUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.AmbassadorUpdateWithoutAuditLogsInput>, Prisma.AmbassadorUncheckedUpdateWithoutAuditLogsInput>
 }
 
+export type AmbassadorCreateNestedOneWithoutApplicationInput = {
+  create?: Prisma.XOR<Prisma.AmbassadorCreateWithoutApplicationInput, Prisma.AmbassadorUncheckedCreateWithoutApplicationInput>
+  connectOrCreate?: Prisma.AmbassadorCreateOrConnectWithoutApplicationInput
+  connect?: Prisma.AmbassadorWhereUniqueInput
+}
+
+export type AmbassadorCreateNestedOneWithoutApplicationReferralsInput = {
+  create?: Prisma.XOR<Prisma.AmbassadorCreateWithoutApplicationReferralsInput, Prisma.AmbassadorUncheckedCreateWithoutApplicationReferralsInput>
+  connectOrCreate?: Prisma.AmbassadorCreateOrConnectWithoutApplicationReferralsInput
+  connect?: Prisma.AmbassadorWhereUniqueInput
+}
+
+export type AmbassadorUncheckedCreateNestedOneWithoutApplicationInput = {
+  create?: Prisma.XOR<Prisma.AmbassadorCreateWithoutApplicationInput, Prisma.AmbassadorUncheckedCreateWithoutApplicationInput>
+  connectOrCreate?: Prisma.AmbassadorCreateOrConnectWithoutApplicationInput
+  connect?: Prisma.AmbassadorWhereUniqueInput
+}
+
+export type AmbassadorUpdateOneWithoutApplicationNestedInput = {
+  create?: Prisma.XOR<Prisma.AmbassadorCreateWithoutApplicationInput, Prisma.AmbassadorUncheckedCreateWithoutApplicationInput>
+  connectOrCreate?: Prisma.AmbassadorCreateOrConnectWithoutApplicationInput
+  upsert?: Prisma.AmbassadorUpsertWithoutApplicationInput
+  disconnect?: Prisma.AmbassadorWhereInput | boolean
+  delete?: Prisma.AmbassadorWhereInput | boolean
+  connect?: Prisma.AmbassadorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AmbassadorUpdateToOneWithWhereWithoutApplicationInput, Prisma.AmbassadorUpdateWithoutApplicationInput>, Prisma.AmbassadorUncheckedUpdateWithoutApplicationInput>
+}
+
+export type AmbassadorUpdateOneWithoutApplicationReferralsNestedInput = {
+  create?: Prisma.XOR<Prisma.AmbassadorCreateWithoutApplicationReferralsInput, Prisma.AmbassadorUncheckedCreateWithoutApplicationReferralsInput>
+  connectOrCreate?: Prisma.AmbassadorCreateOrConnectWithoutApplicationReferralsInput
+  upsert?: Prisma.AmbassadorUpsertWithoutApplicationReferralsInput
+  disconnect?: Prisma.AmbassadorWhereInput | boolean
+  delete?: Prisma.AmbassadorWhereInput | boolean
+  connect?: Prisma.AmbassadorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AmbassadorUpdateToOneWithWhereWithoutApplicationReferralsInput, Prisma.AmbassadorUpdateWithoutApplicationReferralsInput>, Prisma.AmbassadorUncheckedUpdateWithoutApplicationReferralsInput>
+}
+
+export type AmbassadorUncheckedUpdateOneWithoutApplicationNestedInput = {
+  create?: Prisma.XOR<Prisma.AmbassadorCreateWithoutApplicationInput, Prisma.AmbassadorUncheckedCreateWithoutApplicationInput>
+  connectOrCreate?: Prisma.AmbassadorCreateOrConnectWithoutApplicationInput
+  upsert?: Prisma.AmbassadorUpsertWithoutApplicationInput
+  disconnect?: Prisma.AmbassadorWhereInput | boolean
+  delete?: Prisma.AmbassadorWhereInput | boolean
+  connect?: Prisma.AmbassadorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AmbassadorUpdateToOneWithWhereWithoutApplicationInput, Prisma.AmbassadorUpdateWithoutApplicationInput>, Prisma.AmbassadorUncheckedUpdateWithoutApplicationInput>
+}
+
+export type AmbassadorCreateNestedOneWithoutMentorRelationshipInput = {
+  create?: Prisma.XOR<Prisma.AmbassadorCreateWithoutMentorRelationshipInput, Prisma.AmbassadorUncheckedCreateWithoutMentorRelationshipInput>
+  connectOrCreate?: Prisma.AmbassadorCreateOrConnectWithoutMentorRelationshipInput
+  connect?: Prisma.AmbassadorWhereUniqueInput
+}
+
+export type AmbassadorCreateNestedOneWithoutMenteeRelationshipsInput = {
+  create?: Prisma.XOR<Prisma.AmbassadorCreateWithoutMenteeRelationshipsInput, Prisma.AmbassadorUncheckedCreateWithoutMenteeRelationshipsInput>
+  connectOrCreate?: Prisma.AmbassadorCreateOrConnectWithoutMenteeRelationshipsInput
+  connect?: Prisma.AmbassadorWhereUniqueInput
+}
+
+export type AmbassadorUpdateOneRequiredWithoutMentorRelationshipNestedInput = {
+  create?: Prisma.XOR<Prisma.AmbassadorCreateWithoutMentorRelationshipInput, Prisma.AmbassadorUncheckedCreateWithoutMentorRelationshipInput>
+  connectOrCreate?: Prisma.AmbassadorCreateOrConnectWithoutMentorRelationshipInput
+  upsert?: Prisma.AmbassadorUpsertWithoutMentorRelationshipInput
+  connect?: Prisma.AmbassadorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AmbassadorUpdateToOneWithWhereWithoutMentorRelationshipInput, Prisma.AmbassadorUpdateWithoutMentorRelationshipInput>, Prisma.AmbassadorUncheckedUpdateWithoutMentorRelationshipInput>
+}
+
+export type AmbassadorUpdateOneRequiredWithoutMenteeRelationshipsNestedInput = {
+  create?: Prisma.XOR<Prisma.AmbassadorCreateWithoutMenteeRelationshipsInput, Prisma.AmbassadorUncheckedCreateWithoutMenteeRelationshipsInput>
+  connectOrCreate?: Prisma.AmbassadorCreateOrConnectWithoutMenteeRelationshipsInput
+  upsert?: Prisma.AmbassadorUpsertWithoutMenteeRelationshipsInput
+  connect?: Prisma.AmbassadorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AmbassadorUpdateToOneWithWhereWithoutMenteeRelationshipsInput, Prisma.AmbassadorUpdateWithoutMenteeRelationshipsInput>, Prisma.AmbassadorUncheckedUpdateWithoutMenteeRelationshipsInput>
+}
+
 export type AmbassadorCreateWithoutUserInput = {
   id?: string
   firstName: string
@@ -1146,6 +1289,7 @@ export type AmbassadorCreateWithoutUserInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralLinks?: Prisma.ReferralLinkCreateNestedManyWithoutAmbassadorInput
@@ -1156,6 +1300,10 @@ export type AmbassadorCreateWithoutUserInput = {
   notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUncheckedCreateWithoutUserInput = {
@@ -1185,6 +1333,8 @@ export type AmbassadorUncheckedCreateWithoutUserInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
@@ -1195,6 +1345,9 @@ export type AmbassadorUncheckedCreateWithoutUserInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorCreateOrConnectWithoutUserInput = {
@@ -1240,6 +1393,7 @@ export type AmbassadorUpdateWithoutUserInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralLinks?: Prisma.ReferralLinkUpdateManyWithoutAmbassadorNestedInput
@@ -1250,6 +1404,10 @@ export type AmbassadorUpdateWithoutUserInput = {
   notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorUncheckedUpdateWithoutUserInput = {
@@ -1279,6 +1437,8 @@ export type AmbassadorUncheckedUpdateWithoutUserInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
@@ -1289,6 +1449,9 @@ export type AmbassadorUncheckedUpdateWithoutUserInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorCreateWithoutReferralLinksInput = {
@@ -1318,6 +1481,7 @@ export type AmbassadorCreateWithoutReferralLinksInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
@@ -1328,6 +1492,10 @@ export type AmbassadorCreateWithoutReferralLinksInput = {
   notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUncheckedCreateWithoutReferralLinksInput = {
@@ -1358,6 +1526,8 @@ export type AmbassadorUncheckedCreateWithoutReferralLinksInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   attributions?: Prisma.ReferralAttributionUncheckedCreateNestedManyWithoutAmbassadorInput
@@ -1367,6 +1537,9 @@ export type AmbassadorUncheckedCreateWithoutReferralLinksInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorCreateOrConnectWithoutReferralLinksInput = {
@@ -1412,6 +1585,7 @@ export type AmbassadorUpdateWithoutReferralLinksInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
@@ -1422,6 +1596,10 @@ export type AmbassadorUpdateWithoutReferralLinksInput = {
   notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorUncheckedUpdateWithoutReferralLinksInput = {
@@ -1452,6 +1630,8 @@ export type AmbassadorUncheckedUpdateWithoutReferralLinksInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attributions?: Prisma.ReferralAttributionUncheckedUpdateManyWithoutAmbassadorNestedInput
@@ -1461,6 +1641,9 @@ export type AmbassadorUncheckedUpdateWithoutReferralLinksInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorCreateWithoutAttributionsInput = {
@@ -1490,6 +1673,7 @@ export type AmbassadorCreateWithoutAttributionsInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
@@ -1500,6 +1684,10 @@ export type AmbassadorCreateWithoutAttributionsInput = {
   notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUncheckedCreateWithoutAttributionsInput = {
@@ -1530,6 +1718,8 @@ export type AmbassadorUncheckedCreateWithoutAttributionsInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
@@ -1539,6 +1729,9 @@ export type AmbassadorUncheckedCreateWithoutAttributionsInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorCreateOrConnectWithoutAttributionsInput = {
@@ -1584,6 +1777,7 @@ export type AmbassadorUpdateWithoutAttributionsInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
@@ -1594,6 +1788,10 @@ export type AmbassadorUpdateWithoutAttributionsInput = {
   notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorUncheckedUpdateWithoutAttributionsInput = {
@@ -1624,6 +1822,8 @@ export type AmbassadorUncheckedUpdateWithoutAttributionsInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
@@ -1633,6 +1833,9 @@ export type AmbassadorUncheckedUpdateWithoutAttributionsInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorCreateWithoutCommissionsInput = {
@@ -1662,6 +1865,7 @@ export type AmbassadorCreateWithoutCommissionsInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
@@ -1672,6 +1876,10 @@ export type AmbassadorCreateWithoutCommissionsInput = {
   notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUncheckedCreateWithoutCommissionsInput = {
@@ -1702,6 +1910,8 @@ export type AmbassadorUncheckedCreateWithoutCommissionsInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
@@ -1711,6 +1921,9 @@ export type AmbassadorUncheckedCreateWithoutCommissionsInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorCreateOrConnectWithoutCommissionsInput = {
@@ -1756,6 +1969,7 @@ export type AmbassadorUpdateWithoutCommissionsInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
@@ -1766,6 +1980,10 @@ export type AmbassadorUpdateWithoutCommissionsInput = {
   notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorUncheckedUpdateWithoutCommissionsInput = {
@@ -1796,6 +2014,8 @@ export type AmbassadorUncheckedUpdateWithoutCommissionsInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
@@ -1805,6 +2025,9 @@ export type AmbassadorUncheckedUpdateWithoutCommissionsInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorCreateWithoutLedgerInput = {
@@ -1834,6 +2057,7 @@ export type AmbassadorCreateWithoutLedgerInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
@@ -1844,6 +2068,10 @@ export type AmbassadorCreateWithoutLedgerInput = {
   notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUncheckedCreateWithoutLedgerInput = {
@@ -1874,6 +2102,8 @@ export type AmbassadorUncheckedCreateWithoutLedgerInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
@@ -1883,6 +2113,9 @@ export type AmbassadorUncheckedCreateWithoutLedgerInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorCreateOrConnectWithoutLedgerInput = {
@@ -1928,6 +2161,7 @@ export type AmbassadorUpdateWithoutLedgerInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
@@ -1938,6 +2172,10 @@ export type AmbassadorUpdateWithoutLedgerInput = {
   notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorUncheckedUpdateWithoutLedgerInput = {
@@ -1968,6 +2206,8 @@ export type AmbassadorUncheckedUpdateWithoutLedgerInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
@@ -1977,6 +2217,9 @@ export type AmbassadorUncheckedUpdateWithoutLedgerInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorCreateWithoutPayoutRequestsInput = {
@@ -2006,6 +2249,7 @@ export type AmbassadorCreateWithoutPayoutRequestsInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
@@ -2016,6 +2260,10 @@ export type AmbassadorCreateWithoutPayoutRequestsInput = {
   notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUncheckedCreateWithoutPayoutRequestsInput = {
@@ -2046,6 +2294,8 @@ export type AmbassadorUncheckedCreateWithoutPayoutRequestsInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
@@ -2055,6 +2305,9 @@ export type AmbassadorUncheckedCreateWithoutPayoutRequestsInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorCreateOrConnectWithoutPayoutRequestsInput = {
@@ -2100,6 +2353,7 @@ export type AmbassadorUpdateWithoutPayoutRequestsInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
@@ -2110,6 +2364,10 @@ export type AmbassadorUpdateWithoutPayoutRequestsInput = {
   notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorUncheckedUpdateWithoutPayoutRequestsInput = {
@@ -2140,6 +2398,8 @@ export type AmbassadorUncheckedUpdateWithoutPayoutRequestsInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
@@ -2149,6 +2409,9 @@ export type AmbassadorUncheckedUpdateWithoutPayoutRequestsInput = {
   notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorCreateWithoutRateHistoryInput = {
@@ -2178,6 +2441,7 @@ export type AmbassadorCreateWithoutRateHistoryInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
@@ -2188,6 +2452,10 @@ export type AmbassadorCreateWithoutRateHistoryInput = {
   payoutRequests?: Prisma.PayoutRequestCreateNestedManyWithoutAmbassadorInput
   notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUncheckedCreateWithoutRateHistoryInput = {
@@ -2218,6 +2486,8 @@ export type AmbassadorUncheckedCreateWithoutRateHistoryInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
@@ -2227,6 +2497,9 @@ export type AmbassadorUncheckedCreateWithoutRateHistoryInput = {
   payoutRequests?: Prisma.PayoutRequestUncheckedCreateNestedManyWithoutAmbassadorInput
   notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorCreateOrConnectWithoutRateHistoryInput = {
@@ -2272,6 +2545,7 @@ export type AmbassadorUpdateWithoutRateHistoryInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
@@ -2282,6 +2556,10 @@ export type AmbassadorUpdateWithoutRateHistoryInput = {
   payoutRequests?: Prisma.PayoutRequestUpdateManyWithoutAmbassadorNestedInput
   notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorUncheckedUpdateWithoutRateHistoryInput = {
@@ -2312,6 +2590,8 @@ export type AmbassadorUncheckedUpdateWithoutRateHistoryInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
@@ -2321,6 +2601,9 @@ export type AmbassadorUncheckedUpdateWithoutRateHistoryInput = {
   payoutRequests?: Prisma.PayoutRequestUncheckedUpdateManyWithoutAmbassadorNestedInput
   notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorCreateWithoutNotificationsInput = {
@@ -2350,6 +2633,7 @@ export type AmbassadorCreateWithoutNotificationsInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
@@ -2360,6 +2644,10 @@ export type AmbassadorCreateWithoutNotificationsInput = {
   payoutRequests?: Prisma.PayoutRequestCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUncheckedCreateWithoutNotificationsInput = {
@@ -2390,6 +2678,8 @@ export type AmbassadorUncheckedCreateWithoutNotificationsInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
@@ -2399,6 +2689,9 @@ export type AmbassadorUncheckedCreateWithoutNotificationsInput = {
   payoutRequests?: Prisma.PayoutRequestUncheckedCreateNestedManyWithoutAmbassadorInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorCreateOrConnectWithoutNotificationsInput = {
@@ -2444,6 +2737,7 @@ export type AmbassadorUpdateWithoutNotificationsInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
@@ -2454,6 +2748,10 @@ export type AmbassadorUpdateWithoutNotificationsInput = {
   payoutRequests?: Prisma.PayoutRequestUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorUncheckedUpdateWithoutNotificationsInput = {
@@ -2484,6 +2782,8 @@ export type AmbassadorUncheckedUpdateWithoutNotificationsInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
@@ -2493,6 +2793,9 @@ export type AmbassadorUncheckedUpdateWithoutNotificationsInput = {
   payoutRequests?: Prisma.PayoutRequestUncheckedUpdateManyWithoutAmbassadorNestedInput
   auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorCreateWithoutAuditLogsInput = {
@@ -2522,6 +2825,7 @@ export type AmbassadorCreateWithoutAuditLogsInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
@@ -2532,6 +2836,10 @@ export type AmbassadorCreateWithoutAuditLogsInput = {
   payoutRequests?: Prisma.PayoutRequestCreateNestedManyWithoutAmbassadorInput
   notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorUncheckedCreateWithoutAuditLogsInput = {
@@ -2562,6 +2870,8 @@ export type AmbassadorUncheckedCreateWithoutAuditLogsInput = {
   inviteToken?: string | null
   inviteExpiresAt?: Date | string | null
   invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
@@ -2571,6 +2881,9 @@ export type AmbassadorUncheckedCreateWithoutAuditLogsInput = {
   payoutRequests?: Prisma.PayoutRequestUncheckedCreateNestedManyWithoutAmbassadorInput
   notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type AmbassadorCreateOrConnectWithoutAuditLogsInput = {
@@ -2616,6 +2929,7 @@ export type AmbassadorUpdateWithoutAuditLogsInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
@@ -2626,6 +2940,10 @@ export type AmbassadorUpdateWithoutAuditLogsInput = {
   payoutRequests?: Prisma.PayoutRequestUpdateManyWithoutAmbassadorNestedInput
   notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
 }
 
 export type AmbassadorUncheckedUpdateWithoutAuditLogsInput = {
@@ -2656,6 +2974,8 @@ export type AmbassadorUncheckedUpdateWithoutAuditLogsInput = {
   inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
@@ -2665,6 +2985,777 @@ export type AmbassadorUncheckedUpdateWithoutAuditLogsInput = {
   payoutRequests?: Prisma.PayoutRequestUncheckedUpdateManyWithoutAmbassadorNestedInput
   notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
   rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
+}
+
+export type AmbassadorCreateWithoutApplicationInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  profilePicture?: string | null
+  companyName?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  ambassadorType?: string
+  commissionRate?: number
+  commissionDuration?: string
+  payoutMethod?: string | null
+  internalNotes?: string | null
+  status?: string
+  pendingBalance?: number
+  approvedBalance?: number
+  paidBalance?: number
+  totalEarned?: number
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
+  inviteToken?: string | null
+  inviteExpiresAt?: Date | string | null
+  invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
+  referralLinks?: Prisma.ReferralLinkCreateNestedManyWithoutAmbassadorInput
+  attributions?: Prisma.ReferralAttributionCreateNestedManyWithoutAmbassadorInput
+  commissions?: Prisma.AmbassadorCommissionCreateNestedManyWithoutAmbassadorInput
+  ledger?: Prisma.AmbassadorLedgerCreateNestedManyWithoutAmbassadorInput
+  payoutRequests?: Prisma.PayoutRequestCreateNestedManyWithoutAmbassadorInput
+  notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
+  auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
+  rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
+}
+
+export type AmbassadorUncheckedCreateWithoutApplicationInput = {
+  id?: string
+  userId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  profilePicture?: string | null
+  companyName?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  ambassadorType?: string
+  commissionRate?: number
+  commissionDuration?: string
+  payoutMethod?: string | null
+  internalNotes?: string | null
+  status?: string
+  pendingBalance?: number
+  approvedBalance?: number
+  paidBalance?: number
+  totalEarned?: number
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
+  inviteToken?: string | null
+  inviteExpiresAt?: Date | string | null
+  invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
+  attributions?: Prisma.ReferralAttributionUncheckedCreateNestedManyWithoutAmbassadorInput
+  commissions?: Prisma.AmbassadorCommissionUncheckedCreateNestedManyWithoutAmbassadorInput
+  ledger?: Prisma.AmbassadorLedgerUncheckedCreateNestedManyWithoutAmbassadorInput
+  payoutRequests?: Prisma.PayoutRequestUncheckedCreateNestedManyWithoutAmbassadorInput
+  notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
+  auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
+  rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
+}
+
+export type AmbassadorCreateOrConnectWithoutApplicationInput = {
+  where: Prisma.AmbassadorWhereUniqueInput
+  create: Prisma.XOR<Prisma.AmbassadorCreateWithoutApplicationInput, Prisma.AmbassadorUncheckedCreateWithoutApplicationInput>
+}
+
+export type AmbassadorCreateWithoutApplicationReferralsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  profilePicture?: string | null
+  companyName?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  ambassadorType?: string
+  commissionRate?: number
+  commissionDuration?: string
+  payoutMethod?: string | null
+  internalNotes?: string | null
+  status?: string
+  pendingBalance?: number
+  approvedBalance?: number
+  paidBalance?: number
+  totalEarned?: number
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
+  inviteToken?: string | null
+  inviteExpiresAt?: Date | string | null
+  invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
+  referralLinks?: Prisma.ReferralLinkCreateNestedManyWithoutAmbassadorInput
+  attributions?: Prisma.ReferralAttributionCreateNestedManyWithoutAmbassadorInput
+  commissions?: Prisma.AmbassadorCommissionCreateNestedManyWithoutAmbassadorInput
+  ledger?: Prisma.AmbassadorLedgerCreateNestedManyWithoutAmbassadorInput
+  payoutRequests?: Prisma.PayoutRequestCreateNestedManyWithoutAmbassadorInput
+  notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
+  auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
+  rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
+}
+
+export type AmbassadorUncheckedCreateWithoutApplicationReferralsInput = {
+  id?: string
+  userId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  profilePicture?: string | null
+  companyName?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  ambassadorType?: string
+  commissionRate?: number
+  commissionDuration?: string
+  payoutMethod?: string | null
+  internalNotes?: string | null
+  status?: string
+  pendingBalance?: number
+  approvedBalance?: number
+  paidBalance?: number
+  totalEarned?: number
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
+  inviteToken?: string | null
+  inviteExpiresAt?: Date | string | null
+  invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
+  attributions?: Prisma.ReferralAttributionUncheckedCreateNestedManyWithoutAmbassadorInput
+  commissions?: Prisma.AmbassadorCommissionUncheckedCreateNestedManyWithoutAmbassadorInput
+  ledger?: Prisma.AmbassadorLedgerUncheckedCreateNestedManyWithoutAmbassadorInput
+  payoutRequests?: Prisma.PayoutRequestUncheckedCreateNestedManyWithoutAmbassadorInput
+  notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
+  auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
+  rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
+}
+
+export type AmbassadorCreateOrConnectWithoutApplicationReferralsInput = {
+  where: Prisma.AmbassadorWhereUniqueInput
+  create: Prisma.XOR<Prisma.AmbassadorCreateWithoutApplicationReferralsInput, Prisma.AmbassadorUncheckedCreateWithoutApplicationReferralsInput>
+}
+
+export type AmbassadorUpsertWithoutApplicationInput = {
+  update: Prisma.XOR<Prisma.AmbassadorUpdateWithoutApplicationInput, Prisma.AmbassadorUncheckedUpdateWithoutApplicationInput>
+  create: Prisma.XOR<Prisma.AmbassadorCreateWithoutApplicationInput, Prisma.AmbassadorUncheckedCreateWithoutApplicationInput>
+  where?: Prisma.AmbassadorWhereInput
+}
+
+export type AmbassadorUpdateToOneWithWhereWithoutApplicationInput = {
+  where?: Prisma.AmbassadorWhereInput
+  data: Prisma.XOR<Prisma.AmbassadorUpdateWithoutApplicationInput, Prisma.AmbassadorUncheckedUpdateWithoutApplicationInput>
+}
+
+export type AmbassadorUpdateWithoutApplicationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ambassadorType?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  commissionDuration?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  approvedBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  paidBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalEarned?: Prisma.FloatFieldUpdateOperationsInput | number
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
+  referralLinks?: Prisma.ReferralLinkUpdateManyWithoutAmbassadorNestedInput
+  attributions?: Prisma.ReferralAttributionUpdateManyWithoutAmbassadorNestedInput
+  commissions?: Prisma.AmbassadorCommissionUpdateManyWithoutAmbassadorNestedInput
+  ledger?: Prisma.AmbassadorLedgerUpdateManyWithoutAmbassadorNestedInput
+  payoutRequests?: Prisma.PayoutRequestUpdateManyWithoutAmbassadorNestedInput
+  notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
+  auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
+  rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
+}
+
+export type AmbassadorUncheckedUpdateWithoutApplicationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ambassadorType?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  commissionDuration?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  approvedBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  paidBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalEarned?: Prisma.FloatFieldUpdateOperationsInput | number
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
+  attributions?: Prisma.ReferralAttributionUncheckedUpdateManyWithoutAmbassadorNestedInput
+  commissions?: Prisma.AmbassadorCommissionUncheckedUpdateManyWithoutAmbassadorNestedInput
+  ledger?: Prisma.AmbassadorLedgerUncheckedUpdateManyWithoutAmbassadorNestedInput
+  payoutRequests?: Prisma.PayoutRequestUncheckedUpdateManyWithoutAmbassadorNestedInput
+  notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
+  auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
+  rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
+}
+
+export type AmbassadorUpsertWithoutApplicationReferralsInput = {
+  update: Prisma.XOR<Prisma.AmbassadorUpdateWithoutApplicationReferralsInput, Prisma.AmbassadorUncheckedUpdateWithoutApplicationReferralsInput>
+  create: Prisma.XOR<Prisma.AmbassadorCreateWithoutApplicationReferralsInput, Prisma.AmbassadorUncheckedCreateWithoutApplicationReferralsInput>
+  where?: Prisma.AmbassadorWhereInput
+}
+
+export type AmbassadorUpdateToOneWithWhereWithoutApplicationReferralsInput = {
+  where?: Prisma.AmbassadorWhereInput
+  data: Prisma.XOR<Prisma.AmbassadorUpdateWithoutApplicationReferralsInput, Prisma.AmbassadorUncheckedUpdateWithoutApplicationReferralsInput>
+}
+
+export type AmbassadorUpdateWithoutApplicationReferralsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ambassadorType?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  commissionDuration?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  approvedBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  paidBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalEarned?: Prisma.FloatFieldUpdateOperationsInput | number
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
+  referralLinks?: Prisma.ReferralLinkUpdateManyWithoutAmbassadorNestedInput
+  attributions?: Prisma.ReferralAttributionUpdateManyWithoutAmbassadorNestedInput
+  commissions?: Prisma.AmbassadorCommissionUpdateManyWithoutAmbassadorNestedInput
+  ledger?: Prisma.AmbassadorLedgerUpdateManyWithoutAmbassadorNestedInput
+  payoutRequests?: Prisma.PayoutRequestUpdateManyWithoutAmbassadorNestedInput
+  notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
+  auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
+  rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
+}
+
+export type AmbassadorUncheckedUpdateWithoutApplicationReferralsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ambassadorType?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  commissionDuration?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  approvedBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  paidBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalEarned?: Prisma.FloatFieldUpdateOperationsInput | number
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
+  attributions?: Prisma.ReferralAttributionUncheckedUpdateManyWithoutAmbassadorNestedInput
+  commissions?: Prisma.AmbassadorCommissionUncheckedUpdateManyWithoutAmbassadorNestedInput
+  ledger?: Prisma.AmbassadorLedgerUncheckedUpdateManyWithoutAmbassadorNestedInput
+  payoutRequests?: Prisma.PayoutRequestUncheckedUpdateManyWithoutAmbassadorNestedInput
+  notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
+  auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
+  rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
+}
+
+export type AmbassadorCreateWithoutMentorRelationshipInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  profilePicture?: string | null
+  companyName?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  ambassadorType?: string
+  commissionRate?: number
+  commissionDuration?: string
+  payoutMethod?: string | null
+  internalNotes?: string | null
+  status?: string
+  pendingBalance?: number
+  approvedBalance?: number
+  paidBalance?: number
+  totalEarned?: number
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
+  inviteToken?: string | null
+  inviteExpiresAt?: Date | string | null
+  invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
+  referralLinks?: Prisma.ReferralLinkCreateNestedManyWithoutAmbassadorInput
+  attributions?: Prisma.ReferralAttributionCreateNestedManyWithoutAmbassadorInput
+  commissions?: Prisma.AmbassadorCommissionCreateNestedManyWithoutAmbassadorInput
+  ledger?: Prisma.AmbassadorLedgerCreateNestedManyWithoutAmbassadorInput
+  payoutRequests?: Prisma.PayoutRequestCreateNestedManyWithoutAmbassadorInput
+  notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
+  auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
+  rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipCreateNestedManyWithoutMentorInput
+}
+
+export type AmbassadorUncheckedCreateWithoutMentorRelationshipInput = {
+  id?: string
+  userId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  profilePicture?: string | null
+  companyName?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  ambassadorType?: string
+  commissionRate?: number
+  commissionDuration?: string
+  payoutMethod?: string | null
+  internalNotes?: string | null
+  status?: string
+  pendingBalance?: number
+  approvedBalance?: number
+  paidBalance?: number
+  totalEarned?: number
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
+  inviteToken?: string | null
+  inviteExpiresAt?: Date | string | null
+  invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
+  attributions?: Prisma.ReferralAttributionUncheckedCreateNestedManyWithoutAmbassadorInput
+  commissions?: Prisma.AmbassadorCommissionUncheckedCreateNestedManyWithoutAmbassadorInput
+  ledger?: Prisma.AmbassadorLedgerUncheckedCreateNestedManyWithoutAmbassadorInput
+  payoutRequests?: Prisma.PayoutRequestUncheckedCreateNestedManyWithoutAmbassadorInput
+  notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
+  auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
+  rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedManyWithoutMentorInput
+}
+
+export type AmbassadorCreateOrConnectWithoutMentorRelationshipInput = {
+  where: Prisma.AmbassadorWhereUniqueInput
+  create: Prisma.XOR<Prisma.AmbassadorCreateWithoutMentorRelationshipInput, Prisma.AmbassadorUncheckedCreateWithoutMentorRelationshipInput>
+}
+
+export type AmbassadorCreateWithoutMenteeRelationshipsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  profilePicture?: string | null
+  companyName?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  ambassadorType?: string
+  commissionRate?: number
+  commissionDuration?: string
+  payoutMethod?: string | null
+  internalNotes?: string | null
+  status?: string
+  pendingBalance?: number
+  approvedBalance?: number
+  paidBalance?: number
+  totalEarned?: number
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
+  inviteToken?: string | null
+  inviteExpiresAt?: Date | string | null
+  invitedAt?: Date | string | null
+  qrCodeUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutAmbassadorProfileInput
+  referralLinks?: Prisma.ReferralLinkCreateNestedManyWithoutAmbassadorInput
+  attributions?: Prisma.ReferralAttributionCreateNestedManyWithoutAmbassadorInput
+  commissions?: Prisma.AmbassadorCommissionCreateNestedManyWithoutAmbassadorInput
+  ledger?: Prisma.AmbassadorLedgerCreateNestedManyWithoutAmbassadorInput
+  payoutRequests?: Prisma.PayoutRequestCreateNestedManyWithoutAmbassadorInput
+  notifications?: Prisma.AmbassadorNotificationCreateNestedManyWithoutAmbassadorInput
+  auditLogs?: Prisma.AmbassadorAuditLogCreateNestedManyWithoutAmbassadorInput
+  rateHistory?: Prisma.CommissionRateHistoryCreateNestedManyWithoutAmbassadorInput
+  application?: Prisma.AmbassadorApplicationCreateNestedOneWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipCreateNestedOneWithoutAmbassadorInput
+}
+
+export type AmbassadorUncheckedCreateWithoutMenteeRelationshipsInput = {
+  id?: string
+  userId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  profilePicture?: string | null
+  companyName?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  ambassadorType?: string
+  commissionRate?: number
+  commissionDuration?: string
+  payoutMethod?: string | null
+  internalNotes?: string | null
+  status?: string
+  pendingBalance?: number
+  approvedBalance?: number
+  paidBalance?: number
+  totalEarned?: number
+  termsAcceptedAt?: Date | string | null
+  termsVersion?: string | null
+  inviteToken?: string | null
+  inviteExpiresAt?: Date | string | null
+  invitedAt?: Date | string | null
+  applicationId?: string | null
+  qrCodeUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  referralLinks?: Prisma.ReferralLinkUncheckedCreateNestedManyWithoutAmbassadorInput
+  attributions?: Prisma.ReferralAttributionUncheckedCreateNestedManyWithoutAmbassadorInput
+  commissions?: Prisma.AmbassadorCommissionUncheckedCreateNestedManyWithoutAmbassadorInput
+  ledger?: Prisma.AmbassadorLedgerUncheckedCreateNestedManyWithoutAmbassadorInput
+  payoutRequests?: Prisma.PayoutRequestUncheckedCreateNestedManyWithoutAmbassadorInput
+  notifications?: Prisma.AmbassadorNotificationUncheckedCreateNestedManyWithoutAmbassadorInput
+  auditLogs?: Prisma.AmbassadorAuditLogUncheckedCreateNestedManyWithoutAmbassadorInput
+  rateHistory?: Prisma.CommissionRateHistoryUncheckedCreateNestedManyWithoutAmbassadorInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedCreateNestedManyWithoutReferringAmbassadorInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedCreateNestedOneWithoutAmbassadorInput
+}
+
+export type AmbassadorCreateOrConnectWithoutMenteeRelationshipsInput = {
+  where: Prisma.AmbassadorWhereUniqueInput
+  create: Prisma.XOR<Prisma.AmbassadorCreateWithoutMenteeRelationshipsInput, Prisma.AmbassadorUncheckedCreateWithoutMenteeRelationshipsInput>
+}
+
+export type AmbassadorUpsertWithoutMentorRelationshipInput = {
+  update: Prisma.XOR<Prisma.AmbassadorUpdateWithoutMentorRelationshipInput, Prisma.AmbassadorUncheckedUpdateWithoutMentorRelationshipInput>
+  create: Prisma.XOR<Prisma.AmbassadorCreateWithoutMentorRelationshipInput, Prisma.AmbassadorUncheckedCreateWithoutMentorRelationshipInput>
+  where?: Prisma.AmbassadorWhereInput
+}
+
+export type AmbassadorUpdateToOneWithWhereWithoutMentorRelationshipInput = {
+  where?: Prisma.AmbassadorWhereInput
+  data: Prisma.XOR<Prisma.AmbassadorUpdateWithoutMentorRelationshipInput, Prisma.AmbassadorUncheckedUpdateWithoutMentorRelationshipInput>
+}
+
+export type AmbassadorUpdateWithoutMentorRelationshipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ambassadorType?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  commissionDuration?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  approvedBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  paidBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalEarned?: Prisma.FloatFieldUpdateOperationsInput | number
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
+  referralLinks?: Prisma.ReferralLinkUpdateManyWithoutAmbassadorNestedInput
+  attributions?: Prisma.ReferralAttributionUpdateManyWithoutAmbassadorNestedInput
+  commissions?: Prisma.AmbassadorCommissionUpdateManyWithoutAmbassadorNestedInput
+  ledger?: Prisma.AmbassadorLedgerUpdateManyWithoutAmbassadorNestedInput
+  payoutRequests?: Prisma.PayoutRequestUpdateManyWithoutAmbassadorNestedInput
+  notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
+  auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
+  rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUpdateManyWithoutMentorNestedInput
+}
+
+export type AmbassadorUncheckedUpdateWithoutMentorRelationshipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ambassadorType?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  commissionDuration?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  approvedBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  paidBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalEarned?: Prisma.FloatFieldUpdateOperationsInput | number
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
+  attributions?: Prisma.ReferralAttributionUncheckedUpdateManyWithoutAmbassadorNestedInput
+  commissions?: Prisma.AmbassadorCommissionUncheckedUpdateManyWithoutAmbassadorNestedInput
+  ledger?: Prisma.AmbassadorLedgerUncheckedUpdateManyWithoutAmbassadorNestedInput
+  payoutRequests?: Prisma.PayoutRequestUncheckedUpdateManyWithoutAmbassadorNestedInput
+  notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
+  auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
+  rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  menteeRelationships?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateManyWithoutMentorNestedInput
+}
+
+export type AmbassadorUpsertWithoutMenteeRelationshipsInput = {
+  update: Prisma.XOR<Prisma.AmbassadorUpdateWithoutMenteeRelationshipsInput, Prisma.AmbassadorUncheckedUpdateWithoutMenteeRelationshipsInput>
+  create: Prisma.XOR<Prisma.AmbassadorCreateWithoutMenteeRelationshipsInput, Prisma.AmbassadorUncheckedCreateWithoutMenteeRelationshipsInput>
+  where?: Prisma.AmbassadorWhereInput
+}
+
+export type AmbassadorUpdateToOneWithWhereWithoutMenteeRelationshipsInput = {
+  where?: Prisma.AmbassadorWhereInput
+  data: Prisma.XOR<Prisma.AmbassadorUpdateWithoutMenteeRelationshipsInput, Prisma.AmbassadorUncheckedUpdateWithoutMenteeRelationshipsInput>
+}
+
+export type AmbassadorUpdateWithoutMenteeRelationshipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ambassadorType?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  commissionDuration?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  approvedBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  paidBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalEarned?: Prisma.FloatFieldUpdateOperationsInput | number
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutAmbassadorProfileNestedInput
+  referralLinks?: Prisma.ReferralLinkUpdateManyWithoutAmbassadorNestedInput
+  attributions?: Prisma.ReferralAttributionUpdateManyWithoutAmbassadorNestedInput
+  commissions?: Prisma.AmbassadorCommissionUpdateManyWithoutAmbassadorNestedInput
+  ledger?: Prisma.AmbassadorLedgerUpdateManyWithoutAmbassadorNestedInput
+  payoutRequests?: Prisma.PayoutRequestUpdateManyWithoutAmbassadorNestedInput
+  notifications?: Prisma.AmbassadorNotificationUpdateManyWithoutAmbassadorNestedInput
+  auditLogs?: Prisma.AmbassadorAuditLogUpdateManyWithoutAmbassadorNestedInput
+  rateHistory?: Prisma.CommissionRateHistoryUpdateManyWithoutAmbassadorNestedInput
+  application?: Prisma.AmbassadorApplicationUpdateOneWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUpdateOneWithoutAmbassadorNestedInput
+}
+
+export type AmbassadorUncheckedUpdateWithoutMenteeRelationshipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profilePicture?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ambassadorType?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  commissionDuration?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  approvedBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  paidBalance?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalEarned?: Prisma.FloatFieldUpdateOperationsInput | number
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  applicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qrCodeUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  referralLinks?: Prisma.ReferralLinkUncheckedUpdateManyWithoutAmbassadorNestedInput
+  attributions?: Prisma.ReferralAttributionUncheckedUpdateManyWithoutAmbassadorNestedInput
+  commissions?: Prisma.AmbassadorCommissionUncheckedUpdateManyWithoutAmbassadorNestedInput
+  ledger?: Prisma.AmbassadorLedgerUncheckedUpdateManyWithoutAmbassadorNestedInput
+  payoutRequests?: Prisma.PayoutRequestUncheckedUpdateManyWithoutAmbassadorNestedInput
+  notifications?: Prisma.AmbassadorNotificationUncheckedUpdateManyWithoutAmbassadorNestedInput
+  auditLogs?: Prisma.AmbassadorAuditLogUncheckedUpdateManyWithoutAmbassadorNestedInput
+  rateHistory?: Prisma.CommissionRateHistoryUncheckedUpdateManyWithoutAmbassadorNestedInput
+  applicationReferrals?: Prisma.AmbassadorApplicationUncheckedUpdateManyWithoutReferringAmbassadorNestedInput
+  mentorRelationship?: Prisma.AmbassadorMentorRelationshipUncheckedUpdateOneWithoutAmbassadorNestedInput
 }
 
 
@@ -2681,6 +3772,8 @@ export type AmbassadorCountOutputType = {
   notifications: number
   auditLogs: number
   rateHistory: number
+  applicationReferrals: number
+  menteeRelationships: number
 }
 
 export type AmbassadorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2692,6 +3785,8 @@ export type AmbassadorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   notifications?: boolean | AmbassadorCountOutputTypeCountNotificationsArgs
   auditLogs?: boolean | AmbassadorCountOutputTypeCountAuditLogsArgs
   rateHistory?: boolean | AmbassadorCountOutputTypeCountRateHistoryArgs
+  applicationReferrals?: boolean | AmbassadorCountOutputTypeCountApplicationReferralsArgs
+  menteeRelationships?: boolean | AmbassadorCountOutputTypeCountMenteeRelationshipsArgs
 }
 
 /**
@@ -2760,6 +3855,20 @@ export type AmbassadorCountOutputTypeCountRateHistoryArgs<ExtArgs extends runtim
   where?: Prisma.CommissionRateHistoryWhereInput
 }
 
+/**
+ * AmbassadorCountOutputType without action
+ */
+export type AmbassadorCountOutputTypeCountApplicationReferralsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AmbassadorApplicationWhereInput
+}
+
+/**
+ * AmbassadorCountOutputType without action
+ */
+export type AmbassadorCountOutputTypeCountMenteeRelationshipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AmbassadorMentorRelationshipWhereInput
+}
+
 
 export type AmbassadorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2789,6 +3898,8 @@ export type AmbassadorSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   inviteToken?: boolean
   inviteExpiresAt?: boolean
   invitedAt?: boolean
+  applicationId?: boolean
+  qrCodeUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.Ambassador$userArgs<ExtArgs>
@@ -2800,6 +3911,10 @@ export type AmbassadorSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   notifications?: boolean | Prisma.Ambassador$notificationsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Ambassador$auditLogsArgs<ExtArgs>
   rateHistory?: boolean | Prisma.Ambassador$rateHistoryArgs<ExtArgs>
+  application?: boolean | Prisma.Ambassador$applicationArgs<ExtArgs>
+  applicationReferrals?: boolean | Prisma.Ambassador$applicationReferralsArgs<ExtArgs>
+  mentorRelationship?: boolean | Prisma.Ambassador$mentorRelationshipArgs<ExtArgs>
+  menteeRelationships?: boolean | Prisma.Ambassador$menteeRelationshipsArgs<ExtArgs>
   _count?: boolean | Prisma.AmbassadorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ambassador"]>
 
@@ -2831,9 +3946,12 @@ export type AmbassadorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   inviteToken?: boolean
   inviteExpiresAt?: boolean
   invitedAt?: boolean
+  applicationId?: boolean
+  qrCodeUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.Ambassador$userArgs<ExtArgs>
+  application?: boolean | Prisma.Ambassador$applicationArgs<ExtArgs>
 }, ExtArgs["result"]["ambassador"]>
 
 export type AmbassadorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2864,9 +3982,12 @@ export type AmbassadorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   inviteToken?: boolean
   inviteExpiresAt?: boolean
   invitedAt?: boolean
+  applicationId?: boolean
+  qrCodeUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.Ambassador$userArgs<ExtArgs>
+  application?: boolean | Prisma.Ambassador$applicationArgs<ExtArgs>
 }, ExtArgs["result"]["ambassador"]>
 
 export type AmbassadorSelectScalar = {
@@ -2897,11 +4018,13 @@ export type AmbassadorSelectScalar = {
   inviteToken?: boolean
   inviteExpiresAt?: boolean
   invitedAt?: boolean
+  applicationId?: boolean
+  qrCodeUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AmbassadorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "firstName" | "lastName" | "email" | "phone" | "profilePicture" | "companyName" | "address" | "city" | "state" | "country" | "ambassadorType" | "commissionRate" | "commissionDuration" | "payoutMethod" | "internalNotes" | "status" | "pendingBalance" | "approvedBalance" | "paidBalance" | "totalEarned" | "termsAcceptedAt" | "termsVersion" | "inviteToken" | "inviteExpiresAt" | "invitedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["ambassador"]>
+export type AmbassadorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "firstName" | "lastName" | "email" | "phone" | "profilePicture" | "companyName" | "address" | "city" | "state" | "country" | "ambassadorType" | "commissionRate" | "commissionDuration" | "payoutMethod" | "internalNotes" | "status" | "pendingBalance" | "approvedBalance" | "paidBalance" | "totalEarned" | "termsAcceptedAt" | "termsVersion" | "inviteToken" | "inviteExpiresAt" | "invitedAt" | "applicationId" | "qrCodeUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["ambassador"]>
 export type AmbassadorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Ambassador$userArgs<ExtArgs>
   referralLinks?: boolean | Prisma.Ambassador$referralLinksArgs<ExtArgs>
@@ -2912,13 +4035,19 @@ export type AmbassadorInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   notifications?: boolean | Prisma.Ambassador$notificationsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Ambassador$auditLogsArgs<ExtArgs>
   rateHistory?: boolean | Prisma.Ambassador$rateHistoryArgs<ExtArgs>
+  application?: boolean | Prisma.Ambassador$applicationArgs<ExtArgs>
+  applicationReferrals?: boolean | Prisma.Ambassador$applicationReferralsArgs<ExtArgs>
+  mentorRelationship?: boolean | Prisma.Ambassador$mentorRelationshipArgs<ExtArgs>
+  menteeRelationships?: boolean | Prisma.Ambassador$menteeRelationshipsArgs<ExtArgs>
   _count?: boolean | Prisma.AmbassadorCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AmbassadorIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Ambassador$userArgs<ExtArgs>
+  application?: boolean | Prisma.Ambassador$applicationArgs<ExtArgs>
 }
 export type AmbassadorIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Ambassador$userArgs<ExtArgs>
+  application?: boolean | Prisma.Ambassador$applicationArgs<ExtArgs>
 }
 
 export type $AmbassadorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2933,6 +4062,10 @@ export type $AmbassadorPayload<ExtArgs extends runtime.Types.Extensions.Internal
     notifications: Prisma.$AmbassadorNotificationPayload<ExtArgs>[]
     auditLogs: Prisma.$AmbassadorAuditLogPayload<ExtArgs>[]
     rateHistory: Prisma.$CommissionRateHistoryPayload<ExtArgs>[]
+    application: Prisma.$AmbassadorApplicationPayload<ExtArgs> | null
+    applicationReferrals: Prisma.$AmbassadorApplicationPayload<ExtArgs>[]
+    mentorRelationship: Prisma.$AmbassadorMentorRelationshipPayload<ExtArgs> | null
+    menteeRelationships: Prisma.$AmbassadorMentorRelationshipPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2962,6 +4095,8 @@ export type $AmbassadorPayload<ExtArgs extends runtime.Types.Extensions.Internal
     inviteToken: string | null
     inviteExpiresAt: Date | null
     invitedAt: Date | null
+    applicationId: string | null
+    qrCodeUrl: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["ambassador"]>
@@ -3367,6 +4502,10 @@ export interface Prisma__AmbassadorClient<T, Null = never, ExtArgs extends runti
   notifications<T extends Prisma.Ambassador$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ambassador$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AmbassadorNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.Ambassador$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ambassador$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AmbassadorAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   rateHistory<T extends Prisma.Ambassador$rateHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ambassador$rateHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionRateHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  application<T extends Prisma.Ambassador$applicationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ambassador$applicationArgs<ExtArgs>>): Prisma.Prisma__AmbassadorApplicationClient<runtime.Types.Result.GetResult<Prisma.$AmbassadorApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  applicationReferrals<T extends Prisma.Ambassador$applicationReferralsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ambassador$applicationReferralsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AmbassadorApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mentorRelationship<T extends Prisma.Ambassador$mentorRelationshipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ambassador$mentorRelationshipArgs<ExtArgs>>): Prisma.Prisma__AmbassadorMentorRelationshipClient<runtime.Types.Result.GetResult<Prisma.$AmbassadorMentorRelationshipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  menteeRelationships<T extends Prisma.Ambassador$menteeRelationshipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ambassador$menteeRelationshipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AmbassadorMentorRelationshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3423,6 +4562,8 @@ export interface AmbassadorFieldRefs {
   readonly inviteToken: Prisma.FieldRef<"Ambassador", 'String'>
   readonly inviteExpiresAt: Prisma.FieldRef<"Ambassador", 'DateTime'>
   readonly invitedAt: Prisma.FieldRef<"Ambassador", 'DateTime'>
+  readonly applicationId: Prisma.FieldRef<"Ambassador", 'String'>
+  readonly qrCodeUrl: Prisma.FieldRef<"Ambassador", 'String'>
   readonly createdAt: Prisma.FieldRef<"Ambassador", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Ambassador", 'DateTime'>
 }
@@ -4034,6 +5175,92 @@ export type Ambassador$rateHistoryArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.CommissionRateHistoryScalarFieldEnum | Prisma.CommissionRateHistoryScalarFieldEnum[]
+}
+
+/**
+ * Ambassador.application
+ */
+export type Ambassador$applicationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AmbassadorApplication
+   */
+  select?: Prisma.AmbassadorApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AmbassadorApplication
+   */
+  omit?: Prisma.AmbassadorApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AmbassadorApplicationInclude<ExtArgs> | null
+  where?: Prisma.AmbassadorApplicationWhereInput
+}
+
+/**
+ * Ambassador.applicationReferrals
+ */
+export type Ambassador$applicationReferralsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AmbassadorApplication
+   */
+  select?: Prisma.AmbassadorApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AmbassadorApplication
+   */
+  omit?: Prisma.AmbassadorApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AmbassadorApplicationInclude<ExtArgs> | null
+  where?: Prisma.AmbassadorApplicationWhereInput
+  orderBy?: Prisma.AmbassadorApplicationOrderByWithRelationInput | Prisma.AmbassadorApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.AmbassadorApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AmbassadorApplicationScalarFieldEnum | Prisma.AmbassadorApplicationScalarFieldEnum[]
+}
+
+/**
+ * Ambassador.mentorRelationship
+ */
+export type Ambassador$mentorRelationshipArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AmbassadorMentorRelationship
+   */
+  select?: Prisma.AmbassadorMentorRelationshipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AmbassadorMentorRelationship
+   */
+  omit?: Prisma.AmbassadorMentorRelationshipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AmbassadorMentorRelationshipInclude<ExtArgs> | null
+  where?: Prisma.AmbassadorMentorRelationshipWhereInput
+}
+
+/**
+ * Ambassador.menteeRelationships
+ */
+export type Ambassador$menteeRelationshipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AmbassadorMentorRelationship
+   */
+  select?: Prisma.AmbassadorMentorRelationshipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AmbassadorMentorRelationship
+   */
+  omit?: Prisma.AmbassadorMentorRelationshipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AmbassadorMentorRelationshipInclude<ExtArgs> | null
+  where?: Prisma.AmbassadorMentorRelationshipWhereInput
+  orderBy?: Prisma.AmbassadorMentorRelationshipOrderByWithRelationInput | Prisma.AmbassadorMentorRelationshipOrderByWithRelationInput[]
+  cursor?: Prisma.AmbassadorMentorRelationshipWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AmbassadorMentorRelationshipScalarFieldEnum | Prisma.AmbassadorMentorRelationshipScalarFieldEnum[]
 }
 
 /**

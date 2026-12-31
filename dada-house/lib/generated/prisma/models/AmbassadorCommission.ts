@@ -51,6 +51,9 @@ export type AmbassadorCommissionMinAggregateOutputType = {
   commissionAmount: number | null
   status: string | null
   idempotencyKey: string | null
+  type: string | null
+  parentCommissionId: string | null
+  mentorAmbassadorId: string | null
   validationDeadline: Date | null
   paidAt: Date | null
   reversedAt: Date | null
@@ -71,6 +74,9 @@ export type AmbassadorCommissionMaxAggregateOutputType = {
   commissionAmount: number | null
   status: string | null
   idempotencyKey: string | null
+  type: string | null
+  parentCommissionId: string | null
+  mentorAmbassadorId: string | null
   validationDeadline: Date | null
   paidAt: Date | null
   reversedAt: Date | null
@@ -91,6 +97,9 @@ export type AmbassadorCommissionCountAggregateOutputType = {
   commissionAmount: number
   status: number
   idempotencyKey: number
+  type: number
+  parentCommissionId: number
+  mentorAmbassadorId: number
   validationDeadline: number
   paidAt: number
   reversedAt: number
@@ -127,6 +136,9 @@ export type AmbassadorCommissionMinAggregateInputType = {
   commissionAmount?: true
   status?: true
   idempotencyKey?: true
+  type?: true
+  parentCommissionId?: true
+  mentorAmbassadorId?: true
   validationDeadline?: true
   paidAt?: true
   reversedAt?: true
@@ -147,6 +159,9 @@ export type AmbassadorCommissionMaxAggregateInputType = {
   commissionAmount?: true
   status?: true
   idempotencyKey?: true
+  type?: true
+  parentCommissionId?: true
+  mentorAmbassadorId?: true
   validationDeadline?: true
   paidAt?: true
   reversedAt?: true
@@ -167,6 +182,9 @@ export type AmbassadorCommissionCountAggregateInputType = {
   commissionAmount?: true
   status?: true
   idempotencyKey?: true
+  type?: true
+  parentCommissionId?: true
+  mentorAmbassadorId?: true
   validationDeadline?: true
   paidAt?: true
   reversedAt?: true
@@ -274,6 +292,9 @@ export type AmbassadorCommissionGroupByOutputType = {
   commissionAmount: number
   status: string
   idempotencyKey: string
+  type: string
+  parentCommissionId: string | null
+  mentorAmbassadorId: string | null
   validationDeadline: Date | null
   paidAt: Date | null
   reversedAt: Date | null
@@ -317,6 +338,9 @@ export type AmbassadorCommissionWhereInput = {
   commissionAmount?: Prisma.FloatFilter<"AmbassadorCommission"> | number
   status?: Prisma.StringFilter<"AmbassadorCommission"> | string
   idempotencyKey?: Prisma.StringFilter<"AmbassadorCommission"> | string
+  type?: Prisma.StringFilter<"AmbassadorCommission"> | string
+  parentCommissionId?: Prisma.StringNullableFilter<"AmbassadorCommission"> | string | null
+  mentorAmbassadorId?: Prisma.StringNullableFilter<"AmbassadorCommission"> | string | null
   validationDeadline?: Prisma.DateTimeNullableFilter<"AmbassadorCommission"> | Date | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"AmbassadorCommission"> | Date | string | null
   reversedAt?: Prisma.DateTimeNullableFilter<"AmbassadorCommission"> | Date | string | null
@@ -338,6 +362,9 @@ export type AmbassadorCommissionOrderByWithRelationInput = {
   commissionAmount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  parentCommissionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  mentorAmbassadorId?: Prisma.SortOrderInput | Prisma.SortOrder
   validationDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reversedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -362,6 +389,9 @@ export type AmbassadorCommissionWhereUniqueInput = Prisma.AtLeast<{
   commissionRate?: Prisma.FloatFilter<"AmbassadorCommission"> | number
   commissionAmount?: Prisma.FloatFilter<"AmbassadorCommission"> | number
   status?: Prisma.StringFilter<"AmbassadorCommission"> | string
+  type?: Prisma.StringFilter<"AmbassadorCommission"> | string
+  parentCommissionId?: Prisma.StringNullableFilter<"AmbassadorCommission"> | string | null
+  mentorAmbassadorId?: Prisma.StringNullableFilter<"AmbassadorCommission"> | string | null
   validationDeadline?: Prisma.DateTimeNullableFilter<"AmbassadorCommission"> | Date | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"AmbassadorCommission"> | Date | string | null
   reversedAt?: Prisma.DateTimeNullableFilter<"AmbassadorCommission"> | Date | string | null
@@ -383,6 +413,9 @@ export type AmbassadorCommissionOrderByWithAggregationInput = {
   commissionAmount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  parentCommissionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  mentorAmbassadorId?: Prisma.SortOrderInput | Prisma.SortOrder
   validationDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reversedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -411,6 +444,9 @@ export type AmbassadorCommissionScalarWhereWithAggregatesInput = {
   commissionAmount?: Prisma.FloatWithAggregatesFilter<"AmbassadorCommission"> | number
   status?: Prisma.StringWithAggregatesFilter<"AmbassadorCommission"> | string
   idempotencyKey?: Prisma.StringWithAggregatesFilter<"AmbassadorCommission"> | string
+  type?: Prisma.StringWithAggregatesFilter<"AmbassadorCommission"> | string
+  parentCommissionId?: Prisma.StringNullableWithAggregatesFilter<"AmbassadorCommission"> | string | null
+  mentorAmbassadorId?: Prisma.StringNullableWithAggregatesFilter<"AmbassadorCommission"> | string | null
   validationDeadline?: Prisma.DateTimeNullableWithAggregatesFilter<"AmbassadorCommission"> | Date | string | null
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AmbassadorCommission"> | Date | string | null
   reversedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AmbassadorCommission"> | Date | string | null
@@ -430,6 +466,9 @@ export type AmbassadorCommissionCreateInput = {
   commissionAmount: number
   status?: string
   idempotencyKey: string
+  type?: string
+  parentCommissionId?: string | null
+  mentorAmbassadorId?: string | null
   validationDeadline?: Date | string | null
   paidAt?: Date | string | null
   reversedAt?: Date | string | null
@@ -451,6 +490,9 @@ export type AmbassadorCommissionUncheckedCreateInput = {
   commissionAmount: number
   status?: string
   idempotencyKey: string
+  type?: string
+  parentCommissionId?: string | null
+  mentorAmbassadorId?: string | null
   validationDeadline?: Date | string | null
   paidAt?: Date | string | null
   reversedAt?: Date | string | null
@@ -470,6 +512,9 @@ export type AmbassadorCommissionUpdateInput = {
   commissionAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  parentCommissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentorAmbassadorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reversedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -491,6 +536,9 @@ export type AmbassadorCommissionUncheckedUpdateInput = {
   commissionAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  parentCommissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentorAmbassadorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reversedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -511,6 +559,9 @@ export type AmbassadorCommissionCreateManyInput = {
   commissionAmount: number
   status?: string
   idempotencyKey: string
+  type?: string
+  parentCommissionId?: string | null
+  mentorAmbassadorId?: string | null
   validationDeadline?: Date | string | null
   paidAt?: Date | string | null
   reversedAt?: Date | string | null
@@ -530,6 +581,9 @@ export type AmbassadorCommissionUpdateManyMutationInput = {
   commissionAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  parentCommissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentorAmbassadorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reversedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -550,6 +604,9 @@ export type AmbassadorCommissionUncheckedUpdateManyInput = {
   commissionAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  parentCommissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentorAmbassadorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reversedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -580,6 +637,9 @@ export type AmbassadorCommissionCountOrderByAggregateInput = {
   commissionAmount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  parentCommissionId?: Prisma.SortOrder
+  mentorAmbassadorId?: Prisma.SortOrder
   validationDeadline?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   reversedAt?: Prisma.SortOrder
@@ -607,6 +667,9 @@ export type AmbassadorCommissionMaxOrderByAggregateInput = {
   commissionAmount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  parentCommissionId?: Prisma.SortOrder
+  mentorAmbassadorId?: Prisma.SortOrder
   validationDeadline?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   reversedAt?: Prisma.SortOrder
@@ -627,6 +690,9 @@ export type AmbassadorCommissionMinOrderByAggregateInput = {
   commissionAmount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  parentCommissionId?: Prisma.SortOrder
+  mentorAmbassadorId?: Prisma.SortOrder
   validationDeadline?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
   reversedAt?: Prisma.SortOrder
@@ -695,6 +761,9 @@ export type AmbassadorCommissionCreateWithoutAmbassadorInput = {
   commissionAmount: number
   status?: string
   idempotencyKey: string
+  type?: string
+  parentCommissionId?: string | null
+  mentorAmbassadorId?: string | null
   validationDeadline?: Date | string | null
   paidAt?: Date | string | null
   reversedAt?: Date | string | null
@@ -714,6 +783,9 @@ export type AmbassadorCommissionUncheckedCreateWithoutAmbassadorInput = {
   commissionAmount: number
   status?: string
   idempotencyKey: string
+  type?: string
+  parentCommissionId?: string | null
+  mentorAmbassadorId?: string | null
   validationDeadline?: Date | string | null
   paidAt?: Date | string | null
   reversedAt?: Date | string | null
@@ -763,6 +835,9 @@ export type AmbassadorCommissionScalarWhereInput = {
   commissionAmount?: Prisma.FloatFilter<"AmbassadorCommission"> | number
   status?: Prisma.StringFilter<"AmbassadorCommission"> | string
   idempotencyKey?: Prisma.StringFilter<"AmbassadorCommission"> | string
+  type?: Prisma.StringFilter<"AmbassadorCommission"> | string
+  parentCommissionId?: Prisma.StringNullableFilter<"AmbassadorCommission"> | string | null
+  mentorAmbassadorId?: Prisma.StringNullableFilter<"AmbassadorCommission"> | string | null
   validationDeadline?: Prisma.DateTimeNullableFilter<"AmbassadorCommission"> | Date | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"AmbassadorCommission"> | Date | string | null
   reversedAt?: Prisma.DateTimeNullableFilter<"AmbassadorCommission"> | Date | string | null
@@ -782,6 +857,9 @@ export type AmbassadorCommissionCreateManyAmbassadorInput = {
   commissionAmount: number
   status?: string
   idempotencyKey: string
+  type?: string
+  parentCommissionId?: string | null
+  mentorAmbassadorId?: string | null
   validationDeadline?: Date | string | null
   paidAt?: Date | string | null
   reversedAt?: Date | string | null
@@ -801,6 +879,9 @@ export type AmbassadorCommissionUpdateWithoutAmbassadorInput = {
   commissionAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  parentCommissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentorAmbassadorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reversedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -820,6 +901,9 @@ export type AmbassadorCommissionUncheckedUpdateWithoutAmbassadorInput = {
   commissionAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  parentCommissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentorAmbassadorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reversedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -839,6 +923,9 @@ export type AmbassadorCommissionUncheckedUpdateManyWithoutAmbassadorInput = {
   commissionAmount?: Prisma.FloatFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  parentCommissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentorAmbassadorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   validationDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reversedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -861,6 +948,9 @@ export type AmbassadorCommissionSelect<ExtArgs extends runtime.Types.Extensions.
   commissionAmount?: boolean
   status?: boolean
   idempotencyKey?: boolean
+  type?: boolean
+  parentCommissionId?: boolean
+  mentorAmbassadorId?: boolean
   validationDeadline?: boolean
   paidAt?: boolean
   reversedAt?: boolean
@@ -882,6 +972,9 @@ export type AmbassadorCommissionSelectCreateManyAndReturn<ExtArgs extends runtim
   commissionAmount?: boolean
   status?: boolean
   idempotencyKey?: boolean
+  type?: boolean
+  parentCommissionId?: boolean
+  mentorAmbassadorId?: boolean
   validationDeadline?: boolean
   paidAt?: boolean
   reversedAt?: boolean
@@ -903,6 +996,9 @@ export type AmbassadorCommissionSelectUpdateManyAndReturn<ExtArgs extends runtim
   commissionAmount?: boolean
   status?: boolean
   idempotencyKey?: boolean
+  type?: boolean
+  parentCommissionId?: boolean
+  mentorAmbassadorId?: boolean
   validationDeadline?: boolean
   paidAt?: boolean
   reversedAt?: boolean
@@ -924,6 +1020,9 @@ export type AmbassadorCommissionSelectScalar = {
   commissionAmount?: boolean
   status?: boolean
   idempotencyKey?: boolean
+  type?: boolean
+  parentCommissionId?: boolean
+  mentorAmbassadorId?: boolean
   validationDeadline?: boolean
   paidAt?: boolean
   reversedAt?: boolean
@@ -933,7 +1032,7 @@ export type AmbassadorCommissionSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AmbassadorCommissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ambassadorId" | "customerId" | "paymentType" | "paymentId" | "eligibleAmount" | "commissionRate" | "commissionAmount" | "status" | "idempotencyKey" | "validationDeadline" | "paidAt" | "reversedAt" | "reversalReason" | "reversalAmount" | "createdAt" | "updatedAt", ExtArgs["result"]["ambassadorCommission"]>
+export type AmbassadorCommissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ambassadorId" | "customerId" | "paymentType" | "paymentId" | "eligibleAmount" | "commissionRate" | "commissionAmount" | "status" | "idempotencyKey" | "type" | "parentCommissionId" | "mentorAmbassadorId" | "validationDeadline" | "paidAt" | "reversedAt" | "reversalReason" | "reversalAmount" | "createdAt" | "updatedAt", ExtArgs["result"]["ambassadorCommission"]>
 export type AmbassadorCommissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ambassador?: boolean | Prisma.AmbassadorDefaultArgs<ExtArgs>
 }
@@ -960,6 +1059,9 @@ export type $AmbassadorCommissionPayload<ExtArgs extends runtime.Types.Extension
     commissionAmount: number
     status: string
     idempotencyKey: string
+    type: string
+    parentCommissionId: string | null
+    mentorAmbassadorId: string | null
     validationDeadline: Date | null
     paidAt: Date | null
     reversedAt: Date | null
@@ -1401,6 +1503,9 @@ export interface AmbassadorCommissionFieldRefs {
   readonly commissionAmount: Prisma.FieldRef<"AmbassadorCommission", 'Float'>
   readonly status: Prisma.FieldRef<"AmbassadorCommission", 'String'>
   readonly idempotencyKey: Prisma.FieldRef<"AmbassadorCommission", 'String'>
+  readonly type: Prisma.FieldRef<"AmbassadorCommission", 'String'>
+  readonly parentCommissionId: Prisma.FieldRef<"AmbassadorCommission", 'String'>
+  readonly mentorAmbassadorId: Prisma.FieldRef<"AmbassadorCommission", 'String'>
   readonly validationDeadline: Prisma.FieldRef<"AmbassadorCommission", 'DateTime'>
   readonly paidAt: Prisma.FieldRef<"AmbassadorCommission", 'DateTime'>
   readonly reversedAt: Prisma.FieldRef<"AmbassadorCommission", 'DateTime'>

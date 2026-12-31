@@ -43,9 +43,18 @@ export function calculateEligibleAmount(params: {
   return Math.max(0, params.actualPayment);
 }
 
+/** Read a setting with a numeric default fallback. */
+async function getNumericSetting(key: string, fallback: number): Promise<number> {
+  const s = await db.setting.findUnique({ where: { key } });
+  const v = s ? parseFloat(s.value) : NaN;
+  return isNaN(v) ? fallback : v;
+}
+
 /**
  * Record a commission for a confirmed payment.
  * Idempotent: safe to call multiple times with the same key.
+ * When mentor commissions are enabled and a mentor relationship exists,
+ * the commission pool is split: directShare% to the ambassador, mentorShare% to the mentor.
  */
 export async function recordCommission(params: {
   ambassadorId: string;
@@ -59,8 +68,8 @@ export async function recordCommission(params: {
   if (eligibleAmount <= 0) return;
 
   const idempotencyKey = `${paymentType}:${paymentId}:${ambassadorId}`;
-  const commissionAmount = parseFloat(((eligibleAmount * commissionRate) / 100).toFixed(2));
-  if (commissionAmount <= 0) return;
+  const totalCommissionAmount = parseFloat(((eligibleAmount * commissionRate) / 100).toFixed(2));
+  if (totalCommissionAmount <= 0) return;
 
   const validationDeadline = new Date(Date.now() + VALIDATION_DAYS * 24 * 60 * 60 * 1000);
 
@@ -68,52 +77,117 @@ export async function recordCommission(params: {
   const existing = await db.ambassadorCommission.findUnique({ where: { idempotencyKey } });
   if (existing) return;
 
+  // Check mentor commission settings
+  const mentorEnabled = (await db.setting.findUnique({ where: { key: "ambassador.mentorEnabled" } }))?.value === "true";
+  const directShare = await getNumericSetting("ambassador.directShare", 100);
+  const mentorShare = await getNumericSetting("ambassador.mentorShare", 0);
+
+  // Look up mentor relationship
+  let mentorAmbassadorId: string | undefined;
+  if (mentorEnabled && mentorShare > 0) {
+    const mentorRel = await db.ambassadorMentorRelationship.findUnique({
+      where: { ambassadorId },
+      select: { mentorId: true, status: true },
+    });
+    if (mentorRel?.status === "ACTIVE") mentorAmbassadorId = mentorRel.mentorId;
+  }
+
+  const directAmount = mentorAmbassadorId
+    ? parseFloat(((totalCommissionAmount * directShare) / 100).toFixed(2))
+    : totalCommissionAmount;
+  const mentorAmount = mentorAmbassadorId
+    ? parseFloat((totalCommissionAmount - directAmount).toFixed(2))
+    : 0;
+
   await db.$transaction(async (tx) => {
+    // Create DIRECT commission for the referring ambassador
     const commission = await tx.ambassadorCommission.create({
       data: {
         ambassadorId, customerId, paymentType, paymentId,
-        eligibleAmount, commissionRate, commissionAmount,
+        eligibleAmount, commissionRate, commissionAmount: directAmount,
         status: "PENDING",
         idempotencyKey,
+        type: "DIRECT",
         validationDeadline,
       },
     });
 
-    // Update ambassador pending balance
     await tx.ambassador.update({
       where: { id: ambassadorId },
-      data: {
-        pendingBalance: { increment: commissionAmount },
-        totalEarned: { increment: commissionAmount },
-      },
+      data: { pendingBalance: { increment: directAmount }, totalEarned: { increment: directAmount } },
     });
 
-    // Append to ledger
-    const ambassador = await tx.ambassador.findUnique({
-      where: { id: ambassadorId },
-      select: { pendingBalance: true },
-    });
+    const ambAfter = await tx.ambassador.findUnique({ where: { id: ambassadorId }, select: { pendingBalance: true } });
     await tx.ambassadorLedger.create({
       data: {
         ambassadorId,
         type: "COMMISSION_EARNED",
-        amount: commissionAmount,
-        reference: `Commission on ${paymentType} ${paymentId}`,
+        amount: directAmount,
+        reference: `Direct commission on ${paymentType} ${paymentId}`,
         commissionId: commission.id,
-        balance: ambassador?.pendingBalance ?? commissionAmount,
+        balance: ambAfter?.pendingBalance ?? directAmount,
       },
     });
 
-    // Notify ambassador
     await tx.ambassadorNotification.create({
       data: {
         ambassadorId,
         type: "commission_earned",
         title: "New commission earned!",
-        body: `A referred customer completed a $${eligibleAmount.toFixed(2)} payment. You earned $${commissionAmount.toFixed(2)} at ${commissionRate}%.`,
+        body: `A referred customer completed a $${eligibleAmount.toFixed(2)} payment. You earned $${directAmount.toFixed(2)} at ${commissionRate}%.`,
       },
     });
+
+    // Create MENTOR commission if applicable
+    if (mentorAmbassadorId && mentorAmount > 0) {
+      const mentorKey = `${paymentType}:${paymentId}:mentor:${mentorAmbassadorId}`;
+      const mentorCommission = await tx.ambassadorCommission.create({
+        data: {
+          ambassadorId: mentorAmbassadorId,
+          customerId,
+          paymentType,
+          paymentId,
+          eligibleAmount,
+          commissionRate: mentorShare,
+          commissionAmount: mentorAmount,
+          status: "PENDING",
+          idempotencyKey: mentorKey,
+          type: "MENTOR",
+          parentCommissionId: commission.id,
+          mentorAmbassadorId: ambassadorId,
+          validationDeadline,
+        },
+      });
+
+      await tx.ambassador.update({
+        where: { id: mentorAmbassadorId },
+        data: { pendingBalance: { increment: mentorAmount }, totalEarned: { increment: mentorAmount } },
+      });
+
+      const mentorAfter = await tx.ambassador.findUnique({ where: { id: mentorAmbassadorId }, select: { pendingBalance: true } });
+      await tx.ambassadorLedger.create({
+        data: {
+          ambassadorId: mentorAmbassadorId,
+          type: "COMMISSION_EARNED",
+          amount: mentorAmount,
+          reference: `Mentor commission on ${paymentType} ${paymentId} (via ${ambassadorId})`,
+          commissionId: mentorCommission.id,
+          balance: mentorAfter?.pendingBalance ?? mentorAmount,
+        },
+      });
+
+      await tx.ambassadorNotification.create({
+        data: {
+          ambassadorId: mentorAmbassadorId,
+          type: "commission_earned",
+          title: "Mentor commission earned!",
+          body: `Your ambassador network generated a $${eligibleAmount.toFixed(2)} payment. You earned $${mentorAmount.toFixed(2)} as mentor.`,
+        },
+      });
+    }
   });
+
+  const commissionAmount = directAmount;
 
   // Send SMS + email notification (non-fatal)
   try {

@@ -7,7 +7,7 @@ import { signOut, useSession } from "next-auth/react";
 import Image from "next/image";
 import {
   Wrench, Star, Info, Mail, ShoppingBag, Images,
-  Calendar, User, LogOut, ShieldCheck, Phone, Menu, X, Thermometer, Building2,
+  Calendar, User, LogOut, ShieldCheck, Phone, Menu, X, Thermometer, Building2, Award,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
@@ -17,6 +17,7 @@ function getRoleHome(role: string | undefined): { href: string; label: string } 
   if (role === "TECHNICIAN") return { href: "/technician", label: "Technician App" };
   if (role === "DISPATCHER") return { href: "/dispatcher", label: "Dispatch" };
   if (role === "MANAGER" || role === "CUSTOMER_SERVICE_REP") return { href: "/call-center", label: "Call Center" };
+  if (role === "AMBASSADOR") return { href: "/ambassador/dashboard", label: "Ambassador Portal" };
   if (role && ["PM_OWNER","PM_MANAGER","PM_ACCOUNTING","PM_COORDINATOR","PM_VIEWER"].includes(role))
     return { href: "/pm-portal", label: "PM Portal" };
   return { href: "/portal", label: "My Portal" };
@@ -32,6 +33,7 @@ const navLinks = [
   { href: "/store",                 label: "Store",              icon: ShoppingBag },
   { href: "/gallery",               label: "Project Gallery",    icon: Images },
   { href: "/contact",               label: "Contact",            icon: Mail },
+  { href: "/become-an-ambassador",  label: "Earn with Us",       icon: Award },
 ];
 
 export default function Header() {

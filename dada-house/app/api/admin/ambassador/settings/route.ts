@@ -13,6 +13,10 @@ const DEFAULTS = {
   "ambassador.selfReferralPrevention": "true",
   "ambassador.newCustomersOnly": "false",
   "ambassador.maxPayoutPerMonth": "0",            // 0 = no limit
+  "ambassador.autoApproval": "false",             // auto-approve applications
+  "ambassador.mentorEnabled": "false",            // 2-level mentor commissions
+  "ambassador.directShare": "80",                 // % of commission pool to direct ambassador
+  "ambassador.mentorShare": "20",                 // % of commission pool to mentor
 };
 
 export async function GET(req: NextRequest) {

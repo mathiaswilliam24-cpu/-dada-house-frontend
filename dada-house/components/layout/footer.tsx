@@ -30,6 +30,7 @@ const accountLinks = [
   { href: "/auth/login", label: "Sign In" },
   { href: "/auth/register", label: "Create Account" },
   { href: "/dashboard", label: "Client Dashboard" },
+  { href: "/become-an-ambassador", label: "Become an Ambassador" },
 ];
 
 export default function Footer() {

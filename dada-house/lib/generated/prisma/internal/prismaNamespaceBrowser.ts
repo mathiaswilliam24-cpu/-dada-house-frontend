@@ -252,7 +252,9 @@ export const ModelName = {
   PayoutRequest: 'PayoutRequest',
   CommissionRateHistory: 'CommissionRateHistory',
   AmbassadorNotification: 'AmbassadorNotification',
-  AmbassadorAuditLog: 'AmbassadorAuditLog'
+  AmbassadorAuditLog: 'AmbassadorAuditLog',
+  AmbassadorApplication: 'AmbassadorApplication',
+  AmbassadorMentorRelationship: 'AmbassadorMentorRelationship'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -4182,6 +4184,8 @@ export const AmbassadorScalarFieldEnum = {
   inviteToken: 'inviteToken',
   inviteExpiresAt: 'inviteExpiresAt',
   invitedAt: 'invitedAt',
+  applicationId: 'applicationId',
+  qrCodeUrl: 'qrCodeUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4290,6 +4294,9 @@ export const AmbassadorCommissionScalarFieldEnum = {
   commissionAmount: 'commissionAmount',
   status: 'status',
   idempotencyKey: 'idempotencyKey',
+  type: 'type',
+  parentCommissionId: 'parentCommissionId',
+  mentorAmbassadorId: 'mentorAmbassadorId',
   validationDeadline: 'validationDeadline',
   paidAt: 'paidAt',
   reversedAt: 'reversedAt',
@@ -4375,6 +4382,48 @@ export const AmbassadorAuditLogScalarFieldEnum = {
 } as const
 
 export type AmbassadorAuditLogScalarFieldEnum = (typeof AmbassadorAuditLogScalarFieldEnum)[keyof typeof AmbassadorAuditLogScalarFieldEnum]
+
+
+export const AmbassadorApplicationScalarFieldEnum = {
+  id: 'id',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  phone: 'phone',
+  state: 'state',
+  city: 'city',
+  zipCode: 'zipCode',
+  status: 'status',
+  source: 'source',
+  inviteToken: 'inviteToken',
+  referringAmbassadorId: 'referringAmbassadorId',
+  existingCustomerId: 'existingCustomerId',
+  existingUserId: 'existingUserId',
+  termsAcceptedAt: 'termsAcceptedAt',
+  reviewedBy: 'reviewedBy',
+  reviewedAt: 'reviewedAt',
+  rejectionReason: 'rejectionReason',
+  additionalInfoRequest: 'additionalInfoRequest',
+  adminNotes: 'adminNotes',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AmbassadorApplicationScalarFieldEnum = (typeof AmbassadorApplicationScalarFieldEnum)[keyof typeof AmbassadorApplicationScalarFieldEnum]
+
+
+export const AmbassadorMentorRelationshipScalarFieldEnum = {
+  id: 'id',
+  ambassadorId: 'ambassadorId',
+  mentorId: 'mentorId',
+  sourceAttributionId: 'sourceAttributionId',
+  status: 'status',
+  startedAt: 'startedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AmbassadorMentorRelationshipScalarFieldEnum = (typeof AmbassadorMentorRelationshipScalarFieldEnum)[keyof typeof AmbassadorMentorRelationshipScalarFieldEnum]
 
 
 export const SortOrder = {
