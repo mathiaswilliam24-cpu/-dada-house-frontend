@@ -115,14 +115,35 @@ export async function recordCommission(params: {
     });
   });
 
-  // Send SMS notification (non-fatal)
+  // Send SMS + email notification (non-fatal)
   try {
-    const ambassador = await db.ambassador.findUnique({ where: { id: ambassadorId }, select: { phone: true, firstName: true } });
-    if (ambassador?.phone) {
-      const { sendSMS } = await import("@/lib/twilio");
-      await sendSMS(ambassador.phone,
-        `🎉 DADA HOUSE: Hi ${ambassador.firstName}! A referred customer paid $${eligibleAmount.toFixed(2)}. You earned $${commissionAmount.toFixed(2)} commission. Check your Ambassador Portal.`
-      );
+    const ambassador = await db.ambassador.findUnique({ where: { id: ambassadorId }, select: { phone: true, email: true, firstName: true, pendingBalance: true } });
+    if (ambassador) {
+      if (ambassador.phone) {
+        const { sendSMS } = await import("@/lib/twilio");
+        await sendSMS(ambassador.phone,
+          `🎉 DADA HOUSE: Hi ${ambassador.firstName}! A referred customer paid $${eligibleAmount.toFixed(2)}. You earned $${commissionAmount.toFixed(2)} commission. Check your Ambassador Portal.`
+        ).catch(() => {});
+      }
+      if (ambassador.email) {
+        const { resend, FROM_EMAIL } = await import("@/lib/resend");
+        const { commissionEarnedHtml, getPortalUrl } = await import("@/lib/ambassador-emails");
+        await resend.emails.send({
+          from: FROM_EMAIL,
+          to: ambassador.email,
+          subject: `🎉 You earned $${commissionAmount.toFixed(2)} — DADA HOUSE Commission`,
+          html: commissionEarnedHtml({
+            firstName: ambassador.firstName,
+            commissionAmount,
+            eligibleAmount,
+            commissionRate,
+            paymentType,
+            pendingBalance: ambassador.pendingBalance,
+            validationDays: VALIDATION_DAYS,
+            portalUrl: getPortalUrl(),
+          }),
+        }).catch(() => {});
+      }
     }
   } catch { /* non-fatal */ }
 }

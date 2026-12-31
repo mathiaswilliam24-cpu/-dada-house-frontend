@@ -67,10 +67,30 @@ export async function POST(req: NextRequest) {
   }
 
   // Link ambassador to user and invalidate invite token
-  await db.ambassador.update({
+  const linked = await db.ambassador.update({
     where: { id: ambassador.id },
     data: { userId: user.id, inviteToken: null, inviteExpiresAt: null },
+    include: { referralLinks: { take: 1, orderBy: { createdAt: "asc" }, select: { code: true } } },
   });
+
+  // Welcome email (non-fatal)
+  try {
+    const { resend, FROM_EMAIL } = await import("@/lib/resend");
+    const { ambassadorWelcomeHtml, getPortalUrl } = await import("@/lib/ambassador-emails");
+    const baseUrl = process.env.NEXTAUTH_URL ?? "https://dada-house.com";
+    const code = linked.referralLinks[0]?.code ?? "";
+    await resend.emails.send({
+      from: FROM_EMAIL,
+      to: ambassador.email,
+      subject: "Your DADA HOUSE Ambassador Portal is ready!",
+      html: ambassadorWelcomeHtml({
+        firstName: ambassador.firstName,
+        referralCode: code,
+        referralUrl: code ? `${baseUrl}/rewards/${code}` : baseUrl,
+        portalUrl: getPortalUrl(),
+      }),
+    });
+  } catch { /* non-fatal */ }
 
   return NextResponse.json({ success: true, email: ambassador.email });
 }

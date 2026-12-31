@@ -140,20 +140,22 @@ export async function POST(req: NextRequest) {
   if (d.sendInvite) {
     try {
       const { resend, FROM_EMAIL } = await import("@/lib/resend");
+      const { ambassadorInviteHtml } = await import("@/lib/ambassador-emails");
       const activateUrl = `${BASE_URL}/ambassador/activate?token=${inviteToken}`;
       const refUrl = `${BASE_URL}/rewards/${code}`;
       await resend.emails.send({
         from: FROM_EMAIL,
         to: d.email,
-        subject: "You're a DADA HOUSE Brand Ambassador! 🏠",
-        html: `<h2>Welcome, ${d.firstName}!</h2>
-<p>You've been invited to join the DADA HOUSE Brand Ambassador Program.</p>
-<p><strong>Your referral link:</strong> <a href="${refUrl}">${refUrl}</a></p>
-<p><strong>Your referral code:</strong> ${code}</p>
-<p><strong>Your commission rate:</strong> ${ambassador.commissionRate}% on every eligible customer payment</p>
-<p><a href="${activateUrl}" style="background:#1B3FA8;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;display:inline-block;margin:16px 0;">Activate Your Ambassador Portal</a></p>
-<p>This activation link expires in 7 days. Contact us if you need a new one.</p>
-<p>Thank you for partnering with DADA HOUSE!</p>`,
+        subject: `You're a DADA HOUSE Brand Ambassador, ${d.firstName}! 🏠`,
+        html: ambassadorInviteHtml({
+          firstName: d.firstName,
+          lastName: d.lastName,
+          email: d.email,
+          referralCode: code,
+          commissionRate: ambassador.commissionRate,
+          activateUrl,
+          referralUrl: refUrl,
+        }),
       });
     } catch { /* non-fatal */ }
   }
@@ -205,6 +207,26 @@ export async function PATCH(req: NextRequest) {
             ? `🎉 DADA HOUSE: Your ambassador commission rate increased from ${before.commissionRate}% to ${updates.commissionRate}%! Future referral payments now earn ${updates.commissionRate}%.`
             : `DADA HOUSE: Your commission rate has been updated from ${before.commissionRate}% to ${updates.commissionRate}%. This applies to future payments only.`
         );
+      } catch { /* non-fatal */ }
+    }
+
+    if (before.email) {
+      try {
+        const { resend, FROM_EMAIL } = await import("@/lib/resend");
+        const { commissionRateChangedHtml, getPortalUrl } = await import("@/lib/ambassador-emails");
+        await resend.emails.send({
+          from: FROM_EMAIL,
+          to: before.email,
+          subject: isIncrease
+            ? `🚀 Your commission rate increased to ${updates.commissionRate}% — DADA HOUSE`
+            : `Commission rate update — DADA HOUSE`,
+          html: commissionRateChangedHtml({
+            firstName: before.firstName,
+            oldRate: before.commissionRate,
+            newRate: updates.commissionRate,
+            portalUrl: getPortalUrl(),
+          }),
+        });
       } catch { /* non-fatal */ }
     }
   }

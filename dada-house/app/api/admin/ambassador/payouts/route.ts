@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/api-auth";
 import { db } from "@/lib/db";
+import { resend, FROM_EMAIL } from "@/lib/resend";
+import { payoutStatusHtml, getPortalUrl } from "@/lib/ambassador-emails";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +37,7 @@ export async function PATCH(req: NextRequest) {
       reviewedBy: auth.id,
       paidAt: status === "PAID" ? new Date() : undefined,
     },
+    include: { ambassador: { select: { firstName: true, email: true, phone: true } } },
   });
 
   // When marked PAID: move approved balance → paid balance
@@ -54,19 +57,47 @@ export async function PATCH(req: NextRequest) {
         amount: -payout.amount,
         reference: `Payout ${id}`,
         payoutId: id,
-        balance: 0, // approximation; exact balance would need a query
+        balance: 0,
         createdBy: auth.id,
       },
     });
+  }
 
+  // Notification + email for all meaningful status changes
+  const NOTIFY_STATUSES = ["UNDER_REVIEW", "APPROVED", "PROCESSING", "PAID", "REJECTED", "CANCELLED"];
+  if (NOTIFY_STATUSES.includes(status)) {
+    const statusTitles: Record<string, string> = {
+      UNDER_REVIEW: "Payout under review",
+      APPROVED: "Payout approved!",
+      PROCESSING: "Payout processing",
+      PAID: "Payout completed!",
+      REJECTED: "Payout not processed",
+      CANCELLED: "Payout cancelled",
+    };
     await db.ambassadorNotification.create({
       data: {
         ambassadorId: payout.ambassadorId,
-        type: "payout_completed",
-        title: "Payout completed!",
-        body: `Your payout of $${payout.amount.toFixed(2)} has been processed via ${payout.method}.`,
+        type: `payout_${status.toLowerCase()}`,
+        title: statusTitles[status] ?? "Payout update",
+        body: `Your payout of $${payout.amount.toFixed(2)} via ${payout.method} is now: ${status}.${adminNotes ? ` Note: ${adminNotes}` : ""}`,
       },
-    });
+    }).catch(() => {});
+
+    if (updated.ambassador?.email) {
+      resend.emails.send({
+        from: FROM_EMAIL,
+        to: updated.ambassador.email,
+        subject: `${statusTitles[status] ?? "Payout update"} — DADA HOUSE`,
+        html: payoutStatusHtml({
+          firstName: updated.ambassador.firstName,
+          amount: payout.amount,
+          method: payout.method,
+          status,
+          adminNotes,
+          portalUrl: getPortalUrl(),
+        }),
+      }).catch(() => {});
+    }
   }
 
   return NextResponse.json({ payout: updated });
