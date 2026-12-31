@@ -2,21 +2,38 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Gift, Loader2, Sparkles, CheckCircle2, ArrowDownCircle, ArrowUpCircle } from "lucide-react";
+import { Gift, Loader2, Sparkles, CheckCircle2, ArrowDownCircle, ArrowUpCircle, Users } from "lucide-react";
 
 type Tx = { id: string; type: string; points: number; description: string; createdAt: string };
 type Bill = { kind: "estimate" | "invoice"; id: string; number: string; due: number; loyaltyDiscount: number };
 type Data = { linked: boolean; balance: number; value: number; totalEarned?: number; totalSpent?: number; transactions: Tx[]; bills: Bill[] };
+type Referral = {
+  linked: boolean; referred?: boolean; rewardGranted?: boolean;
+  rewardType?: string; rewardAmount?: number; rewardGrantedAt?: string; rewardExpirationDays?: number;
+  campaignName?: string; ambassadorName?: string; registeredAt?: string; status?: string;
+};
 
 const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
 
+function rewardLabel(type?: string, amount?: number): string {
+  if (!type) return "";
+  if (type === "loyalty_points") return `${(amount ?? 0).toLocaleString()} bonus points`;
+  if (type === "promo_credit") return `$${(amount ?? 0).toFixed(2)} promo credit`;
+  if (type === "percentage_discount") return `${amount ?? 0}% off your next service`;
+  if (type === "fixed_discount") return `$${(amount ?? 0).toFixed(2)} off your next service`;
+  if (type === "free_service") return "Free service included";
+  return "Special reward";
+}
+
 export default function RewardsPage() {
   const [data, setData] = useState<Data | null>(null);
+  const [referral, setReferral] = useState<Referral | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const load = useCallback(() => {
     fetch("/api/client/loyalty").then((r) => r.json()).then(setData).catch(() => setData({ linked: false, balance: 0, value: 0, transactions: [], bills: [] }));
+    fetch("/api/client/referral-reward").then((r) => r.json()).then(setReferral).catch(() => null);
   }, []);
   useEffect(load, [load]);
 
@@ -57,6 +74,37 @@ export default function RewardsPage() {
               <div className="bg-white/10 rounded-xl p-3"><p className="text-white/60 text-xs">Used (lifetime)</p><p className="font-bold">{(data.totalSpent ?? 0).toLocaleString()}</p></div>
             </div>
           </div>
+
+          {/* Referral reward banner */}
+          {referral?.referred && (
+            <div className={`rounded-2xl p-5 mb-6 border ${referral.rewardGranted ? "bg-green-50 border-green-200" : "bg-blue-50 border-blue-200"}`}>
+              <div className="flex items-start gap-3">
+                <Users className={`w-5 h-5 mt-0.5 shrink-0 ${referral.rewardGranted ? "text-green-600" : "text-blue-600"}`} />
+                <div className="flex-1 min-w-0">
+                  <p className={`font-bold text-sm ${referral.rewardGranted ? "text-green-800" : "text-blue-800"}`}>
+                    {referral.rewardGranted ? "Referral reward claimed!" : "Referral reward pending"}
+                  </p>
+                  {referral.campaignName && (
+                    <p className="text-xs text-gray-500 mt-0.5">{referral.campaignName}</p>
+                  )}
+                  {referral.rewardType && (
+                    <p className={`text-sm font-medium mt-1 ${referral.rewardGranted ? "text-green-700" : "text-blue-700"}`}>
+                      {rewardLabel(referral.rewardType, referral.rewardAmount)}
+                    </p>
+                  )}
+                  {referral.rewardGranted && referral.rewardGrantedAt && (
+                    <p className="text-xs text-gray-500 mt-1">Granted on {new Date(referral.rewardGrantedAt).toLocaleDateString()}</p>
+                  )}
+                  {!referral.rewardGranted && (
+                    <p className="text-xs text-gray-500 mt-1">Your reward will appear after your first completed appointment.</p>
+                  )}
+                  {referral.rewardExpirationDays != null && referral.rewardExpirationDays > 0 && (
+                    <p className="text-xs text-gray-500 mt-0.5">Valid for {referral.rewardExpirationDays} days after granting.</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="bg-white border border-gray-200 rounded-2xl p-5 mb-6 text-sm text-gray-600">
             <p className="font-bold text-gray-900 mb-2 flex items-center gap-2"><Sparkles className="w-4 h-4 text-[#F7921A]" /> How it works</p>

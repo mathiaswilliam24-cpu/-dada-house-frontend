@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
-import { Star, Loader2, CheckCircle2, UserPlus, User, Gift } from "lucide-react";
+import { Star, Loader2, CheckCircle2, UserPlus, User, Gift, Megaphone } from "lucide-react";
+import Link from "next/link";
 import { formatCurrency } from "@/lib/utils";
 
 const PRESETS = [
@@ -78,9 +79,17 @@ export default function PromoPointsPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Promo Points</h1>
-        <p className="text-gray-500 text-sm mt-0.5">Give loyalty points to prospects or existing customers to attract them</p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Promo Points</h1>
+          <p className="text-gray-500 text-sm mt-0.5">Give loyalty points to prospects or existing customers to attract them</p>
+        </div>
+        <Link
+          href="/admin/mkt/sms/points"
+          className="flex items-center gap-2 px-4 py-2.5 bg-[#1B3FA8] text-white text-sm font-semibold rounded-xl hover:bg-[#1535A0] shrink-0"
+        >
+          <Megaphone className="w-4 h-4" /> Launch as Campaign
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

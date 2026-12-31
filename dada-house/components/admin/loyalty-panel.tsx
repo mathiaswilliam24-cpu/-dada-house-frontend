@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Star, Plus, Minus, Loader2, CheckCircle, ChevronDown, ChevronUp, Gift } from "lucide-react";
+import { Star, Plus, Minus, Loader2, CheckCircle, ChevronDown, ChevronUp, Gift, Bell } from "lucide-react";
 
 type Transaction = {
   id: string;
@@ -32,6 +32,9 @@ export default function LoyaltyPanel({ customerId }: { customerId: string }) {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+  const [notifying, setNotifying] = useState(false);
+  const [notified, setNotified] = useState(false);
+  const [notifyError, setNotifyError] = useState("");
 
   async function load() {
     setLoading(true);
@@ -130,15 +133,41 @@ export default function LoyaltyPanel({ customerId }: { customerId: string }) {
             </div>
           )}
 
-          {/* Adjust button */}
+          {/* Action buttons */}
           {!showAdjust ? (
-            <button
-              onClick={() => setShowAdjust(true)}
-              className="flex items-center gap-2 text-xs font-bold text-[#1B3FA8] hover:text-[#0D1D5E] transition-colors"
-            >
-              <Star size={13} />
-              Manual adjustment
-            </button>
+            <div className="flex items-center gap-4 flex-wrap">
+              <button
+                onClick={() => setShowAdjust(true)}
+                className="flex items-center gap-2 text-xs font-bold text-[#1B3FA8] hover:text-[#0D1D5E] transition-colors"
+              >
+                <Star size={13} />
+                Manual adjustment
+              </button>
+              {balance > 0 && (
+                <button
+                  onClick={async () => {
+                    setNotifying(true); setNotifyError("");
+                    try {
+                      const res = await fetch(`/api/admin/customers/${customerId}/notify-points`, { method: "POST" });
+                      const d = await res.json();
+                      if (!res.ok) throw new Error(d.error ?? "Error");
+                      setNotified(true);
+                      setTimeout(() => setNotified(false), 3000);
+                    } catch (err) {
+                      setNotifyError(err instanceof Error ? err.message : "Error");
+                      setTimeout(() => setNotifyError(""), 4000);
+                    } finally {
+                      setNotifying(false);
+                    }
+                  }}
+                  disabled={notifying || notified}
+                  className="flex items-center gap-2 text-xs font-bold text-green-700 hover:text-green-900 transition-colors disabled:opacity-60"
+                >
+                  {notifying ? <Loader2 size={13} className="animate-spin" /> : notified ? <CheckCircle size={13} /> : <Bell size={13} />}
+                  {notified ? "SMS sent!" : "Notify points"}
+                </button>
+              )}
+            </div>
           ) : (
             <form onSubmit={handleAdjust} className="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
               <p className="text-xs font-bold text-amber-800">Manual points adjustment</p>
@@ -191,6 +220,8 @@ export default function LoyaltyPanel({ customerId }: { customerId: string }) {
               </div>
             </div>
           )}
+
+          {notifyError && <p className="text-xs text-red-500">{notifyError}</p>}
 
           {transactions.length === 0 && !account && (
             <p className="text-xs text-slate-400 text-center py-2">No transactions yet — points are earned starting with the first paid invoice</p>

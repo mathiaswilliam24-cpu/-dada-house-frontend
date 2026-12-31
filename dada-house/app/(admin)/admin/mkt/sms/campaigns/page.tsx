@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
-import { MessageSquare, Plus, X, Loader2, Play, Pause, Square, ChevronDown, ChevronUp, Send } from "lucide-react";
+import { MessageSquare, Plus, X, Loader2, Play, Pause, Square, ChevronDown, ChevronUp, Send, Gift } from "lucide-react";
+import Link from "next/link";
 
 type SmsCampaign = {
   id: string; name: string; body: string; status: string;
@@ -125,10 +126,16 @@ export default function SmsCampaignsPage() {
           <h1 className="text-2xl font-black text-[#0A1628]">SMS Campaigns</h1>
           <p className="text-slate-400 text-sm mt-0.5">{campaigns.length} campaigns</p>
         </div>
-        <button onClick={() => setShowNew(true)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F97316] text-white text-sm font-black rounded-xl hover:bg-orange-600">
-          <Plus size={16} /> New SMS Campaign
-        </button>
+        <div className="flex items-center gap-2">
+          <Link href="/admin/mkt/sms/points"
+            className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#1B3FA8] text-[#1B3FA8] text-sm font-bold rounded-xl hover:bg-blue-50">
+            <Gift size={16} /> Points Campaigns
+          </Link>
+          <button onClick={() => setShowNew(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F97316] text-white text-sm font-black rounded-xl hover:bg-orange-600">
+            <Plus size={16} /> New SMS Campaign
+          </button>
+        </div>
       </div>
 
       {loading ? (

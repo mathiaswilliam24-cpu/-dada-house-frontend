@@ -43,6 +43,11 @@ type Customer = {
   reviews: Review[];
   properties: Property[];
   servicePlans: ServicePlan[];
+  address?: string | null;
+  city?: string | null;
+  state?: string | null;
+  zipCode?: string | null;
+  totalPaid?: number;
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -152,6 +157,12 @@ export function CustomerDetailClient({ customerId }: { customerId: string }) {
   const [convertDone, setConvertDone]           = useState<{ userId: string; email: string; linked: number; alreadyExisted: boolean } | null>(null);
   const [copied, setCopied]                     = useState(false);
 
+  // Edit profile modal
+  const [showEditModal, setShowEditModal]       = useState(false);
+  const [editForm, setEditForm]                 = useState({ firstName: "", lastName: "", email: "", phone: "", address: "", city: "", state: "", zipCode: "" });
+  const [editSaving, setEditSaving]             = useState(false);
+  const [editError, setEditError]               = useState("");
+
   // Reset & send credentials (registered clients)
   const [showResetModal, setShowResetModal]     = useState(false);
   const [resetPw, setResetPw]                   = useState("");
@@ -198,6 +209,39 @@ export function CustomerDetailClient({ customerId }: { customerId: string }) {
       setResetDone(true);
     } catch (e) { setResetError(e instanceof Error ? e.message : "Error"); }
     finally { setResetLoading(false); }
+  }
+
+  function openEditModal() {
+    if (!customer) return;
+    const nameParts = (customer.name ?? "").trim().split(/\s+/);
+    setEditForm({
+      firstName: nameParts[0] ?? "",
+      lastName: nameParts.slice(1).join(" ") ?? "",
+      email: customer.email ?? "",
+      phone: customer.phone ?? "",
+      address: customer.address ?? "",
+      city: customer.city ?? "",
+      state: customer.state ?? "",
+      zipCode: customer.zipCode ?? "",
+    });
+    setEditError("");
+    setShowEditModal(true);
+  }
+
+  async function saveEdit(e: React.FormEvent) {
+    e.preventDefault();
+    setEditSaving(true); setEditError("");
+    try {
+      const res = await fetch(`/api/admin/customers/${encodedId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(editForm),
+      });
+      if (!res.ok) { const d = await res.json(); throw new Error(d.error ?? "Error"); }
+      setShowEditModal(false);
+      await load();
+    } catch (e) { setEditError(e instanceof Error ? e.message : "Error"); }
+    finally { setEditSaving(false); }
   }
 
   const load = useCallback(async () => {
@@ -414,7 +458,7 @@ export function CustomerDetailClient({ customerId }: { customerId: string }) {
     <div className="text-center py-20 text-red-500">{error || "Not found"}</div>
   );
 
-  const totalSpent = customer.appointments
+  const totalSpent = customer.totalPaid ?? customer.appointments
     .filter(a => a.invoice?.status === "PAID")
     .reduce((s, a) => s + (a.invoice?.amount ?? 0), 0);
   const completed = customer.appointments.filter(a => a.status === "COMPLETED").length;
@@ -439,7 +483,16 @@ export function CustomerDetailClient({ customerId }: { customerId: string }) {
             </span>
           </div>
           <div className="flex-1 min-w-0">
-            <h1 className="text-xl font-bold text-gray-900">{customer.name ?? "(No name)"}</h1>
+            <div className="flex items-center gap-2">
+              <h1 className="text-xl font-bold text-gray-900">{customer.name ?? "(No name)"}</h1>
+              <button
+                onClick={openEditModal}
+                title="Edit profile"
+                className="p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+              >
+                <Pencil className="w-4 h-4" />
+              </button>
+            </div>
             <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5">
               <span className="flex items-center gap-1.5 text-sm text-gray-500"><Mail className="w-3.5 h-3.5" /> {customer.email}</span>
               {customer.phone && <span className="flex items-center gap-1.5 text-sm text-gray-500"><Phone className="w-3.5 h-3.5" /> {customer.phone}</span>}
@@ -1361,6 +1414,78 @@ export function CustomerDetailClient({ customerId }: { customerId: string }) {
       )}
 
       {/* ── Reset & Send Credentials Modal ───────────────────────────────── */}
+      {/* ── Edit Profile Modal ───────────────────────────────────────────────── */}
+      {showEditModal && customer && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg">
+            <div className="flex items-center justify-between p-5 border-b border-gray-100">
+              <h2 className="text-lg font-bold text-gray-900">Edit Customer Profile</h2>
+              <button onClick={() => setShowEditModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <X className="w-4 h-4 text-gray-500" />
+              </button>
+            </div>
+            <form onSubmit={saveEdit} className="p-5 space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs text-gray-500 font-medium mb-1 block">First Name</label>
+                  <input type="text" value={editForm.firstName} onChange={e => setEditForm(p => ({ ...p, firstName: e.target.value }))}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200" />
+                </div>
+                <div>
+                  <label className="text-xs text-gray-500 font-medium mb-1 block">Last Name</label>
+                  <input type="text" value={editForm.lastName} onChange={e => setEditForm(p => ({ ...p, lastName: e.target.value }))}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs text-gray-500 font-medium mb-1 block">Email</label>
+                  <input type="email" value={editForm.email} onChange={e => setEditForm(p => ({ ...p, email: e.target.value }))}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200" />
+                </div>
+                <div>
+                  <label className="text-xs text-gray-500 font-medium mb-1 block">Phone</label>
+                  <input type="tel" value={editForm.phone} onChange={e => setEditForm(p => ({ ...p, phone: e.target.value }))}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200" />
+                </div>
+              </div>
+              <div>
+                <label className="text-xs text-gray-500 font-medium mb-1 block">Street Address</label>
+                <input type="text" placeholder="123 Main St" value={editForm.address} onChange={e => setEditForm(p => ({ ...p, address: e.target.value }))}
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200" />
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="text-xs text-gray-500 font-medium mb-1 block">City</label>
+                  <input type="text" value={editForm.city} onChange={e => setEditForm(p => ({ ...p, city: e.target.value }))}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200" />
+                </div>
+                <div>
+                  <label className="text-xs text-gray-500 font-medium mb-1 block">State</label>
+                  <input type="text" maxLength={2} placeholder="TX" value={editForm.state} onChange={e => setEditForm(p => ({ ...p, state: e.target.value.toUpperCase() }))}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200" />
+                </div>
+                <div>
+                  <label className="text-xs text-gray-500 font-medium mb-1 block">ZIP Code</label>
+                  <input type="text" value={editForm.zipCode} onChange={e => setEditForm(p => ({ ...p, zipCode: e.target.value }))}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200" />
+                </div>
+              </div>
+              {editError && <p className="text-sm text-red-600 bg-red-50 px-3 py-2 rounded-xl">{editError}</p>}
+              <div className="flex gap-3 pt-1">
+                <button type="button" onClick={() => setShowEditModal(false)}
+                  className="flex-1 py-2.5 border border-gray-200 rounded-xl text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
+                <button type="submit" disabled={editSaving}
+                  className="flex-1 py-2.5 bg-[#1B3FA8] text-white rounded-xl text-sm font-bold hover:bg-[#1A3490] disabled:opacity-50 flex items-center justify-center gap-2">
+                  {editSaving && <Loader2 className="w-4 h-4 animate-spin" />}
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       {showResetModal && customer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Plus, Trash2, Calculator, ChevronDown } from "lucide-react";
 
-type Customer = { id: string | null; name?: string; firstName?: string; lastName?: string | null; phone?: string; email: string | null };
+type Customer = { id: string | null; name?: string; firstName?: string; lastName?: string | null; phone?: string; email: string | null; address?: string | null; city?: string | null; state?: string | null; zipCode?: string | null };
 type Project = { id: string; name: string; address: string | null };
 type LineItem = { description: string; originalQty: number; completedQty: number; unitPrice: number; total: number; notes: string };
 
@@ -162,7 +162,7 @@ export default function CreateAdjustmentPage() {
                     className="w-full text-left px-4 py-2.5 hover:bg-gray-50 text-sm"
                     onClick={async () => {
                       const displayName =
-                        (c.name && c.name !== "(No name)")
+                        (c.name && c.name !== "(No name)" && c.name !== "")
                           ? c.name
                           : (`${c.firstName ?? ""} ${c.lastName ?? ""}`.trim() || c.email || c.phone || "(No name)");
                       setCustomerSearch("");
@@ -179,12 +179,13 @@ export default function CreateAdjustmentPage() {
                         customerId = data.customerId ?? null;
                       }
                       if (!customerId) return;
-                      setForm((p) => ({ ...p, customerId, customerName: displayName }));
+                      const fullAddress = [c.address, c.city, c.state, c.zipCode].filter(Boolean).join(", ");
+                      setForm((p) => ({ ...p, customerId, customerName: displayName, propertyAddress: fullAddress || p.propertyAddress }));
                     }}
                   >
                     <div className="flex flex-col">
                       <span className="font-medium text-gray-900">
-                        {(c.name && c.name !== "(No name)")
+                        {(c.name && c.name !== "(No name)" && c.name !== "")
                           ? c.name
                           : (`${c.firstName ?? ""} ${c.lastName ?? ""}`.trim() || c.email || c.phone || "(No name)")}
                       </span>

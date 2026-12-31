@@ -10,7 +10,8 @@ import {
   PhoneCall, Phone, MessageSquare, Contact, ClipboardCheck, Wrench, Gauge,
   DollarSign, Clock, Calculator, PiggyBank, LineChart, Target, Wallet, Users2, FileBarChart, BarChart2, Archive, Receipt, Building2, Bot,
   FileSignature, FilePlus, PenTool, AlertTriangle, CheckSquare, History, Gavel,
-  CreditCard, RefreshCcw, BadgeDollarSign, Hourglass, Gift } from "lucide-react";
+  CreditCard, RefreshCcw, BadgeDollarSign, Hourglass, Gift,
+  UserCheck, Link2, Award, TrendingDown, Banknote, Image as ImageIcon, Share2, ClipboardCopy } from "lucide-react";
 
 import { signOut } from "@/auth";
 import { StaffPushPrompt } from "@/components/call-center/staff-push-prompt";
@@ -158,6 +159,21 @@ const navGroups: NavGroup[] = [
       { href: "/admin/mkt/sms/inbox", label: "SMS Inbox", icon: MessageCircle },
       { href: "/admin/mkt/sms/consent", label: "SMS Consent", icon: Shield },
       { href: "/admin/mkt/sms/analytics", label: "SMS Analytics", icon: BarChart2 },
+    ],
+  },
+  {
+    label: "AMBASSADOR PROGRAM",
+    items: [
+      { href: "/admin/ambassador", label: "Overview", icon: Award },
+      { href: "/admin/ambassador/ambassadors", label: "Ambassadors", icon: UserCheck },
+      { href: "/admin/ambassador/campaigns", label: "Reward Campaigns", icon: Megaphone },
+      { href: "/admin/ambassador/links", label: "Referral Links", icon: Link2 },
+      { href: "/admin/ambassador/attributions", label: "Referred Customers", icon: Users },
+      { href: "/admin/ambassador/commissions", label: "Commissions", icon: DollarSign },
+      { href: "/admin/ambassador/payouts", label: "Payout Requests", icon: Banknote },
+      { href: "/admin/ambassador/materials", label: "Marketing Materials", icon: ImageIcon },
+      { href: "/admin/ambassador/settings", label: "Program Settings", icon: Settings },
+      { href: "/admin/ambassador/audit", label: "Audit Logs", icon: History },
     ],
   },
   {
