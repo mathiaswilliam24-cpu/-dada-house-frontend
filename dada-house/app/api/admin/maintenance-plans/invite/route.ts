@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/api-auth";
-import { sendSMS } from "@/lib/twilio";
+import { sendOutboundSms } from "@/lib/messaging";
 import { z } from "zod";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     `Hi ${firstName}! DADA HOUSE HVAC Maintenance Plan — enroll online in under 5 min and protect your system year-round:\n${link}`;
 
   try {
-    await sendSMS(phone, message);
+    await sendOutboundSms(phone, message, { sentById: auth.id });
     return NextResponse.json({ success: true });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "SMS failed";

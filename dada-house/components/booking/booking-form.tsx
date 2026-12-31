@@ -15,8 +15,13 @@ import {
   Clock,
   AlertCircle,
   Loader2,
+  Paperclip,
+  X,
+  Video,
+  ImageIcon,
 } from "lucide-react";
 import { ALL_SLOTS } from "@/lib/slots";
+import { useUploadThing } from "@/lib/uploadthing-components";
 
 const services = [
   { label: "Air Conditioning", emoji: "❄️", color: "border-cyan-500/40 hover:border-cyan-400" },
@@ -73,12 +78,6 @@ function BookingFormInner() {
   const [countdown, setCountdown] = useState(0);
   const submitLockedUntil = useRef(0);
 
-  // Availability state
-  const [checkingAvailability, setCheckingAvailability] = useState(false);
-  const [slotUnavailable, setSlotUnavailable] = useState(false);
-  const [availableSlots, setAvailableSlots] = useState<string[]>(ALL_SLOTS);
-  const [slotsLoaded, setSlotsLoaded] = useState(false);
-
   const {
     register,
     handleSubmit,
@@ -96,6 +95,48 @@ function BookingFormInner() {
       photos: [],
     },
   });
+
+  // Availability state
+  const [checkingAvailability, setCheckingAvailability] = useState(false);
+  const [slotUnavailable, setSlotUnavailable] = useState(false);
+  const [availableSlots, setAvailableSlots] = useState<string[]>(ALL_SLOTS);
+  const [slotsLoaded, setSlotsLoaded] = useState(false);
+
+  // Media upload state
+  const [uploadedFiles, setUploadedFiles] = useState<{ url: string; name: string; type: string }[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const { startUpload } = useUploadThing("appointmentPhotos", {
+    onClientUploadComplete: (res) => {
+      const newFiles = res.map((f) => ({ url: f.url, name: f.name, type: f.type }));
+      setUploadedFiles((prev) => {
+        const updated = [...prev, ...newFiles];
+        setValue("photos", updated.map((f) => f.url));
+        return updated;
+      });
+      setIsUploading(false);
+    },
+    onUploadError: () => {
+      setIsUploading(false);
+    },
+  });
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    if (!files.length) return;
+    setIsUploading(true);
+    await startUpload(files);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const removeFile = (url: string) => {
+    setUploadedFiles((prev) => {
+      const updated = prev.filter((f) => f.url !== url);
+      setValue("photos", updated.map((f) => f.url));
+      return updated;
+    });
+  };
 
   const selectedService = watch("service");
   const selectedTime = watch("preferredTime");
@@ -501,6 +542,80 @@ function BookingFormInner() {
                 />
               </div>
 
+              {/* Photo / Video upload */}
+              <div>
+                <label className="block text-sm font-semibold text-white mb-1.5">
+                  <span className="flex items-center gap-2">
+                    <Paperclip size={14} className="text-[#F7921A]" />
+                    Photos or Videos (Optional)
+                  </span>
+                </label>
+                <p className="text-slate-400 text-xs mb-3">
+                  Upload photos or a short video of the issue — this helps us prepare. Up to 8 photos (16 MB each) or 2 videos (128 MB each).
+                </p>
+
+                {/* Hidden file input */}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*,video/*"
+                  multiple
+                  className="hidden"
+                  onChange={handleFileChange}
+                />
+
+                {/* Upload button */}
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isUploading || uploadedFiles.length >= 10}
+                  className="flex items-center gap-2 px-4 py-2.5 bg-[#1B3FA8] border border-[#1A3490] hover:border-[#F7921A]/60 text-slate-300 hover:text-white rounded-xl text-sm font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isUploading ? (
+                    <>
+                      <Loader2 size={14} className="animate-spin" />
+                      Uploading…
+                    </>
+                  ) : (
+                    <>
+                      <Paperclip size={14} />
+                      Add Photos / Video
+                    </>
+                  )}
+                </button>
+
+                {/* Preview grid */}
+                {uploadedFiles.length > 0 && (
+                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-3">
+                    {uploadedFiles.map((f) => (
+                      <div key={f.url} className="relative group aspect-square rounded-lg overflow-hidden bg-[#0D1D5E] border border-[#1A3490]">
+                        {f.type.startsWith("video/") ? (
+                          <div className="w-full h-full flex flex-col items-center justify-center gap-1">
+                            <Video size={22} className="text-[#F7921A]" />
+                            <p className="text-slate-400 text-[10px] text-center px-1 truncate w-full text-center leading-tight">{f.name}</p>
+                          </div>
+                        ) : (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={f.url} alt={f.name} className="w-full h-full object-cover" />
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => removeFile(f.url)}
+                          className="absolute top-1 right-1 w-5 h-5 bg-black/70 hover:bg-red-600 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <X size={10} className="text-white" />
+                        </button>
+                        {f.type.startsWith("image/") && (
+                          <div className="absolute bottom-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <ImageIcon size={10} className="text-white/70" />
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               <div>
                 <label className="block text-sm font-semibold text-white mb-1.5">
                   <span className="flex items-center gap-2">
@@ -649,6 +764,7 @@ function BookingFormInner() {
                     : "Flexible",
                 },
                 { label: "Description", value: getValues("description") || "—" },
+                ...(uploadedFiles.length > 0 ? [{ label: "Media", value: `${uploadedFiles.length} file${uploadedFiles.length > 1 ? "s" : ""} attached` }] : []),
               ].map((row, i) => (
                 <div
                   key={row.label}

@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { requireTechnician } from "@/lib/api-auth";
 import { db } from "@/lib/db";
+import { triggerAmbassadorCommission } from "@/lib/ambassador";
 import { resend, FROM_EMAIL } from "@/lib/resend";
 import { sendSMS } from "@/lib/twilio";
+import { sendOutboundSms } from "@/lib/messaging";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +52,13 @@ export async function PATCH(
     where: { id },
     data,
   });
+
+  // If this PATCH marks the invoice as paid, trigger commission
+  if ('paidAt' in body && body.paidAt) {
+    const actual = Math.max(0, (invoice.total ?? 0) - (invoice.loyaltyDiscount ?? 0) - (invoice.walletCredit ?? 0));
+    after(() => triggerAmbassadorCommission({ clientPhone: invoice.clientPhone, clientEmail: invoice.clientEmail, paymentType: "estimate", paymentId: invoice.id, actualAmount: actual }).catch(console.error));
+  }
+
   return NextResponse.json({ invoice });
 }
 
@@ -103,7 +112,7 @@ export async function POST(
 
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://dada-house.com";
     const paymentUrl = `${baseUrl}/pay/${invoice.paymentToken}`;
-    await sendSMS(invoice.clientPhone, `Hi ${invoice.clientName}, your DADA HOUSE invoice #${invoice.estimateNumber} for $${invoice.total.toFixed(2)} is ready. Pay here: ${paymentUrl}`);
+    await sendOutboundSms(invoice.clientPhone, `Hi ${invoice.clientName}, your DADA HOUSE invoice #${invoice.estimateNumber} for $${invoice.total.toFixed(2)} is ready. Pay here: ${paymentUrl}`);
 
     await db.estimate.update({ where: { id }, data: { sentAt: new Date(), status: "OPEN" } });
     return NextResponse.json({ success: true });

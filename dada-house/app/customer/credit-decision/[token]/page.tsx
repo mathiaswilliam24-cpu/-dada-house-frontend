@@ -177,9 +177,6 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
         <div className="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-5 text-white space-y-3">
           {adj.serviceName && <p className="font-semibold text-lg">{adj.serviceName}</p>}
           {adj.propertyAddress && <p className="text-white/70 text-sm">{adj.propertyAddress}</p>}
-          {adj.customerExplanation && (
-            <p className="text-white/80 text-sm border-t border-white/10 pt-3">{adj.customerExplanation}</p>
-          )}
           <div className="border-t border-white/10 pt-3 grid grid-cols-2 gap-3 text-sm">
             <div>
               <p className="text-white/50">Amount Paid</p>
@@ -226,6 +223,13 @@ export default function CreditDecisionPage({ params }: { params: Promise<{ token
         {decisionType && (
           <div className="bg-white rounded-2xl p-6 space-y-4">
             <h2 className="font-bold text-gray-900 text-lg">Confirm Your Selection</h2>
+
+            {adj.customerExplanation && (
+              <div className="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3">
+                <p className="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-1">Note from DADA HOUSE</p>
+                <p className="text-sm text-blue-900">{adj.customerExplanation}</p>
+              </div>
+            )}
 
             <div className="bg-gray-50 rounded-xl p-4 text-sm space-y-1">
               <p className="font-medium text-gray-900">Summary</p>

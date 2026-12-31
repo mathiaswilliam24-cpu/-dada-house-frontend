@@ -6,6 +6,7 @@ import { ContractStatus } from "@/lib/generated/prisma/client";
 import { randomBytes, createHash } from "crypto";
 import { resend, FROM_EMAIL } from "@/lib/resend";
 import { sendSMS } from "@/lib/twilio";
+import { sendOutboundSms } from "@/lib/messaging";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -119,8 +120,8 @@ export async function POST(req: NextRequest, { params }: Params) {
           `DADA HOUSE: Hi ${recipient.name}, your contract ${contract.contractNumber} is ready to sign.\n` +
           `Tap the link to review & sign: ${signingUrl}\n` +
           `(Link expires in 7 days)`;
-        const result = await sendSMS(recipient.phone, smsBody);
-        smsResult = result?.channel ?? "sms";
+        await sendOutboundSms(recipient.phone, smsBody);
+        smsResult = "sms";
         channels.push(smsResult);
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);

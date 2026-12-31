@@ -6,6 +6,7 @@ import { sendOutboundSms } from "@/lib/messaging";
 import { sendTechnicianAssignmentNotification, sendAppointmentConfirmationEmail, sendAppointmentConfirmationSms } from "@/lib/appointment-notifications";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { sendPaymentReceiptSms, notifyAdminPayment, sendEstimateReceiptEmail, sendAdminInvoiceReceiptEmail } from "@/lib/payment-receipts";
+import { triggerAmbassadorCommission } from "@/lib/ambassador";
 
 export const dynamic = "force-dynamic";
 
@@ -192,6 +193,7 @@ async function handleEstimatePayment(invoice: EstimateRow, action: string, body:
       after(() => sendPaymentReceiptSms(invoice.clientPhone!, invoice.estimateNumber, due, cardFee).catch(console.error));
     }
     after(() => notifyAdminPayment(invoice.clientName, invoice.estimateNumber, due, cardFee, "Credit Card"));
+    after(() => triggerAmbassadorCommission({ clientPhone: invoice.clientPhone, clientEmail: invoice.clientEmail, paymentType: "estimate", paymentId: invoice.id, actualAmount: due }).catch(console.error));
     return NextResponse.json({ status: "succeeded", cardFee, chargeTotal });
   }
 
@@ -218,6 +220,7 @@ async function handleEstimatePayment(invoice: EstimateRow, action: string, body:
       after(() => sendPaymentReceiptSms(invoice.clientPhone!, invoice.estimateNumber, due, cardFee).catch(console.error));
     }
     after(() => notifyAdminPayment(invoice.clientName, invoice.estimateNumber, due, cardFee, "Credit Card"));
+    after(() => triggerAmbassadorCommission({ clientPhone: invoice.clientPhone, clientEmail: invoice.clientEmail, paymentType: "estimate", paymentId: invoice.id, actualAmount: due }).catch(console.error));
 
     return NextResponse.json({ success: true });
   }
@@ -272,6 +275,7 @@ async function handleEstimatePayment(invoice: EstimateRow, action: string, body:
       after(() => sendPaymentReceiptSms(invoice.clientPhone!, invoice.estimateNumber, due, 0).catch(console.error));
     }
     after(() => notifyAdminPayment(invoice.clientName, invoice.estimateNumber, due, 0, "Cash App"));
+    after(() => triggerAmbassadorCommission({ clientPhone: invoice.clientPhone, clientEmail: invoice.clientEmail, paymentType: "estimate", paymentId: invoice.id, actualAmount: due }).catch(console.error));
 
     return NextResponse.json({ success: true });
   }
@@ -323,7 +327,7 @@ async function handleAdminInvoicePayment(invoice: InvoiceWithAppt, action: strin
 
     await db.invoice.update({
       where: { id: invoice.id },
-      data: { paidAt: new Date(), status: "PAID", paymentMethod: "CARD", stripePaymentIntentId: intent.id },
+      data: { paidAt: new Date(), status: "PAID", paymentMethod: "CARD", stripePaymentIntentId: intent.id, pointsNotifyAt: new Date(Date.now() + 60 * 60 * 1000) },
     });
     await triggerDiagnosticPaid(invoice);
     if (invoice.appointment.email) {
@@ -342,6 +346,7 @@ async function handleAdminInvoicePayment(invoice: InvoiceWithAppt, action: strin
       after(() => sendPaymentReceiptSms(invoice.appointment.phone, `INV${invoice.id.slice(-6).toUpperCase()}`, total, cardFee).catch(console.error));
     }
     after(() => notifyAdminPayment(invoice.appointment.name, `INV${invoice.id.slice(-6).toUpperCase()}`, total, cardFee, "Credit Card"));
+    after(() => triggerAmbassadorCommission({ clientPhone: invoice.appointment.phone, clientEmail: invoice.appointment.email, paymentType: "invoice", paymentId: invoice.id, actualAmount: total }).catch(console.error));
     return NextResponse.json({ status: "succeeded", cardFee, chargeTotal });
   }
 
@@ -355,7 +360,7 @@ async function handleAdminInvoicePayment(invoice: InvoiceWithAppt, action: strin
 
     await db.invoice.update({
       where: { id: invoice.id },
-      data: { paidAt: new Date(), status: "PAID", paymentMethod: "CARD", stripePaymentIntentId: paymentIntentId },
+      data: { paidAt: new Date(), status: "PAID", paymentMethod: "CARD", stripePaymentIntentId: paymentIntentId, pointsNotifyAt: new Date(Date.now() + 60 * 60 * 1000) },
     });
     await triggerDiagnosticPaid(invoice);
 
@@ -375,6 +380,7 @@ async function handleAdminInvoicePayment(invoice: InvoiceWithAppt, action: strin
       after(() => sendPaymentReceiptSms(invoice.appointment.phone, `INV${invoice.id.slice(-6).toUpperCase()}`, total, cardFee).catch(console.error));
     }
     after(() => notifyAdminPayment(invoice.appointment.name, `INV${invoice.id.slice(-6).toUpperCase()}`, total, cardFee, "Credit Card"));
+    after(() => triggerAmbassadorCommission({ clientPhone: invoice.appointment.phone, clientEmail: invoice.appointment.email, paymentType: "invoice", paymentId: invoice.id, actualAmount: total }).catch(console.error));
 
     return NextResponse.json({ success: true });
   }
@@ -384,7 +390,7 @@ async function handleAdminInvoicePayment(invoice: InvoiceWithAppt, action: strin
     if (total > 0.009) return NextResponse.json({ error: "Balance still due: " + total.toFixed(2) }, { status: 400 });
     await db.invoice.update({
       where: { id: invoice.id },
-      data: { paidAt: new Date(), status: "PAID", paymentMethod: "WALLET" },
+      data: { paidAt: new Date(), status: "PAID", paymentMethod: "WALLET", pointsNotifyAt: new Date(Date.now() + 60 * 60 * 1000) },
     });
     await triggerDiagnosticPaid(invoice);
     if (invoice.appointment.email) {
@@ -417,7 +423,7 @@ async function handleAdminInvoicePayment(invoice: InvoiceWithAppt, action: strin
 
     await db.invoice.update({
       where: { id: invoice.id },
-      data: { paidAt: new Date(), status: "PAID", paymentMethod: "CASHAPP", stripePaymentIntentId: paymentIntentId },
+      data: { paidAt: new Date(), status: "PAID", paymentMethod: "CASHAPP", stripePaymentIntentId: paymentIntentId, pointsNotifyAt: new Date(Date.now() + 60 * 60 * 1000) },
     });
     await triggerDiagnosticPaid(invoice);
 
@@ -437,6 +443,7 @@ async function handleAdminInvoicePayment(invoice: InvoiceWithAppt, action: strin
       after(() => sendPaymentReceiptSms(invoice.appointment.phone, `INV${invoice.id.slice(-6).toUpperCase()}`, total, 0).catch(console.error));
     }
     after(() => notifyAdminPayment(invoice.appointment.name, `INV${invoice.id.slice(-6).toUpperCase()}`, total, 0, "Cash App"));
+    after(() => triggerAmbassadorCommission({ clientPhone: invoice.appointment.phone, clientEmail: invoice.appointment.email, paymentType: "invoice", paymentId: invoice.id, actualAmount: total }).catch(console.error));
 
     return NextResponse.json({ success: true });
   }

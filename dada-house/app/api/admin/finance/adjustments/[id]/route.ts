@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import crypto from "crypto";
-import { sendSMS } from "@/lib/twilio";
+import { sendOutboundSms } from "@/lib/messaging";
 import { resend, FROM_EMAIL } from "@/lib/resend";
 
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -75,7 +75,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
         if (hasPhone) {
           try {
-            await sendSMS(
+            await sendOutboundSms(
               adjustment.customer.phone!,
               `Hi ${adjustment.customer.firstName}, DADA HOUSE has a credit of $${adjustment.availableCredit.toFixed(2)} for you. Click to choose how to use it: ${decisionUrl}`
             );
@@ -123,7 +123,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     // Send SMS
     if (sentVia.includes("SMS") && adjustment.customer.phone) {
       try {
-        await sendSMS(
+        await sendOutboundSms(
           adjustment.customer.phone,
           `Hi ${adjustment.customer.firstName}, DADA HOUSE has a credit of $${adjustment.availableCredit.toFixed(2)} available for you. Choose how to use it: ${decisionUrl}`
         );

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/api-auth";
 import { db } from "@/lib/db";
 import { sendSMS } from "@/lib/twilio";
+import { sendOutboundSms } from "@/lib/messaging";
 import { createShortLink } from "@/lib/short-links";
 
 export const dynamic = "force-dynamic";
@@ -139,7 +140,7 @@ Questions? Call (844) 928-0875`;
   const copyMsg = `[COPY — sent to client ${invoice.appointment.name}]\n\n${message}`;
 
   try {
-    await sendSMS(clientPhone, message);
+    await sendOutboundSms(clientPhone, message, { sentById: auth.id });
   } catch (err) {
     console.error("send-sms client error", err);
     return NextResponse.json({ error: "Failed to send SMS to client" }, { status: 500 });

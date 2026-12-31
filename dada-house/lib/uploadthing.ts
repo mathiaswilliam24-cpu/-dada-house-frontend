@@ -5,7 +5,8 @@ const f = createUploadthing();
 
 export const ourFileRouter = {
   appointmentPhotos: f({
-    image: { maxFileSize: "8MB", maxFileCount: 6 },
+    image: { maxFileSize: "16MB", maxFileCount: 8 },
+    video: { maxFileSize: "128MB", maxFileCount: 2 },
   })
     .middleware(async () => {
       return { ok: true };
