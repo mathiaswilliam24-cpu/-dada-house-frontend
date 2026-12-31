@@ -21,7 +21,8 @@ export const Role = {
   PM_MANAGER: 'PM_MANAGER',
   PM_ACCOUNTING: 'PM_ACCOUNTING',
   PM_COORDINATOR: 'PM_COORDINATOR',
-  PM_VIEWER: 'PM_VIEWER'
+  PM_VIEWER: 'PM_VIEWER',
+  AMBASSADOR: 'AMBASSADOR'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]

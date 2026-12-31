@@ -77,3 +77,7 @@ export function requireCallCenterStaff(req: NextRequest) {
     "DISPATCHER"
   );
 }
+
+export function requireAmbassador(req: NextRequest) {
+  return requireRole(req, "AMBASSADOR", "ADMIN", "SUPER_ADMIN");
+}

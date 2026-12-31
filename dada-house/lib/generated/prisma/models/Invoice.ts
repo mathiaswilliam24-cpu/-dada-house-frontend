@@ -60,6 +60,8 @@ export type InvoiceMinAggregateOutputType = {
   paymentMethod: string | null
   technicianId: string | null
   sentByName: string | null
+  pointsNotifyAt: Date | null
+  pointsNotificationSent: boolean | null
 }
 
 export type InvoiceMaxAggregateOutputType = {
@@ -82,6 +84,8 @@ export type InvoiceMaxAggregateOutputType = {
   paymentMethod: string | null
   technicianId: string | null
   sentByName: string | null
+  pointsNotifyAt: Date | null
+  pointsNotificationSent: boolean | null
 }
 
 export type InvoiceCountAggregateOutputType = {
@@ -105,6 +109,8 @@ export type InvoiceCountAggregateOutputType = {
   paymentMethod: number
   technicianId: number
   sentByName: number
+  pointsNotifyAt: number
+  pointsNotificationSent: number
   _all: number
 }
 
@@ -143,6 +149,8 @@ export type InvoiceMinAggregateInputType = {
   paymentMethod?: true
   technicianId?: true
   sentByName?: true
+  pointsNotifyAt?: true
+  pointsNotificationSent?: true
 }
 
 export type InvoiceMaxAggregateInputType = {
@@ -165,6 +173,8 @@ export type InvoiceMaxAggregateInputType = {
   paymentMethod?: true
   technicianId?: true
   sentByName?: true
+  pointsNotifyAt?: true
+  pointsNotificationSent?: true
 }
 
 export type InvoiceCountAggregateInputType = {
@@ -188,6 +198,8 @@ export type InvoiceCountAggregateInputType = {
   paymentMethod?: true
   technicianId?: true
   sentByName?: true
+  pointsNotifyAt?: true
+  pointsNotificationSent?: true
   _all?: true
 }
 
@@ -298,6 +310,8 @@ export type InvoiceGroupByOutputType = {
   paymentMethod: string | null
   technicianId: string | null
   sentByName: string | null
+  pointsNotifyAt: Date | null
+  pointsNotificationSent: boolean
   _count: InvoiceCountAggregateOutputType | null
   _avg: InvoiceAvgAggregateOutputType | null
   _sum: InvoiceSumAggregateOutputType | null
@@ -344,6 +358,8 @@ export type InvoiceWhereInput = {
   paymentMethod?: Prisma.StringNullableFilter<"Invoice"> | string | null
   technicianId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   sentByName?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  pointsNotifyAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
+  pointsNotificationSent?: Prisma.BoolFilter<"Invoice"> | boolean
   appointment?: Prisma.XOR<Prisma.AppointmentScalarRelationFilter, Prisma.AppointmentWhereInput>
 }
 
@@ -368,6 +384,8 @@ export type InvoiceOrderByWithRelationInput = {
   paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   technicianId?: Prisma.SortOrderInput | Prisma.SortOrder
   sentByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  pointsNotifyAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  pointsNotificationSent?: Prisma.SortOrder
   appointment?: Prisma.AppointmentOrderByWithRelationInput
 }
 
@@ -395,6 +413,8 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   paymentMethod?: Prisma.StringNullableFilter<"Invoice"> | string | null
   technicianId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   sentByName?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  pointsNotifyAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
+  pointsNotificationSent?: Prisma.BoolFilter<"Invoice"> | boolean
   appointment?: Prisma.XOR<Prisma.AppointmentScalarRelationFilter, Prisma.AppointmentWhereInput>
 }, "id" | "appointmentId" | "paymentToken">
 
@@ -419,6 +439,8 @@ export type InvoiceOrderByWithAggregationInput = {
   paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   technicianId?: Prisma.SortOrderInput | Prisma.SortOrder
   sentByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  pointsNotifyAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  pointsNotificationSent?: Prisma.SortOrder
   _count?: Prisma.InvoiceCountOrderByAggregateInput
   _avg?: Prisma.InvoiceAvgOrderByAggregateInput
   _max?: Prisma.InvoiceMaxOrderByAggregateInput
@@ -450,6 +472,8 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   paymentMethod?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   technicianId?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   sentByName?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
+  pointsNotifyAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
+  pointsNotificationSent?: Prisma.BoolWithAggregatesFilter<"Invoice"> | boolean
 }
 
 export type InvoiceCreateInput = {
@@ -472,6 +496,8 @@ export type InvoiceCreateInput = {
   paymentMethod?: string | null
   technicianId?: string | null
   sentByName?: string | null
+  pointsNotifyAt?: Date | string | null
+  pointsNotificationSent?: boolean
   appointment: Prisma.AppointmentCreateNestedOneWithoutInvoiceInput
 }
 
@@ -496,6 +522,8 @@ export type InvoiceUncheckedCreateInput = {
   paymentMethod?: string | null
   technicianId?: string | null
   sentByName?: string | null
+  pointsNotifyAt?: Date | string | null
+  pointsNotificationSent?: boolean
 }
 
 export type InvoiceUpdateInput = {
@@ -518,6 +546,8 @@ export type InvoiceUpdateInput = {
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pointsNotifyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pointsNotificationSent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appointment?: Prisma.AppointmentUpdateOneRequiredWithoutInvoiceNestedInput
 }
 
@@ -542,6 +572,8 @@ export type InvoiceUncheckedUpdateInput = {
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pointsNotifyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pointsNotificationSent?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type InvoiceCreateManyInput = {
@@ -565,6 +597,8 @@ export type InvoiceCreateManyInput = {
   paymentMethod?: string | null
   technicianId?: string | null
   sentByName?: string | null
+  pointsNotifyAt?: Date | string | null
+  pointsNotificationSent?: boolean
 }
 
 export type InvoiceUpdateManyMutationInput = {
@@ -587,6 +621,8 @@ export type InvoiceUpdateManyMutationInput = {
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pointsNotifyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pointsNotificationSent?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type InvoiceUncheckedUpdateManyInput = {
@@ -610,6 +646,8 @@ export type InvoiceUncheckedUpdateManyInput = {
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pointsNotifyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pointsNotificationSent?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type InvoiceNullableScalarRelationFilter = {
@@ -638,6 +676,8 @@ export type InvoiceCountOrderByAggregateInput = {
   paymentMethod?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   sentByName?: Prisma.SortOrder
+  pointsNotifyAt?: Prisma.SortOrder
+  pointsNotificationSent?: Prisma.SortOrder
 }
 
 export type InvoiceAvgOrderByAggregateInput = {
@@ -667,6 +707,8 @@ export type InvoiceMaxOrderByAggregateInput = {
   paymentMethod?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   sentByName?: Prisma.SortOrder
+  pointsNotifyAt?: Prisma.SortOrder
+  pointsNotificationSent?: Prisma.SortOrder
 }
 
 export type InvoiceMinOrderByAggregateInput = {
@@ -689,6 +731,8 @@ export type InvoiceMinOrderByAggregateInput = {
   paymentMethod?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   sentByName?: Prisma.SortOrder
+  pointsNotifyAt?: Prisma.SortOrder
+  pointsNotificationSent?: Prisma.SortOrder
 }
 
 export type InvoiceSumOrderByAggregateInput = {
@@ -762,6 +806,8 @@ export type InvoiceCreateWithoutAppointmentInput = {
   paymentMethod?: string | null
   technicianId?: string | null
   sentByName?: string | null
+  pointsNotifyAt?: Date | string | null
+  pointsNotificationSent?: boolean
 }
 
 export type InvoiceUncheckedCreateWithoutAppointmentInput = {
@@ -784,6 +830,8 @@ export type InvoiceUncheckedCreateWithoutAppointmentInput = {
   paymentMethod?: string | null
   technicianId?: string | null
   sentByName?: string | null
+  pointsNotifyAt?: Date | string | null
+  pointsNotificationSent?: boolean
 }
 
 export type InvoiceCreateOrConnectWithoutAppointmentInput = {
@@ -822,6 +870,8 @@ export type InvoiceUpdateWithoutAppointmentInput = {
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pointsNotifyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pointsNotificationSent?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type InvoiceUncheckedUpdateWithoutAppointmentInput = {
@@ -844,6 +894,8 @@ export type InvoiceUncheckedUpdateWithoutAppointmentInput = {
   paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pointsNotifyAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pointsNotificationSent?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -869,6 +921,8 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   paymentMethod?: boolean
   technicianId?: boolean
   sentByName?: boolean
+  pointsNotifyAt?: boolean
+  pointsNotificationSent?: boolean
   appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invoice"]>
 
@@ -893,6 +947,8 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   paymentMethod?: boolean
   technicianId?: boolean
   sentByName?: boolean
+  pointsNotifyAt?: boolean
+  pointsNotificationSent?: boolean
   appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invoice"]>
 
@@ -917,6 +973,8 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   paymentMethod?: boolean
   technicianId?: boolean
   sentByName?: boolean
+  pointsNotifyAt?: boolean
+  pointsNotificationSent?: boolean
   appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invoice"]>
 
@@ -941,9 +999,11 @@ export type InvoiceSelectScalar = {
   paymentMethod?: boolean
   technicianId?: boolean
   sentByName?: boolean
+  pointsNotifyAt?: boolean
+  pointsNotificationSent?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "appointmentId" | "amount" | "status" | "pdfUrl" | "notes" | "createdAt" | "updatedAt" | "signatureUrl" | "stripePaymentIntentId" | "dueDate" | "lineItems" | "paidAt" | "loyaltyDiscount" | "loyaltyPointsUsed" | "walletCredit" | "paymentToken" | "paymentMethod" | "technicianId" | "sentByName", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "appointmentId" | "amount" | "status" | "pdfUrl" | "notes" | "createdAt" | "updatedAt" | "signatureUrl" | "stripePaymentIntentId" | "dueDate" | "lineItems" | "paidAt" | "loyaltyDiscount" | "loyaltyPointsUsed" | "walletCredit" | "paymentToken" | "paymentMethod" | "technicianId" | "sentByName" | "pointsNotifyAt" | "pointsNotificationSent", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
 }
@@ -980,6 +1040,8 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     paymentMethod: string | null
     technicianId: string | null
     sentByName: string | null
+    pointsNotifyAt: Date | null
+    pointsNotificationSent: boolean
   }, ExtArgs["result"]["invoice"]>
   composites: {}
 }
@@ -1424,6 +1486,8 @@ export interface InvoiceFieldRefs {
   readonly paymentMethod: Prisma.FieldRef<"Invoice", 'String'>
   readonly technicianId: Prisma.FieldRef<"Invoice", 'String'>
   readonly sentByName: Prisma.FieldRef<"Invoice", 'String'>
+  readonly pointsNotifyAt: Prisma.FieldRef<"Invoice", 'DateTime'>
+  readonly pointsNotificationSent: Prisma.FieldRef<"Invoice", 'Boolean'>
 }
     
 

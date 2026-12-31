@@ -20,6 +20,7 @@ enum Role {
   PM_ACCOUNTING
   PM_COORDINATOR
   PM_VIEWER
+  AMBASSADOR
 }
 
 enum AgentStatus {
@@ -138,6 +139,7 @@ model User {
   sentEmails     EmailMessage[]
   readVoicemails Voicemail[]
   customerRecord Customer?
+  ambassadorProfile Ambassador?
 
   // Accounting
   financialPayrollConfig FinancialPayrollConfig?
@@ -342,6 +344,10 @@ model Invoice {
   paymentMethod String? // ZELLE | CARD | CASH
   technicianId  String?
   sentByName    String?
+
+  // Post-payment loyalty points notification (sent 1h after payment)
+  pointsNotifyAt           DateTime?
+  pointsNotificationSent   Boolean   @default(false)
 
   appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
 }
@@ -1224,7 +1230,9 @@ model Customer {
   loyaltyAccount       LoyaltyAccount?
   smartContracts       SmartContract[]
   wallet               CustomerWallet?
-  financialAdjustments FinancialAdjustment[]
+  pointsCampaignDeliveries PointsCampaignDelivery[]
+  financialAdjustments     FinancialAdjustment[]
+  referralAttribution      ReferralAttribution?
 
   @@index([phone])
   @@index([email])
@@ -3814,6 +3822,58 @@ model SmsClickEvent {
   @@index([linkId])
 }
 
+// ── Loyalty Points Campaign (customer-facing marketing) ──────────────────────
+
+/// Loyalty points marketing campaign — targets existing customers OR imported prospect phones.
+model PointsCampaign {
+  id               String   @id @default(cuid())
+  name             String
+  pointsAmount     Int
+  smsBody          String   // supports {{name}}, {{points}}, {{claim_link}}
+  targetMode       String   @default("customers") // customers | import
+  targetFilter     String   @default("all") // all | inactive_90 | inactive_180 | by_city | by_tag (customers mode only)
+  targetCity       String?
+  targetTag        String?
+  claimWindowDays  Int      @default(7)
+  pointsExpireDays Int      @default(365)
+  status           String   @default("DRAFT") // DRAFT | SENDING | SENT
+  totalRecipients  Int      @default(0)
+  totalSmsSent     Int      @default(0)
+  totalPointsGiven Int      @default(0)
+  sentAt           DateTime?
+  shareToken       String   @unique @default(cuid()) // shareable link token (for WhatsApp groups etc.)
+  shareEnabled     Boolean  @default(false)          // must be enabled in admin to activate the link
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  deliveries       PointsCampaignDelivery[]
+
+  @@index([status])
+  @@index([shareToken])
+}
+
+/// One delivery record per recipient per campaign.
+model PointsCampaignDelivery {
+  id              String          @id @default(cuid())
+  campaignId      String
+  campaign        PointsCampaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  customerId      String?
+  customer        Customer?       @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  isProspect      Boolean         @default(false)
+  prospectPhone   String?
+  claimToken      String?         @unique @default(cuid())
+  claimedAt       DateTime?
+  claimExpiresAt  DateTime?
+  pointsExpiresAt DateTime?
+  pointsGiven     Int
+  smsSent         Boolean         @default(false)
+  createdAt       DateTime        @default(now())
+
+  @@index([campaignId])
+  @@index([customerId])
+  @@index([claimToken])
+}
+
 /// Incoming SMS message from a prospect.
 model SmsInboxMessage {
   id              String    @id @default(cuid())
@@ -4869,5 +4929,272 @@ model FinancialAuditLog {
   createdAt   DateTime @default(now())
 
   @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// BRAND AMBASSADOR, REFERRAL & REWARDS PROGRAM
+// ══════════════════════════════════════════════════════════════════════════════
+
+/// A brand ambassador who earns commissions on referred customer payments.
+model Ambassador {
+  id                 String    @id @default(cuid())
+  userId             String?   @unique // links to existing User account (optional)
+  user               User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  firstName          String
+  lastName           String
+  email              String    @unique
+  phone              String?
+  profilePicture     String?
+  companyName        String?
+  address            String?
+  city               String?
+  state              String?
+  country            String    @default("US")
+  ambassadorType     String    @default("Individual") // Individual|Influencer|ExistingCustomer|RealEstateAgent|PropertyManager|BusinessPartner|CommunityAmbassador|Employee|Other
+  commissionRate     Float     @default(5.0)   // percentage (e.g. 5.0 = 5%)
+  commissionDuration String    @default("lifetime") // first_purchase|30d|90d|6m|12m|24m|lifetime
+  payoutMethod       String?   // ach|paypal|check|manual
+  internalNotes      String?
+  status             String    @default("ACTIVE") // ACTIVE|SUSPENDED|TERMINATED
+  pendingBalance     Float     @default(0)
+  approvedBalance    Float     @default(0)
+  paidBalance        Float     @default(0)
+  totalEarned        Float     @default(0)
+  termsAcceptedAt    DateTime?
+  termsVersion       String?
+  inviteToken        String?   @unique
+  inviteExpiresAt    DateTime?
+  invitedAt          DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  referralLinks      ReferralLink[]
+  attributions       ReferralAttribution[]
+  commissions        AmbassadorCommission[]
+  ledger             AmbassadorLedger[]
+  payoutRequests     PayoutRequest[]
+  notifications      AmbassadorNotification[]
+  auditLogs          AmbassadorAuditLog[]
+  rateHistory        CommissionRateHistory[]
+
+  @@index([status])
+  @@index([email])
+}
+
+/// A referral / reward campaign that ambassadors or standalone links can reference.
+model ReferralCampaign {
+  id                       String    @id @default(cuid())
+  name                     String
+  description              String?
+  publicHeadline           String?
+  publicDescription        String?
+  imageUrl                 String?
+  startDate                DateTime?
+  endDate                  DateTime?
+  rewardType               String    @default("loyalty_points") // loyalty_points|promo_credit|percentage_discount|fixed_discount|free_service|custom
+  rewardAmount             Float
+  rewardDescription        String?
+  eligibleServices         String[]  @default([]) // empty = all
+  eligibleLocations        String[]  @default([]) // zip codes / city names; empty = all
+  minimumPurchaseAmount    Float?
+  maximumRewardPerInvoice  Float?
+  maximumRewardPercentage  Float?
+  maximumRegistrations     Int?
+  totalBudget              Float?
+  rewardExpirationDays     Int?
+  newCustomersOnly         Boolean   @default(false)
+  existingCustomersAllowed Boolean   @default(true)
+  defaultCommissionRate    Float?    // overrides ambassador rate when set
+  customTerms              String?
+  status                   String    @default("DRAFT") // DRAFT|ACTIVE|PAUSED|ENDED
+  totalRegistrations       Int       @default(0)
+  totalRewardsGranted      Float     @default(0)
+  totalRevenueGenerated    Float     @default(0)
+  totalCommissions         Float     @default(0)
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
+
+  referralLinks            ReferralLink[]
+  attributions             ReferralAttribution[]
+
+  @@index([status])
+}
+
+/// A unique referral link (may belong to an ambassador and/or a campaign).
+model ReferralLink {
+  id                   String    @id @default(cuid())
+  code                 String    @unique
+  ambassadorId         String?
+  ambassador           Ambassador? @relation(fields: [ambassadorId], references: [id], onDelete: SetNull)
+  campaignId           String?
+  campaign             ReferralCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  label                String?   // internal label
+  expiresAt            DateTime?
+  status               String    @default("ACTIVE") // ACTIVE|PAUSED|EXPIRED
+  totalClicks          Int       @default(0)
+  uniqueClicks         Int       @default(0)
+  totalRegistrations   Int       @default(0)
+  totalPayingCustomers Int       @default(0)
+  revenueGenerated     Float     @default(0)
+  commissionGenerated  Float     @default(0)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  clicks               ReferralClick[]
+  attributions         ReferralAttribution[]
+
+  @@index([code])
+  @@index([ambassadorId])
+  @@index([campaignId])
+}
+
+/// Each click on a referral link.
+model ReferralClick {
+  id         String       @id @default(cuid())
+  linkId     String
+  link       ReferralLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  ip         String?
+  userAgent  String?
+  referrer   String?
+  isUnique   Boolean      @default(true)
+  occurredAt DateTime     @default(now())
+
+  @@index([linkId])
+  @@index([occurredAt])
+}
+
+/// One attribution per customer — links a customer to an ambassador and campaign.
+model ReferralAttribution {
+  id                   String            @id @default(cuid())
+  customerId           String            @unique
+  customer             Customer          @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  ambassadorId         String?
+  ambassador           Ambassador?       @relation(fields: [ambassadorId], references: [id], onDelete: SetNull)
+  linkId               String?
+  link                 ReferralLink?     @relation(fields: [linkId], references: [id], onDelete: SetNull)
+  campaignId           String?
+  campaign             ReferralCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  rewardGranted        Boolean           @default(false)
+  rewardType           String?
+  rewardAmount         Float?
+  rewardGrantedAt      DateTime?
+  registeredAt         DateTime          @default(now())
+  attributionExpiresAt DateTime?         // null = lifetime
+  status               String            @default("ACTIVE") // ACTIVE|EXPIRED|OVERRIDDEN
+  source               String?           // referral_link|manual
+  notes                String?
+
+  @@index([ambassadorId])
+  @@index([campaignId])
+  @@index([status])
+}
+
+/// Commission earned by an ambassador on a confirmed real payment.
+model AmbassadorCommission {
+  id                 String     @id @default(cuid())
+  ambassadorId       String
+  ambassador         Ambassador @relation(fields: [ambassadorId], references: [id], onDelete: Cascade)
+  customerId         String?
+  paymentType        String     // invoice|estimate|job_payment
+  paymentId          String
+  eligibleAmount     Float
+  commissionRate     Float
+  commissionAmount   Float
+  status             String     @default("PENDING") // PENDING|ON_HOLD|APPROVED|AVAILABLE|RESERVED|PAID|REVERSED|CANCELLED
+  idempotencyKey     String     @unique // paymentType:paymentId:ambassadorId
+  validationDeadline DateTime?
+  paidAt             DateTime?
+  reversedAt         DateTime?
+  reversalReason     String?
+  reversalAmount     Float?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  @@index([ambassadorId])
+  @@index([status])
+  @@index([paymentType, paymentId])
+}
+
+/// Append-only financial ledger for each ambassador.
+model AmbassadorLedger {
+  id           String     @id @default(cuid())
+  ambassadorId String
+  ambassador   Ambassador @relation(fields: [ambassadorId], references: [id], onDelete: Cascade)
+  type         String     // COMMISSION_EARNED|COMMISSION_REVERSED|PAYOUT_RESERVED|PAYOUT_COMPLETED|PAYOUT_CANCELLED|ADJUSTMENT
+  amount       Float      // positive = credit, negative = debit
+  reference    String?
+  commissionId String?
+  payoutId     String?
+  balance      Float      // running balance after this entry
+  createdAt    DateTime   @default(now())
+  createdBy    String?    // admin userId if manual
+
+  @@index([ambassadorId])
+  @@index([createdAt])
+}
+
+/// A payout request submitted by an ambassador.
+model PayoutRequest {
+  id           String     @id @default(cuid())
+  ambassadorId String
+  ambassador   Ambassador @relation(fields: [ambassadorId], references: [id], onDelete: Cascade)
+  amount       Float
+  method       String     // ach|paypal|check|manual
+  payoutDetails Json?
+  status       String     @default("REQUESTED") // REQUESTED|UNDER_REVIEW|APPROVED|PROCESSING|PAID|FAILED|REJECTED|CANCELLED
+  requestedAt  DateTime   @default(now())
+  reviewedAt   DateTime?
+  reviewedBy   String?
+  paidAt       DateTime?
+  failureReason String?
+  adminNotes   String?
+
+  @@index([ambassadorId])
+  @@index([status])
+}
+
+/// Commission rate change history for audit purposes.
+model CommissionRateHistory {
+  id           String     @id @default(cuid())
+  ambassadorId String
+  ambassador   Ambassador @relation(fields: [ambassadorId], references: [id], onDelete: Cascade)
+  oldRate      Float
+  newRate      Float
+  effectiveAt  DateTime
+  changedBy    String?
+  notes        String?
+  createdAt    DateTime   @default(now())
+
+  @@index([ambassadorId])
+}
+
+/// In-portal notifications for ambassadors.
+model AmbassadorNotification {
+  id           String     @id @default(cuid())
+  ambassadorId String
+  ambassador   Ambassador @relation(fields: [ambassadorId], references: [id], onDelete: Cascade)
+  type         String     // new_referral|commission_earned|commission_approved|rate_changed|payout_approved|payout_completed|commission_reversed|campaign_launched
+  title        String
+  body         String
+  read         Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+
+  @@index([ambassadorId, read])
+}
+
+/// Audit log for all ambassador-related administrative actions.
+model AmbassadorAuditLog {
+  id           String      @id @default(cuid())
+  ambassadorId String?
+  ambassador   Ambassador? @relation(fields: [ambassadorId], references: [id], onDelete: SetNull)
+  actorId      String?     // admin userId
+  action       String      // CREATED|SUSPENDED|RATE_CHANGED|ATTRIBUTION_CHANGED|COMMISSION_APPROVED|PAYOUT_PROCESSED|etc.
+  before       Json?
+  after        Json?
+  reason       String?
+  createdAt    DateTime    @default(now())
+
+  @@index([ambassadorId])
   @@index([createdAt])
 }

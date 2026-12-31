@@ -207,6 +207,8 @@ export const ModelName = {
   CallbackRequest: 'CallbackRequest',
   SmsTrackingLink: 'SmsTrackingLink',
   SmsClickEvent: 'SmsClickEvent',
+  PointsCampaign: 'PointsCampaign',
+  PointsCampaignDelivery: 'PointsCampaignDelivery',
   SmsInboxMessage: 'SmsInboxMessage',
   MktSmsQueue: 'MktSmsQueue',
   GutterCleaning: 'GutterCleaning',
@@ -239,7 +241,18 @@ export const ModelName = {
   CreditDecision: 'CreditDecision',
   RefundRequest: 'RefundRequest',
   CreditApplication: 'CreditApplication',
-  FinancialAuditLog: 'FinancialAuditLog'
+  FinancialAuditLog: 'FinancialAuditLog',
+  Ambassador: 'Ambassador',
+  ReferralCampaign: 'ReferralCampaign',
+  ReferralLink: 'ReferralLink',
+  ReferralClick: 'ReferralClick',
+  ReferralAttribution: 'ReferralAttribution',
+  AmbassadorCommission: 'AmbassadorCommission',
+  AmbassadorLedger: 'AmbassadorLedger',
+  PayoutRequest: 'PayoutRequest',
+  CommissionRateHistory: 'CommissionRateHistory',
+  AmbassadorNotification: 'AmbassadorNotification',
+  AmbassadorAuditLog: 'AmbassadorAuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +440,9 @@ export const InvoiceScalarFieldEnum = {
   paymentToken: 'paymentToken',
   paymentMethod: 'paymentMethod',
   technicianId: 'technicianId',
-  sentByName: 'sentByName'
+  sentByName: 'sentByName',
+  pointsNotifyAt: 'pointsNotifyAt',
+  pointsNotificationSent: 'pointsNotificationSent'
 } as const
 
 export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
@@ -3299,6 +3314,49 @@ export const SmsClickEventScalarFieldEnum = {
 export type SmsClickEventScalarFieldEnum = (typeof SmsClickEventScalarFieldEnum)[keyof typeof SmsClickEventScalarFieldEnum]
 
 
+export const PointsCampaignScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  pointsAmount: 'pointsAmount',
+  smsBody: 'smsBody',
+  targetMode: 'targetMode',
+  targetFilter: 'targetFilter',
+  targetCity: 'targetCity',
+  targetTag: 'targetTag',
+  claimWindowDays: 'claimWindowDays',
+  pointsExpireDays: 'pointsExpireDays',
+  status: 'status',
+  totalRecipients: 'totalRecipients',
+  totalSmsSent: 'totalSmsSent',
+  totalPointsGiven: 'totalPointsGiven',
+  sentAt: 'sentAt',
+  shareToken: 'shareToken',
+  shareEnabled: 'shareEnabled',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PointsCampaignScalarFieldEnum = (typeof PointsCampaignScalarFieldEnum)[keyof typeof PointsCampaignScalarFieldEnum]
+
+
+export const PointsCampaignDeliveryScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  customerId: 'customerId',
+  isProspect: 'isProspect',
+  prospectPhone: 'prospectPhone',
+  claimToken: 'claimToken',
+  claimedAt: 'claimedAt',
+  claimExpiresAt: 'claimExpiresAt',
+  pointsExpiresAt: 'pointsExpiresAt',
+  pointsGiven: 'pointsGiven',
+  smsSent: 'smsSent',
+  createdAt: 'createdAt'
+} as const
+
+export type PointsCampaignDeliveryScalarFieldEnum = (typeof PointsCampaignDeliveryScalarFieldEnum)[keyof typeof PointsCampaignDeliveryScalarFieldEnum]
+
+
 export const SmsInboxMessageScalarFieldEnum = {
   id: 'id',
   from: 'from',
@@ -4094,6 +4152,229 @@ export const FinancialAuditLogScalarFieldEnum = {
 } as const
 
 export type FinancialAuditLogScalarFieldEnum = (typeof FinancialAuditLogScalarFieldEnum)[keyof typeof FinancialAuditLogScalarFieldEnum]
+
+
+export const AmbassadorScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  phone: 'phone',
+  profilePicture: 'profilePicture',
+  companyName: 'companyName',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  country: 'country',
+  ambassadorType: 'ambassadorType',
+  commissionRate: 'commissionRate',
+  commissionDuration: 'commissionDuration',
+  payoutMethod: 'payoutMethod',
+  internalNotes: 'internalNotes',
+  status: 'status',
+  pendingBalance: 'pendingBalance',
+  approvedBalance: 'approvedBalance',
+  paidBalance: 'paidBalance',
+  totalEarned: 'totalEarned',
+  termsAcceptedAt: 'termsAcceptedAt',
+  termsVersion: 'termsVersion',
+  inviteToken: 'inviteToken',
+  inviteExpiresAt: 'inviteExpiresAt',
+  invitedAt: 'invitedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AmbassadorScalarFieldEnum = (typeof AmbassadorScalarFieldEnum)[keyof typeof AmbassadorScalarFieldEnum]
+
+
+export const ReferralCampaignScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  publicHeadline: 'publicHeadline',
+  publicDescription: 'publicDescription',
+  imageUrl: 'imageUrl',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  rewardType: 'rewardType',
+  rewardAmount: 'rewardAmount',
+  rewardDescription: 'rewardDescription',
+  eligibleServices: 'eligibleServices',
+  eligibleLocations: 'eligibleLocations',
+  minimumPurchaseAmount: 'minimumPurchaseAmount',
+  maximumRewardPerInvoice: 'maximumRewardPerInvoice',
+  maximumRewardPercentage: 'maximumRewardPercentage',
+  maximumRegistrations: 'maximumRegistrations',
+  totalBudget: 'totalBudget',
+  rewardExpirationDays: 'rewardExpirationDays',
+  newCustomersOnly: 'newCustomersOnly',
+  existingCustomersAllowed: 'existingCustomersAllowed',
+  defaultCommissionRate: 'defaultCommissionRate',
+  customTerms: 'customTerms',
+  status: 'status',
+  totalRegistrations: 'totalRegistrations',
+  totalRewardsGranted: 'totalRewardsGranted',
+  totalRevenueGenerated: 'totalRevenueGenerated',
+  totalCommissions: 'totalCommissions',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReferralCampaignScalarFieldEnum = (typeof ReferralCampaignScalarFieldEnum)[keyof typeof ReferralCampaignScalarFieldEnum]
+
+
+export const ReferralLinkScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  ambassadorId: 'ambassadorId',
+  campaignId: 'campaignId',
+  label: 'label',
+  expiresAt: 'expiresAt',
+  status: 'status',
+  totalClicks: 'totalClicks',
+  uniqueClicks: 'uniqueClicks',
+  totalRegistrations: 'totalRegistrations',
+  totalPayingCustomers: 'totalPayingCustomers',
+  revenueGenerated: 'revenueGenerated',
+  commissionGenerated: 'commissionGenerated',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReferralLinkScalarFieldEnum = (typeof ReferralLinkScalarFieldEnum)[keyof typeof ReferralLinkScalarFieldEnum]
+
+
+export const ReferralClickScalarFieldEnum = {
+  id: 'id',
+  linkId: 'linkId',
+  ip: 'ip',
+  userAgent: 'userAgent',
+  referrer: 'referrer',
+  isUnique: 'isUnique',
+  occurredAt: 'occurredAt'
+} as const
+
+export type ReferralClickScalarFieldEnum = (typeof ReferralClickScalarFieldEnum)[keyof typeof ReferralClickScalarFieldEnum]
+
+
+export const ReferralAttributionScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  ambassadorId: 'ambassadorId',
+  linkId: 'linkId',
+  campaignId: 'campaignId',
+  rewardGranted: 'rewardGranted',
+  rewardType: 'rewardType',
+  rewardAmount: 'rewardAmount',
+  rewardGrantedAt: 'rewardGrantedAt',
+  registeredAt: 'registeredAt',
+  attributionExpiresAt: 'attributionExpiresAt',
+  status: 'status',
+  source: 'source',
+  notes: 'notes'
+} as const
+
+export type ReferralAttributionScalarFieldEnum = (typeof ReferralAttributionScalarFieldEnum)[keyof typeof ReferralAttributionScalarFieldEnum]
+
+
+export const AmbassadorCommissionScalarFieldEnum = {
+  id: 'id',
+  ambassadorId: 'ambassadorId',
+  customerId: 'customerId',
+  paymentType: 'paymentType',
+  paymentId: 'paymentId',
+  eligibleAmount: 'eligibleAmount',
+  commissionRate: 'commissionRate',
+  commissionAmount: 'commissionAmount',
+  status: 'status',
+  idempotencyKey: 'idempotencyKey',
+  validationDeadline: 'validationDeadline',
+  paidAt: 'paidAt',
+  reversedAt: 'reversedAt',
+  reversalReason: 'reversalReason',
+  reversalAmount: 'reversalAmount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AmbassadorCommissionScalarFieldEnum = (typeof AmbassadorCommissionScalarFieldEnum)[keyof typeof AmbassadorCommissionScalarFieldEnum]
+
+
+export const AmbassadorLedgerScalarFieldEnum = {
+  id: 'id',
+  ambassadorId: 'ambassadorId',
+  type: 'type',
+  amount: 'amount',
+  reference: 'reference',
+  commissionId: 'commissionId',
+  payoutId: 'payoutId',
+  balance: 'balance',
+  createdAt: 'createdAt',
+  createdBy: 'createdBy'
+} as const
+
+export type AmbassadorLedgerScalarFieldEnum = (typeof AmbassadorLedgerScalarFieldEnum)[keyof typeof AmbassadorLedgerScalarFieldEnum]
+
+
+export const PayoutRequestScalarFieldEnum = {
+  id: 'id',
+  ambassadorId: 'ambassadorId',
+  amount: 'amount',
+  method: 'method',
+  payoutDetails: 'payoutDetails',
+  status: 'status',
+  requestedAt: 'requestedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedBy: 'reviewedBy',
+  paidAt: 'paidAt',
+  failureReason: 'failureReason',
+  adminNotes: 'adminNotes'
+} as const
+
+export type PayoutRequestScalarFieldEnum = (typeof PayoutRequestScalarFieldEnum)[keyof typeof PayoutRequestScalarFieldEnum]
+
+
+export const CommissionRateHistoryScalarFieldEnum = {
+  id: 'id',
+  ambassadorId: 'ambassadorId',
+  oldRate: 'oldRate',
+  newRate: 'newRate',
+  effectiveAt: 'effectiveAt',
+  changedBy: 'changedBy',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type CommissionRateHistoryScalarFieldEnum = (typeof CommissionRateHistoryScalarFieldEnum)[keyof typeof CommissionRateHistoryScalarFieldEnum]
+
+
+export const AmbassadorNotificationScalarFieldEnum = {
+  id: 'id',
+  ambassadorId: 'ambassadorId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  read: 'read',
+  createdAt: 'createdAt'
+} as const
+
+export type AmbassadorNotificationScalarFieldEnum = (typeof AmbassadorNotificationScalarFieldEnum)[keyof typeof AmbassadorNotificationScalarFieldEnum]
+
+
+export const AmbassadorAuditLogScalarFieldEnum = {
+  id: 'id',
+  ambassadorId: 'ambassadorId',
+  actorId: 'actorId',
+  action: 'action',
+  before: 'before',
+  after: 'after',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type AmbassadorAuditLogScalarFieldEnum = (typeof AmbassadorAuditLogScalarFieldEnum)[keyof typeof AmbassadorAuditLogScalarFieldEnum]
 
 
 export const SortOrder = {

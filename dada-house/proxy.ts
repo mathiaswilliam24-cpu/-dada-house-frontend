@@ -32,6 +32,12 @@ const PUBLIC_PATHS = [
   "/api/completion-cert",
   "/sitemap.xml",
   "/robots.txt",
+  "/claim",
+  "/api/claim",
+  "/rewards",
+  "/api/rewards",
+  "/ambassador/activate",
+  "/api/ambassador/activate",
 ];
 
 const PROTECTED_PATHS = [
@@ -46,6 +52,7 @@ const PROTECTED_PATHS = [
   "/calls",
   "/messages",
   "/customers",
+  "/ambassador",
 ];
 
 const SEMI_PROTECTED = ["/store/checkout", "/store/orders"];

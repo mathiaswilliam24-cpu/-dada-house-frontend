@@ -808,6 +808,16 @@ export type SmsTrackingLink = Prisma.SmsTrackingLinkModel
  */
 export type SmsClickEvent = Prisma.SmsClickEventModel
 /**
+ * Model PointsCampaign
+ * Loyalty points marketing campaign — targets existing customers OR imported prospect phones.
+ */
+export type PointsCampaign = Prisma.PointsCampaignModel
+/**
+ * Model PointsCampaignDelivery
+ * One delivery record per recipient per campaign.
+ */
+export type PointsCampaignDelivery = Prisma.PointsCampaignDeliveryModel
+/**
  * Model SmsInboxMessage
  * Incoming SMS message from a prospect.
  */
@@ -972,3 +982,58 @@ export type CreditApplication = Prisma.CreditApplicationModel
  * 
  */
 export type FinancialAuditLog = Prisma.FinancialAuditLogModel
+/**
+ * Model Ambassador
+ * A brand ambassador who earns commissions on referred customer payments.
+ */
+export type Ambassador = Prisma.AmbassadorModel
+/**
+ * Model ReferralCampaign
+ * A referral / reward campaign that ambassadors or standalone links can reference.
+ */
+export type ReferralCampaign = Prisma.ReferralCampaignModel
+/**
+ * Model ReferralLink
+ * A unique referral link (may belong to an ambassador and/or a campaign).
+ */
+export type ReferralLink = Prisma.ReferralLinkModel
+/**
+ * Model ReferralClick
+ * Each click on a referral link.
+ */
+export type ReferralClick = Prisma.ReferralClickModel
+/**
+ * Model ReferralAttribution
+ * One attribution per customer — links a customer to an ambassador and campaign.
+ */
+export type ReferralAttribution = Prisma.ReferralAttributionModel
+/**
+ * Model AmbassadorCommission
+ * Commission earned by an ambassador on a confirmed real payment.
+ */
+export type AmbassadorCommission = Prisma.AmbassadorCommissionModel
+/**
+ * Model AmbassadorLedger
+ * Append-only financial ledger for each ambassador.
+ */
+export type AmbassadorLedger = Prisma.AmbassadorLedgerModel
+/**
+ * Model PayoutRequest
+ * A payout request submitted by an ambassador.
+ */
+export type PayoutRequest = Prisma.PayoutRequestModel
+/**
+ * Model CommissionRateHistory
+ * Commission rate change history for audit purposes.
+ */
+export type CommissionRateHistory = Prisma.CommissionRateHistoryModel
+/**
+ * Model AmbassadorNotification
+ * In-portal notifications for ambassadors.
+ */
+export type AmbassadorNotification = Prisma.AmbassadorNotificationModel
+/**
+ * Model AmbassadorAuditLog
+ * Audit log for all ambassador-related administrative actions.
+ */
+export type AmbassadorAuditLog = Prisma.AmbassadorAuditLogModel
