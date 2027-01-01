@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { sendSMS } from "@/lib/twilio";
@@ -103,10 +103,9 @@ export async function POST(req: NextRequest) {
     },
   });
 
-  // Fire-and-forget notifications
-  void (async () => {
+  // Post-response notifications (after keeps serverless alive until done)
+  after(async () => {
     try {
-      // Confirmation email to applicant
       await resend.emails.send({
         from: FROM_EMAIL,
         to: data.email,
@@ -115,7 +114,6 @@ export async function POST(req: NextRequest) {
       });
     } catch {}
     try {
-      // Admin SMS
       const adminPhone = process.env.ADMIN_PHONE;
       if (adminPhone) {
         await sendSMS(
@@ -124,7 +122,7 @@ export async function POST(req: NextRequest) {
         );
       }
     } catch {}
-  })();
+  });
 
   return NextResponse.json({ success: true, applicationId: application.id, autoApproved: autoApproval });
 }

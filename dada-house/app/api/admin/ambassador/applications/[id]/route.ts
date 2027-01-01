@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { z } from "zod";
 import { randomBytes } from "crypto";
 import { auth } from "@/auth";
@@ -48,13 +48,16 @@ export async function PATCH(
       },
     });
 
-    // Notify applicant
-    void resend.emails.send({
-      from: FROM_EMAIL,
-      to: application.email,
-      subject: "DADA HOUSE — Ambassador Application Update",
-      html: rejectionHtml(application.firstName, data.rejectionReason),
-    }).catch(() => {});
+    after(async () => {
+      try {
+        await resend.emails.send({
+          from: FROM_EMAIL,
+          to: application.email,
+          subject: "DADA HOUSE — Ambassador Application Update",
+          html: rejectionHtml(application.firstName, data.rejectionReason),
+        });
+      } catch {}
+    });
 
     return NextResponse.json({ success: true, application: updated });
   }
@@ -71,12 +74,16 @@ export async function PATCH(
       },
     });
 
-    void resend.emails.send({
-      from: FROM_EMAIL,
-      to: application.email,
-      subject: "DADA HOUSE — Additional Information Needed",
-      html: infoRequestHtml(application.firstName, data.additionalInfoRequest ?? ""),
-    }).catch(() => {});
+    after(async () => {
+      try {
+        await resend.emails.send({
+          from: FROM_EMAIL,
+          to: application.email,
+          subject: "DADA HOUSE — Additional Information Needed",
+          html: infoRequestHtml(application.firstName, data.additionalInfoRequest ?? ""),
+        });
+      } catch {}
+    });
 
     return NextResponse.json({ success: true, application: updated });
   }
@@ -180,8 +187,8 @@ export async function PATCH(
   const promoCreditSetting = await db.setting.findUnique({ where: { key: "ambassador.promoCredit" } });
   const promoCredit = promoCreditSetting?.value ? `$${promoCreditSetting.value}` : "$200";
 
-  // Send welcome package (non-fatal)
-  void (async () => {
+  // Post-response welcome package (after keeps serverless alive until done)
+  after(async () => {
     try {
       const activationUrl = `${baseUrl}/ambassador/activate?token=${inviteToken}`;
       const portalOrActivationUrl = existingUser
@@ -205,7 +212,6 @@ export async function PATCH(
           application.phone,
           `🎉 Congratulations ${application.firstName}! You've been approved as a DADA HOUSE Ambassador! Your referral code is ${code}. Share: ${referralUrl}`
         );
-        // Short delay then send ready-to-share promo message
         await new Promise((r) => setTimeout(r, 3000));
         await sendSMS(
           application.phone,
@@ -213,7 +219,7 @@ export async function PATCH(
         );
       }
     } catch {}
-  })();
+  });
 
   return NextResponse.json({ success: true, ambassador: { id: ambassador.id, referralCode: code } });
 }
