@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
             where: { code: referralCode },
             include: { ambassador: { select: { id: true, status: true } } },
           });
-          if (!refLink || refLink.ambassador.status !== "ACTIVE") return;
+          if (!refLink || !refLink.ambassador || refLink.ambassador.status !== "ACTIVE") return;
 
           // Find or create customer record
           let customer = await db.customer.findFirst({
