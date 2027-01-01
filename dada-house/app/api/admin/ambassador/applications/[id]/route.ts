@@ -176,6 +176,10 @@ export async function PATCH(
     return amb;
   });
 
+  // Read promo credit amount from settings
+  const promoCreditSetting = await db.setting.findUnique({ where: { key: "ambassador.promoCredit" } });
+  const promoCredit = promoCreditSetting?.value ? `$${promoCreditSetting.value}` : "$200";
+
   // Send welcome package (non-fatal)
   void (async () => {
     try {
@@ -200,6 +204,12 @@ export async function PATCH(
         await sendSMS(
           application.phone,
           `🎉 Congratulations ${application.firstName}! You've been approved as a DADA HOUSE Ambassador! Your referral code is ${code}. Share: ${referralUrl}`
+        );
+        // Short delay then send ready-to-share promo message
+        await new Promise((r) => setTimeout(r, 3000));
+        await sendSMS(
+          application.phone,
+          `📲 Here's a message you can share right now:\n\n🏠 Happy New Year 2027! DADA HOUSE is offering a ${promoCredit} NEW YEAR CREDIT to all new customers! 🎉 Expert services: Remodeling, Handyman, HVAC & more. Earn reward credits & points every time you book a service! 💰 Book now: ${baseUrl} — Use code ${code} to claim your ${promoCredit} credit!`
         );
       }
     } catch {}

@@ -17,6 +17,7 @@ const DEFAULTS = {
   "ambassador.mentorEnabled": "false",            // 2-level mentor commissions
   "ambassador.directShare": "80",                 // % of commission pool to direct ambassador
   "ambassador.mentorShare": "20",                 // % of commission pool to mentor
+  "ambassador.promoCredit": "200",               // $ credit shown in ambassador promo SMS
 };
 
 export async function GET(req: NextRequest) {

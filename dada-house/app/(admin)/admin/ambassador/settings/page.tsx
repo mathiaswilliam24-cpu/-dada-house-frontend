@@ -17,6 +17,7 @@ type Settings = {
   "ambassador.mentorEnabled": string;
   "ambassador.directShare": string;
   "ambassador.mentorShare": string;
+  "ambassador.promoCredit": string;
 };
 
 const ATTRIBUTION_OPTIONS = [
@@ -267,6 +268,30 @@ export default function AmbassadorSettingsPage() {
                 </p>
               </div>
             </label>
+          </div>
+        </div>
+
+        {/* Promotional Credit — promo SMS amount */}
+        <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
+          <h2 className="text-sm font-semibold text-gray-700">Promotional Credit</h2>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              New Customer Promo Credit ($)
+            </label>
+            <p className="text-xs text-gray-500 mb-2">
+              Credit amount advertised in the ambassador welcome SMS. Ambassadors share this message to attract new customers.
+            </p>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-500">$</span>
+              <input
+                type="number"
+                min="0"
+                step="10"
+                value={settings["ambassador.promoCredit"]}
+                onChange={(e) => update("ambassador.promoCredit", e.target.value)}
+                className="w-24 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
           </div>
         </div>
 
