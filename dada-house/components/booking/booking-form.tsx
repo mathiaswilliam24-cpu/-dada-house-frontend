@@ -68,6 +68,7 @@ function StepIndicator({ current, total }: { current: number; total: number }) {
 }
 
 function BookingFormInner() {
+  const searchParams = useSearchParams();
   const [step, setStep] = useState(0);
   const [isDiagnostic, setIsDiagnostic] = useState(false);
   const [success, setSuccess] = useState<{ number: string; diagnosticPaymentUrl?: string } | null>(null);
@@ -77,6 +78,18 @@ function BookingFormInner() {
   const [isConfirming, setIsConfirming] = useState(false);
   const [countdown, setCountdown] = useState(0);
   const submitLockedUntil = useRef(0);
+
+  // Referral code: from URL ?ref= param, persisted in localStorage
+  const referralCode = useRef<string | null>(null);
+  useEffect(() => {
+    const fromUrl = searchParams.get("ref");
+    if (fromUrl) {
+      localStorage.setItem("dada_ref", fromUrl);
+      referralCode.current = fromUrl;
+    } else {
+      referralCode.current = localStorage.getItem("dada_ref");
+    }
+  }, [searchParams]);
 
   const {
     register,
@@ -251,7 +264,7 @@ function BookingFormInner() {
       const res = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, smsConsent, ...(isDiagnostic ? { diagnosticFee: 89 } : {}), leadSource: (await import("@/components/analytics/UTMCapture")).getLeadSource() }),
+        body: JSON.stringify({ ...data, smsConsent, ...(isDiagnostic ? { diagnosticFee: 89 } : {}), leadSource: (await import("@/components/analytics/UTMCapture")).getLeadSource(), ...(referralCode.current ? { referralCode: referralCode.current } : {}) }),
       });
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || "Failed to submit");

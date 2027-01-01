@@ -37,6 +37,7 @@ export async function POST(req: NextRequest) {
 
     const smsConsent = body.smsConsent === true;
     const diagnosticFee = typeof body.diagnosticFee === "number" && body.diagnosticFee > 0 ? body.diagnosticFee : null;
+    const referralCode = typeof body.referralCode === "string" ? body.referralCode.trim().toUpperCase() : null;
 
     const parsed = appointmentSchema.safeParse(body);
     if (!parsed.success) {
@@ -57,6 +58,57 @@ export async function POST(req: NextRequest) {
           update: { name: parsed.data.name, phone: parsed.data.phone ?? undefined },
           create: { email: parsed.data.email, name: parsed.data.name, phone: parsed.data.phone ?? undefined, role: "CLIENT" },
         });
+
+    // Referral attribution: if a referral code was passed, link this customer to the ambassador
+    if (referralCode) {
+      after(async () => {
+        try {
+          const refLink = await db.referralLink.findUnique({
+            where: { code: referralCode },
+            include: { ambassador: { select: { id: true, status: true } } },
+          });
+          if (!refLink || refLink.ambassador.status !== "ACTIVE") return;
+
+          // Find or create customer record
+          let customer = await db.customer.findFirst({
+            where: { OR: [{ userId: clientUser.id }, { email: parsed.data.email }] },
+          });
+          if (!customer && parsed.data.phone) {
+            customer = await db.customer.findFirst({ where: { phone: parsed.data.phone } });
+          }
+          if (!customer && parsed.data.phone) {
+            const parts = parsed.data.name.trim().split(/\s+/);
+            customer = await db.customer.create({
+              data: {
+                userId: clientUser.id,
+                firstName: parts[0] ?? parsed.data.name,
+                lastName: parts.slice(1).join(" ") || undefined,
+                email: parsed.data.email,
+                phone: parsed.data.phone,
+              },
+            });
+          }
+          if (!customer) return;
+
+          // Only create attribution if none exists yet (first referral wins)
+          const existing = await db.referralAttribution.findUnique({ where: { customerId: customer.id } });
+          if (!existing) {
+            await db.referralAttribution.create({
+              data: {
+                customerId: customer.id,
+                ambassadorId: refLink.ambassador.id,
+                linkId: refLink.id,
+                source: "booking_form",
+              },
+            });
+            await db.referralLink.update({
+              where: { id: refLink.id },
+              data: { totalClicks: { increment: 1 }, totalRegistrations: { increment: 1 } },
+            });
+          }
+        } catch { /* non-fatal */ }
+      });
+    }
 
     if (diagnosticFee) {
       // Diagnostic flow: create appointment + invoice, send payment link, skip confirmation

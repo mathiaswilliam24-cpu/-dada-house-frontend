@@ -215,7 +215,7 @@ export async function PATCH(
         await new Promise((r) => setTimeout(r, 3000));
         await sendSMS(
           application.phone,
-          `📲 Here's a message you can share right now:\n\n🏠 Happy New Year 2027! DADA HOUSE is offering a ${promoCredit} NEW YEAR CREDIT to all new customers! 🎉 Expert services: Remodeling, Handyman, HVAC & more. Earn reward credits & points every time you book a service! 💰 Book now: ${baseUrl} — Use code ${code} to claim your ${promoCredit} credit!`
+          `📲 Here's a message you can share right now:\n\n🏠 Happy New Year 2027! DADA HOUSE is offering a ${promoCredit} NEW YEAR CREDIT to all new customers! 🎉 Expert services: Remodeling, Handyman, HVAC & more. Earn reward credits & points every time you book a service! 💰 Book now: ${baseUrl}/booking?ref=${code}`
         );
       }
     } catch {}
