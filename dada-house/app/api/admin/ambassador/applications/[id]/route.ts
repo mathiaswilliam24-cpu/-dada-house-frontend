@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { z } from "zod";
 import { randomBytes } from "crypto";
-import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/api-auth";
 import { db } from "@/lib/db";
 import { generateReferralCode } from "@/lib/ambassador";
 import { sendSMS } from "@/lib/twilio";
@@ -20,8 +20,8 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await auth();
-  if (session?.user?.role !== "ADMIN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const adminAuth = await requireAdmin(req);
+  if (adminAuth instanceof NextResponse) return adminAuth;
 
   const { id } = await params;
   const body = await req.json();
@@ -43,7 +43,7 @@ export async function PATCH(
         status: "REJECTED",
         rejectionReason: data.rejectionReason,
         adminNotes: data.adminNotes,
-        reviewedBy: session.user.id,
+        reviewedBy: adminAuth.id,
         reviewedAt: new Date(),
       },
     });
@@ -69,7 +69,7 @@ export async function PATCH(
         status: "ADDITIONAL_INFO_REQUIRED",
         additionalInfoRequest: data.additionalInfoRequest,
         adminNotes: data.adminNotes,
-        reviewedBy: session.user.id,
+        reviewedBy: adminAuth.id,
         reviewedAt: new Date(),
       },
     });
@@ -95,7 +95,7 @@ export async function PATCH(
     // Link application to existing ambassador
     await db.ambassadorApplication.update({
       where: { id },
-      data: { status: "APPROVED", reviewedBy: session.user.id, reviewedAt: new Date() },
+      data: { status: "APPROVED", reviewedBy: adminAuth.id, reviewedAt: new Date() },
     });
     return NextResponse.json({ success: true, ambassadorId: existingAmb.id });
   }
@@ -163,7 +163,7 @@ export async function PATCH(
       where: { id },
       data: {
         status: "APPROVED",
-        reviewedBy: session.user.id,
+        reviewedBy: adminAuth.id,
         reviewedAt: new Date(),
         adminNotes: data.adminNotes,
       },
